@@ -1,4 +1,4 @@
-"""Self-contained HTML page for one tournament: filters by day and mat, athlete search."""
+"""Self-contained HTML page for one tournament: athletes with their bouts, search and text export."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
+from .athletes import records
 from .tournament import Tournament
 
 
@@ -14,7 +15,8 @@ def build(t: Tournament) -> str:
     data = {
         "title": t.title,
         "subtitle": " · ".join(x for x in (_dates(t), t.place) if x),
-        "contests": [{**asdict(c), "link": t.link(c)} for c in t.contests],
+        "header": f"{t.title} · {_dates(t)}" if _dates(t) else t.title,
+        "athletes": [asdict(r) for r in records(t)],
     }
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return _TEMPLATE.replace("__TITLE__", html.escape(t.title)).replace("__DATA__", payload)
@@ -40,44 +42,55 @@ _TEMPLATE = """<!doctype html>
 <title>__TITLE__</title>
 <style>
 :root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --line:#e7e5e4; --card:#fff;
-        --white:#f5f5f4; --blue:#1d4ed8; --accent:#b91c1c; }
+        --accent:#b91c1c; --won:#15803d; --lost:#b91c1c; --btn:#1c1917; --btn-fg:#fff; }
 @media (prefers-color-scheme: dark) {
   :root { --bg:#1c1917; --fg:#f5f5f4; --muted:#a8a29e; --line:#44403c; --card:#292524;
-          --white:#44403c; --blue:#60a5fa; --accent:#f87171; }
+          --accent:#f87171; --won:#4ade80; --lost:#f87171; --btn:#f5f5f4; --btn-fg:#1c1917; }
 }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--fg);
        font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width:980px; margin:0 auto; padding:24px 16px 64px; }
+main { max-width:860px; margin:0 auto; padding:24px 16px 96px; }
 h1 { font-size:22px; margin:0 0 4px; }
 .sub { color:var(--muted); margin:0 0 20px; }
-.controls { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
-input, select { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line);
-                border-radius:10px; padding:10px 12px; }
-input { flex:1 1 260px; min-width:0; }
-input:focus, select:focus { outline:2px solid var(--accent); outline-offset:1px; }
-h2 { font-size:15px; margin:28px 0 8px; color:var(--muted); font-weight:600; }
-.c { display:grid; grid-template-columns:64px 1fr auto; gap:12px; align-items:center;
-     padding:10px 12px; background:var(--card); border:1px solid var(--line);
-     border-radius:10px; margin-bottom:6px; }
-.time { font-variant-numeric:tabular-nums; color:var(--muted); }
-.who { min-width:0; }
-.who button { all:unset; cursor:pointer; border-bottom:1px dotted var(--muted); }
-.who button:hover { color:var(--accent); }
-.win { font-weight:700; }
-.club { color:var(--muted); font-size:13px; }
-.vs { color:var(--muted); margin:0 6px; }
-.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px;
-       border:1px solid var(--muted); vertical-align:middle; }
-.dot.w { background:var(--white); } .dot.b { background:var(--blue); border-color:var(--blue); }
-.meta { font-size:13px; color:var(--muted); margin-top:2px; }
+input[type=search] { width:100%; font:inherit; color:inherit; background:var(--card);
+  border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+input[type=search]:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:12px 0 16px; }
+.summary { color:var(--muted); margin-right:auto; }
+button.act { font:inherit; font-size:14px; border-radius:9px; padding:8px 12px; cursor:pointer;
+  border:1px solid var(--line); background:var(--card); color:var(--fg); }
+button.act.primary { background:var(--btn); color:var(--btn-fg); border-color:var(--btn); font-weight:600; }
+button.act:disabled { opacity:.45; cursor:default; }
+button.link { all:unset; cursor:pointer; color:var(--muted); font-size:14px; text-decoration:underline; }
+.ath { background:var(--card); border:1px solid var(--line); border-radius:12px;
+       padding:12px 14px; margin-bottom:10px; }
+.ath.off { opacity:.5; }
+.head { display:flex; align-items:baseline; gap:10px; }
+.head input { transform:translateY(2px); accent-color:var(--accent); width:16px; height:16px; flex:none; }
+.name { font-weight:700; }
+.club, .cat { color:var(--muted); font-size:13px; }
+.medal { margin-left:auto; font-size:18px; }
+.bouts { margin:8px 0 0 26px; padding:0; list-style:none; }
+.bouts li { display:grid; grid-template-columns:118px 1fr auto auto; gap:10px; align-items:baseline;
+            padding:5px 0; border-top:1px solid var(--line); font-size:14px; }
+.round { color:var(--muted); }
+.opp button { all:unset; cursor:pointer; }
+.opp button:hover { color:var(--accent); text-decoration:underline; }
+.res { font-size:13px; font-weight:600; }
+.res.w { color:var(--won); } .res.l { color:var(--lost); }
 a.play { color:var(--accent); text-decoration:none; font-weight:600; white-space:nowrap; }
 a.play:hover { text-decoration:underline; }
-.none { color:var(--muted); font-size:13px; white-space:nowrap; }
+.none { color:var(--muted); font-size:13px; }
 .empty { color:var(--muted); padding:24px 0; }
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--btn);
+         color:var(--btn-fg); padding:10px 16px; border-radius:10px; font-size:14px; opacity:0;
+         transition:opacity .2s; pointer-events:none; }
+.toast.show { opacity:1; }
 @media (max-width:560px) {
-  .c { grid-template-columns:1fr auto; }
-  .time { grid-column:1 / -1; }
+  .bouts { margin-left:0; }
+  .bouts li { grid-template-columns:1fr auto auto; }
+  .round { grid-column:1 / -1; }
 }
 </style>
 </head>
@@ -85,65 +98,115 @@ a.play:hover { text-decoration:underline; }
 <main>
   <h1>__TITLE__</h1>
   <p class="sub" id="sub"></p>
-  <div class="controls">
-    <input id="q" type="search" placeholder="Search athlete, club, category…" autocomplete="off">
-    <select id="day" aria-label="Day"></select>
-    <select id="mat" aria-label="Mat"></select>
+  <input id="q" type="search" placeholder="Search athlete, club, category…" autocomplete="off" autofocus>
+  <div class="bar">
+    <span class="summary" id="summary"></span>
+    <button class="link" id="all">Select all</button>
+    <button class="link" id="none">Select none</button>
+    <button class="act" id="download">Download .txt</button>
+    <button class="act primary" id="copy">Copy for WhatsApp</button>
   </div>
   <div id="list"></div>
 </main>
+<div class="toast" id="toast"></div>
 <script>
 const DATA = __DATA__;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fold = (s) => s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
-const hms = (s) => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
-  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
-const all = DATA.contests;
+const MEDAL = { gold: "🥇", silver: "🥈", bronze: "🥉" };
+const ATH = DATA.athletes.map((a, i) => ({ ...a, id: i, hay: fold([a.name, a.club, a.category].join(" ")) }));
+const deselected = new Set();
+let visible = [];
 
-function options(sel, label, values) {
-  sel.innerHTML = `<option value="">All ${label}s</option>` +
-    values.map((v) => `<option value="${v}">${label[0].toUpperCase() + label.slice(1)} ${v}</option>`).join("");
-}
-options($("#day"), "day", [...new Set(all.map((c) => c.day))].sort((a, b) => a - b));
-options($("#mat"), "mat", [...new Set(all.map((c) => c.mat))].sort((a, b) => a - b));
-
-function who(a, side, won) {
-  return `<span class="dot ${side}"></span><button data-name="${esc(a.name)}" class="${won ? "win" : ""}">${esc(a.name)}</button>`
-       + (a.club ? ` <span class="club">${esc(a.club)}</span>` : "");
-}
+$("#sub").textContent = DATA.subtitle;
 
 function render() {
   const words = fold($("#q").value).split(/\\s+/).filter(Boolean);
-  const day = $("#day").value, mat = $("#mat").value;
-  const rows = all.filter((c) => {
-    if (day && String(c.day) !== day) return false;
-    if (mat && String(c.mat) !== mat) return false;
-    const hay = fold([c.white.name, c.white.club, c.blue.name, c.blue.club, c.category, c.age, c.round].join(" "));
-    return words.every((w) => hay.includes(w));
-  });
-  let out = "", group = "";
-  for (const c of rows) {
-    const g = `Day ${c.day} · Mat ${c.mat}`;
-    if (g !== group) { out += `<h2>${g}</h2>`; group = g; }
-    const action = c.walkover ? `<span class="none">walkover</span>`
-      : c.offset !== null && c.link ? `<a class="play" href="${esc(c.link)}" target="_blank" rel="noopener">Watch ▶</a>`
-      : c.link ? `<a class="play" href="${esc(c.link)}" target="_blank" rel="noopener">Video ▶</a>`
-      : `<span class="none">no video</span>`;
-    out += `<div class="c"><span class="time">${c.offset !== null ? hms(c.offset) : "–"}</span>
-      <div class="who">${who(c.white, "w", c.winner === "white")}<span class="vs">vs</span>${who(c.blue, "b", c.winner === "blue")}
-        <div class="meta">${esc([c.category, c.age, c.round].filter(Boolean).join(" · "))}</div></div>${action}</div>`;
+  visible = ATH.filter((a) => words.every((w) => a.hay.includes(w)));
+  let out = "";
+  for (const a of visible) {
+    const on = !deselected.has(a.id);
+    out += `<section class="ath${on ? "" : " off"}">
+      <div class="head"><input type="checkbox" data-id="${a.id}" ${on ? "checked" : ""} aria-label="Include ${esc(a.name)}">
+        <span><span class="name">${esc(a.name)}</span> <span class="club">${esc(a.club)}</span>
+        <span class="cat">· ${esc(a.category)}</span></span>
+        <span class="medal">${MEDAL[a.medal] || ""}</span></div>
+      <ul class="bouts">${a.bouts.map((b) => `<li>
+        <span class="round">${esc(b.round)}</span>
+        <span class="opp">vs <button data-name="${esc(b.opponent.name)}">${esc(b.opponent.name)}</button></span>
+        <span class="res ${b.won ? "w" : b.won === false ? "l" : ""}">${b.won ? "won" : b.won === false ? "lost" : ""}${b.walkover ? " (walkover)" : ""}</span>
+        ${b.link ? `<a class="play" href="${esc(b.link)}" target="_blank" rel="noopener">Watch ▶</a>` : `<span class="none">–</span>`}
+      </li>`).join("")}</ul></section>`;
   }
-  $("#list").innerHTML = out || `<p class="empty">No contests found.</p>`;
-  const filtered = words.length || day || mat;
-  $("#sub").textContent = (DATA.subtitle ? DATA.subtitle + " · " : "")
-    + (filtered ? `${rows.length} of ${all.length} contests` : `${all.length} contests`);
+  $("#list").innerHTML = out || `<p class="empty">No athletes found.</p>`;
+  updateSummary();
 }
 
-for (const id of ["#q", "#day", "#mat"]) $(id).addEventListener("input", render);
+function selected() { return visible.filter((a) => !deselected.has(a.id)); }
+
+function updateSummary() {
+  const sel = selected();
+  const m = { gold: 0, silver: 0, bronze: 0 };
+  for (const a of visible) if (a.medal) m[a.medal]++;
+  const medals = Object.entries(m).filter(([, n]) => n).map(([k, n]) => `${MEDAL[k]} ${n}`).join("  ");
+  $("#summary").textContent = `${visible.length} athlete${visible.length === 1 ? "" : "s"}`
+    + (medals ? ` · ${medals}` : "") + (sel.length !== visible.length ? ` · ${sel.length} selected` : "");
+  $("#copy").disabled = $("#download").disabled = sel.length === 0;
+}
+
+function exportText() {
+  const blocks = selected().map((a) => {
+    const head = `*${a.name}*` + (a.club ? ` (${a.club})` : "") + (a.category ? ` ${a.category}` : "")
+               + (a.medal ? ` ${MEDAL[a.medal]}` : "");
+    const lines = a.bouts.map((b) => {
+      const res = b.won ? " ✅" : b.won === false ? " ❌" : "";
+      const tail = b.walkover ? " (walkover)" : b.link ? ` ${b.link}` : "";
+      return `${b.round} vs ${b.opponent.name}${res}${tail}`;
+    });
+    return [head, ...lines].join("\\n");
+  });
+  return [DATA.header, ...blocks].join("\\n\\n");
+}
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+async function copy() {
+  const text = exportText();
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  toast(`Copied ${selected().length} athlete${selected().length === 1 ? "" : "s"}`);
+}
+
+function download() {
+  const q = fold($("#q").value).trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const blob = new Blob([exportText() + "\\n"], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${fold(DATA.title).replace(/[^a-z0-9]+/g, "-")}${q ? "-" + q : ""}.txt`;
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+$("#q").addEventListener("input", render);
+$("#copy").addEventListener("click", copy);
+$("#download").addEventListener("click", download);
+$("#all").addEventListener("click", () => { visible.forEach((a) => deselected.delete(a.id)); render(); });
+$("#none").addEventListener("click", () => { visible.forEach((a) => deselected.add(a.id)); render(); });
+$("#list").addEventListener("change", (e) => {
+  const id = Number(e.target.dataset.id);
+  if (e.target.checked) deselected.delete(id); else deselected.add(id);
+  e.target.closest(".ath").classList.toggle("off", !e.target.checked);
+  updateSummary();
+});
 $("#list").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-name]");
-  if (b) { $("#q").value = b.dataset.name; $("#day").value = ""; $("#mat").value = ""; render(); window.scrollTo({ top: 0 }); }
+  if (b) { $("#q").value = b.dataset.name; render(); window.scrollTo({ top: 0 }); }
 });
 render();
 </script>
