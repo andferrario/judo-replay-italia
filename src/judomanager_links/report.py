@@ -326,7 +326,7 @@ function athleteText(a, withClub) {
   const lines = a.bouts.map((b) => {
     const res = b.won ? "✅ " : b.won === false ? "❌ " : "";
     const tail = b.walkover ? " (walkover)" : b.link ? ` ${shortLink(b.link)}` : "";
-    return `- ${res}${shortRound(b.round)} ${surname(b.opponent.name)}${tail}`;
+    return `- ${res}${shortRound(b.round)} vs ${surname(b.opponent.name)}${tail}`;
   });
   return [head, ...lines].join("\\n");
 }

@@ -25,9 +25,9 @@ Click any name to see that athlete's bouts. Both views can be copied as plain te
 *JUDO CLUB* · Campionato Italiano Assoluto A2 · 7–8 Nov 2026
 
 *M. ROSSI* · -57 kg 🥇
-- ✅ 1/32 Bianchi youtu.be/VIDEO_ID?t=10663
-- ✅ QF Verdi youtu.be/VIDEO_ID?t=14074
-- ✅ Final Neri youtu.be/OTHER_ID?t=19190
+- ✅ 1/32 vs Bianchi youtu.be/VIDEO_ID?t=10663
+- ✅ QF vs Verdi youtu.be/VIDEO_ID?t=14074
+- ✅ Final vs Neri youtu.be/OTHER_ID?t=19190
 ```
 
 The text is kept short for phone screens: one bullet per bout (WhatsApp renders `- ` lines as a list, so wrapped lines stay aligned), initial and family name, abbreviated rounds (QF, SF, Rep 2), links without `https://`, and the club once in the header when all exported athletes share it.
