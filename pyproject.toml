@@ -1,0 +1,30 @@
+[project]
+name = "judomanager-links"
+version = "0.1.0"
+description = "Timestamped YouTube links for every contest of a JudoManager tournament."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "andferrario" }]
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "yt-dlp>=2025.1.1",
+]
+
+[project.scripts]
+jmlinks = "judomanager_links.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+# Keep everything inside the project folder: deleting it removes the cache too.
+cache-dir = ".tools/cache"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
