@@ -22,13 +22,15 @@ A whole two-day, four-mat tournament takes a few seconds. The page has two views
 Click any name to see that athlete's bouts. Both views can be copied as plain text ready for a WhatsApp group, or downloaded as a `.txt` file. In the Athletes view, tick the athletes you want to include:
 
 ```
-Campionato Italiano Assoluto A2 · 2026-11-07 – 2026-11-08
+*JUDO CLUB* · Campionato Italiano Assoluto A2 · 7–8 Nov 2026
 
-*Maria ROSSI* (JUDO CLUB) -57 kg 🥇
-1/32 vs Giulia BIANCHI ✅ https://youtu.be/VIDEO_ID?t=10663
-Quarter-final vs Laura VERDI ✅ https://youtu.be/VIDEO_ID?t=14074
-Final vs Anna NERI ✅ https://youtu.be/OTHER_ID?t=19190
+*M. ROSSI* · -57 kg 🥇
+- ✅ 1/32 Bianchi youtu.be/VIDEO_ID?t=10663
+- ✅ QF Verdi youtu.be/VIDEO_ID?t=14074
+- ✅ Final Neri youtu.be/OTHER_ID?t=19190
 ```
+
+The text is kept short for phone screens: one bullet per bout (WhatsApp renders `- ` lines as a list, so wrapped lines stay aligned), initial and family name, abbreviated rounds (QF, SF, Rep 2), links without `https://`, and the club once in the header when all exported athletes share it.
 
 ## How it works
 

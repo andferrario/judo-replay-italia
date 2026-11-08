@@ -20,7 +20,7 @@ def build(t: Tournament) -> str:
     data = {
         "title": t.title,
         "subtitle": " · ".join(x for x in (_dates(t), t.place) if x),
-        "header": f"{t.title} · {_dates(t)}" if _dates(t) else t.title,
+        "header": " · ".join(x for x in (t.title, share_dates(t.date_from, t.date_to)) if x),
         "athletes": [asdict(r) for r in records(t)],
         "categories": [asdict(v) for v in views(t)],
     }
@@ -32,6 +32,28 @@ def write(t: Tournament, folder: Path) -> Path:
     out = folder / "index.html"
     out.write_text(build(t), encoding="utf-8")
     return out
+
+
+_MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def share_dates(date_from: str, date_to: str) -> str:
+    """'2026-11-07', '2026-11-08' → '7–8 Nov 2026'. WhatsApp turns ISO dates into calendar links."""
+    def parts(d: str) -> tuple[int, str, str]:
+        y, m, dd = d.split("-")
+        return int(dd), _MONTHS[int(m) - 1], y
+
+    if not date_from:
+        return ""
+    d1, m1, y1 = parts(date_from)
+    if not date_to or date_to == date_from:
+        return f"{d1} {m1} {y1}"
+    d2, m2, y2 = parts(date_to)
+    if (m1, y1) == (m2, y2):
+        return f"{d1}–{d2} {m1} {y1}"
+    if y1 == y2:
+        return f"{d1} {m1} – {d2} {m2} {y1}"
+    return f"{d1} {m1} {y1} – {d2} {m2} {y2}"
 
 
 def _dates(t: Tournament) -> str:
@@ -180,16 +202,35 @@ function showOverview() {
       <ul class="podium">${podiumLines(c) || `<li class="club">No results yet</li>`}</ul></a>`;
   }
   $("#view").innerHTML = out + (age === null ? "" : "</div>");
-  exportText = () => [DATA.header, ...CATS.filter((c) => c.ranking.length).map(categoryText)].join("\\n\\n");
+  exportText = () => [DATA.header, ...CATS.filter((c) => c.ranking.length).map((c) => categoryText(c, false))].join("\\n\\n");
   bindExport("podiums");
 }
+
+// ---------- WhatsApp text helpers ----------
+// Short lines so nothing wraps badly on a phone; one bullet per bout or placing.
+const isFamily = (w) => w === w.toUpperCase() && /\\p{L}/u.test(w);
+function shortName(name) {           // "Aaron Isaac Serse FRAZZINI" → "A. FRAZZINI"
+  const words = name.split(" ");
+  const given = words.filter((w) => !isFamily(w)), family = words.filter(isFamily);
+  if (!family.length) return name;
+  return (given.length ? given[0][0] + ". " : "") + family.join(" ");
+}
+function surname(name) {             // "Giuseppe BRACCIOFORTE" → "Braccioforte"
+  const family = name.split(" ").filter(isFamily);
+  if (!family.length) return name;
+  return family.map((w) => w.toLowerCase().replace(/(^|[\\s'-])\\p{L}/gu, (m) => m.toUpperCase())).join(" ");
+}
+const ROUND_SHORT = { "Quarter-final": "QF", "Semi-final": "SF", "Repechage final": "Rep F" };
+const shortRound = (r) => ROUND_SHORT[r] || r.replace(/^Repechage /, "Rep ");
+const shortLink = (l) => l.replace(/^https?:\\/\\//, "");
+const shortCat = (c) => `${c.name} · ${c.age}`;
 
 // ---------- Category detail ----------
 function categoryText(c, full) {
   const lines = c.ranking.filter((r) => full || r.place <= 3).map((r) =>
-    `${PLACE_MEDAL[r.place] || r.place + "."} ${r.name}${r.club ? ` (${r.club})` : ""}`);
-  if (c.final_link) lines.push(`Final: ${c.final_link}`);
-  return [`*${catTitle(c)}*`, ...lines].join("\\n");
+    `- ${PLACE_MEDAL[r.place] || r.place + "."} ${shortName(r.name)}${r.club ? ` · ${r.club}` : ""}`);
+  if (c.final_link) lines.push(`▶ Final ${shortLink(c.final_link)}`);
+  return [`*${shortCat(c)}*`, ...lines].join("\\n");
 }
 
 function showCategory(c) {
@@ -236,7 +277,13 @@ function showAthletes(query) {
     e.target.closest(".ath").classList.toggle("off", !e.target.checked);
     athleteSummary();
   });
-  exportText = () => [DATA.header, ...selectedAthletes().map(athleteText)].join("\\n\\n");
+  exportText = () => {
+    const sel = selectedAthletes();
+    const clubs = new Set(sel.map((a) => a.club));
+    const oneClub = clubs.size === 1 && sel[0].club ? sel[0].club : null;
+    const header = oneClub ? `*${oneClub}* · ${DATA.header}` : DATA.header;
+    return [header, ...sel.map((a) => athleteText(a, !oneClub))].join("\\n\\n");
+  };
   bindExport(null);
   renderAthletes();
   if (!query) q.focus();
@@ -273,13 +320,13 @@ function athleteSummary() {
   $("#copy").disabled = $("#download").disabled = sel.length === 0;
 }
 
-function athleteText(a) {
-  const head = `*${a.name}*` + (a.club ? ` (${a.club})` : "") + (a.category ? ` ${a.category}` : "")
-             + (a.medal ? ` ${MEDAL[a.medal]}` : "");
+function athleteText(a, withClub) {
+  const head = `*${shortName(a.name)}*` + (withClub && a.club ? ` (${a.club})` : "")
+             + (a.category ? ` · ${a.category}` : "") + (a.medal ? ` ${MEDAL[a.medal]}` : "");
   const lines = a.bouts.map((b) => {
-    const res = b.won ? " ✅" : b.won === false ? " ❌" : "";
-    const tail = b.walkover ? " (walkover)" : b.link ? ` ${b.link}` : "";
-    return `${b.round} vs ${b.opponent.name}${res}${tail}`;
+    const res = b.won ? "✅ " : b.won === false ? "❌ " : "";
+    const tail = b.walkover ? " (walkover)" : b.link ? ` ${shortLink(b.link)}` : "";
+    return `- ${res}${shortRound(b.round)} ${surname(b.opponent.name)}${tail}`;
   });
   return [head, ...lines].join("\\n");
 }
