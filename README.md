@@ -14,7 +14,16 @@ Campionato Italiano Assoluto A2 (2026-11-07) – 778 contests
 Page: tournaments/campionato_italiano_assoluto_a2_2026/index.html
 ```
 
-A whole two-day, four-mat tournament takes a few seconds. The page lists every contest grouped by day and mat, with filters, an athlete search (click a name to see all of that athlete's contests) and the winner in bold.
+A whole two-day, four-mat tournament takes a few seconds. The page lists every athlete with their bouts in round order, the result of each bout and any medal won. Search by name, club or category (click an opponent to jump to them), tick the athletes you care about and copy them as plain text ready for a WhatsApp group, or download it as a `.txt` file:
+
+```
+Campionato Italiano Assoluto A2 · 2026-11-07 – 2026-11-08
+
+*Maria ROSSI* (JUDO CLUB) -57 kg 🥇
+1/32 vs Giulia BIANCHI ✅ https://youtu.be/VIDEO_ID?t=10663
+Quarter-final vs Laura VERDI ✅ https://youtu.be/VIDEO_ID?t=14074
+Final vs Anna NERI ✅ https://youtu.be/OTHER_ID?t=19190
+```
 
 ## How it works
 
