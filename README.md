@@ -14,7 +14,12 @@ Campionato Italiano Assoluto A2 (2026-11-07) – 778 contests
 Page: tournaments/campionato_italiano_assoluto_a2_2026/index.html
 ```
 
-A whole two-day, four-mat tournament takes a few seconds. The page lists every athlete with their bouts in round order, the result of each bout and any medal won. Search by name, club or category (click an opponent to jump to them), tick the athletes you care about and copy them as plain text ready for a WhatsApp group, or download it as a `.txt` file:
+A whole two-day, four-mat tournament takes a few seconds. The page has two views:
+
+- **Categories** (the start page): every weight category with its podium. Open one to see the official final ranking (1, 2, 3, 3, 5, 5, 7, 7) and its contests by round, from the final down; early rounds are collapsed.
+- **Athletes**: every athlete with their bouts in round order, the result of each bout and any medal won. Search by name, club or category.
+
+Click any name to see that athlete's bouts. Both views can be copied as plain text ready for a WhatsApp group, or downloaded as a `.txt` file. In the Athletes view, tick the athletes you want to include:
 
 ```
 Campionato Italiano Assoluto A2 · 2026-11-07 – 2026-11-08
@@ -27,7 +32,7 @@ Final vs Anna NERI ✅ https://youtu.be/OTHER_ID?t=19190
 
 ## How it works
 
-1. **JudoManager** ([`judomanager.py`](src/judomanager_links/judomanager.py)) gives the days and mats with the YouTube video of each, and every contest with athletes, clubs, category, round, winner and the UTC time it started.
+1. **JudoManager** ([`judomanager.py`](src/judomanager_links/judomanager.py)) gives the days and mats with the YouTube video of each, every contest with athletes, clubs, category, round, winner and the UTC time it started, and the official final ranking.
 2. **YouTube** ([`youtube.py`](src/judomanager_links/youtube.py)), through `yt-dlp`, gives the time each live stream actually started.
 3. **The link** ([`tournament.py`](src/judomanager_links/tournament.py)) starts at `contest start − stream start − 10 s`.
 
