@@ -36,6 +36,8 @@ class AthleteRecord:
     club: str
     category: str
     medal: str | None  # "gold", "silver", "bronze"
+    province: str = ""
+    region: str = ""
     bouts: list[Bout] = field(default_factory=list)
 
 
@@ -53,7 +55,8 @@ def records(t: Tournament) -> list[AthleteRecord]:
         link = t.short_link(c)
         for side, me, other in (("white", c.white, c.blue), ("blue", c.blue, c.white)):
             key = (me.name, me.club)
-            rec = by_athlete.setdefault(key, AthleteRecord(me.name, me.club, c.category, None))
+            rec = by_athlete.setdefault(
+                key, AthleteRecord(me.name, me.club, c.category, None, me.province, me.region))
             won = None if c.winner is None else c.winner == side
             bout = Bout(round_label(c.round), other, won, c.walkover, link)
             rank = ROUND_ORDER.index(c.round) if c.round in ROUND_ORDER else len(ROUND_ORDER)

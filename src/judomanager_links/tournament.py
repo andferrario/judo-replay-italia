@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .judomanager import Competition
+from .provinces import province_from_club_code
 
 LEAD_SECONDS = 10  # start the link a little before the recorded contest start
 
@@ -17,6 +18,8 @@ LEAD_SECONDS = 10  # start the link a little before the recorded contest start
 class Athlete:
     name: str
     club: str = ""
+    province: str = ""  # of the club, e.g. "Como"
+    region: str = ""  # e.g. "Lombardia"
 
 
 @dataclass
@@ -174,7 +177,8 @@ def placings_of(comp: Competition) -> list[Placing]:
         wc = r.get("weightCategory") or {}
         if not r.get("person") or not r.get("place"):
             continue
-        person = {**r["person"], "club": r.get("club") or r["person"].get("club") or {}}
+        person = {**r["person"], "club": r.get("club") or r["person"].get("club") or {},
+                  "region": r.get("region") or r["person"].get("region")}
         out.append(Placing(
             age=(wc.get("ageCategory") or {}).get("name", ""),
             category=wc.get("officialName", ""),
@@ -205,7 +209,12 @@ def athlete(p: dict) -> Athlete:
     given = " ".join(w.capitalize() for w in (p.get("givenName") or "").split())
     family = (p.get("familyName") or "").upper()
     club = p.get("club") or {}
-    return Athlete(name=f"{given} {family}".strip(), club=club_name(club))
+    return Athlete(
+        name=f"{given} {family}".strip(),
+        club=club_name(club),
+        province=province_from_club_code(club.get("name") or ""),
+        region=(p.get("region") or {}).get("nameOfficial") or "",
+    )
 
 
 def club_name(club: dict) -> str:
