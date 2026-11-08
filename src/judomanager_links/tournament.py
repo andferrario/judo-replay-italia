@@ -1,0 +1,170 @@
+"""Tournament model and the step that turns JudoManager contests into video links."""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .judomanager import Competition
+
+LEAD_SECONDS = 10  # start the link a little before the recorded contest start
+
+
+@dataclass
+class Athlete:
+    name: str
+    club: str = ""
+
+
+@dataclass
+class Video:
+    video_id: str
+    day: int
+    mat: int
+    title: str = ""
+    stream_start: float | None = None  # UTC timestamp, None when unknown
+    duration: int = 0
+
+
+@dataclass
+class Contest:
+    day: int
+    mat: int
+    video_id: str
+    time_utc: str | None  # contest start, ISO 8601 UTC
+    offset: int | None  # seconds into the video, None when it cannot be placed
+    age: str
+    category: str
+    round: str
+    white: Athlete
+    blue: Athlete
+    winner: str | None  # "white", "blue" or None
+    walkover: bool = False
+
+
+@dataclass
+class Tournament:
+    slug: str
+    title: str
+    place: str
+    date_from: str
+    date_to: str
+    source: str
+    videos: list[Video] = field(default_factory=list)
+    contests: list[Contest] = field(default_factory=list)
+
+    def link(self, c: Contest) -> str | None:
+        if not c.video_id:
+            return None
+        url = f"https://www.youtube.com/watch?v={c.video_id}"
+        return f"{url}&t={c.offset}s" if c.offset is not None else url
+
+    def save(self, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(asdict(self), indent=2, ensure_ascii=False), encoding="utf-8")
+
+    @classmethod
+    def load(cls, path: Path) -> Tournament:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        videos = [Video(**v) for v in data.pop("videos", [])]
+        contests = [
+            Contest(**{**c, "white": Athlete(**c["white"]), "blue": Athlete(**c["blue"])})
+            for c in data.pop("contests", [])
+        ]
+        return cls(**data, videos=videos, contests=contests)
+
+
+def videos_of(comp: Competition) -> list[Video]:
+    """One video per day and mat, as listed by the competition fragments."""
+    out = {}
+    for frag in comp.fragments:
+        for m in frag.get("mats") or []:
+            vid = m.get("externalVideoId")
+            if vid:
+                out[vid] = Video(video_id=vid, day=int(frag.get("day") or 0), mat=int(m.get("mat") or 0))
+    return sorted(out.values(), key=lambda v: (v.day, v.mat))
+
+
+def build(comp: Competition, videos: list[Video], source: str) -> Tournament:
+    days = {f["idFragment"]: int(f.get("day") or 0) for f in comp.fragments}
+    by_slot = {(v.day, v.mat): v for v in videos}
+    by_id = {v.video_id: v for v in videos}
+
+    contests = []
+    for c in comp.contests:
+        if c.get("bye") or not c.get("personWhite") or not c.get("personBlue"):
+            continue
+        day = days.get(c.get("idFragment"), 0)
+        mat = int(c.get("mat") or 0)
+        video = by_id.get(c.get("ytId") or "") or by_slot.get((day, mat))
+        time_utc = parse_utc(c.get("timeStart"))
+        walkover = time_utc is None and not c.get("duration")
+        contests.append(Contest(
+            day=day,
+            mat=mat,
+            video_id=video.video_id if video else "",
+            time_utc=time_utc.isoformat() if time_utc else None,
+            offset=offset_in_video(time_utc, video),
+            age=((c.get("weightCategory") or {}).get("ageCategory") or {}).get("name", ""),
+            category=(c.get("weightCategory") or {}).get("officialName", ""),
+            round=c.get("roundName") or "",
+            white=athlete(c["personWhite"]),
+            blue=athlete(c["personBlue"]),
+            winner=_winner(c),
+            walkover=walkover,
+        ))
+    contests.sort(key=lambda x: (x.day, x.mat, x.time_utc or "9999"))
+    return Tournament(
+        slug=comp.slug,
+        title=comp.title,
+        place=comp.place,
+        date_from=comp.date_from,
+        date_to=comp.date_to,
+        source=source,
+        videos=videos,
+        contests=contests,
+    )
+
+
+def parse_utc(value: str | None) -> datetime | None:
+    """JudoManager times are UTC, sometimes without the trailing 'Z'."""
+    if not value:
+        return None
+    dt = datetime.fromisoformat(value.rstrip("Z"))
+    return dt.replace(tzinfo=timezone.utc)
+
+
+def offset_in_video(time_utc: datetime | None, video: Video | None) -> int | None:
+    if time_utc is None or video is None or video.stream_start is None:
+        return None
+    offset = int(time_utc.timestamp() - video.stream_start) - LEAD_SECONDS
+    if offset < -LEAD_SECONDS or (video.duration and offset > video.duration):
+        return None  # the contest is not in this recording
+    return max(0, offset)
+
+
+def athlete(p: dict) -> Athlete:
+    given = " ".join(w.capitalize() for w in (p.get("givenName") or "").split())
+    family = (p.get("familyName") or "").upper()
+    club = p.get("club") or {}
+    return Athlete(name=f"{given} {family}".strip(), club=club_name(club))
+
+
+def club_name(club: dict) -> str:
+    """Prefer the short international name; otherwise drop the federation code ('03MI1448-ISAO OKANO')."""
+    name = club.get("intName") or club.get("name") or ""
+    return re.sub(r"^[0-9A-Z]{6,10}-", "", name).strip()
+
+
+def _winner(c: dict) -> str | None:
+    w = c.get("idWinner")
+    if not w:
+        return None
+    if w == (c.get("personWhite") or {}).get("idPerson"):
+        return "white"
+    if w == (c.get("personBlue") or {}).get("idPerson"):
+        return "blue"
+    return None
