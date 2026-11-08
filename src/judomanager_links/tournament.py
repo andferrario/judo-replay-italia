@@ -46,6 +46,20 @@ class Contest:
 
 
 @dataclass
+class Category:
+    age: str  # e.g. "Seniors - Male"
+    name: str  # e.g. "-73 kg"
+
+
+@dataclass
+class Placing:
+    age: str
+    category: str
+    place: int
+    athlete: Athlete
+
+
+@dataclass
 class Tournament:
     slug: str
     title: str
@@ -55,12 +69,21 @@ class Tournament:
     source: str
     videos: list[Video] = field(default_factory=list)
     contests: list[Contest] = field(default_factory=list)
+    categories: list[Category] = field(default_factory=list)  # in the order the organiser lists them
+    placings: list[Placing] = field(default_factory=list)  # official final ranking
 
     def link(self, c: Contest) -> str | None:
         if not c.video_id:
             return None
         url = f"https://www.youtube.com/watch?v={c.video_id}"
         return f"{url}&t={c.offset}s" if c.offset is not None else url
+
+    @staticmethod
+    def short_link(c: Contest) -> str | None:
+        """Compact link for sharing; None when the contest cannot be placed in a video."""
+        if not c.video_id or c.offset is None or c.walkover:
+            return None
+        return f"https://youtu.be/{c.video_id}?t={c.offset}"
 
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -74,7 +97,10 @@ class Tournament:
             Contest(**{**c, "white": Athlete(**c["white"]), "blue": Athlete(**c["blue"])})
             for c in data.pop("contests", [])
         ]
-        return cls(**data, videos=videos, contests=contests)
+        categories = [Category(**c) for c in data.pop("categories", [])]
+        placings = [{**p, "athlete": Athlete(**p["athlete"])} for p in data.pop("placings", [])]
+        return cls(**data, videos=videos, contests=contests, categories=categories,
+                   placings=[Placing(**p) for p in placings])
 
 
 def videos_of(comp: Competition) -> list[Video]:
@@ -126,7 +152,36 @@ def build(comp: Competition, videos: list[Video], source: str) -> Tournament:
         source=source,
         videos=videos,
         contests=contests,
+        categories=categories_of(comp),
+        placings=placings_of(comp),
     )
+
+
+def categories_of(comp: Competition) -> list[Category]:
+    seen = {}
+    for c in comp.contests:
+        wc = c.get("weightCategory") or {}
+        ac = wc.get("ageCategory") or {}
+        key = (ac.get("name", ""), wc.get("officialName", ""))
+        if key[1] and key not in seen:
+            seen[key] = (ac.get("orderNumber") or 0, wc.get("orderNumber") or 0)
+    return [Category(age, name) for (age, name), _ in sorted(seen.items(), key=lambda kv: kv[1])]
+
+
+def placings_of(comp: Competition) -> list[Placing]:
+    out = []
+    for r in comp.results:
+        wc = r.get("weightCategory") or {}
+        if not r.get("person") or not r.get("place"):
+            continue
+        person = {**r["person"], "club": r.get("club") or r["person"].get("club") or {}}
+        out.append(Placing(
+            age=(wc.get("ageCategory") or {}).get("name", ""),
+            category=wc.get("officialName", ""),
+            place=int(r["place"]),
+            athlete=athlete(person),
+        ))
+    return sorted(out, key=lambda p: (p.age, p.category, p.place, p.athlete.name))
 
 
 def parse_utc(value: str | None) -> datetime | None:

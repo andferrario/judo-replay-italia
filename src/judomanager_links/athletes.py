@@ -50,12 +50,12 @@ def records(t: Tournament) -> list[AthleteRecord]:
     by_athlete: dict[tuple[str, str], AthleteRecord] = {}
     order: dict[tuple[str, str], list[tuple]] = {}
     for c in t.contests:
-        link = f"https://youtu.be/{c.video_id}?t={c.offset}" if c.video_id and c.offset is not None else None
+        link = t.short_link(c)
         for side, me, other in (("white", c.white, c.blue), ("blue", c.blue, c.white)):
             key = (me.name, me.club)
             rec = by_athlete.setdefault(key, AthleteRecord(me.name, me.club, c.category, None))
             won = None if c.winner is None else c.winner == side
-            bout = Bout(round_label(c.round), other, won, c.walkover, None if c.walkover else link)
+            bout = Bout(round_label(c.round), other, won, c.walkover, link)
             rank = ROUND_ORDER.index(c.round) if c.round in ROUND_ORDER else len(ROUND_ORDER)
             order.setdefault(key, []).append(((c.day, rank, c.time_utc or ""), bout))
             if won and c.round == "final":

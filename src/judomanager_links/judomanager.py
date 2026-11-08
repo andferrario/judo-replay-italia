@@ -7,7 +7,7 @@ documented and may change without notice; everything that depends on its shape l
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import requests
 
@@ -29,6 +29,7 @@ class Competition:
     date_to: str
     fragments: list[dict]  # one per day/session, each with its mats and their YouTube video id
     contests: list[dict]
+    results: list[dict] = field(default_factory=list)  # official final ranking, one entry per placed athlete
 
 
 def slug_from_url(url: str) -> str:
@@ -50,6 +51,7 @@ def fetch(url_or_slug: str, session: requests.Session | None = None) -> Competit
     cid = info["idCompetition"]
     fragments = _get(s, "Competition/GetCompCompetitionsFragments", IdCompetition=cid) or []
     contests = (_get(s, "Contest/Find", IdCompetition=cid, Language="en") or {}).get("contests", [])
+    results = _get(s, "Competition/GetResults", IdCompetition=cid, Language="en") or []
     return Competition(
         id=cid,
         slug=slug,
@@ -59,6 +61,7 @@ def fetch(url_or_slug: str, session: requests.Session | None = None) -> Competit
         date_to=(info.get("dateTo") or "")[:10],
         fragments=fragments,
         contests=contests,
+        results=results,
     )
 
 
