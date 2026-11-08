@@ -1,0 +1,84 @@
+"""Timestamped YouTube links for every contest of a JudoManager tournament."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from . import __version__, report
+from .judomanager import JudoManagerError, fetch
+from .tournament import Tournament, Video, build, videos_of
+from .youtube import stream_info
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="jmlinks", description=__doc__)
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_fetch = sub.add_parser("fetch", help="fetch a tournament and build its page")
+    p_fetch.add_argument("url", help="JudoManager competition link (or its slug)")
+    p_fetch.add_argument("-o", "--out", type=Path, default=Path("tournaments"), help="output folder")
+    p_fetch.add_argument("--refresh-videos", action="store_true",
+                         help="ask YouTube again for stream start times already saved")
+
+    p_report = sub.add_parser("report", help="rebuild the page of a saved tournament")
+    p_report.add_argument("folder", type=Path, help="tournament folder, e.g. tournaments/<slug>")
+
+    args = parser.parse_args(argv)
+    if args.command == "report":
+        t = Tournament.load(args.folder / "tournament.json")
+        print(f"Page: {report.write(t, args.folder).resolve()}")
+        return 0
+
+    try:
+        comp = fetch(args.url)
+    except JudoManagerError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+    folder = args.out / comp.slug
+    print(f"{comp.title} ({comp.date_from}) – {len(comp.contests)} contests")
+
+    videos = videos_of(comp)
+    _resolve_streams(videos, folder / "tournament.json", refresh=args.refresh_videos)
+
+    t = build(comp, videos, source=args.url)
+    t.save(folder / "tournament.json")
+    placed = sum(c.offset is not None for c in t.contests)
+    walkovers = sum(c.walkover for c in t.contests)
+    print(f"  {len(t.contests)} contests, {placed} placed in a video, {walkovers} walkovers")
+    print(f"Page: {report.write(t, folder).resolve()}")
+    return 0
+
+
+def _resolve_streams(videos: list[Video], saved: Path, refresh: bool) -> None:
+    """Fill each video's stream start, reusing values saved by a previous run."""
+    known = {}
+    if saved.exists() and not refresh:
+        known = {v.video_id: v for v in Tournament.load(saved).videos if v.stream_start}
+    todo = []
+    for v in videos:
+        if v.video_id in known:
+            k = known[v.video_id]
+            v.title, v.stream_start, v.duration = k.title, k.stream_start, k.duration
+        else:
+            todo.append(v)
+
+    def resolve(v: Video) -> None:
+        try:
+            info = stream_info(v.video_id)
+        except Exception as e:  # a private or deleted video must not stop the others
+            print(f"  day {v.day} mat {v.mat}: cannot read video {v.video_id} ({e})", file=sys.stderr)
+            return
+        v.title, v.stream_start, v.duration = info.title, info.start, info.duration
+        state = "ok" if info.start else "no stream start time"
+        print(f"  day {v.day} mat {v.mat}: {v.video_id} {state}")
+
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(resolve, todo))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
