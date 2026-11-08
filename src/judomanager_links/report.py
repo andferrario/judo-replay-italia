@@ -161,9 +161,7 @@ const fold = (s) => s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLower
 const MEDAL = { gold: "🥇", silver: "🥈", bronze: "🥉" };
 const PLACE_MEDAL = { 1: "🥇", 2: "🥈", 3: "🥉" };
 const CATS = DATA.categories.map((c, i) => ({ ...c, id: i }));
-// Search matches the start of words, so "como" finds Como but not Giacomo.
-const tokens = (s) => fold(s).split(/[^\\p{L}\\p{N}]+/u).filter(Boolean);
-const ATH = DATA.athletes.map((a, i) => ({ ...a, id: i, words: tokens([a.name, a.club, a.province, a.region, a.category].join(" ")) }));
+const ATH = DATA.athletes.map((a, i) => ({ ...a, id: i, hay: fold([a.name, a.club, a.category].join(" ")) }));
 const deselected = new Set();
 let visible = [];
 let exportText = () => "";
@@ -262,7 +260,7 @@ function showCategory(c) {
 
 // ---------- Athletes ----------
 function showAthletes(query) {
-  $("#view").innerHTML = `<input id="q" type="search" placeholder="Search athlete, club, province, region, category…" autocomplete="off">
+  $("#view").innerHTML = `<input id="q" type="search" placeholder="Search athlete, club, category…" autocomplete="off">
     <div class="bar"><span class="summary" id="summary"></span>
       <button class="link" id="all">Select all</button> <button class="link" id="none">Select none</button>
       <button class="act" id="download">Download .txt</button>
@@ -292,13 +290,13 @@ function showAthletes(query) {
 }
 
 function renderAthletes() {
-  const words = tokens($("#q").value);
-  visible = ATH.filter((a) => words.every((w) => a.words.some((t) => t.startsWith(w))));
+  const words = fold($("#q").value).split(/\\s+/).filter(Boolean);
+  visible = ATH.filter((a) => words.every((w) => a.hay.includes(w)));
   $("#list").innerHTML = visible.map((a) => {
     const on = !deselected.has(a.id);
     return `<section class="card ath${on ? "" : " off"}">
       <div class="head"><input type="checkbox" data-id="${a.id}" ${on ? "checked" : ""} aria-label="Include ${esc(a.name)}">
-        <span><b>${esc(a.name)}</b> <span class="club">${esc([a.club, a.province, a.category].filter(Boolean).join(" · "))}</span></span>
+        <span><b>${esc(a.name)}</b> <span class="club">${esc(a.club)} · ${esc(a.category)}</span></span>
         <span class="medal">${MEDAL[a.medal] || ""}</span></div>
       <ul class="bouts">${a.bouts.map((b) => `<li>
         <span class="round">${esc(b.round)}</span>

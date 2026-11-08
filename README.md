@@ -17,7 +17,7 @@ Page: tournaments/campionato_italiano_assoluto_a2_2026/index.html
 A whole two-day, four-mat tournament takes a few seconds. The page has two views:
 
 - **Categories** (the start page): every weight category with its podium. Open one to see the official final ranking (1, 2, 3, 3, 5, 5, 7, 7) and its contests by round, from the final down; early rounds are collapsed.
-- **Athletes**: every athlete with their bouts in round order, the result of each bout and any medal won. Search by name, club, province, region or category; each word matches the start of a word, so `como` finds clubs from Como but not Giacomo. The region comes from JudoManager; the province is read from the FIJLKAM club code (`03CO2853-…` → Como).
+- **Athletes**: every athlete with their bouts in round order, the result of each bout and any medal won. Search by name, club or category.
 
 Click any name to see that athlete's bouts. Both views can be copied as plain text ready for a WhatsApp group, or downloaded as a `.txt` file. In the Athletes view, tick the athletes you want to include:
 
