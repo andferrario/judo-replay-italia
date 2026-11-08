@@ -1,7 +1,9 @@
 """Self-contained HTML page for one tournament.
 
-Two views: Categories (podiums, then each category's ranking and contests by round) and
-Athletes (each athlete's bouts, search, selection). Both can be copied as WhatsApp-ready text.
+Three views: Categories (podiums, then each category's ranking and contests by round),
+Athletes (each athlete's bouts, search, region and province filters, selection) and Clubs
+(regions, provinces and clubs with athletes and medals). Categories and Athletes can be copied
+as WhatsApp-ready text.
 """
 
 from __future__ import annotations
@@ -13,15 +15,18 @@ from pathlib import Path
 
 from .athletes import records
 from .categories import views
+from .clubs import regions
 from .tournament import Tournament
 
 
 def build(t: Tournament) -> str:
+    recs = records(t)
     data = {
         "title": t.title,
         "subtitle": " · ".join(x for x in (_dates(t), t.place) if x),
         "header": " · ".join(x for x in (t.title, share_dates(t.date_from, t.date_to)) if x),
-        "athletes": [asdict(r) for r in records(t)],
+        "athletes": [asdict(r) for r in recs],
+        "regions": [asdict(r) for r in regions(recs)],
         "categories": [asdict(v) for v in views(t)],
     }
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -134,6 +139,18 @@ a.play:hover { text-decoration:underline; }
 .res { font-size:13px; font-weight:600; }
 .res.w { color:var(--won); } .res.l { color:var(--lost); }
 .empty { color:var(--muted); padding:24px 0; }
+.filters { display:flex; gap:8px; flex-wrap:wrap; }
+.filters input[type=search] { flex:1 1 260px; width:auto; min-width:0; }
+.filters select { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line);
+                  border-radius:10px; padding:10px 12px; max-width:100%; }
+h2 a { color:inherit; text-decoration:none; }
+h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--accent); }
+.prov-name { display:flex; justify-content:space-between; align-items:baseline; font-weight:700;
+             color:inherit; text-decoration:none; }
+.prov-name span, .count { color:var(--muted); font-weight:400; font-size:13px; }
+.club-row { display:flex; justify-content:space-between; gap:8px; padding:4px 0; font-size:14px;
+            color:inherit; text-decoration:none; border-top:1px solid var(--line); }
+.club-row:first-of-type { margin-top:6px; }
 .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--btn);
          color:var(--btn-fg); padding:10px 16px; border-radius:10px; font-size:14px; opacity:0;
          transition:opacity .2s; pointer-events:none; }
@@ -149,7 +166,7 @@ a.play:hover { text-decoration:underline; }
 <main>
   <h1>__TITLE__</h1>
   <p class="sub" id="sub"></p>
-  <nav><a href="#" id="tab-cat">Categories</a><a href="#athletes" id="tab-ath">Athletes</a></nav>
+  <nav><a href="#" id="tab-cat">Categories</a><a href="#athletes" id="tab-ath">Athletes</a><a href="#clubs" id="tab-club">Clubs</a></nav>
   <div id="view"></div>
 </main>
 <div class="toast" id="toast"></div>
@@ -170,13 +187,20 @@ $("#sub").textContent = DATA.subtitle;
 const nameBtn = (name) => `<button class="name" data-name="${esc(name)}">${esc(name)}</button>`;
 const catTitle = (c) => `${c.age} ${c.name}`;
 
-// ---------- routing: #  |  #category/<id>  |  #athletes/<query> ----------
+// ---------- routing: #  |  #category/<id>  |  #athletes?q=&region=&province=  |  #clubs ----------
+const OTHER = "Other";  // athletes whose region or province is unknown
+const athletesHash = (o) => "#athletes?" + new URLSearchParams(Object.entries(o).filter(([, v]) => v));
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  $("#tab-cat").classList.toggle("on", !h.startsWith("athletes"));
-  $("#tab-ath").classList.toggle("on", h.startsWith("athletes"));
-  if (h.startsWith("category/")) return showCategory(CATS[Number(h.split("/")[1])]);
-  if (h.startsWith("athletes")) return showAthletes(h.slice("athletes/".length));
+  const [path, query] = location.hash.slice(1).split("?");
+  const params = new URLSearchParams(query || "");
+  $("#tab-cat").classList.toggle("on", !path.startsWith("athletes") && !path.startsWith("clubs"));
+  $("#tab-ath").classList.toggle("on", path.startsWith("athletes"));
+  $("#tab-club").classList.toggle("on", path.startsWith("clubs"));
+  if (path.startsWith("category/")) return showCategory(CATS[Number(path.split("/")[1])]);
+  if (path.startsWith("athletes")) {
+    return showAthletes(params.get("q") || "", params.get("region") || "", params.get("province") || "");
+  }
+  if (path.startsWith("clubs")) return showClubs();
   showOverview();
 }
 window.addEventListener("hashchange", route);
@@ -259,16 +283,45 @@ function showCategory(c) {
 }
 
 // ---------- Athletes ----------
-function showAthletes(query) {
-  $("#view").innerHTML = `<input id="q" type="search" placeholder="Search athlete, club, category…" autocomplete="off">
+const regionOf = (a) => a.region || OTHER;
+const provinceOf = (a) => a.province || OTHER;
+
+function provinceOptions(region) {
+  const list = region
+    ? (DATA.regions.find((r) => r.name === region)?.provinces || []).map((p) => p.name)
+    : [...new Set(DATA.regions.flatMap((r) => r.provinces.map((p) => p.name)))].sort((a, b) => a.localeCompare(b));
+  return `<option value="">All provinces</option>` + list.map((p) => `<option>${esc(p)}</option>`).join("");
+}
+
+function showAthletes(query, region, province) {
+  $("#view").innerHTML = `<div class="filters">
+      <input id="q" type="search" placeholder="Search athlete, club, category…" autocomplete="off">
+      <select id="region" aria-label="Region"><option value="">All regions</option>${
+        DATA.regions.map((r) => `<option>${esc(r.name)}</option>`).join("")}</select>
+      <select id="province" aria-label="Province"></select>
+    </div>
     <div class="bar"><span class="summary" id="summary"></span>
       <button class="link" id="all">Select all</button> <button class="link" id="none">Select none</button>
       <button class="act" id="download">Download .txt</button>
       <button class="act primary" id="copy">Copy for WhatsApp</button></div>
     <div id="list"></div>`;
-  const q = $("#q");
+  const q = $("#q"), reg = $("#region"), prov = $("#province");
   q.value = query;
-  q.addEventListener("input", () => { history.replaceState(null, "", "#athletes/" + encodeURIComponent(q.value)); renderAthletes(); });
+  reg.value = region;
+  prov.innerHTML = provinceOptions(reg.value);
+  prov.value = province;
+  const update = () => {
+    history.replaceState(null, "", athletesHash({ q: q.value, region: reg.value, province: prov.value }));
+    renderAthletes();
+  };
+  q.addEventListener("input", update);
+  reg.addEventListener("change", () => {
+    const keep = prov.value;
+    prov.innerHTML = provinceOptions(reg.value);
+    prov.value = [...prov.options].some((o) => o.value === keep) ? keep : "";
+    update();
+  });
+  prov.addEventListener("change", update);
   $("#all").addEventListener("click", () => { visible.forEach((a) => deselected.delete(a.id)); renderAthletes(); });
   $("#none").addEventListener("click", () => { visible.forEach((a) => deselected.add(a.id)); renderAthletes(); });
   $("#list").addEventListener("change", (e) => {
@@ -281,17 +334,20 @@ function showAthletes(query) {
     const sel = selectedAthletes();
     const clubs = new Set(sel.map((a) => a.club));
     const oneClub = clubs.size === 1 && sel[0].club ? sel[0].club : null;
-    const header = oneClub ? `*${oneClub}* · ${DATA.header}` : DATA.header;
+    const place = oneClub || $("#province").value || $("#region").value;
+    const header = place ? `*${place}* · ${DATA.header}` : DATA.header;
     return [header, ...sel.map((a) => athleteText(a, !oneClub))].join("\\n\\n");
   };
   bindExport(null);
   renderAthletes();
-  if (!query) q.focus();
+  if (!query && !region && !province) q.focus();
 }
 
 function renderAthletes() {
   const words = fold($("#q").value).split(/\\s+/).filter(Boolean);
-  visible = ATH.filter((a) => words.every((w) => a.hay.includes(w)));
+  const region = $("#region").value, province = $("#province").value;
+  visible = ATH.filter((a) => (!region || regionOf(a) === region) && (!province || provinceOf(a) === province)
+    && words.every((w) => a.hay.includes(w)));
   $("#list").innerHTML = visible.map((a) => {
     const on = !deselected.has(a.id);
     return `<section class="card ath${on ? "" : " off"}">
@@ -331,6 +387,27 @@ function athleteText(a, withClub) {
   return [head, ...lines].join("\\n");
 }
 
+// ---------- Clubs ----------
+function medalText(m) {
+  return [["gold", m.gold], ["silver", m.silver], ["bronze", m.bronze]]
+    .filter(([, n]) => n).map(([k, n]) => `${MEDAL[k]}${n}`).join(" ");
+}
+const countText = (x) => `${x.athletes} athlete${x.athletes === 1 ? "" : "s"}${medalText(x.medals) ? " · " + medalText(x.medals) : ""}`;
+
+function showClubs() {
+  let out = `<p class="summary">${DATA.regions.length} regions · click a region, province or club to see its athletes</p>`;
+  for (const r of DATA.regions) {
+    out += `<h2><a href="${athletesHash({ region: r.name })}">${esc(r.name)}</a> <span class="count">· ${countText(r)}</span></h2>
+      <div class="grid">${r.provinces.map((p) => `<div class="card">
+        <a class="prov-name" href="${athletesHash({ region: r.name, province: p.name })}">${esc(p.name)} <span>${countText(p)}</span></a>
+        ${p.clubs.map((c) => `<a class="club-row" href="${athletesHash({ q: c.name, region: r.name, province: p.name })}">
+          <span class="club-name">${esc(c.name)}</span><span class="count">${countText(c)}</span></a>`).join("")}
+      </div>`).join("")}</div>`;
+  }
+  $("#view").innerHTML = out;
+  window.scrollTo({ top: 0 });
+}
+
 // ---------- export ----------
 function bindExport(fileHint) {
   $("#copy").addEventListener("click", copy);
@@ -364,7 +441,7 @@ function download(hint) {
 // Clicking any athlete name opens their bouts.
 $("#view").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-name]");
-  if (b) location.hash = "athletes/" + encodeURIComponent(b.dataset.name);
+  if (b) location.hash = athletesHash({ q: b.dataset.name });
 });
 route();
 </script>
