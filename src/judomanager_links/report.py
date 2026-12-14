@@ -334,8 +334,7 @@ function showAthletes(query, region, province) {
     const sel = selectedAthletes();
     const clubs = new Set(sel.map((a) => a.club));
     const oneClub = clubs.size === 1 && sel[0].club ? sel[0].club : null;
-    const place = oneClub || $("#province").value || $("#region").value;
-    const header = place ? `*${place}* · ${DATA.header}` : DATA.header;
+    const header = oneClub ? `*${oneClub}* · ${DATA.header}` : DATA.header;
     return [header, ...sel.map((a) => athleteText(a, !oneClub))].join("\\n\\n");
   };
   bindExport(null);
