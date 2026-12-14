@@ -97,6 +97,18 @@ def test_build_places_contests_and_flags_walkovers():
     assert no_video.video_id == "" and t.link(no_video) is None
 
 
+def test_build_drops_stale_copies_of_a_contest():
+    code = {"contestCodeLong": "a1_2026_0001_m_0090_0010"}
+    comp = competition([
+        contest(**code, timeStart=None, duration=None, idWinner=None),  # stale copy from the draw
+        contest(**code),  # the contest actually fought
+        contest(contestCodeLong="other", timeStart=None, duration=None, idWinner=None),  # not decided yet
+    ])
+    t = build(comp, videos_of(comp), source="test")
+
+    assert [(c.time_utc is not None, c.walkover) for c in t.contests] == [(True, False), (False, True)]
+
+
 def test_save_load_and_page(tmp_path):
     comp = competition([contest(personWhite=person(1, "X", "</script><b>"))])
     videos = videos_of(comp)

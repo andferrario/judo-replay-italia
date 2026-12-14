@@ -123,7 +123,7 @@ def build(comp: Competition, videos: list[Video], source: str) -> Tournament:
     by_id = {v.video_id: v for v in videos}
 
     contests = []
-    for c in comp.contests:
+    for c in _without_ghosts(comp.contests):
         if c.get("bye") or not c.get("personWhite") or not c.get("personBlue"):
             continue
         day = days.get(c.get("idFragment"), 0)
@@ -158,6 +158,18 @@ def build(comp: Competition, videos: list[Video], source: str) -> Tournament:
         categories=categories_of(comp),
         placings=placings_of(comp),
     )
+
+
+def _without_ghosts(raw: list[dict]) -> list[dict]:
+    """Drop stale copies of a contest that JudoManager keeps next to the real one.
+
+    Some contests appear twice with the same code: the copy made when the draw was
+    created (never finished, no winner) and the one actually fought. Keep only copies
+    with a winner when the code has one, so the stale copy is not shown as a walkover.
+    """
+    decided = {c.get("contestCodeLong") for c in raw if c.get("idWinner")}
+    return [c for c in raw
+            if c.get("idWinner") or not c.get("contestCodeLong") or c["contestCodeLong"] not in decided]
 
 
 def categories_of(comp: Competition) -> list[Category]:
