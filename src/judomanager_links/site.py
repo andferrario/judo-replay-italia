@@ -9,12 +9,25 @@ from __future__ import annotations
 import html
 import re
 import shutil
+from dataclasses import dataclass
 from pathlib import Path
 
-_TITLE = re.compile(r"<title>(.*?)</title>", re.S)
+SITE_NAME = "Judo Replay Italia"
+_TITLE = re.compile(r"<title>(.*?)(?: · " + SITE_NAME + r")?</title>", re.S)
 _DESCRIPTION = re.compile(r'<meta name="description" content="(.*?)">')
 _DATES = re.compile(r'<meta name="jm-dates" content="(.*?)">')
+_COUNTS = re.compile(r'<meta name="jm-counts" content="(\d+) (\d+)">')
 _MONTHS = "GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC".split()
+
+
+@dataclass
+class Entry:
+    slug: str
+    title: str
+    description: str  # dates in words and venue
+    dates: str  # ISO, "from to"
+    categories: int
+    contests: int
 
 
 def publish(page: Path, slug: str, site: Path) -> Path:
@@ -27,25 +40,46 @@ def publish(page: Path, slug: str, site: Path) -> Path:
 
 
 def write_index(site: Path) -> Path:
-    entries = []
-    for page in site.glob("*/index.html"):
-        text = page.read_text(encoding="utf-8")
-        title, description, dates = (m.group(1) if m else "" for m in
-                                     (_TITLE.search(text), _DESCRIPTION.search(text), _DATES.search(text)))
-        entries.append((dates, page.parent.name, title or page.parent.name, description))
-    entries.sort(reverse=True)  # newest first
+    entries = sorted((_entry(page) for page in site.glob("*/index.html")),
+                     key=lambda e: (e.dates, e.slug), reverse=True)  # newest first
     out = site / "index.html"
-    out.write_text(_INDEX.replace("__ITEMS__", "\n".join(_item(*e) for e in entries)), encoding="utf-8")
+    out.write_text(_page(entries), encoding="utf-8")
     return out
 
 
-def _item(dates: str, slug: str, title: str, description: str) -> str:
+def _entry(page: Path) -> Entry:
+    text = page.read_text(encoding="utf-8")
+    title, description, dates = (m.group(1) if m else "" for m in
+                                 (_TITLE.search(text), _DESCRIPTION.search(text), _DATES.search(text)))
+    counts = _COUNTS.search(text)
+    return Entry(page.parent.name, title or page.parent.name, description, dates,
+                 int(counts[1]) if counts else 0, int(counts[2]) if counts else 0)
+
+
+def _page(entries: list[Entry]) -> str:
+    years: dict[str, list[Entry]] = {}
+    for e in entries:
+        years.setdefault(e.dates[:4] or "Altre", []).append(e)
+    sections = "\n".join(
+        f'<h2>Gare {html.escape(year)}</h2>\n<ul>\n' + "\n".join(_item(e) for e in es) + "\n</ul>"
+        for year, es in years.items())
+    stats = [(len(entries), "gare" if len(entries) != 1 else "gara"),
+             (sum(e.contests for e in entries), "incontri"),
+             (sum(e.categories for e in entries), "categorie")]
+    stats_html = "".join(f'<div><b>{n}</b><span>{label}</span></div>' for n, label in stats)
+    return (_INDEX.replace("__SITE__", SITE_NAME).replace("__STATS__", stats_html)
+            .replace("__SECTIONS__", sections))
+
+
+def _item(e: Entry) -> str:
     day = month = ""
-    if dates:
-        _, m, d = dates.split()[0].split("-")
+    if e.dates:
+        _, m, d = e.dates.split()[0].split("-")
         day, month = str(int(d)), _MONTHS[int(m) - 1]
-    return (f'  <li><a href="{html.escape(slug)}/"><span class="date">{day}<small>{month}</small></span>'
-            f'<span class="txt"><b>{title}</b><span>{description}</span></span></a></li>')
+    counts = f"{e.categories} categorie · {e.contests} incontri" if e.contests else ""
+    return (f'  <li><a href="{html.escape(e.slug)}/"><span class="date">{day}<small>{month}</small></span>'
+            f'<span class="txt"><b>{e.title}</b><span>{e.description}</span><span class="n">{counts}</span></span>'
+            f'<span class="go">→</span></a></li>')
 
 
 _INDEX = """<!doctype html>
@@ -53,49 +87,62 @@ _INDEX = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Judo · Link agli incontri</title>
-<meta name="description" content="Ogni incontro dei tornei di judo con il link al momento esatto della diretta YouTube.">
+<title>__SITE__</title>
+<meta name="description" content="Gare italiane di judo, incontro per incontro: scegli l'atleta e guarda il video dal momento giusto.">
 <style>
-:root { --blue:#0f4fc4; --navy:#0a2a6b; --bg:#eef2f8; --fg:#0b1f44; --muted:#6b7a99;
+:root { --blue:#0f4fc4; --navy:#0a2a6b; --yellow:#ffd23f; --bg:#eef2f8; --fg:#0b1f44; --muted:#6b7a99;
         --cond:"Avenir Next Condensed", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", sans-serif; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
-.hero { background:linear-gradient(135deg, var(--navy), var(--blue)); color:#fff; }
+html, body { height:100%; }
+body { margin:0; background:var(--bg); color:var(--fg); display:flex; flex-direction:column;
+       font:15px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
 .in { max-width:900px; margin:0 auto; padding:0 16px; }
-.hero .in { padding-top:28px; padding-bottom:24px; }
-.eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; opacity:.8; }
-h1 { font:800 34px/1.05 var(--cond); text-transform:uppercase; margin:6px 0 6px; }
-.hero p { margin:0; opacity:.85; max-width:520px; }
-ul { list-style:none; padding:0; margin:18px 0 0; }
-li a { display:flex; background:#fff; border-radius:10px; margin-bottom:10px; overflow:hidden; color:inherit;
-       text-decoration:none; box-shadow:0 1px 2px rgba(10,42,107,.08); }
-li a:hover { box-shadow:0 3px 10px rgba(10,42,107,.18); }
+.hero { background:linear-gradient(135deg, var(--navy), var(--blue)); color:#fff; }
+.hero .in { padding-top:36px; padding-bottom:28px; }
+.brand { display:inline-block; background:var(--yellow); color:var(--navy); font:800 12px var(--cond);
+         letter-spacing:.14em; text-transform:uppercase; padding:3px 8px; border-radius:4px; }
+h1 { font:800 40px/1 var(--cond); text-transform:uppercase; margin:12px 0 10px; letter-spacing:.01em; }
+.hero p { margin:0; opacity:.9; max-width:520px; font-size:16px; }
+.stats { display:flex; gap:28px; margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,.2); }
+.stats b { display:block; font:800 30px/1 var(--cond); }
+.stats span { font-size:12px; text-transform:uppercase; letter-spacing:.1em; opacity:.8; }
+main { flex:1; width:100%; padding-bottom:32px; }
+h2 { font:800 18px var(--cond); text-transform:uppercase; letter-spacing:.06em; color:var(--navy); margin:26px 0 10px; }
+ul { list-style:none; padding:0; margin:0; }
+li a { display:flex; align-items:stretch; background:#fff; border-radius:10px; margin-bottom:10px; overflow:hidden;
+       color:inherit; text-decoration:none; box-shadow:0 1px 2px rgba(10,42,107,.08); }
+li a:hover { box-shadow:0 3px 12px rgba(10,42,107,.18); }
 .date { background:var(--blue); color:#fff; width:68px; flex:none; display:grid; place-content:center; text-align:center;
         font:800 26px/1 var(--cond); padding:12px 0; }
 .date small { display:block; font-size:12px; letter-spacing:.1em; margin-top:2px; }
-.txt { padding:12px 14px; }
-.txt b { display:block; font:800 18px/1.1 var(--cond); text-transform:uppercase; }
-.txt span { color:var(--muted); font-size:13px; }
-footer { color:var(--muted); font-size:13px; margin:28px 0 40px; }
+.txt { flex:1; padding:12px 14px; min-width:0; }
+.txt b { display:block; font:800 18px/1.1 var(--cond); text-transform:uppercase; margin-bottom:2px; }
+.txt span { display:block; color:var(--muted); font-size:13px; }
+.txt .n { color:var(--blue); font-weight:600; font-size:12px; margin-top:2px; }
+.go { flex:none; display:grid; place-items:center; padding:0 16px; color:var(--blue); font-size:20px; }
+footer { background:var(--navy); color:#9db6e8; font-size:12px; }
+footer .in { padding-top:20px; padding-bottom:24px; }
 footer p { margin:0 0 6px; }
+footer b { color:#fff; font:800 13px var(--cond); text-transform:uppercase; letter-spacing:.1em; }
+@media (max-width:560px) { h1 { font-size:32px; } .stats { gap:20px; } .stats b { font-size:26px; } }
 </style>
 </head>
 <body>
 <header class="hero"><div class="in">
-  <div class="eyebrow">Judo · Link agli incontri</div>
-  <h1>I tornei</h1>
-  <p>Ogni incontro con il link al momento in cui inizia nella diretta YouTube.</p>
+  <span class="brand">Judo · Italia</span>
+  <h1>__SITE__</h1>
+  <p>Gare italiane di judo, incontro per incontro: scegli l'atleta e guarda il video dal momento giusto.</p>
+  <div class="stats">__STATS__</div>
 </div></header>
 <main class="in">
-<ul>
-__ITEMS__
-</ul>
-<footer>
-  <p>Sito non ufficiale, non collegato a FIJLKAM né a JudoManager. Risultati e orari vengono da JudoManager, i video da YouTube.</p>
-  <p>I link sono calcolati dagli orari degli incontri: possono partire qualche secondo prima o dopo.</p>
-  <p>Questo sito non usa cookie e non raccoglie dati.</p>
-</footer>
+__SECTIONS__
 </main>
+<footer><div class="in">
+  <p><b>__SITE__</b></p>
+  <p>Progetto indipendente, non affiliato a FIJLKAM né a JudoManager. Risultati e orari: JudoManager. Video: YouTube.</p>
+  <p>I link sono calcolati dagli orari ufficiali e possono anticipare o ritardare di qualche secondo.</p>
+  <p>Nessun cookie, nessun tracciamento.</p>
+</div></footer>
 </body>
 </html>
 """

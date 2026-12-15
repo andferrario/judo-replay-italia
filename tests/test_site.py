@@ -2,8 +2,8 @@ from judomanager_links.site import publish
 
 
 def page(title, description, dates):
-    return (f'<html><head><title>{title}</title><meta name="description" content="{description}">'
-            f'<meta name="jm-dates" content="{dates}"></head></html>')
+    return (f'<html><head><title>{title} · Judo Replay Italia</title><meta name="description" content="{description}">'
+            f'<meta name="jm-dates" content="{dates}"><meta name="jm-counts" content="14 300"></head></html>')
 
 
 def test_publish_copies_the_page_and_lists_tournaments_newest_first(tmp_path):
@@ -20,3 +20,5 @@ def test_publish_copies_the_page_and_lists_tournaments_newest_first(tmp_path):
     assert index.index('href="a1/"') < index.index('href="a2/"')
     assert "7–8 novembre 2026 · Rome" in index
     assert "7<small>NOV</small>" in index
+    assert "<b>A1</b>" in index and "14 categorie · 300 incontri" in index
+    assert "<b>600</b><span>incontri</span>" in index and "Gare 2026" in index
