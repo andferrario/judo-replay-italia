@@ -148,11 +148,6 @@ a.cat:hover { background:var(--hover); }
 .ranking { list-style:none; margin:0; padding:0; }
 .ranking li { display:flex; gap:10px; align-items:baseline; padding:7px 0; border-top:1px solid var(--line); }
 .ranking li:first-child { border-top:0; }
-a.play { display:inline-flex; align-items:center; gap:6px; color:#fff; background:var(--blue); text-decoration:none;
-         font:700 12px var(--cond); text-transform:uppercase; letter-spacing:.06em; border-radius:99px;
-         padding:4px 10px 4px 8px; white-space:nowrap; }
-a.play::before { content:"▶"; font-size:9px; }
-a.play:hover { background:var(--navy); }
 .none { color:var(--muted); font-size:13px; white-space:nowrap; }
 .ath { margin-bottom:10px; }
 .head { display:flex; align-items:baseline; gap:10px; }
@@ -163,9 +158,19 @@ button.act svg { vertical-align:-2px; }
   display:grid; place-items:center; color:var(--blue); background:#e8eefa; }
 .share-one:hover { background:#d6e1f6; }
 .medal { margin-left:auto; font-size:18px; }
-.bouts { margin:8px 0 0 26px; padding:0; list-style:none; }
-.bouts li { display:grid; grid-template-columns:118px 1fr auto auto; gap:10px; align-items:center;
-            padding:6px 0; border-top:1px solid var(--line); font-size:14px; }
+.bouts { margin-top:10px; display:grid; gap:8px; }
+.bout { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; background:#f3f6fc;
+        color:inherit; text-decoration:none; }
+a.bout:hover { background:#e6edf9; }
+a.bout:active { background:#d6e1f6; }
+.bout .txt { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.bout .opp { font-size:15px; }
+.bout .res { margin-left:6px; }
+.bout .go { flex:none; display:flex; align-items:center; gap:7px; color:var(--blue);
+            font:800 13px var(--cond); text-transform:uppercase; letter-spacing:.06em; }
+.bout .go i { font-style:normal; width:32px; height:32px; border-radius:50%; background:var(--blue); color:#fff;
+              display:grid; place-items:center; font-size:11px; padding-left:2px; box-sizing:border-box; }
+.bout.off .go { color:var(--muted); font-weight:600; text-transform:none; letter-spacing:0; font-family:inherit; font-size:12px; }
 .round { color:var(--blue); font:800 13px var(--cond); text-transform:uppercase; letter-spacing:.04em; }
 .res { font:800 11px var(--cond); text-transform:uppercase; letter-spacing:.06em; padding:2px 7px; border-radius:4px; }
 .res.w { color:var(--won); background:var(--won-bg); } .res.l { color:var(--lost); background:var(--lost-bg); }
@@ -235,9 +240,6 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
 @media (max-width:560px) {
   h1 { font-size:26px; }
   input[type=search], .filters select { font-size:16px; }
-  .bouts { margin-left:0; }
-  .bouts li { grid-template-columns:1fr auto auto; }
-  .bouts .round { grid-column:1 / -1; }
 }
 </style>
 </head>
@@ -537,18 +539,23 @@ function renderAthletes(s) {
 }
 
 let shown = PAGE;
+// One bout: the whole row opens the video at the right moment.
+function boutRow(b) {
+  const res = b.won ? `<span class="res w">vinto</span>` : b.won === false ? `<span class="res l">perso</span>` : "";
+  const body = `<span class="txt"><span class="round">${esc(roundIt(b.round))} ${res}</span>
+      <span class="opp">vs ${esc(b.opponent.name)}</span></span>`;
+  if (!b.link) return `<div class="bout off">${body}<span class="go">${b.walkover ? "senza incontro" : "video non disponibile"}</span></div>`;
+  return `<a class="bout" href="${esc(b.link)}" target="_blank" rel="noopener">${body}
+      <span class="go">Guarda <i>▶</i></span></a>`;
+}
+
 function drawAthletes() {
   $("#list").innerHTML = visible.slice(0, shown).map((a) => {
     return `<section class="card ath">
       <div class="head"><span><b>${esc(a.name)}</b> <span class="club">${esc(a.club)} · ${esc(a.category)}</span></span>
         <span class="medal">${MEDAL[a.medal] || ""}</span>
         <button class="share-one" data-share="${a.id}" aria-label="${SHARE_VERB} ${esc(a.name)}">${SHARE_ICON}</button></div>
-      <ul class="bouts">${a.bouts.map((b) => `<li>
-        <span class="round">${esc(roundIt(b.round))}</span>
-        <span>vs ${nameBtn(b.opponent.name)}</span>
-        <span class="res ${b.won ? "w" : b.won === false ? "l" : ""}">${b.won ? "vinto" : b.won === false ? "perso" : ""}${b.walkover ? " · senza incontro" : ""}</span>
-        ${b.link ? `<a class="play" href="${esc(b.link)}" target="_blank" rel="noopener">Guarda</a>` : `<span class="none">–</span>`}
-      </li>`).join("")}</ul></section>`;
+      <div class="bouts">${a.bouts.map(boutRow).join("")}</div></section>`;
   }).join("") + (visible.length > shown
     ? `<button class="act more" id="more">Mostra altri ${Math.min(PAGE, visible.length - shown)} di ${visible.length - shown}</button>` : "")
     || `<p class="empty">Nessun atleta trovato.</p>`;
