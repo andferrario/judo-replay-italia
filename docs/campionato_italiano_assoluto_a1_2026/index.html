@@ -83,6 +83,9 @@ button.act svg { vertical-align:-2px; }
 .bout { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; background:#f3f6fc;
         color:inherit; text-decoration:none; }
 a.bout:hover { background:#e6edf9; }
+/* Won or lost at a glance: a thick coloured edge, the box itself stays neutral. */
+.bout.w, .bout.l { border-left:7px solid; padding-left:10px; }
+.bout.w { border-left-color:var(--won); } .bout.l { border-left-color:var(--lost); }
 a.bout:active { background:#d6e1f6; }
 .bout .txt { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
 .bout .opp { font-size:15px; }
@@ -465,8 +468,9 @@ function boutRow(b) {
   const res = b.won ? `<span class="res w">vinto</span>` : b.won === false ? `<span class="res l">perso</span>` : "";
   const body = `<span class="txt"><span class="round">${esc(roundIt(b.round))} ${res}</span>
       <span class="opp">vs ${esc(b.opponent.name)}</span></span>`;
-  if (!b.link) return `<div class="bout off">${body}<span class="go">${b.walkover ? "senza incontro" : "video non disponibile"}</span></div>`;
-  return `<a class="bout" href="${esc(b.link)}" target="_blank" rel="noopener">${body}
+  const cls = b.won ? " w" : b.won === false ? " l" : "";
+  if (!b.link) return `<div class="bout off${cls}">${body}<span class="go">${b.walkover ? "senza incontro" : "video non disponibile"}</span></div>`;
+  return `<a class="bout${cls}" href="${esc(b.link)}" target="_blank" rel="noopener">${body}
       <span class="go">Guarda <i>▶</i></span></a>`;
 }
 
