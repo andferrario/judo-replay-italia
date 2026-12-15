@@ -169,6 +169,7 @@ a.play:hover { background:var(--navy); }
         border-radius:99px; padding:5px 6px 5px 12px; font-size:13px; }
 .chip button { all:unset; cursor:pointer; width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.2);
                display:grid; place-items:center; font-size:11px; }
+button.act.more { display:block; width:100%; padding:12px; }
 .hint { color:var(--muted); font-size:14px; margin:14px 0 10px; }
 details.region { background:var(--card); border-radius:10px; margin-bottom:8px; box-shadow:0 1px 2px rgba(10,42,107,.08); }
 details.region summary { display:flex; justify-content:space-between; align-items:baseline; gap:10px; cursor:pointer;
@@ -251,7 +252,10 @@ const fold = (s) => s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLower
 const MEDAL = { gold: "🥇", silver: "🥈", bronze: "🥉" };
 const PLACE_MEDAL = { 1: "🥇", 2: "🥈", 3: "🥉" };
 const CATS = DATA.categories.map((c, i) => ({ ...c, id: i }));
-const ATH = DATA.athletes.map((a, i) => ({ ...a, id: i, hay: fold([a.name, a.club, a.category].join(" ")) }));
+// Search matches the start of words ("como" finds "Como", not "Giacomo").
+const tokens = (s) => fold(s).split(/[^a-z0-9]+/).filter(Boolean);
+const ATH = DATA.athletes.map((a, i) => ({ ...a, id: i, words: tokens([a.name, a.club, a.category].join(" ")) }));
+const PAGE = 40;  // athletes drawn at a time, so typing stays quick on a phone
 const deselected = new Set();
 let visible = [];
 let exportText = () => "";
@@ -479,7 +483,8 @@ function showSearch(query, region, province, club) {
     history.replaceState(null, "", searchHash(state()));
     renderSearch(state(), () => { clubFilter = ""; update(); });
   };
-  q.addEventListener("input", update);
+  let timer;
+  q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 150); });
   reg?.addEventListener("change", () => {
     const keep = prov.value;
     prov.innerHTML = provinceOptions(reg.value);
@@ -500,8 +505,8 @@ function renderSearch(s, clearClub) {
       <button class="act" id="download">Scarica .txt</button>
       <button class="act primary" id="copy">Copia per WhatsApp</button></div>
     <div id="list"></div>`;
-  $("#all").addEventListener("click", () => { visible.forEach((a) => deselected.delete(a.id)); renderAthletes(s); });
-  $("#none").addEventListener("click", () => { visible.forEach((a) => deselected.add(a.id)); renderAthletes(s); });
+  $("#all").addEventListener("click", () => { visible.forEach((a) => deselected.delete(a.id)); drawAthletes(); });
+  $("#none").addEventListener("click", () => { visible.forEach((a) => deselected.add(a.id)); drawAthletes(); });
   $("#list").addEventListener("change", (e) => {
     const id = Number(e.target.dataset.id);
     if (e.target.checked) deselected.delete(id); else deselected.add(id);
@@ -520,10 +525,16 @@ function renderSearch(s, clearClub) {
 }
 
 function renderAthletes(s) {
-  const words = fold(s.q).split(/\\s+/).filter(Boolean);
+  const words = tokens(s.q);
   visible = ATH.filter((a) => (!s.region || regionOf(a) === s.region) && (!s.province || provinceOf(a) === s.province)
-    && (!s.club || a.club === s.club) && words.every((w) => a.hay.includes(w)));
-  $("#list").innerHTML = visible.map((a) => {
+    && (!s.club || a.club === s.club) && words.every((w) => a.words.some((t) => t.startsWith(w))));
+  shown = PAGE;
+  drawAthletes();
+}
+
+let shown = PAGE;
+function drawAthletes() {
+  $("#list").innerHTML = visible.slice(0, shown).map((a) => {
     const on = !deselected.has(a.id);
     return `<section class="card ath${on ? "" : " off"}">
       <div class="head"><input type="checkbox" data-id="${a.id}" ${on ? "checked" : ""} aria-label="Includi ${esc(a.name)}">
@@ -535,7 +546,10 @@ function renderAthletes(s) {
         <span class="res ${b.won ? "w" : b.won === false ? "l" : ""}">${b.won ? "vinto" : b.won === false ? "perso" : ""}${b.walkover ? " · senza incontro" : ""}</span>
         ${b.link ? `<a class="play" href="${esc(b.link)}" target="_blank" rel="noopener">Guarda</a>` : `<span class="none">–</span>`}
       </li>`).join("")}</ul></section>`;
-  }).join("") || `<p class="empty">Nessun atleta trovato.</p>`;
+  }).join("") + (visible.length > shown
+    ? `<button class="act more" id="more">Mostra altri ${Math.min(PAGE, visible.length - shown)} di ${visible.length - shown}</button>` : "")
+    || `<p class="empty">Nessun atleta trovato.</p>`;
+  $("#more")?.addEventListener("click", () => { shown += PAGE; drawAthletes(); });
   athleteSummary();
 }
 
