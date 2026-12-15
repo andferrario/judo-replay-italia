@@ -80,6 +80,24 @@ a.play:hover { background:var(--navy); }
 .empty { color:var(--muted); padding:24px 0; }
 .filters { display:flex; gap:8px; flex-wrap:wrap; }
 .filters input[type=search] { flex:1 1 260px; width:auto; min-width:0; }
+.selects { display:flex; gap:8px; flex:1 1 260px; min-width:0; }
+.selects select { flex:1; min-width:0; }
+.chip { display:inline-flex; align-items:center; gap:6px; margin:10px 0 0; background:var(--navy); color:#fff;
+        border-radius:99px; padding:5px 6px 5px 12px; font-size:13px; }
+.chip button { all:unset; cursor:pointer; width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.2);
+               display:grid; place-items:center; font-size:11px; }
+.hint { color:var(--muted); font-size:14px; margin:14px 0 10px; }
+details.region { background:var(--card); border-radius:10px; margin-bottom:8px; box-shadow:0 1px 2px rgba(10,42,107,.08); }
+details.region summary { display:flex; justify-content:space-between; align-items:baseline; gap:10px; cursor:pointer;
+  padding:12px 14px; font:800 17px var(--cond); text-transform:uppercase; letter-spacing:.03em; color:var(--navy); list-style:none; }
+details.region summary::-webkit-details-marker { display:none; }
+details.region summary::after { content:"▾"; color:var(--blue); margin-left:6px; }
+details.region[open] summary::after { content:"▴"; }
+details.region summary > span:first-child { margin-right:auto; }
+details.region summary .count { white-space:nowrap; font-size:12px; }
+.region-in { padding:0 14px 10px; }
+.region-in.card { padding:12px 14px; margin-bottom:8px; }
+.prov { padding:8px 0; border-top:1px solid var(--line); }
 .filters select { font:600 14px -apple-system, system-ui, sans-serif; color:var(--navy); background:var(--card); border:0;
                   border-radius:8px; padding:10px 12px; max-width:100%; box-shadow:0 1px 2px rgba(10,42,107,.15); }
 h2 a { color:inherit; text-decoration:none; }
@@ -123,6 +141,7 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
 .toast.show { opacity:1; }
 @media (max-width:560px) {
   h1 { font-size:26px; }
+  input[type=search], .filters select { font-size:16px; }
   .bouts { margin-left:0; }
   .bouts li { grid-template-columns:1fr auto auto; }
   .bouts .round { grid-column:1 / -1; }
@@ -136,7 +155,7 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
   <h1>Campionato Italiano Assoluto A2</h1>
   <div class="meta" id="meta"></div>
 </div></header>
-<nav class="tabs"><div class="tabs-in"><a href="#" id="tab-cat">Categorie</a><a href="#athletes" id="tab-ath">Atleti</a><a href="#clubs" id="tab-club">Società</a></div></nav>
+<nav class="tabs"><div class="tabs-in"><a href="#" id="tab-cat">Categorie</a><a href="#search" id="tab-search">Cerca</a></div></nav>
 <main>
   <div id="view"></div>
 </main>
@@ -165,21 +184,21 @@ const roundIt = (r) => ROUND_IT[r] || r.replace(/^Repechage /, "Ripescaggio ");
 const nameBtn = (name, label = name) => `<button class="name" data-name="${esc(name)}">${esc(label)}</button>`;
 const catTitle = (c) => `${c.name} ${ageIt(c.age)}`;
 
-// ---------- routing: #  |  #category/<id>  |  #athletes?q=&region=&province=  |  #clubs ----------
+// ---------- routing: #  |  #category/<id>  |  #search?q=&region=&province=&club= ----------
 const OTHER = "Other";
 const placeName = (n) => (n === OTHER ? "Altro" : n);  // athletes whose region or province is unknown
-const athletesHash = (o) => "#athletes?" + new URLSearchParams(Object.entries(o).filter(([, v]) => v));
+const searchHash = (o) => "#search?" + new URLSearchParams(Object.entries(o).filter(([, v]) => v));
 function route() {
   const [path, query] = location.hash.slice(1).split("?");
   const params = new URLSearchParams(query || "");
-  $("#tab-cat").classList.toggle("on", !path.startsWith("athletes") && !path.startsWith("clubs"));
-  $("#tab-ath").classList.toggle("on", path.startsWith("athletes"));
-  $("#tab-club").classList.toggle("on", path.startsWith("clubs"));
+  const search = ["search", "athletes", "clubs"].includes(path);  // the last two: links from older pages
+  $("#tab-cat").classList.toggle("on", !search);
+  $("#tab-search").classList.toggle("on", search);
   if (path.startsWith("category/")) return showCategory(CATS[Number(path.split("/")[1])]);
-  if (path.startsWith("athletes")) {
-    return showAthletes(params.get("q") || "", params.get("region") || "", params.get("province") || "");
+  if (search) {
+    const p = (k) => params.get(k) || "";
+    return showSearch(p("q"), p("region"), p("province"), p("club"));
   }
-  if (path.startsWith("clubs")) return showClubs();
   showOverview();
 }
 window.addEventListener("hashchange", route);
@@ -343,9 +362,10 @@ function showCategory(c) {
   window.scrollTo({ top: 0 });
 }
 
-// ---------- Athletes ----------
+// ---------- Search: athletes by name, club, region and province; clubs by region when nothing is searched ----------
 const regionOf = (a) => a.region || OTHER;
 const provinceOf = (a) => a.province || OTHER;
+const hasRegions = DATA.regions.some((r) => r.name !== OTHER);
 
 function provinceOptions(region) {
   const list = region
@@ -354,37 +374,51 @@ function provinceOptions(region) {
   return `<option value="">Tutte le province</option>` + list.map((p) => `<option value="${esc(p)}">${esc(placeName(p))}</option>`).join("");
 }
 
-function showAthletes(query, region, province) {
+function showSearch(query, region, province, club) {
   $("#view").innerHTML = `<div class="filters">
-      <input id="q" type="search" placeholder="Cerca atleta, società, categoria…" autocomplete="off">
-      <select id="region" aria-label="Regione"><option value="">Tutte le regioni</option>${
-        DATA.regions.map((r) => `<option value="${esc(r.name)}">${esc(placeName(r.name))}</option>`).join("")}</select>
-      <select id="province" aria-label="Provincia"></select>
+      <input id="q" type="search" placeholder="Cerca atleta o società…" autocomplete="off" enterkeyhint="search">
+      <div class="selects">
+        ${hasRegions ? `<select id="region" aria-label="Regione"><option value="">Tutte le regioni</option>${
+          DATA.regions.map((r) => `<option value="${esc(r.name)}">${esc(placeName(r.name))}</option>`).join("")}</select>` : ""}
+        <select id="province" aria-label="Provincia"></select>
+      </div>
     </div>
-    <div class="bar"><span class="summary" id="summary"></span>
-      <button class="link" id="all">Seleziona tutti</button> <button class="link" id="none">Nessuno</button>
-      <button class="act" id="download">Scarica .txt</button>
-      <button class="act primary" id="copy">Copia per WhatsApp</button></div>
-    <div id="list"></div>`;
+    <div id="chip"></div>
+    <div id="results"></div>`;
   const q = $("#q"), reg = $("#region"), prov = $("#province");
+  let clubFilter = club;
   q.value = query;
-  reg.value = region;
-  prov.innerHTML = provinceOptions(reg.value);
+  if (reg) reg.value = region;
+  prov.innerHTML = provinceOptions(reg ? reg.value : "");
   prov.value = province;
+  const state = () => ({ q: q.value.trim(), region: reg ? reg.value : "", province: prov.value, club: clubFilter });
   const update = () => {
-    history.replaceState(null, "", athletesHash({ q: q.value, region: reg.value, province: prov.value }));
-    renderAthletes();
+    history.replaceState(null, "", searchHash(state()));
+    renderSearch(state(), () => { clubFilter = ""; update(); });
   };
   q.addEventListener("input", update);
-  reg.addEventListener("change", () => {
+  reg?.addEventListener("change", () => {
     const keep = prov.value;
     prov.innerHTML = provinceOptions(reg.value);
     prov.value = [...prov.options].some((o) => o.value === keep) ? keep : "";
     update();
   });
   prov.addEventListener("change", update);
-  $("#all").addEventListener("click", () => { visible.forEach((a) => deselected.delete(a.id)); renderAthletes(); });
-  $("#none").addEventListener("click", () => { visible.forEach((a) => deselected.add(a.id)); renderAthletes(); });
+  update();
+}
+
+function renderSearch(s, clearClub) {
+  $("#chip").innerHTML = s.club
+    ? `<div class="chip">Società: <b>${esc(s.club)}</b> <button aria-label="Togli il filtro società">✕</button></div>` : "";
+  $("#chip").querySelector("button")?.addEventListener("click", clearClub);
+  if (!s.q && !s.region && !s.province && !s.club) return showClubList();
+  $("#results").innerHTML = `<div class="bar"><span class="summary" id="summary"></span>
+      <button class="link" id="all">Seleziona tutti</button> <button class="link" id="none">Nessuno</button>
+      <button class="act" id="download">Scarica .txt</button>
+      <button class="act primary" id="copy">Copia per WhatsApp</button></div>
+    <div id="list"></div>`;
+  $("#all").addEventListener("click", () => { visible.forEach((a) => deselected.delete(a.id)); renderAthletes(s); });
+  $("#none").addEventListener("click", () => { visible.forEach((a) => deselected.add(a.id)); renderAthletes(s); });
   $("#list").addEventListener("change", (e) => {
     const id = Number(e.target.dataset.id);
     if (e.target.checked) deselected.delete(id); else deselected.add(id);
@@ -398,16 +432,14 @@ function showAthletes(query, region, province) {
     const header = oneClub ? `*${oneClub}* · ${DATA.header}` : DATA.header;
     return [header, ...sel.map((a) => athleteText(a, !oneClub))].join("\n\n");
   };
-  bindExport(null);
-  renderAthletes();
-  if (!query && !region && !province) q.focus();
+  bindExport(s.club || s.q || s.province || s.region);
+  renderAthletes(s);
 }
 
-function renderAthletes() {
-  const words = fold($("#q").value).split(/\s+/).filter(Boolean);
-  const region = $("#region").value, province = $("#province").value;
-  visible = ATH.filter((a) => (!region || regionOf(a) === region) && (!province || provinceOf(a) === province)
-    && words.every((w) => a.hay.includes(w)));
+function renderAthletes(s) {
+  const words = fold(s.q).split(/\s+/).filter(Boolean);
+  visible = ATH.filter((a) => (!s.region || regionOf(a) === s.region) && (!s.province || provinceOf(a) === s.province)
+    && (!s.club || a.club === s.club) && words.every((w) => a.hay.includes(w)));
   $("#list").innerHTML = visible.map((a) => {
     const on = !deselected.has(a.id);
     return `<section class="card ath${on ? "" : " off"}">
@@ -447,25 +479,24 @@ function athleteText(a, withClub) {
   return [head, ...lines].join("\n");
 }
 
-// ---------- Clubs ----------
+// Nothing searched yet: every club, grouped by region (closed) and province.
 function medalText(m) {
   return [["gold", m.gold], ["silver", m.silver], ["bronze", m.bronze]]
     .filter(([, n]) => n).map(([k, n]) => `${MEDAL[k]}${n}`).join(" ");
 }
 const countText = (x) => `${x.athletes} atlet${x.athletes === 1 ? "a" : "i"}${medalText(x.medals) ? " · " + medalText(x.medals) : ""}`;
 
-function showClubs() {
-  let out = `<p class="summary">Tocca una regione, una provincia o una società per vederne gli atleti</p>`;
-  for (const r of DATA.regions) {
-    out += `<h2><a href="${athletesHash({ region: r.name })}">${esc(placeName(r.name))}</a> <span class="count">· ${countText(r)}</span></h2>
-      <div class="grid">${r.provinces.map((p) => `<div class="card">
-        <a class="prov-name" href="${athletesHash({ region: r.name, province: p.name })}">${esc(placeName(p.name))} <span>${countText(p)}</span></a>
-        ${p.clubs.map((c) => `<a class="club-row" href="${athletesHash({ q: c.name, region: r.name, province: p.name })}">
-          <span class="club-name">${esc(c.name)}</span><span class="count">${countText(c)}</span></a>`).join("")}
-      </div>`).join("")}</div>`;
-  }
-  $("#view").innerHTML = out;
-  window.scrollTo({ top: 0 });
+function showClubList() {
+  const provinces = (r) => r.provinces.map((p) => `<div class="prov">
+      <a class="prov-name" href="${searchHash({ region: r.name, province: p.name })}">${esc(placeName(p.name))} <span>${countText(p)}</span></a>
+      ${p.clubs.map((c) => `<a class="club-row" href="${searchHash({ club: c.name })}">
+        <span class="club-name">${esc(c.name)}</span><span class="count">${countText(c)}</span></a>`).join("")}
+    </div>`).join("");
+  $("#results").innerHTML = `<p class="hint">Cerca un atleta o una società, oppure sfoglia le società ${hasRegions ? "per regione" : "per provincia"}.</p>`
+    + (hasRegions
+      ? DATA.regions.map((r) => `<details class="region"><summary><span>${esc(placeName(r.name))}</span>
+          <span class="count">${countText(r)}</span></summary><div class="region-in">${provinces(r)}</div></details>`).join("")
+      : DATA.regions.map((r) => `<div class="region-in card">${provinces(r)}</div>`).join(""));
 }
 
 // ---------- export ----------
@@ -501,7 +532,7 @@ function download(hint) {
 // Clicking any athlete name opens their bouts.
 $("#view").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-name]");
-  if (b) location.hash = athletesHash({ q: b.dataset.name });
+  if (b) location.hash = searchHash({ q: b.dataset.name });
 });
 route();
 </script>
