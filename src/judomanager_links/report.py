@@ -15,6 +15,7 @@ from pathlib import Path
 from .athletes import records
 from .categories import views
 from .clubs import regions
+from .site import SITE_NAME, SITE_URL, preview_tags
 from .tournament import Tournament
 
 
@@ -31,7 +32,10 @@ def build(t: Tournament) -> str:
         "categories": [asdict(v) for v in views(t)],
     }
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    return (_TEMPLATE.replace("__TITLE__", html.escape(t.title))
+    preview = preview_tags(t.title, f"{subtitle}. Ogni incontro con il link al video, dal momento giusto.",
+                           f"{SITE_URL}{t.slug}/")
+    return (_TEMPLATE.replace("__PREVIEW__", preview).replace("__SITE__", SITE_NAME)
+            .replace("__TITLE__", html.escape(t.title))
             .replace("__DESCRIPTION__", html.escape(subtitle))
             .replace("__DATES__", html.escape(" ".join(x for x in (t.date_from, t.date_to) if x)))
             .replace("__COUNTS__", f"{len(data['categories'])} {len(t.contests)}")
@@ -86,8 +90,9 @@ _TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__TITLE__ · Judo Replay Italia</title>
+<title>__TITLE__ · __SITE__</title>
 <meta name="description" content="__DESCRIPTION__">
+__PREVIEW__
 <meta name="jm-dates" content="__DATES__">
 <meta name="jm-counts" content="__COUNTS__">
 <style>
@@ -237,7 +242,7 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
 </head>
 <body>
 <header class="hero"><div class="hero-in">
-  <a class="home" href="../">← Judo Replay Italia</a>
+  <a class="home" href="../">← __SITE__</a>
   <div class="eyebrow" id="sub"></div>
   <h1>__TITLE__</h1>
   <div class="meta" id="meta"></div>
@@ -506,7 +511,7 @@ function renderSearch(s, clearClub) {
     ? `<div class="chip">Società: <b>${esc(s.club)}</b> <button aria-label="Togli il filtro società">✕</button></div>` : "";
   $("#chip").querySelector("button")?.addEventListener("click", clearClub);
   if (!s.q && !s.region && !s.province && !s.club) return showClubList();
-  $("#results").innerHTML = toolbar("", "") + `<div id="list"></div>`;
+  $("#results").innerHTML = toolbar("", "Condividi tutti") + `<div id="list"></div>`;
   $("#share").addEventListener("click", () => share(athletesText(visible)));
   // Each athlete card has its own share button.
   $("#list").addEventListener("click", (e) => {
@@ -560,7 +565,6 @@ function athleteSummary() {
   const medals = Object.entries(m).filter(([, n]) => n).map(([k, n]) => `${MEDAL[k]} ${n}`).join("  ");
   $("#summary").textContent = `${visible.length} atlet${visible.length === 1 ? "a" : "i"}`
     + (medals ? ` · ${medals}` : "");
-  $("#share").innerHTML = `${SHARE_ICON} ${visible.length === 1 ? "Condividi" : `Condividi i ${visible.length}`}`;
   $("#share").disabled = visible.length === 0;
 }
 

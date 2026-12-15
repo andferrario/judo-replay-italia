@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campionato Italiano Assoluto A1 · Judo Replay Italia</title>
 <meta name="description" content="12 dicembre 2026 · Palazzetto Bella Italia Efa Village">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Judo Replay Italia">
+<meta property="og:title" content="Campionato Italiano Assoluto A1">
+<meta property="og:description" content="12 dicembre 2026 · Palazzetto Bella Italia Efa Village. Ogni incontro con il link al video, dal momento giusto.">
+<meta property="og:url" content="https://andferrario.github.io/judomanager-links/campionato_italiano_assoluto_a1_2026/">
+<meta property="og:image" content="https://andferrario.github.io/judomanager-links/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="jm-dates" content="2026-12-12 2026-12-12">
 <meta name="jm-counts" content="14 375">
 <style>
@@ -423,7 +433,7 @@ function renderSearch(s, clearClub) {
     ? `<div class="chip">Società: <b>${esc(s.club)}</b> <button aria-label="Togli il filtro società">✕</button></div>` : "";
   $("#chip").querySelector("button")?.addEventListener("click", clearClub);
   if (!s.q && !s.region && !s.province && !s.club) return showClubList();
-  $("#results").innerHTML = toolbar("", "") + `<div id="list"></div>`;
+  $("#results").innerHTML = toolbar("", "Condividi tutti") + `<div id="list"></div>`;
   $("#share").addEventListener("click", () => share(athletesText(visible)));
   // Each athlete card has its own share button.
   $("#list").addEventListener("click", (e) => {
@@ -477,7 +487,6 @@ function athleteSummary() {
   const medals = Object.entries(m).filter(([, n]) => n).map(([k, n]) => `${MEDAL[k]} ${n}`).join("  ");
   $("#summary").textContent = `${visible.length} atlet${visible.length === 1 ? "a" : "i"}`
     + (medals ? ` · ${medals}` : "");
-  $("#share").innerHTML = `${SHARE_ICON} ${visible.length === 1 ? "Condividi" : `Condividi i ${visible.length}`}`;
   $("#share").disabled = visible.length === 0;
 }
 

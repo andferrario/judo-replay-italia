@@ -35,7 +35,7 @@ The text is kept short for phone screens: one bullet per bout (WhatsApp renders 
 
 ## Online pages
 
-The pages are published as **Judo Replay Italia** at https://andferrario.github.io/judomanager-links/.
+The pages are published as **Judo Replay Italia** at https://andferrario.github.io/judomanager-links/. Shared links show a preview card (Open Graph tags and `og.png`, drawn by `scripts/og_image.py`).
 
 Every `fetch` and `report` also copies the page into `docs/<slug>/index.html` and rebuilds `docs/index.html`, the list of all tournaments. GitHub Pages serves the `docs/` folder of `main`, so publishing a tournament is a commit and a push:
 

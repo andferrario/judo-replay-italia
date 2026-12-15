@@ -14,6 +14,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 SITE_NAME = "Judo Replay Italia"
+SITE_URL = "https://andferrario.github.io/judomanager-links/"
+# Link previews (WhatsApp and others) need the image's full address.
+PREVIEW_IMAGE = Path(__file__).with_name("og.png")
 _TITLE = re.compile(r"<title>(.*?)(?: · " + SITE_NAME + r")?</title>", re.S)
 _DESCRIPTION = re.compile(r'<meta name="description" content="(.*?)">')
 _DATES = re.compile(r'<meta name="jm-dates" content="(.*?)">')
@@ -38,6 +41,7 @@ def publish(page: Path, slug: str, site: Path) -> Path:
     out = site / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(page, out)
+    shutil.copyfile(PREVIEW_IMAGE, site / PREVIEW_IMAGE.name)
     write_index(site)
     return out
 
@@ -72,7 +76,8 @@ def _page(entries: list[Entry]) -> str:
              (sum(e.contests for e in entries), "incontri"),
              (len(set().union(*(e.athletes for e in entries))), "atleti")]
     stats_html = "".join(f'<div><b>{n}</b><span>{label}</span></div>' for n, label in stats)
-    return (_INDEX.replace("__SITE__", SITE_NAME).replace("__STATS__", stats_html)
+    return (_INDEX.replace("__PREVIEW__", preview_tags(SITE_NAME, _PITCH, SITE_URL))
+            .replace("__SITE__", SITE_NAME).replace("__STATS__", stats_html)
             .replace("__SECTIONS__", sections))
 
 
@@ -87,6 +92,18 @@ def _item(e: Entry) -> str:
             f'<span class="go">→</span></a></li>')
 
 
+_PITCH = "Gare italiane di judo, incontro per incontro: scegli l'atleta e guarda il video dal momento giusto."
+
+
+def preview_tags(title: str, description: str, url: str) -> str:
+    """Open Graph tags, so a shared link shows a card with title, description and image."""
+    tags = {"og:type": "website", "og:site_name": SITE_NAME, "og:title": title, "og:description": description,
+            "og:url": url, "og:image": SITE_URL + PREVIEW_IMAGE.name, "og:image:width": "1200",
+            "og:image:height": "630", "og:locale": "it_IT"}
+    return "\n".join(f'<meta property="{k}" content="{html.escape(v)}">' for k, v in tags.items()) + \
+        '\n<meta name="twitter:card" content="summary_large_image">'
+
+
 _INDEX = """<!doctype html>
 <html lang="it">
 <head>
@@ -94,6 +111,7 @@ _INDEX = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__SITE__</title>
 <meta name="description" content="Gare italiane di judo, incontro per incontro: scegli l'atleta e guarda il video dal momento giusto.">
+__PREVIEW__
 <style>
 :root { --blue:#0f4fc4; --navy:#0a2a6b; --yellow:#ffd23f; --bg:#eef2f8; --fg:#0b1f44; --muted:#6b7a99;
         --cond:"Avenir Next Condensed", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", sans-serif; }
