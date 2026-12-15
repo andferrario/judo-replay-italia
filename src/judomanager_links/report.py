@@ -27,6 +27,7 @@ def build(t: Tournament) -> str:
         "subtitle": subtitle,
         "header": " · ".join(x for x in (t.title, share_dates(t.date_from, t.date_to)) if x),
         "contests": len(t.contests),
+        "url": f"{SITE_URL}{t.slug}/",
         "athletes": [asdict(r) for r in recs],
         "regions": [asdict(r) for r in regions(recs)],
         "categories": [asdict(v) for v in views(t)],
@@ -270,7 +271,11 @@ const ATH = DATA.athletes.map((a, i) => {
 const PAGE = 40;  // athletes drawn at a time, so typing stays quick on a phone
 let visible = [];
 let exportText = () => "";
-const SHARE_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>`;
+// A phone opens its own share menu (WhatsApp, Telegram, …); a computer copies the text instead.
+const CAN_SHARE = !!navigator.share && matchMedia("(pointer: coarse)").matches;
+const icon = (d) => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const SHARE_ICON = CAN_SHARE ? icon("M12 15V3M7 8l5-5 5 5M5 13v7h14v-7") : icon("M9 9h11v11H9zM5 15H4V4h11v1");
+const SHARE_VERB = CAN_SHARE ? "Condividi" : "Copia";
 
 $("#sub").textContent = DATA.subtitle;
 $("#meta").textContent = `${CATS.length} categorie · ${DATA.contests} incontri`;
@@ -302,7 +307,7 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 
-function toolbar(summary, label = "Condividi") {
+function toolbar(summary, label = CAN_SHARE ? "Condividi" : "Copia testo") {
   return `<div class="bar"><span class="summary" id="summary">${summary}</span>
     <button class="act primary" id="share">${SHARE_ICON} ${label}</button></div>`;
 }
@@ -511,7 +516,7 @@ function renderSearch(s, clearClub) {
     ? `<div class="chip">Società: <b>${esc(s.club)}</b> <button aria-label="Togli il filtro società">✕</button></div>` : "";
   $("#chip").querySelector("button")?.addEventListener("click", clearClub);
   if (!s.q && !s.region && !s.province && !s.club) return showClubList();
-  $("#results").innerHTML = toolbar("", "Condividi tutti") + `<div id="list"></div>`;
+  $("#results").innerHTML = toolbar("", `${SHARE_VERB} tutti`) + `<div id="list"></div>`;
   $("#share").addEventListener("click", () => share(athletesText(visible)));
   // Each athlete card has its own share button.
   $("#list").addEventListener("click", (e) => {
@@ -537,7 +542,7 @@ function drawAthletes() {
     return `<section class="card ath">
       <div class="head"><span><b>${esc(a.name)}</b> <span class="club">${esc(a.club)} · ${esc(a.category)}</span></span>
         <span class="medal">${MEDAL[a.medal] || ""}</span>
-        <button class="share-one" data-share="${a.id}" aria-label="Condividi ${esc(a.name)}">${SHARE_ICON}</button></div>
+        <button class="share-one" data-share="${a.id}" aria-label="${SHARE_VERB} ${esc(a.name)}">${SHARE_ICON}</button></div>
       <ul class="bouts">${a.bouts.map((b) => `<li>
         <span class="round">${esc(roundIt(b.round))}</span>
         <span>vs ${nameBtn(b.opponent.name)}</span>
@@ -608,7 +613,8 @@ function toast(msg) {
 
 // On a phone, open the phone's share menu (WhatsApp, Telegram, …); elsewhere copy the text.
 async function share(text) {
-  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+  text += `\\n\\nTutti gli incontri: ${shortLink(DATA.url)}`;
+  if (CAN_SHARE) {
     try { await navigator.share({ text }); return; }
     catch (e) { if (e.name === "AbortError") return; }
   }
@@ -621,7 +627,7 @@ async function copy(text) {
     const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
     ta.select(); document.execCommand("copy"); ta.remove();
   }
-  toast("Copiato: incollalo su WhatsApp");
+  toast("Testo copiato");
 }
 
 // Clicking any athlete name opens their bouts.

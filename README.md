@@ -20,7 +20,7 @@ A whole two-day, four-mat tournament takes a few seconds. The page is in Italian
 - **Categories** (the start page): every weight category with its podium. Open one to see the official final ranking (1, 2, 3, 3, 5, 5, 7, 7) and the draw laid out like JudoManager's: pools A–D, the final block and the repechage, each in its own panel, with every contest and bye in its place (from JudoManager's fight numbers). On a phone the rounds scroll sideways.
 - **Search**: find athletes by name or club, filtered by region and province, each with their bouts in round order, the result of each bout and any medal won. With nothing searched it lists every club by region and province, with its athletes and medals; tap a club to see its athletes. The province is read from the FIJLKAM club code (`03CO2853-…` → Como) and gives the region when JudoManager does not.
 
-Click any name to see that athlete's bouts. The **Condividi** button shares the podiums, a category, or the athletes found by the search (each athlete card also has its own share button) as plain text ready for a WhatsApp group. On a phone it opens the phone's share menu; on a computer it copies the text:
+Click any name to see that athlete's bouts. The **Condividi** button shares the podiums, a category, or the athletes found by the search (each athlete card also has its own share button) as plain text ready for a WhatsApp group. On a phone it is labelled Condividi and opens the phone's share menu; on a computer it is labelled Copia and copies the text. The text ends with a link to the tournament page:
 
 ```
 *JUDO CLUB* · Campionato Italiano Assoluto A2 · 7–8 nov 2026
