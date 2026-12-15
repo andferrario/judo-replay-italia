@@ -18,3 +18,10 @@ def test_athlete_carries_province_and_region():
         "region": {"name": "LOM", "nameOfficial": "Lombardia"},
     })
     assert (a.name, a.club, a.province, a.region) == ("Matilde ROCCA", "CIRCOLO GDF CO", "Como", "Lombardia")
+
+
+def test_every_province_has_a_region():
+    from judomanager_links.provinces import PROVINCES, REGIONS, region_of_province
+    assert set(REGIONS) == set(PROVINCES.values())
+    assert region_of_province("Como") == "Lombardia" and region_of_province("Roma") == "Lazio"
+    assert region_of_province("") == ""

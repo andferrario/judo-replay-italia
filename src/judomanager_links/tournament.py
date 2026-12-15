@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .judomanager import Competition
-from .provinces import province_from_club_code
+from .provinces import province_from_club_code, region_of_province
 
 LEAD_SECONDS = 10  # start the link a little before the recorded contest start
 
@@ -46,6 +46,19 @@ class Contest:
     blue: Athlete
     winner: str | None  # "white", "blue" or None
     walkover: bool = False
+    fight: int = 0  # JudoManager fight number: its place in the draw
+    pool: int = 0  # 1–4 for pools A–D, 0 for the final block
+
+
+@dataclass
+class Bye:
+    """An athlete who goes through a round of the draw without an opponent."""
+    age: str
+    category: str
+    round: str
+    fight: int
+    pool: int
+    athlete: Athlete
 
 
 @dataclass
@@ -74,6 +87,7 @@ class Tournament:
     contests: list[Contest] = field(default_factory=list)
     categories: list[Category] = field(default_factory=list)  # in the order the organiser lists them
     placings: list[Placing] = field(default_factory=list)  # official final ranking
+    byes: list[Bye] = field(default_factory=list)
 
     def link(self, c: Contest) -> str | None:
         if not c.video_id:
@@ -102,8 +116,9 @@ class Tournament:
         ]
         categories = [Category(**c) for c in data.pop("categories", [])]
         placings = [{**p, "athlete": Athlete(**p["athlete"])} for p in data.pop("placings", [])]
+        byes = [Bye(**{**b, "athlete": Athlete(**b["athlete"])}) for b in data.pop("byes", [])]
         return cls(**data, videos=videos, contests=contests, categories=categories,
-                   placings=[Placing(**p) for p in placings])
+                   placings=[Placing(**p) for p in placings], byes=byes)
 
 
 def videos_of(comp: Competition) -> list[Video]:
@@ -122,9 +137,16 @@ def build(comp: Competition, videos: list[Video], source: str) -> Tournament:
     by_slot = {(v.day, v.mat): v for v in videos}
     by_id = {v.video_id: v for v in videos}
 
-    contests = []
+    contests, byes = [], []
     for c in _without_ghosts(comp.contests):
-        if c.get("bye") or not c.get("personWhite") or not c.get("personBlue"):
+        age, category = _category_of(c)
+        if c.get("bye"):
+            person = c.get("personWhite") or c.get("personBlue")
+            if person:
+                byes.append(Bye(age, category, c.get("roundName") or "", int(c.get("fightNo") or 0),
+                                int(c.get("pool") or 0), athlete(person)))
+            continue
+        if not c.get("personWhite") or not c.get("personBlue"):
             continue
         day = days.get(c.get("idFragment"), 0)
         mat = int(c.get("mat") or 0)
@@ -137,13 +159,15 @@ def build(comp: Competition, videos: list[Video], source: str) -> Tournament:
             video_id=video.video_id if video else "",
             time_utc=time_utc.isoformat() if time_utc else None,
             offset=offset_in_video(time_utc, video),
-            age=((c.get("weightCategory") or {}).get("ageCategory") or {}).get("name", ""),
-            category=(c.get("weightCategory") or {}).get("officialName", ""),
+            age=age,
+            category=category,
             round=c.get("roundName") or "",
             white=athlete(c["personWhite"]),
             blue=athlete(c["personBlue"]),
             winner=_winner(c),
             walkover=walkover,
+            fight=int(c.get("fightNo") or 0),
+            pool=int(c.get("pool") or 0),
         ))
     contests.sort(key=lambda x: (x.day, x.mat, x.time_utc or "9999"))
     return Tournament(
@@ -157,7 +181,13 @@ def build(comp: Competition, videos: list[Video], source: str) -> Tournament:
         contests=contests,
         categories=categories_of(comp),
         placings=placings_of(comp),
+        byes=sorted(byes, key=lambda b: (b.age, b.category, b.fight)),
     )
+
+
+def _category_of(c: dict) -> tuple[str, str]:
+    weight = c.get("weightCategory") or {}
+    return (weight.get("ageCategory") or {}).get("name", ""), weight.get("officialName", "")
 
 
 def _without_ghosts(raw: list[dict]) -> list[dict]:
@@ -221,11 +251,13 @@ def athlete(p: dict) -> Athlete:
     given = " ".join(w.capitalize() for w in (p.get("givenName") or "").split())
     family = (p.get("familyName") or "").upper()
     club = p.get("club") or {}
+    province = province_from_club_code(club.get("name") or "")
     return Athlete(
         name=f"{given} {family}".strip(),
         club=club_name(club),
-        province=province_from_club_code(club.get("name") or ""),
-        region=(p.get("region") or {}).get("nameOfficial") or "",
+        province=province,
+        # JudoManager does not always send the region, so fall back on the club's province.
+        region=(p.get("region") or {}).get("nameOfficial") or region_of_province(province),
     )
 
 

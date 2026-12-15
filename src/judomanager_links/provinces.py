@@ -30,6 +30,31 @@ PROVINCES = {
     "VV": "Vibo Valentia",
 }
 
+# Region of each province, named as JudoManager names regions.
+_REGION_PROVINCES = {
+    "Abruzzo": "AQ CH PE TE",
+    "Basilicata": "MT PZ",
+    "Calabria": "CS CZ KR RC VV",
+    "Campania": "AV BN CE NA SA",
+    "Emilia-Romagna": "BO FC FE MO PC PR RA RE RN",
+    "Friuli-Venezia Giulia": "GO PN TS UD",
+    "Lazio": "FR LT RI RM VT",
+    "Liguria": "GE IM SP SV",
+    "Lombardia": "BG BS CO CR LC LO MB MI MN PV SO VA",
+    "Marche": "AN AP FM MC PU",
+    "Molise": "CB IS",
+    "Piemonte": "AL AT BI CN NO TO VB VC",
+    "Puglia": "BA BR BT FG LE TA",
+    "Sardegna": "CA CI NU OG OR OT SS SU VS",
+    "Sicilia": "AG CL CT EN ME PA RG SR TP",
+    "Toscana": "AR FI GR LI LU MS PI PO PT SI",
+    "Trentino-Alto Adige/Südtirol": "BZ TN",
+    "Umbria": "PG TR",
+    "Valle d'Aosta/Vallée d'Aoste": "AO",
+    "Veneto": "BL PD RO TV VE VI VR",
+}
+REGIONS = {PROVINCES[code]: region for region, codes in _REGION_PROVINCES.items() for code in codes.split()}
+
 # Clubs are entered by hand, so allow lower case and a space instead of the dash.
 _CODE = re.compile(r"^\d{2}([A-Za-z]{2})[0-9A-Za-z]{4}[\s-]")
 
@@ -38,3 +63,8 @@ def province_from_club_code(club_name: str) -> str:
     """'03CO2853-JUDO COMO' → 'Como'; '' when the club name carries no known code."""
     m = _CODE.match((club_name or "").strip())
     return PROVINCES.get(m[1].upper(), "") if m else ""
+
+
+def region_of_province(province: str) -> str:
+    """'Como' → 'Lombardia'; '' for an unknown province."""
+    return REGIONS.get(province, "")
