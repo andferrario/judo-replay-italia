@@ -1,4 +1,4 @@
-"""Self-contained HTML page for one tournament.
+"""Self-contained HTML page for one tournament, in Italian.
 
 Three views: Categories (podiums, then each category's ranking and contests by round),
 Athletes (each athlete's bouts, search, region and province filters, selection) and Clubs
@@ -21,17 +21,20 @@ from .tournament import Tournament
 
 def build(t: Tournament) -> str:
     recs = records(t)
+    subtitle = " · ".join(x for x in (share_dates(t.date_from, t.date_to, long=True), venue(t.place)) if x)
     data = {
         "title": t.title,
-        "subtitle": " · ".join(x for x in (_dates(t), t.place) if x),
+        "subtitle": subtitle,
         "header": " · ".join(x for x in (t.title, share_dates(t.date_from, t.date_to)) if x),
+        "contests": len(t.contests),
         "athletes": [asdict(r) for r in recs],
         "regions": [asdict(r) for r in regions(recs)],
         "categories": [asdict(v) for v in views(t)],
     }
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return (_TEMPLATE.replace("__TITLE__", html.escape(t.title))
-            .replace("__DESCRIPTION__", html.escape(_dates(t)))
+            .replace("__DESCRIPTION__", html.escape(subtitle))
+            .replace("__DATES__", html.escape(" ".join(x for x in (t.date_from, t.date_to) if x)))
             .replace("__DATA__", payload))
 
 
@@ -41,14 +44,29 @@ def write(t: Tournament, folder: Path) -> Path:
     return out
 
 
-_MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+def venue(place: str) -> str:
+    """'Pala Pellicone - Via della Stazione di Castel Fusa' → 'Pala Pellicone'.
+
+    JudoManager cuts the address short, so only the venue name before it is kept.
+    """
+    return place.split(" - ")[0].strip()
 
 
-def share_dates(date_from: str, date_to: str) -> str:
-    """'2026-11-07', '2026-11-08' → '7–8 Nov 2026'. WhatsApp turns ISO dates into calendar links."""
+MONTHS = "gen feb mar apr mag giu lug ago set ott nov dic".split()
+MONTHS_LONG = ("gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre "
+               "novembre dicembre").split()
+
+
+def share_dates(date_from: str, date_to: str, long: bool = False) -> str:
+    """'2026-11-07', '2026-11-08' → '7–8 nov 2026' (or '7–8 novembre 2026' when long).
+
+    Not ISO, because WhatsApp turns ISO dates into calendar links.
+    """
+    names = MONTHS_LONG if long else MONTHS
+
     def parts(d: str) -> tuple[int, str, str]:
         y, m, dd = d.split("-")
-        return int(dd), _MONTHS[int(m) - 1], y
+        return int(dd), names[int(m) - 1], y
 
     if not date_from:
         return ""
@@ -63,102 +81,112 @@ def share_dates(date_from: str, date_to: str) -> str:
     return f"{d1} {m1} {y1} – {d2} {m2} {y2}"
 
 
-def _dates(t: Tournament) -> str:
-    if t.date_from and t.date_to and t.date_from != t.date_to:
-        return f"{t.date_from} – {t.date_to}"
-    return t.date_from
-
-
 _TEMPLATE = """<!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 <meta name="description" content="__DESCRIPTION__">
+<meta name="jm-dates" content="__DATES__">
 <style>
-:root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --line:#e7e5e4; --card:#fff; --hover:#f5f5f4;
-        --accent:#b91c1c; --won:#15803d; --lost:#b91c1c; --btn:#1c1917; --btn-fg:#fff; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#1c1917; --fg:#f5f5f4; --muted:#a8a29e; --line:#44403c; --card:#292524; --hover:#35302d;
-          --accent:#f87171; --won:#4ade80; --lost:#f87171; --btn:#f5f5f4; --btn-fg:#1c1917; }
-}
-* { box-sizing: border-box; }
+:root { --blue:#0f4fc4; --navy:#0a2a6b; --yellow:#ffd23f; --bg:#eef2f8; --fg:#0b1f44; --muted:#6b7a99;
+        --line:#e3e9f3; --card:#fff; --hover:#f5f8fd; --won:#14804a; --won-bg:#e2f6ea; --lost:#c42b3c; --lost-bg:#fde7e9;
+        --gold:#c99700; --silver:#8a97ad; --bronze:#b0673a;
+        --cond:"Avenir Next Condensed", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", sans-serif; }
+* { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--fg);
-       font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width:900px; margin:0 auto; padding:24px 16px 96px; }
-h1 { font-size:22px; margin:0 0 4px; }
-h2 { font-size:15px; margin:24px 0 10px; color:var(--muted); font-weight:600; }
-.sub { color:var(--muted); margin:0 0 16px; }
-nav { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:16px; }
-nav a { padding:8px 14px; color:var(--muted); text-decoration:none; font-weight:600;
-        border-bottom:2px solid transparent; margin-bottom:-1px; }
-nav a.on { color:var(--fg); border-bottom-color:var(--accent); }
-.bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:12px 0 16px; }
-.summary { color:var(--muted); margin-right:auto; }
-input[type=search] { width:100%; font:inherit; color:inherit; background:var(--card);
-  border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
-input[type=search]:focus { outline:2px solid var(--accent); outline-offset:1px; }
-button.act { font:inherit; font-size:14px; border-radius:9px; padding:8px 12px; cursor:pointer;
-  border:1px solid var(--line); background:var(--card); color:var(--fg); }
-button.act.primary { background:var(--btn); color:var(--btn-fg); border-color:var(--btn); font-weight:600; }
+       font:15px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+.hero { background:linear-gradient(135deg, var(--navy), var(--blue)); color:#fff; }
+.hero-in, main, .tabs-in { max-width:900px; margin:0 auto; padding-left:16px; padding-right:16px; }
+.hero-in { padding-top:18px; padding-bottom:18px; }
+.home { color:#c9d8f5; font-size:13px; text-decoration:none; font-weight:600; }
+.home:hover { color:#fff; }
+.eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; opacity:.8; margin-top:12px; }
+h1 { font:800 30px/1.05 var(--cond); text-transform:uppercase; margin:6px 0 4px; letter-spacing:.01em; }
+.meta { font-size:13px; opacity:.85; }
+.tabs { background:var(--navy); position:sticky; top:0; z-index:5; }
+.tabs-in { display:flex; }
+.tabs a { flex:1; max-width:180px; text-align:center; padding:11px 0; color:#9db6e8; text-decoration:none;
+          font:700 14px var(--cond); text-transform:uppercase; letter-spacing:.08em; border-bottom:3px solid transparent; }
+.tabs a.on { color:#fff; border-bottom-color:var(--yellow); }
+main { padding-top:14px; padding-bottom:96px; }
+h2 { font:800 18px var(--cond); text-transform:uppercase; letter-spacing:.04em; margin:22px 0 10px; color:var(--navy); }
+.bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:6px 0 14px; }
+.summary { color:var(--muted); margin-right:auto; font-size:14px; }
+input[type=search] { width:100%; font:inherit; color:inherit; background:var(--card); border:0;
+  border-radius:99px; padding:12px 18px; box-shadow:0 1px 3px rgba(10,42,107,.15); }
+input[type=search]:focus { outline:2px solid var(--blue); outline-offset:1px; }
+button.act { font:700 14px var(--cond); text-transform:uppercase; letter-spacing:.06em; border-radius:8px;
+  padding:9px 14px; cursor:pointer; border:0; background:var(--card); color:var(--navy);
+  box-shadow:0 1px 2px rgba(10,42,107,.15); }
+button.act.primary { background:var(--yellow); }
 button.act:disabled { opacity:.45; cursor:default; }
-button.link, a.back { all:unset; cursor:pointer; color:var(--muted); font-size:14px; text-decoration:underline; }
+button.link, a.back { all:unset; cursor:pointer; color:var(--blue); font-size:14px; font-weight:600; }
 button.name { all:unset; cursor:pointer; }
-button.name:hover { color:var(--accent); text-decoration:underline; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+button.name:hover { color:var(--blue); text-decoration:underline; }
+.card { background:var(--card); border-radius:10px; padding:12px 14px; box-shadow:0 1px 2px rgba(10,42,107,.08); }
 .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px; }
 a.cat { display:block; color:inherit; text-decoration:none; }
 a.cat:hover { background:var(--hover); }
-.cat-name { font-weight:700; display:flex; justify-content:space-between; align-items:baseline; }
-.cat-name span { color:var(--muted); font-weight:400; font-size:13px; }
+.cat-name { font:800 20px var(--cond); text-transform:uppercase; display:flex; justify-content:space-between; align-items:baseline; }
+.cat-name span { color:var(--muted); font:600 12px -apple-system, system-ui, sans-serif; text-transform:none; }
 .podium { margin:6px 0 0; padding:0; list-style:none; font-size:14px; }
-.podium li { padding:1px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.club { color:var(--muted); font-size:13px; }
+.podium li { display:flex; gap:8px; align-items:baseline; padding:4px 0; border-top:1px solid var(--line); white-space:nowrap; }
+.podium li:first-child { border-top:0; }
+.podium .club { margin-left:auto; overflow:hidden; text-overflow:ellipsis; }
+.pl { font:800 14px var(--cond); width:14px; text-align:center; flex:none; color:var(--muted); }
+.pl.p1 { color:var(--gold); } .pl.p2 { color:var(--silver); } .pl.p3 { color:var(--bronze); }
+.club { color:var(--muted); font-size:12px; text-transform:uppercase; }
 .ranking { list-style:none; margin:0; padding:0; }
-.ranking li { display:grid; grid-template-columns:36px 1fr; padding:6px 0; border-top:1px solid var(--line); }
+.ranking li { display:flex; gap:10px; align-items:baseline; padding:7px 0; border-top:1px solid var(--line); }
 .ranking li:first-child { border-top:0; }
-.place { color:var(--muted); font-variant-numeric:tabular-nums; }
 details { margin-top:10px; }
-summary { cursor:pointer; font-weight:600; padding:6px 0; }
-summary span { color:var(--muted); font-weight:400; }
-.rows { list-style:none; margin:0; padding:0; }
-.rows li { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:baseline;
-           padding:6px 0; border-top:1px solid var(--line); font-size:14px; }
+summary { cursor:pointer; font:800 16px var(--cond); text-transform:uppercase; letter-spacing:.04em; color:var(--blue); padding:6px 0; }
+summary span { color:var(--muted); font-weight:600; }
+.rows { list-style:none; margin:0; padding:0; background:var(--card); border-radius:10px; box-shadow:0 1px 2px rgba(10,42,107,.08); }
+.rows li { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center;
+           padding:8px 12px; border-top:1px solid var(--line); font-size:14px; }
+.rows li:first-child { border-top:0; }
 .win { font-weight:700; }
 .vs { color:var(--muted); margin:0 6px; }
-a.play { color:var(--accent); text-decoration:none; font-weight:600; white-space:nowrap; }
-a.play:hover { text-decoration:underline; }
+a.play { display:inline-flex; align-items:center; gap:6px; color:#fff; background:var(--blue); text-decoration:none;
+         font:700 12px var(--cond); text-transform:uppercase; letter-spacing:.06em; border-radius:99px;
+         padding:4px 10px 4px 8px; white-space:nowrap; }
+a.play::before { content:"▶"; font-size:9px; }
+a.play:hover { background:var(--navy); }
 .none { color:var(--muted); font-size:13px; white-space:nowrap; }
 .ath { margin-bottom:10px; }
 .ath.off { opacity:.5; }
 .head { display:flex; align-items:baseline; gap:10px; }
-.head input { transform:translateY(2px); accent-color:var(--accent); width:16px; height:16px; flex:none; }
+.head b { font:800 17px var(--cond); text-transform:uppercase; }
+.head input { transform:translateY(2px); accent-color:var(--blue); width:16px; height:16px; flex:none; }
 .medal { margin-left:auto; font-size:18px; }
 .bouts { margin:8px 0 0 26px; padding:0; list-style:none; }
-.bouts li { display:grid; grid-template-columns:118px 1fr auto auto; gap:10px; align-items:baseline;
-            padding:5px 0; border-top:1px solid var(--line); font-size:14px; }
-.round { color:var(--muted); }
-.res { font-size:13px; font-weight:600; }
-.res.w { color:var(--won); } .res.l { color:var(--lost); }
+.bouts li { display:grid; grid-template-columns:118px 1fr auto auto; gap:10px; align-items:center;
+            padding:6px 0; border-top:1px solid var(--line); font-size:14px; }
+.round { color:var(--blue); font:800 13px var(--cond); text-transform:uppercase; letter-spacing:.04em; }
+.res { font:800 11px var(--cond); text-transform:uppercase; letter-spacing:.06em; padding:2px 7px; border-radius:4px; }
+.res.w { color:var(--won); background:var(--won-bg); } .res.l { color:var(--lost); background:var(--lost-bg); }
 .empty { color:var(--muted); padding:24px 0; }
 .filters { display:flex; gap:8px; flex-wrap:wrap; }
 .filters input[type=search] { flex:1 1 260px; width:auto; min-width:0; }
-.filters select { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line);
-                  border-radius:10px; padding:10px 12px; max-width:100%; }
+.filters select { font:600 14px -apple-system, system-ui, sans-serif; color:var(--navy); background:var(--card); border:0;
+                  border-radius:8px; padding:10px 12px; max-width:100%; box-shadow:0 1px 2px rgba(10,42,107,.15); }
 h2 a { color:inherit; text-decoration:none; }
-h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--accent); }
-.prov-name { display:flex; justify-content:space-between; align-items:baseline; font-weight:700;
-             color:inherit; text-decoration:none; }
-.prov-name span, .count { color:var(--muted); font-weight:400; font-size:13px; }
-.club-row { display:flex; justify-content:space-between; gap:8px; padding:4px 0; font-size:14px;
+h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
+.prov-name { display:flex; justify-content:space-between; align-items:baseline; font:800 17px var(--cond);
+             text-transform:uppercase; color:inherit; text-decoration:none; }
+.prov-name span, .count { color:var(--muted); font:400 13px -apple-system, system-ui, sans-serif; text-transform:none; }
+.club-row { display:flex; justify-content:space-between; gap:8px; padding:5px 0; font-size:14px;
             color:inherit; text-decoration:none; border-top:1px solid var(--line); }
 .club-row:first-of-type { margin-top:6px; }
-.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--btn);
-         color:var(--btn-fg); padding:10px 16px; border-radius:10px; font-size:14px; opacity:0;
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--navy);
+         color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; opacity:0;
          transition:opacity .2s; pointer-events:none; }
 .toast.show { opacity:1; }
 @media (max-width:560px) {
+  h1 { font-size:26px; }
   .bouts { margin-left:0; }
   .bouts li { grid-template-columns:1fr auto auto; }
   .bouts .round { grid-column:1 / -1; }
@@ -166,10 +194,14 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--accent); 
 </style>
 </head>
 <body>
-<main>
+<header class="hero"><div class="hero-in">
+  <a class="home" href="../">← Tutti i tornei</a>
+  <div class="eyebrow" id="sub"></div>
   <h1>__TITLE__</h1>
-  <p class="sub" id="sub"></p>
-  <nav><a href="#" id="tab-cat">Categories</a><a href="#athletes" id="tab-ath">Athletes</a><a href="#clubs" id="tab-club">Clubs</a></nav>
+  <div class="meta" id="meta"></div>
+</div></header>
+<nav class="tabs"><div class="tabs-in"><a href="#" id="tab-cat">Categorie</a><a href="#athletes" id="tab-ath">Atleti</a><a href="#clubs" id="tab-club">Società</a></div></nav>
+<main>
   <div id="view"></div>
 </main>
 <div class="toast" id="toast"></div>
@@ -187,11 +219,19 @@ let visible = [];
 let exportText = () => "";
 
 $("#sub").textContent = DATA.subtitle;
+$("#meta").textContent = `${CATS.length} categorie · ${DATA.contests} incontri`;
+// Labels come from JudoManager in English; the page is in Italian.
+const AGE_IT = { Seniors: "Seniores", Juniors: "Juniores", Cadets: "Cadetti", Veterans: "Master", Male: "Maschile", Female: "Femminile" };
+const ageIt = (a) => a.split(" - ").map((w) => AGE_IT[w] || w).join(" ");
+const ROUND_IT = { "Quarter-final": "Quarti", "Semi-final": "Semifinale", "Repechage final": "Finale ripescaggi",
+                   "Bronze": "Bronzo", "Final": "Finale" };
+const roundIt = (r) => ROUND_IT[r] || r.replace(/^Repechage /, "Ripescaggio ");
 const nameBtn = (name) => `<button class="name" data-name="${esc(name)}">${esc(name)}</button>`;
-const catTitle = (c) => `${c.age} ${c.name}`;
+const catTitle = (c) => `${c.name} ${ageIt(c.age)}`;
 
 // ---------- routing: #  |  #category/<id>  |  #athletes?q=&region=&province=  |  #clubs ----------
-const OTHER = "Other";  // athletes whose region or province is unknown
+const OTHER = "Other";
+const placeName = (n) => (n === OTHER ? "Altro" : n);  // athletes whose region or province is unknown
 const athletesHash = (o) => "#athletes?" + new URLSearchParams(Object.entries(o).filter(([, v]) => v));
 function route() {
   const [path, query] = location.hash.slice(1).split("?");
@@ -210,27 +250,27 @@ window.addEventListener("hashchange", route);
 
 function toolbar(summary) {
   return `<div class="bar"><span class="summary" id="summary">${summary}</span>
-    <button class="act" id="download">Download .txt</button>
-    <button class="act primary" id="copy">Copy for WhatsApp</button></div>`;
+    <button class="act" id="download">Scarica .txt</button>
+    <button class="act primary" id="copy">Copia per WhatsApp</button></div>`;
 }
 
 // ---------- Categories overview ----------
 function podiumLines(c) {
   return c.ranking.filter((r) => r.place <= 3)
-    .map((r) => `<li>${PLACE_MEDAL[r.place]} ${esc(r.name)} <span class="club">${esc(r.club)}</span></li>`).join("");
+    .map((r) => `<li><span class="pl p${r.place}">${r.place}</span>${esc(r.name)} <span class="club">${esc(r.club)}</span></li>`).join("");
 }
 
 function showOverview() {
-  let out = toolbar(`${CATS.length} categories`), age = null;
+  let out = toolbar(`${CATS.length} categorie`), age = null;
   for (const c of CATS) {
-    if (c.age !== age) { out += (age === null ? "" : "</div>") + `<h2>${esc(c.age)}</h2><div class="grid">`; age = c.age; }
+    if (c.age !== age) { out += (age === null ? "" : "</div>") + `<h2>${esc(ageIt(c.age))}</h2><div class="grid">`; age = c.age; }
     out += `<a class="card cat" href="#category/${c.id}">
-      <div class="cat-name">${esc(c.name)} <span>${c.athletes} athletes</span></div>
-      <ul class="podium">${podiumLines(c) || `<li class="club">No results yet</li>`}</ul></a>`;
+      <div class="cat-name">${esc(c.name)} <span>${c.athletes} atleti</span></div>
+      <ul class="podium">${podiumLines(c) || `<li class="club">Nessun risultato</li>`}</ul></a>`;
   }
   $("#view").innerHTML = out + (age === null ? "" : "</div>");
   exportText = () => [DATA.header, ...CATS.filter((c) => c.ranking.length).map((c) => categoryText(c, false))].join("\\n\\n");
-  bindExport("podiums");
+  bindExport("podi");
 }
 
 // ---------- WhatsApp text helpers ----------
@@ -247,36 +287,36 @@ function surname(name) {             // "Giuseppe BRACCIOFORTE" → "Bracciofort
   if (!family.length) return name;
   return family.map((w) => w.toLowerCase().replace(/(^|[\\s'-])\\p{L}/gu, (m) => m.toUpperCase())).join(" ");
 }
-const ROUND_SHORT = { "Quarter-final": "QF", "Semi-final": "SF", "Repechage final": "Rep F" };
-const shortRound = (r) => ROUND_SHORT[r] || r.replace(/^Repechage /, "Rep ");
+const ROUND_SHORT = { "Quarter-final": "Quarti", "Semi-final": "Semi", "Repechage final": "Rip F", "Final": "Finale", "Bronze": "Bronzo" };
+const shortRound = (r) => ROUND_SHORT[r] || r.replace(/^Repechage /, "Rip ");
 const shortLink = (l) => l.replace(/^https?:\\/\\//, "");
-const shortCat = (c) => `${c.name} · ${c.age}`;
+const shortCat = (c) => `${c.name} · ${ageIt(c.age)}`;
 
 // ---------- Category detail ----------
 function categoryText(c, full) {
   const lines = c.ranking.filter((r) => full || r.place <= 3).map((r) =>
     `- ${PLACE_MEDAL[r.place] || r.place + "."} ${shortName(r.name)}${r.club ? ` · ${r.club}` : ""}`);
-  if (c.final_link) lines.push(`▶ Final ${shortLink(c.final_link)}`);
+  if (c.final_link) lines.push(`▶ Finale ${shortLink(c.final_link)}`);
   return [`*${shortCat(c)}*`, ...lines].join("\\n");
 }
 
 function showCategory(c) {
   if (!c) return showOverview();
-  let out = `<p><a class="back" href="#">← All categories</a></p>
-    <h2 style="color:var(--fg);font-size:18px">${esc(catTitle(c))} <span class="club">· ${c.athletes} athletes</span></h2>`;
+  let out = `<p><a class="back" href="#">← Tutte le categorie</a></p>
+    <h2 style="font-size:24px;margin-top:8px">${esc(catTitle(c))} <span class="count">· ${c.athletes} atleti</span></h2>`;
   out += toolbar("");
   if (c.ranking.length) {
     out += `<div class="card"><ul class="ranking">${c.ranking.map((r) =>
-      `<li><span class="place">${PLACE_MEDAL[r.place] || r.place}</span>
+      `<li><span class="pl p${Math.min(r.place, 4)}">${r.place}</span>
         <span>${nameBtn(r.name)} <span class="club">${esc(r.club)}</span></span></li>`).join("")}</ul></div>`;
   }
   for (const g of c.rounds) {
-    out += `<details ${g.open ? "open" : ""}><summary>${esc(g.round)} <span>· ${g.contests.length}</span></summary>
+    out += `<details ${g.open ? "open" : ""}><summary>${esc(roundIt(g.round))} <span>· ${g.contests.length}</span></summary>
       <ul class="rows">${g.contests.map((x) => `<li><span>
         <span class="${x.winner === "white" ? "win" : ""}">${nameBtn(x.white.name)}</span><span class="vs">vs</span>
         <span class="${x.winner === "blue" ? "win" : ""}">${nameBtn(x.blue.name)}</span></span>
-        ${x.walkover ? `<span class="none">walkover</span>` : x.link
-          ? `<a class="play" href="${esc(x.link)}" target="_blank" rel="noopener">Watch ▶</a>` : `<span class="none">–</span>`}
+        ${x.walkover ? `<span class="none">senza incontro</span>` : x.link
+          ? `<a class="play" href="${esc(x.link)}" target="_blank" rel="noopener">Guarda</a>` : `<span class="none">–</span>`}
       </li>`).join("")}</ul></details>`;
   }
   $("#view").innerHTML = out;
@@ -293,20 +333,20 @@ function provinceOptions(region) {
   const list = region
     ? (DATA.regions.find((r) => r.name === region)?.provinces || []).map((p) => p.name)
     : [...new Set(DATA.regions.flatMap((r) => r.provinces.map((p) => p.name)))].sort((a, b) => a.localeCompare(b));
-  return `<option value="">All provinces</option>` + list.map((p) => `<option>${esc(p)}</option>`).join("");
+  return `<option value="">Tutte le province</option>` + list.map((p) => `<option value="${esc(p)}">${esc(placeName(p))}</option>`).join("");
 }
 
 function showAthletes(query, region, province) {
   $("#view").innerHTML = `<div class="filters">
-      <input id="q" type="search" placeholder="Search athlete, club, category…" autocomplete="off">
-      <select id="region" aria-label="Region"><option value="">All regions</option>${
-        DATA.regions.map((r) => `<option>${esc(r.name)}</option>`).join("")}</select>
-      <select id="province" aria-label="Province"></select>
+      <input id="q" type="search" placeholder="Cerca atleta, società, categoria…" autocomplete="off">
+      <select id="region" aria-label="Regione"><option value="">Tutte le regioni</option>${
+        DATA.regions.map((r) => `<option value="${esc(r.name)}">${esc(placeName(r.name))}</option>`).join("")}</select>
+      <select id="province" aria-label="Provincia"></select>
     </div>
     <div class="bar"><span class="summary" id="summary"></span>
-      <button class="link" id="all">Select all</button> <button class="link" id="none">Select none</button>
-      <button class="act" id="download">Download .txt</button>
-      <button class="act primary" id="copy">Copy for WhatsApp</button></div>
+      <button class="link" id="all">Seleziona tutti</button> <button class="link" id="none">Nessuno</button>
+      <button class="act" id="download">Scarica .txt</button>
+      <button class="act primary" id="copy">Copia per WhatsApp</button></div>
     <div id="list"></div>`;
   const q = $("#q"), reg = $("#region"), prov = $("#province");
   q.value = query;
@@ -353,16 +393,16 @@ function renderAthletes() {
   $("#list").innerHTML = visible.map((a) => {
     const on = !deselected.has(a.id);
     return `<section class="card ath${on ? "" : " off"}">
-      <div class="head"><input type="checkbox" data-id="${a.id}" ${on ? "checked" : ""} aria-label="Include ${esc(a.name)}">
+      <div class="head"><input type="checkbox" data-id="${a.id}" ${on ? "checked" : ""} aria-label="Includi ${esc(a.name)}">
         <span><b>${esc(a.name)}</b> <span class="club">${esc(a.club)} · ${esc(a.category)}</span></span>
         <span class="medal">${MEDAL[a.medal] || ""}</span></div>
       <ul class="bouts">${a.bouts.map((b) => `<li>
-        <span class="round">${esc(b.round)}</span>
+        <span class="round">${esc(roundIt(b.round))}</span>
         <span>vs ${nameBtn(b.opponent.name)}</span>
-        <span class="res ${b.won ? "w" : b.won === false ? "l" : ""}">${b.won ? "won" : b.won === false ? "lost" : ""}${b.walkover ? " (walkover)" : ""}</span>
-        ${b.link ? `<a class="play" href="${esc(b.link)}" target="_blank" rel="noopener">Watch ▶</a>` : `<span class="none">–</span>`}
+        <span class="res ${b.won ? "w" : b.won === false ? "l" : ""}">${b.won ? "vinto" : b.won === false ? "perso" : ""}${b.walkover ? " · senza incontro" : ""}</span>
+        ${b.link ? `<a class="play" href="${esc(b.link)}" target="_blank" rel="noopener">Guarda</a>` : `<span class="none">–</span>`}
       </li>`).join("")}</ul></section>`;
-  }).join("") || `<p class="empty">No athletes found.</p>`;
+  }).join("") || `<p class="empty">Nessun atleta trovato.</p>`;
   athleteSummary();
 }
 
@@ -373,8 +413,8 @@ function athleteSummary() {
   const m = { gold: 0, silver: 0, bronze: 0 };
   for (const a of visible) if (a.medal) m[a.medal]++;
   const medals = Object.entries(m).filter(([, n]) => n).map(([k, n]) => `${MEDAL[k]} ${n}`).join("  ");
-  $("#summary").textContent = `${visible.length} athlete${visible.length === 1 ? "" : "s"}`
-    + (medals ? ` · ${medals}` : "") + (sel.length !== visible.length ? ` · ${sel.length} selected` : "");
+  $("#summary").textContent = `${visible.length} atlet${visible.length === 1 ? "a" : "i"}`
+    + (medals ? ` · ${medals}` : "") + (sel.length !== visible.length ? ` · ${sel.length} selezionati` : "");
   $("#copy").disabled = $("#download").disabled = sel.length === 0;
 }
 
@@ -383,7 +423,7 @@ function athleteText(a, withClub) {
              + (a.category ? ` · ${a.category}` : "") + (a.medal ? ` ${MEDAL[a.medal]}` : "");
   const lines = a.bouts.map((b) => {
     const res = b.won ? "✅ " : b.won === false ? "❌ " : "";
-    const tail = b.walkover ? " (walkover)" : b.link ? ` ${shortLink(b.link)}` : "";
+    const tail = b.walkover ? " (senza incontro)" : b.link ? ` ${shortLink(b.link)}` : "";
     return `- ${res}${shortRound(b.round)} vs ${surname(b.opponent.name)}${tail}`;
   });
   return [head, ...lines].join("\\n");
@@ -394,14 +434,14 @@ function medalText(m) {
   return [["gold", m.gold], ["silver", m.silver], ["bronze", m.bronze]]
     .filter(([, n]) => n).map(([k, n]) => `${MEDAL[k]}${n}`).join(" ");
 }
-const countText = (x) => `${x.athletes} athlete${x.athletes === 1 ? "" : "s"}${medalText(x.medals) ? " · " + medalText(x.medals) : ""}`;
+const countText = (x) => `${x.athletes} atlet${x.athletes === 1 ? "a" : "i"}${medalText(x.medals) ? " · " + medalText(x.medals) : ""}`;
 
 function showClubs() {
-  let out = `<p class="summary">${DATA.regions.length} regions · click a region, province or club to see its athletes</p>`;
+  let out = `<p class="summary">Tocca una regione, una provincia o una società per vederne gli atleti</p>`;
   for (const r of DATA.regions) {
-    out += `<h2><a href="${athletesHash({ region: r.name })}">${esc(r.name)}</a> <span class="count">· ${countText(r)}</span></h2>
+    out += `<h2><a href="${athletesHash({ region: r.name })}">${esc(placeName(r.name))}</a> <span class="count">· ${countText(r)}</span></h2>
       <div class="grid">${r.provinces.map((p) => `<div class="card">
-        <a class="prov-name" href="${athletesHash({ region: r.name, province: p.name })}">${esc(p.name)} <span>${countText(p)}</span></a>
+        <a class="prov-name" href="${athletesHash({ region: r.name, province: p.name })}">${esc(placeName(p.name))} <span>${countText(p)}</span></a>
         ${p.clubs.map((c) => `<a class="club-row" href="${athletesHash({ q: c.name, region: r.name, province: p.name })}">
           <span class="club-name">${esc(c.name)}</span><span class="count">${countText(c)}</span></a>`).join("")}
       </div>`).join("")}</div>`;
@@ -428,7 +468,7 @@ async function copy() {
     const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
     ta.select(); document.execCommand("copy"); ta.remove();
   }
-  toast("Copied");
+  toast("Copiato");
 }
 
 function download(hint) {

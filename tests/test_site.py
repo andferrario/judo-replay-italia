@@ -1,20 +1,22 @@
 from judomanager_links.site import publish
 
 
-def page(title, description):
-    return f'<html><head><title>{title}</title><meta name="description" content="{description}"></head></html>'
+def page(title, description, dates):
+    return (f'<html><head><title>{title}</title><meta name="description" content="{description}">'
+            f'<meta name="jm-dates" content="{dates}"></head></html>')
 
 
 def test_publish_copies_the_page_and_lists_tournaments_newest_first(tmp_path):
     site = tmp_path / "docs"
-    for slug, title, description in [("a2", "A2", "2026-11-07 – 2026-11-08 · Rome"),
-                                      ("a1", "A1", "2026-12-12 · Milan")]:
+    for slug, title, description, dates in [("a2", "A2", "7–8 novembre 2026 · Rome", "2026-11-07 2026-11-08"),
+                                            ("a1", "A1", "12 dicembre 2026 · Milan", "2026-12-12 2026-12-12")]:
         src = tmp_path / slug / "index.html"
         src.parent.mkdir()
-        src.write_text(page(title, description), encoding="utf-8")
+        src.write_text(page(title, description, dates), encoding="utf-8")
         publish(src, slug, site)
 
-    assert (site / "a1" / "index.html").read_text(encoding="utf-8") == page("A1", "2026-12-12 · Milan")
+    assert (site / "a1" / "index.html").read_text(encoding="utf-8") == page("A1", "12 dicembre 2026 · Milan", "2026-12-12 2026-12-12")
     index = (site / "index.html").read_text(encoding="utf-8")
     assert index.index('href="a1/"') < index.index('href="a2/"')
-    assert "2026-11-07 – 2026-11-08 · Rome" in index
+    assert "7–8 novembre 2026 · Rome" in index
+    assert "7<small>NOV</small>" in index

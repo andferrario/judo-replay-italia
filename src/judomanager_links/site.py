@@ -13,6 +13,8 @@ from pathlib import Path
 
 _TITLE = re.compile(r"<title>(.*?)</title>", re.S)
 _DESCRIPTION = re.compile(r'<meta name="description" content="(.*?)">')
+_DATES = re.compile(r'<meta name="jm-dates" content="(.*?)">')
+_MONTHS = "GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC".split()
 
 
 def publish(page: Path, slug: str, site: Path) -> Path:
@@ -28,51 +30,71 @@ def write_index(site: Path) -> Path:
     entries = []
     for page in site.glob("*/index.html"):
         text = page.read_text(encoding="utf-8")
-        title = _TITLE.search(text)
-        description = _DESCRIPTION.search(text)
-        entries.append((page.parent.name,
-                        title.group(1) if title else page.parent.name,
-                        description.group(1) if description else ""))
-    entries.sort(key=lambda e: (e[2], e[0]), reverse=True)  # the description is the dates
-    items = "\n".join(
-        f'  <li><a href="{html.escape(slug)}/">{title}</a><span>{description}</span></li>'
-        for slug, title, description in entries
-    )
+        title, description, dates = (m.group(1) if m else "" for m in
+                                     (_TITLE.search(text), _DESCRIPTION.search(text), _DATES.search(text)))
+        entries.append((dates, page.parent.name, title or page.parent.name, description))
+    entries.sort(reverse=True)  # newest first
     out = site / "index.html"
-    out.write_text(_INDEX.replace("__ITEMS__", items), encoding="utf-8")
+    out.write_text(_INDEX.replace("__ITEMS__", "\n".join(_item(*e) for e in entries)), encoding="utf-8")
     return out
 
 
+def _item(dates: str, slug: str, title: str, description: str) -> str:
+    day = month = ""
+    if dates:
+        _, m, d = dates.split()[0].split("-")
+        day, month = str(int(d)), _MONTHS[int(m) - 1]
+    return (f'  <li><a href="{html.escape(slug)}/"><span class="date">{day}<small>{month}</small></span>'
+            f'<span class="txt"><b>{title}</b><span>{description}</span></span></a></li>')
+
+
 _INDEX = """<!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Judo tournaments</title>
+<title>Judo · Link agli incontri</title>
+<meta name="description" content="Ogni incontro dei tornei di judo con il link al momento esatto della diretta YouTube.">
 <style>
-:root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --line:#e7e5e4; --card:#fff; --accent:#b91c1c; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#1c1917; --fg:#f5f5f4; --muted:#a8a29e; --line:#44403c; --card:#292524; --accent:#f87171; }
-}
-body { margin:0; background:var(--bg); color:var(--fg);
-       font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width:900px; margin:0 auto; padding:24px 16px; }
-h1 { font-size:22px; margin:0 0 4px; }
-p { color:var(--muted); margin:0 0 16px; }
-ul { list-style:none; padding:0; margin:0; }
-li { background:var(--card); border:1px solid var(--line); border-radius:10px; margin-bottom:8px; }
-li a { display:block; padding:12px 14px 2px; color:var(--fg); font-weight:600; text-decoration:none; }
-li a:hover { color:var(--accent); }
-li span { display:block; padding:0 14px 12px; color:var(--muted); font-size:14px; }
+:root { --blue:#0f4fc4; --navy:#0a2a6b; --bg:#eef2f8; --fg:#0b1f44; --muted:#6b7a99;
+        --cond:"Avenir Next Condensed", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+.hero { background:linear-gradient(135deg, var(--navy), var(--blue)); color:#fff; }
+.in { max-width:900px; margin:0 auto; padding:0 16px; }
+.hero .in { padding-top:28px; padding-bottom:24px; }
+.eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; opacity:.8; }
+h1 { font:800 34px/1.05 var(--cond); text-transform:uppercase; margin:6px 0 6px; }
+.hero p { margin:0; opacity:.85; max-width:520px; }
+ul { list-style:none; padding:0; margin:18px 0 0; }
+li a { display:flex; background:#fff; border-radius:10px; margin-bottom:10px; overflow:hidden; color:inherit;
+       text-decoration:none; box-shadow:0 1px 2px rgba(10,42,107,.08); }
+li a:hover { box-shadow:0 3px 10px rgba(10,42,107,.18); }
+.date { background:var(--blue); color:#fff; width:68px; flex:none; display:grid; place-content:center; text-align:center;
+        font:800 26px/1 var(--cond); padding:12px 0; }
+.date small { display:block; font-size:12px; letter-spacing:.1em; margin-top:2px; }
+.txt { padding:12px 14px; }
+.txt b { display:block; font:800 18px/1.1 var(--cond); text-transform:uppercase; }
+.txt span { color:var(--muted); font-size:13px; }
+footer { color:var(--muted); font-size:13px; margin:28px 0 40px; }
+footer p { margin:0 0 6px; }
 </style>
 </head>
 <body>
-<main>
-<h1>Judo tournaments</h1>
-<p>Every contest with a link to the moment it starts in the live stream.</p>
+<header class="hero"><div class="in">
+  <div class="eyebrow">Judo · Link agli incontri</div>
+  <h1>I tornei</h1>
+  <p>Ogni incontro con il link al momento in cui inizia nella diretta YouTube.</p>
+</div></header>
+<main class="in">
 <ul>
 __ITEMS__
 </ul>
+<footer>
+  <p>Sito non ufficiale, non collegato a FIJLKAM né a JudoManager. Risultati e orari vengono da JudoManager, i video da YouTube.</p>
+  <p>I link sono calcolati dagli orari degli incontri: possono partire qualche secondo prima o dopo.</p>
+  <p>Questo sito non usa cookie e non raccoglie dati.</p>
+</footer>
 </main>
 </body>
 </html>
