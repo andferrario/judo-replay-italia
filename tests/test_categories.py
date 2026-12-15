@@ -1,8 +1,8 @@
 import json
 
-from judomanager_links.categories import views
-from judomanager_links.judomanager import Competition
-from judomanager_links.tournament import (
+from judo_replay_italia.categories import views
+from judo_replay_italia.judomanager import Competition
+from judo_replay_italia.tournament import (
     Athlete,
     Category,
     Contest,

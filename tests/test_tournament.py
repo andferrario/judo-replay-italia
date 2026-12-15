@@ -2,9 +2,9 @@ from datetime import datetime, timezone
 
 import pytest
 
-from judomanager_links.judomanager import Competition, JudoManagerError, slug_from_url
-from judomanager_links.report import build as build_page
-from judomanager_links.tournament import (
+from judo_replay_italia.judomanager import Competition, JudoManagerError, slug_from_url
+from judo_replay_italia.report import build as build_page
+from judo_replay_italia.tournament import (
     LEAD_SECONDS,
     Tournament,
     Video,
@@ -130,8 +130,8 @@ def test_build_keeps_fight_numbers_pools_and_byes():
     assert [(c.fight, c.pool) for c in t.contests] == [(2, 1)]
     assert [(b.fight, b.pool, b.round, b.athlete.name) for b in t.byes] == [(1, 1, "1/32", "Maria ROSSI")]
 
-    from judomanager_links.categories import views
-    from judomanager_links.tournament import Category
+    from judo_replay_italia.categories import views
+    from judo_replay_italia.tournament import Category
     t.categories = [Category("Seniors - Female", "-63 kg")]
     draw = views(t)[0].draw
     assert [(e.fight, e.blue is None) for e in draw] == [(1, True), (2, False)]

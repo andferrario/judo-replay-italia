@@ -1,5 +1,5 @@
 [project]
-name = "judomanager-links"
+name = "judo-replay-italia"
 version = "0.1.0"
 description = "Timestamped YouTube links for every contest of a JudoManager tournament."
 readme = "README.md"
@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-jmlinks = "judomanager_links.cli:main"
+judoreplay = "judo_replay_italia.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]

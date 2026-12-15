@@ -1,5 +1,5 @@
-from judomanager_links.provinces import province_from_club_code
-from judomanager_links.tournament import athlete
+from judo_replay_italia.provinces import province_from_club_code
+from judo_replay_italia.tournament import athlete
 
 
 def test_province_from_club_code():
@@ -21,7 +21,7 @@ def test_athlete_carries_province_and_region():
 
 
 def test_every_province_has_a_region():
-    from judomanager_links.provinces import PROVINCES, REGIONS, region_of_province
+    from judo_replay_italia.provinces import PROVINCES, REGIONS, region_of_province
     assert set(REGIONS) == set(PROVINCES.values())
     assert region_of_province("Como") == "Lombardia" and region_of_province("Roma") == "Lazio"
     assert region_of_province("") == ""

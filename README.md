@@ -1,11 +1,11 @@
-# judomanager-links
+# Judo Replay Italia
 
 **Timestamped YouTube links for every contest of a tournament run on [JudoManager](https://portal.judomanager.com).**
 
 Many judo tournaments are managed with JudoManager and streamed on YouTube, one long video per mat and per day. JudoManager knows which contest ran on which mat and when; YouTube knows when each live stream started. Put the two together and every contest gets a link that opens the video at the right moment. No video is downloaded or analysed.
 
 ```
-$ jmlinks fetch https://portal.judomanager.com/competition/campionato_italiano_assoluto_a2_2026/watch
+$ judoreplay fetch https://portal.judomanager.com/competition/campionato_italiano_assoluto_a2_2026/watch
 Campionato Italiano Assoluto A2 (2026-11-07) – 778 contests
   day 1 mat 1: YUZ71K4A8oE ok
   …
@@ -35,12 +35,12 @@ The text is kept short for phone screens: one bullet per bout (WhatsApp renders 
 
 ## Online pages
 
-The pages are published as **Judo Replay Italia** at https://andferrario.github.io/judomanager-links/. Shared links show a preview card (Open Graph tags and `og.png`, drawn by `scripts/og_image.py`).
+The pages are published as **Judo Replay Italia** at https://andferrario.github.io/judo-replay-italia/. Shared links show a preview card (Open Graph tags and `og.png`, drawn by `scripts/og_image.py`).
 
 Every `fetch` and `report` also copies the page into `docs/<slug>/index.html` and rebuilds `docs/index.html`, the list of all tournaments. GitHub Pages serves the `docs/` folder of `main`, so publishing a tournament is a commit and a push:
 
 ```
-.tools/uv run jmlinks fetch <JudoManager link>
+.tools/uv run judoreplay fetch <JudoManager link>
 git add docs && git commit -m "Add <tournament>" && git push
 ```
 
@@ -48,9 +48,9 @@ Only the pages go online. The fetched data in `tournaments/` stays local. Use `-
 
 ## How it works
 
-1. **JudoManager** ([`judomanager.py`](src/judomanager_links/judomanager.py)) gives the days and mats with the YouTube video of each, every contest with athletes, clubs, category, round, winner and the UTC time it started, and the official final ranking.
-2. **YouTube** ([`youtube.py`](src/judomanager_links/youtube.py)), through `yt-dlp`, gives the time each live stream actually started.
-3. **The link** ([`tournament.py`](src/judomanager_links/tournament.py)) starts at `contest start − stream start − 10 s`.
+1. **JudoManager** ([`judomanager.py`](src/judo_replay_italia/judomanager.py)) gives the days and mats with the YouTube video of each, every contest with athletes, clubs, category, round, winner and the UTC time it started, and the official final ranking.
+2. **YouTube** ([`youtube.py`](src/judo_replay_italia/youtube.py)), through `yt-dlp`, gives the time each live stream actually started.
+3. **The link** ([`tournament.py`](src/judo_replay_italia/tournament.py)) starts at `contest start − stream start − 10 s`.
 
 Byes are skipped. Walkovers (contests with no start time and no duration) are listed but have no link.
 
@@ -68,8 +68,8 @@ The method assumes one uninterrupted stream per mat and day. If a stream was sto
 You need [uv](https://docs.astral.sh/uv/). Everything else is installed inside the project folder.
 
 ```bash
-git clone https://github.com/andferrario/judomanager-links.git
-cd judomanager-links
+git clone https://github.com/andferrario/judo-replay-italia.git
+cd judo-replay-italia
 uv sync
 ```
 
@@ -78,12 +78,12 @@ To keep the Python interpreter inside the project too, run the first install as 
 ## Usage
 
 ```bash
-uv run jmlinks fetch "https://portal.judomanager.com/competition/<competition>/watch"
+uv run judoreplay fetch "https://portal.judomanager.com/competition/<competition>/watch"
 ```
 
 Output goes to `tournaments/<competition>/`: `tournament.json` with all the data and `index.html`, the page to open in a browser.
 
-Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream start times already saved; `--refresh-videos` asks YouTube again. `jmlinks report tournaments/<competition>` rebuilds the page from the saved JSON.
+Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream start times already saved; `--refresh-videos` asks YouTube again. `judoreplay report tournaments/<competition>` rebuilds the page from the saved JSON.
 
 ## Caveats
 

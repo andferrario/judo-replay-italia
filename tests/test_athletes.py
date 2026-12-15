@@ -1,6 +1,6 @@
-from judomanager_links.athletes import family_name, records, round_label
-from judomanager_links.report import build as build_page
-from judomanager_links.tournament import Athlete, Contest, Tournament
+from judo_replay_italia.athletes import family_name, records, round_label
+from judo_replay_italia.report import build as build_page
+from judo_replay_italia.tournament import Athlete, Contest, Tournament
 
 ROSSI = Athlete("Maria ROSSI", "GDF")
 BIANCHI = Athlete("Lucia BIANCHI", "JUDO CLUB")
@@ -64,7 +64,7 @@ def test_page_contains_athletes():
 
 
 def test_share_dates_avoid_iso_format():
-    from judomanager_links.report import share_dates
+    from judo_replay_italia.report import share_dates
     assert share_dates("2026-11-07", "2026-11-08") == "7–8 nov 2026"
     assert share_dates("2026-11-07", "2026-11-07") == "7 nov 2026"
     assert share_dates("2026-10-31", "2026-11-01") == "31 ott – 1 nov 2026"

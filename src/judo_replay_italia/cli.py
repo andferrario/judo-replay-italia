@@ -14,7 +14,7 @@ from .youtube import stream_info
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="jmlinks", description=__doc__)
+    parser = argparse.ArgumentParser(prog="judoreplay", description=__doc__)
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 

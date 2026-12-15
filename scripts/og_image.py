@@ -1,4 +1,4 @@
-"""Draw the link-preview image (src/judomanager_links/og.png) shown by WhatsApp and others.
+"""Draw the link-preview image (src/judo_replay_italia/og.png) shown by WhatsApp and others.
 
 Run once when the design changes, on a Mac for its fonts:
     .tools/uv run --with pillow python scripts/og_image.py
@@ -12,7 +12,7 @@ W, H = 1200, 630
 NAVY, BLUE, YELLOW = (10, 42, 107), (15, 79, 196), (255, 210, 63)
 COND = "/System/Library/Fonts/Avenir Next Condensed.ttc"
 SANS = "/System/Library/Fonts/Avenir Next.ttc"
-OUT = Path(__file__).resolve().parent.parent / "src" / "judomanager_links" / "og.png"
+OUT = Path(__file__).resolve().parent.parent / "src" / "judo_replay_italia" / "og.png"
 
 img = Image.new("RGB", (W, H))
 px = img.load()

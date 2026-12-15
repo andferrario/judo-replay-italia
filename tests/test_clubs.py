@@ -1,5 +1,5 @@
-from judomanager_links.athletes import AthleteRecord
-from judomanager_links.clubs import UNKNOWN, regions
+from judo_replay_italia.athletes import AthleteRecord
+from judo_replay_italia.clubs import UNKNOWN, regions
 
 
 def rec(name, club, province, region, medal=None):

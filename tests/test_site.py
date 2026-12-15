@@ -1,4 +1,4 @@
-from judomanager_links.site import publish
+from judo_replay_italia.site import publish
 
 
 def page(title, description, dates):

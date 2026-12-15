@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 SITE_NAME = "Judo Replay Italia"
-SITE_URL = "https://andferrario.github.io/judomanager-links/"
+SITE_URL = "https://andferrario.github.io/judo-replay-italia/"
 # Link previews (WhatsApp and others) need the image's full address.
 PREVIEW_IMAGE = Path(__file__).with_name("og.png")
 _TITLE = re.compile(r"<title>(.*?)(?: · " + SITE_NAME + r")?</title>", re.S)
