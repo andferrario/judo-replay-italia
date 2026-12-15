@@ -12,6 +12,7 @@ Campionato Italiano Assoluto A2 (2026-11-07) – 778 contests
   day 2 mat 4: z00UvFoD3BM ok
   552 contests, 550 placed in a video, 2 walkovers
 Page: tournaments/campionato_italiano_assoluto_a2_2026/index.html
+Site: docs/campionato_italiano_assoluto_a2_2026/index.html
 ```
 
 A whole two-day, four-mat tournament takes a few seconds. The page has three views:
@@ -35,6 +36,19 @@ Click any name to see that athlete's bouts. Both views can be copied as plain te
 ```
 
 The text is kept short for phone screens: one bullet per bout (WhatsApp renders `- ` lines as a list, so wrapped lines stay aligned), initial and family name, abbreviated rounds (QF, SF, Rep 2), links without `https://`, and the club once in the header when all exported athletes share it.
+
+## Online pages
+
+The pages are published at **https://andferrario.github.io/judomanager-links/**.
+
+Every `fetch` and `report` also copies the page into `docs/<slug>/index.html` and rebuilds `docs/index.html`, the list of all tournaments. GitHub Pages serves the `docs/` folder of `main`, so publishing a tournament is a commit and a push:
+
+```
+.tools/uv run jmlinks fetch <JudoManager link>
+git add docs && git commit -m "Add <tournament>" && git push
+```
+
+Only the pages go online. The fetched data in `tournaments/` stays local. Use `--site <folder>` to write the site somewhere else.
 
 ## How it works
 

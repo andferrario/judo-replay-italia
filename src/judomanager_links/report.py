@@ -30,7 +30,9 @@ def build(t: Tournament) -> str:
         "categories": [asdict(v) for v in views(t)],
     }
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    return _TEMPLATE.replace("__TITLE__", html.escape(t.title)).replace("__DATA__", payload)
+    return (_TEMPLATE.replace("__TITLE__", html.escape(t.title))
+            .replace("__DESCRIPTION__", html.escape(data["subtitle"]))
+            .replace("__DATA__", payload))
 
 
 def write(t: Tournament, folder: Path) -> Path:
@@ -73,6 +75,7 @@ _TEMPLATE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
 <style>
 :root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --line:#e7e5e4; --card:#fff; --hover:#f5f5f4;
         --accent:#b91c1c; --won:#15803d; --lost:#b91c1c; --btn:#1c1917; --btn-fg:#fff; }

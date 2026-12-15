@@ -7,7 +7,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import __version__, report
+from . import __version__, report, site
 from .judomanager import JudoManagerError, fetch
 from .tournament import Tournament, Video, build, videos_of
 from .youtube import stream_info
@@ -26,11 +26,14 @@ def main(argv: list[str] | None = None) -> int:
 
     p_report = sub.add_parser("report", help="rebuild the page of a saved tournament")
     p_report.add_argument("folder", type=Path, help="tournament folder, e.g. tournaments/<slug>")
+    for p in (p_fetch, p_report):
+        p.add_argument("--site", type=Path, default=Path("docs"),
+                       help="also copy the page into this static site (default: docs)")
 
     args = parser.parse_args(argv)
     if args.command == "report":
         t = Tournament.load(args.folder / "tournament.json")
-        print(f"Page: {report.write(t, args.folder).resolve()}")
+        _write_page(t, args.folder, args.site)
         return 0
 
     try:
@@ -49,8 +52,14 @@ def main(argv: list[str] | None = None) -> int:
     placed = sum(c.offset is not None for c in t.contests)
     walkovers = sum(c.walkover for c in t.contests)
     print(f"  {len(t.contests)} contests, {placed} placed in a video, {walkovers} walkovers")
-    print(f"Page: {report.write(t, folder).resolve()}")
+    _write_page(t, folder, args.site)
     return 0
+
+
+def _write_page(t: Tournament, folder: Path, site_dir: Path) -> None:
+    page = report.write(t, folder)
+    print(f"Page: {page.resolve()}")
+    print(f"Site: {site.publish(page, t.slug, site_dir).resolve()}")
 
 
 def _resolve_streams(videos: list[Video], saved: Path, refresh: bool) -> None:
