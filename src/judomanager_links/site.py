@@ -33,7 +33,7 @@ def write_index(site: Path) -> Path:
         entries.append((page.parent.name,
                         title.group(1) if title else page.parent.name,
                         description.group(1) if description else ""))
-    entries.sort(key=lambda e: (e[2], e[0]), reverse=True)  # the description starts with the dates
+    entries.sort(key=lambda e: (e[2], e[0]), reverse=True)  # the description is the dates
     items = "\n".join(
         f'  <li><a href="{html.escape(slug)}/">{title}</a><span>{description}</span></li>'
         for slug, title, description in entries

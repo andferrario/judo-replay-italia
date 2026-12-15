@@ -31,7 +31,7 @@ def build(t: Tournament) -> str:
     }
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return (_TEMPLATE.replace("__TITLE__", html.escape(t.title))
-            .replace("__DESCRIPTION__", html.escape(data["subtitle"]))
+            .replace("__DESCRIPTION__", html.escape(_dates(t)))
             .replace("__DATA__", payload))
 
 
