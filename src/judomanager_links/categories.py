@@ -32,6 +32,19 @@ class CategoryContest:
 
 
 @dataclass
+class DrawEntry:
+    """One box of the draw: a contest, or a bye when only white is set."""
+    fight: int
+    pool: int
+    round: str  # JudoManager round name, e.g. "1/32", "quarter-final", "rep-round 1"
+    white: Athlete
+    blue: Athlete | None
+    winner: str | None
+    walkover: bool
+    link: str | None
+
+
+@dataclass
 class RoundGroup:
     round: str
     open: bool
@@ -46,6 +59,7 @@ class CategoryView:
     ranking: list[Ranked]
     final_link: str | None
     rounds: list[RoundGroup]
+    draw: list[DrawEntry] = field(default_factory=list)  # contests and byes by fight number
 
 
 def views(t: Tournament) -> list[CategoryView]:
@@ -80,8 +94,18 @@ def views(t: Tournament) -> list[CategoryView]:
             ranking=ranking(t, cat.age, cat.name, contests),
             final_link=t.short_link(final) if final else None,
             rounds=rounds,
+            draw=draw(t, cat.age, cat.name, contests),
         ))
     return out
+
+
+def draw(t: Tournament, age: str, name: str, contests: list) -> list[DrawEntry]:
+    """Contests and byes of a category in fight-number order, the order of JudoManager's draw."""
+    entries = [DrawEntry(c.fight, c.pool, c.round, c.white, c.blue, c.winner, c.walkover, t.short_link(c))
+               for c in contests if c.fight]
+    entries += [DrawEntry(b.fight, b.pool, b.round, b.athlete, None, "white", False, None)
+                for b in t.byes if b.age == age and b.category == name]
+    return sorted(entries, key=lambda e: e.fight)
 
 
 def ranking(t: Tournament, age: str, name: str, contests: list) -> list[Ranked]:

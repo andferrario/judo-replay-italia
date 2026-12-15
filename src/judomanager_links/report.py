@@ -176,13 +176,25 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
 .b-col { flex:none; width:190px; display:flex; flex-direction:column; scroll-snap-align:start; }
 .b-col h5 { margin:0 0 8px; font:800 13px var(--cond); text-transform:uppercase; letter-spacing:.08em; color:var(--blue); }
 .b-ms { flex:1; display:flex; flex-direction:column; justify-content:space-around; gap:10px; }
-.rep .b-ms { justify-content:flex-start; }
+.panel { background:var(--card); border-radius:12px; box-shadow:0 1px 3px rgba(10,42,107,.12); margin:0 0 14px; overflow:hidden; }
+.panel-h { background:var(--navy); color:#fff; font:800 15px var(--cond); text-transform:uppercase; letter-spacing:.08em; padding:8px 14px; }
+.panel.final .panel-h { background:var(--yellow); color:var(--navy); }
+.panel.rep .panel-h { background:#5b6b8c; }
+.panel .bracket { padding:12px 14px 14px; gap:22px; scroll-padding-left:14px; }
+.panel .m { background:#f4f7fc; box-shadow:none; border:1px solid var(--line); position:relative; }
+.b-ms.paired { justify-content:stretch; gap:0; }
+.pair { flex:1; display:flex; flex-direction:column; justify-content:space-around; gap:10px; position:relative; padding:5px 0; }
+.panel .pair.join::after { content:""; position:absolute; right:-11px; top:25%; bottom:25%; width:11px;
+  border:2px solid #c9d6ec; border-left:0; border-radius:0 6px 6px 0; }
+.panel .b-ms.in .m:not(.empty)::before { content:""; position:absolute; right:100%; top:50%; width:11px; border-top:2px solid #c9d6ec; }
+.panel .b-ms.straight .m:not(.empty)::after { content:""; position:absolute; left:100%; top:50%; width:11px; border-top:2px solid #c9d6ec; }
 .m { display:flex; align-items:center; background:var(--card); border-radius:8px; box-shadow:0 1px 2px rgba(10,42,107,.12); }
 .m.empty { visibility:hidden; min-height:58px; }
 .m-sides { flex:1; min-width:0; padding:4px 10px; }
 .m-side { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px; color:var(--muted); padding:4px 0; }
 .m-side + .m-side { border-top:1px solid var(--line); }
 .m-side.w { color:var(--fg); font-weight:700; }
+.m-side.bye { font-style:italic; font-size:12px; }
 .pbtn { flex:none; width:30px; height:30px; margin-right:8px; border-radius:50%; background:var(--blue); color:#fff;
         display:grid; place-items:center; font-size:10px; text-decoration:none; }
 .pbtn:hover { background:var(--navy); }
@@ -306,39 +318,95 @@ function categoryText(c, full) {
   return [`*${shortCat(c)}*`, ...lines].join("\\n");
 }
 
-// The main draw as a tree, built back from the final: each player's previous match is the one they won
-// in the round before. Repechage and bronze contests are shown as plain columns below it.
-const MAIN_ROUNDS = ["1/256", "1/128", "1/64", "1/32", "1/16", "1/8", "Quarter-final", "Semi-final", "Final"];
-const REP_ROUNDS = ["Repechage 1", "Repechage 2", "Repechage 3", "Repechage final", "Bronze"];
-const winnerName = (x) => (x.winner === "white" ? x.white.name : x.winner === "blue" ? x.blue.name : null);
+// The draw as JudoManager lays it out. Fight numbers run through the draw round by round, so a
+// round's boxes are the fight numbers from its first fight up to the next round's first fight.
+// Main rounds are split into pools A–D, then the semi-finals and final, then the repechage in two halves.
+const isMainRound = (r) => r.startsWith("1/") || r === "quarter-final";
+const isRepRound = (r) => r.startsWith("rep-") || r === "bronze";
+const ROUND_NAME = { "quarter-final": "Quarti", "semi-final": "Semifinali", "final": "Finale",
+                     "rep-final": "Finale ripescaggi", "bronze": "Bronzo" };
+const roundName = (r) => ROUND_NAME[r] || r.replace(/^rep-round /, "Ripescaggio ");
 
-function drawColumns(c) {
-  const by = Object.fromEntries(c.rounds.map((g) => [g.round, g.contests]));
-  const rounds = MAIN_ROUNDS.filter((r) => by[r]);
-  if (!rounds.length) return [];
-  const cols = [{ round: rounds[rounds.length - 1], matches: by[rounds[rounds.length - 1]] }];
-  for (let k = rounds.length - 2; k >= 0; k--) {
-    const pool = [...by[rounds[k]]], matches = [];
-    for (const m of cols[0].matches) {
-      for (const p of m ? [m.white.name, m.blue.name] : [null, null]) {
-        const i = p ? pool.findIndex((x) => winnerName(x) === p) : -1;
-        matches.push(i < 0 ? null : pool.splice(i, 1)[0]);
-      }
-    }
-    cols.unshift({ round: rounds[k], matches });
-  }
-  return cols;
+function drawRounds(c) {
+  const by = {};
+  for (const e of c.draw) (by[e.round] ||= []).push(e);
+  const rounds = Object.entries(by).map(([round, es]) => ({
+    round, start: Math.min(...es.map((e) => e.fight)), end: Math.max(...es.map((e) => e.fight)), es }));
+  rounds.sort((a, b) => a.start - b.start);
+  return rounds.map((r, i) => {
+    const end = i + 1 < rounds.length ? rounds[i + 1].start - 1 : r.end;
+    const slots = Array(Math.max(end - r.start + 1, 0)).fill(null);
+    for (const e of r.es) slots[e.fight - r.start] = e;
+    return { round: r.round, slots };
+  });
+}
+
+// Split every round into n equal parts; null when a round does not divide evenly.
+function split(rounds, n) {
+  if (!rounds.length || rounds.some((r) => r.slots.length % n)) return null;
+  return Array.from({ length: n }, (_, k) => rounds.map((r) => {
+    const size = r.slots.length / n;
+    return { round: r.round, slots: r.slots.slice(k * size, (k + 1) * size) };
+  }));
 }
 
 const sideName = (a, won) => `<div class="m-side${won ? " w" : ""}">${nameBtn(a.name, shortName(a.name))}</div>`;
 function matchCard(x) {
   if (!x) return `<div class="m empty"></div>`;
+  if (!x.blue) return `<div class="m"><div class="m-sides">${sideName(x.white, true)}<div class="m-side bye">passa il turno</div></div></div>`;
   const end = x.walkover ? `<span class="wo">senza<br>incontro</span>`
     : x.link ? `<a class="pbtn" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="Guarda su YouTube">▶</a>` : "";
   return `<div class="m"><div class="m-sides">${sideName(x.white, x.winner === "white")}${sideName(x.blue, x.winner === "blue")}</div>${end}</div>`;
 }
-const column = (round, matches) => `<div class="b-col"><h5>${esc(roundIt(round))}</h5>
-  <div class="b-ms">${matches.map(matchCard).join("")}</div></div>`;
+// Lines join each pair of boxes to the box they lead to when the next round has half as many;
+// otherwise (repechage rounds of equal size) each box gets a straight line to the next column.
+function tree(cols) {
+  return `<div class="bracket">${cols.map((col, i) => {
+    const next = cols[i + 1], cls = i ? "b-ms in" : "b-ms";
+    let body;
+    if (next && next.slots.length * 2 === col.slots.length) {
+      const pairs = [];
+      for (let k = 0; k < col.slots.length; k += 2) {
+        const pair = col.slots.slice(k, k + 2);
+        pairs.push(`<div class="pair${pair.some(Boolean) ? " join" : ""}">${pair.map(matchCard).join("")}</div>`);
+      }
+      body = `<div class="${cls} paired">${pairs.join("")}</div>`;
+    } else {
+      body = `<div class="${cls}${next ? " straight" : ""}">${col.slots.map(matchCard).join("")}</div>`;
+    }
+    return `<div class="b-col"><h5>${esc(roundName(col.round))}</h5>${body}</div>`;
+  }).join("")}</div>`;
+}
+const hasContest = (cols) => cols.some((col) => col.slots.some(Boolean));
+const panel = (title, kind, cols) => `<section class="panel ${kind}"><div class="panel-h">${title}</div>${tree(cols)}</section>`;
+
+function drawHtml(c) {
+  const rounds = drawRounds(c);
+  const main = rounds.filter((r) => isMainRound(r.round));
+  const last = rounds.filter((r) => r.round === "semi-final" || r.round === "final");
+  const rep = rounds.filter((r) => isRepRound(r.round));
+  let out = "";
+  const pools = split(main, 4);
+  if (pools) {
+    pools.forEach((cols, k) => {
+      if (hasContest(cols)) out += panel(`Pool ${"ABCD"[k]}`, "pool", cols);
+    });
+  } else if (main.length) {
+    out += panel("Tabellone", "pool", main);
+  }
+  if (last.length) out += panel("Fase finale", "final", last);
+  if (rep.length) {
+    const halves = split(rep, 2);
+    if (halves) {
+      halves.forEach((cols, k) => {
+        if (hasContest(cols)) out += panel(`Ripescaggi · Pool ${k ? "C e D" : "A e B"}`, "rep", cols);
+      });
+    } else {
+      out += panel("Ripescaggi", "rep", rep);
+    }
+  }
+  return out;
+}
 
 function showCategory(c) {
   if (!c) return showOverview();
@@ -350,14 +418,7 @@ function showCategory(c) {
       `<li><span class="pl p${Math.min(r.place, 4)}">${r.place}</span>
         <span>${nameBtn(r.name)} <span class="club">${esc(r.club)}</span></span></li>`).join("")}</ul></div>`;
   }
-  const cols = drawColumns(c);
-  if (cols.length) {
-    out += `<h2>Tabellone</h2><div class="bracket">${cols.map((x) => column(x.round, x.matches)).join("")}</div>`;
-  }
-  const reps = REP_ROUNDS.map((r) => c.rounds.find((g) => g.round === r)).filter(Boolean);
-  if (reps.length) {
-    out += `<h2>Ripescaggi e bronzi</h2><div class="bracket rep">${reps.map((g) => column(g.round, g.contests)).join("")}</div>`;
-  }
+  out += `<h2>Tabellone</h2>${drawHtml(c)}`;
   $("#view").innerHTML = out;
   exportText = () => [DATA.header, categoryText(c, true)].join("\\n\\n");
   bindExport(catTitle(c));

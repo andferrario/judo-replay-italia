@@ -118,3 +118,20 @@ def test_save_load_and_page(tmp_path):
     page = build_page(t)
     assert "</script><b>" not in page
     assert "Lucia BIANCHI" in page
+
+
+def test_build_keeps_fight_numbers_pools_and_byes():
+    comp = competition([
+        contest(fightNo=2, pool=1),
+        contest(bye=True, fightNo=1, pool=1, personBlue=None),  # Maria goes through without an opponent
+    ])
+    t = build(comp, videos_of(comp), source="test")
+
+    assert [(c.fight, c.pool) for c in t.contests] == [(2, 1)]
+    assert [(b.fight, b.pool, b.round, b.athlete.name) for b in t.byes] == [(1, 1, "1/32", "Maria ROSSI")]
+
+    from judomanager_links.categories import views
+    from judomanager_links.tournament import Category
+    t.categories = [Category("Seniors - Female", "-63 kg")]
+    draw = views(t)[0].draw
+    assert [(e.fight, e.blue is None) for e in draw] == [(1, True), (2, False)]
