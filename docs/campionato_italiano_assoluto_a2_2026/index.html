@@ -89,7 +89,6 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
 .club-row { display:flex; justify-content:space-between; gap:8px; padding:5px 0; font-size:14px;
             color:inherit; text-decoration:none; border-top:1px solid var(--line); }
 .club-row:first-of-type { margin-top:6px; }
-.b-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
 .bracket { display:flex; gap:14px; overflow-x:auto; padding:2px 2px 14px; scroll-snap-type:x proximity; }
 .b-col { flex:none; width:190px; display:flex; flex-direction:column; scroll-snap-align:start; }
 .b-col h5 { margin:0 0 8px; font:800 13px var(--cond); text-transform:uppercase; letter-spacing:.08em; color:var(--blue); }
@@ -229,7 +228,6 @@ function categoryText(c, full) {
 const MAIN_ROUNDS = ["1/256", "1/128", "1/64", "1/32", "1/16", "1/8", "Quarter-final", "Semi-final", "Final"];
 const REP_ROUNDS = ["Repechage 1", "Repechage 2", "Repechage 3", "Repechage final", "Bronze"];
 const winnerName = (x) => (x.winner === "white" ? x.white.name : x.winner === "blue" ? x.blue.name : null);
-let fullDraw = false;
 
 function drawColumns(c) {
   const by = Object.fromEntries(c.rounds.map((g) => [g.round, g.contests]));
@@ -270,24 +268,14 @@ function showCategory(c) {
         <span>${nameBtn(r.name)} <span class="club">${esc(r.club)}</span></span></li>`).join("")}</ul></div>`;
   }
   const cols = drawColumns(c);
-  const qf = cols.findIndex((x) => x.round === "Quarter-final");
-  const from = fullDraw || qf <= 0 ? 0 : qf;
   if (cols.length) {
-    out += `<div class="b-head"><h2>Tabellone</h2>${qf > 0
-      ? `<button class="link" id="full">${fullDraw ? "Mostra dai quarti" : `Mostra tutti i turni (${cols.length})`}</button>` : ""}</div>
-      <div class="bracket">${cols.slice(from).map((x) => column(x.round, x.matches)).join("")}</div>`;
+    out += `<h2>Tabellone</h2><div class="bracket">${cols.map((x) => column(x.round, x.matches)).join("")}</div>`;
   }
   const reps = REP_ROUNDS.map((r) => c.rounds.find((g) => g.round === r)).filter(Boolean);
   if (reps.length) {
     out += `<h2>Ripescaggi e bronzi</h2><div class="bracket rep">${reps.map((g) => column(g.round, g.contests)).join("")}</div>`;
   }
   $("#view").innerHTML = out;
-  $("#full")?.addEventListener("click", () => {
-    fullDraw = !fullDraw;
-    const y = window.scrollY;
-    showCategory(c);
-    window.scrollTo({ top: y });
-  });
   exportText = () => [DATA.header, categoryText(c, true)].join("\n\n");
   bindExport(catTitle(c));
   window.scrollTo({ top: 0 });
