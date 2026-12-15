@@ -252,9 +252,13 @@ const fold = (s) => s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLower
 const MEDAL = { gold: "🥇", silver: "🥈", bronze: "🥉" };
 const PLACE_MEDAL = { 1: "🥇", 2: "🥈", 3: "🥉" };
 const CATS = DATA.categories.map((c, i) => ({ ...c, id: i }));
-// Search matches the start of words ("como" finds "Como", not "Giacomo").
+// Search finds the text anywhere ("kumiai" also finds "ASDKUMIAI"), but lists first the athletes
+// with a word that starts with it ("como": Como clubs before Giacomo).
 const tokens = (s) => fold(s).split(/[^a-z0-9]+/).filter(Boolean);
-const ATH = DATA.athletes.map((a, i) => ({ ...a, id: i, words: tokens([a.name, a.club, a.category].join(" ")) }));
+const ATH = DATA.athletes.map((a, i) => {
+  const words = tokens([a.name, a.club, a.category].join(" "));
+  return { ...a, id: i, words, hay: words.join(" ") };
+});
 const PAGE = 40;  // athletes drawn at a time, so typing stays quick on a phone
 const deselected = new Set();
 let visible = [];
@@ -526,8 +530,10 @@ function renderSearch(s, clearClub) {
 
 function renderAthletes(s) {
   const words = tokens(s.q);
+  const starts = (a) => words.every((w) => a.words.some((t) => t.startsWith(w)));
   visible = ATH.filter((a) => (!s.region || regionOf(a) === s.region) && (!s.province || provinceOf(a) === s.province)
-    && (!s.club || a.club === s.club) && words.every((w) => a.words.some((t) => t.startsWith(w))));
+    && (!s.club || a.club === s.club) && words.every((w) => a.hay.includes(w)));
+  if (words.length) visible = [...visible.filter(starts), ...visible.filter((a) => !starts(a))];
   shown = PAGE;
   drawAthletes();
 }
