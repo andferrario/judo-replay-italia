@@ -7,6 +7,7 @@ lists them all, newest first. Only the pages go into the site, not the fetched d
 from __future__ import annotations
 
 import html
+import json
 import re
 import shutil
 from dataclasses import dataclass
@@ -17,6 +18,7 @@ _TITLE = re.compile(r"<title>(.*?)(?: · " + SITE_NAME + r")?</title>", re.S)
 _DESCRIPTION = re.compile(r'<meta name="description" content="(.*?)">')
 _DATES = re.compile(r'<meta name="jm-dates" content="(.*?)">')
 _COUNTS = re.compile(r'<meta name="jm-counts" content="(\d+) (\d+)">')
+_DATA = re.compile(r"^const DATA = (.*);$", re.M)
 _MONTHS = "GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC".split()
 
 
@@ -28,6 +30,7 @@ class Entry:
     dates: str  # ISO, "from to"
     categories: int
     contests: int
+    athletes: set[str]  # names, to count people across tournaments
 
 
 def publish(page: Path, slug: str, site: Path) -> Path:
@@ -52,8 +55,10 @@ def _entry(page: Path) -> Entry:
     title, description, dates = (m.group(1) if m else "" for m in
                                  (_TITLE.search(text), _DESCRIPTION.search(text), _DATES.search(text)))
     counts = _COUNTS.search(text)
+    data = _DATA.search(text)
+    athletes = {a["name"] for a in json.loads(data[1])["athletes"]} if data else set()
     return Entry(page.parent.name, title or page.parent.name, description, dates,
-                 int(counts[1]) if counts else 0, int(counts[2]) if counts else 0)
+                 int(counts[1]) if counts else 0, int(counts[2]) if counts else 0, athletes)
 
 
 def _page(entries: list[Entry]) -> str:
@@ -65,7 +70,7 @@ def _page(entries: list[Entry]) -> str:
         for year, es in years.items())
     stats = [(len(entries), "gare" if len(entries) != 1 else "gara"),
              (sum(e.contests for e in entries), "incontri"),
-             (sum(e.categories for e in entries), "categorie")]
+             (len(set().union(*(e.athletes for e in entries))), "atleti")]
     stats_html = "".join(f'<div><b>{n}</b><span>{label}</span></div>' for n, label in stats)
     return (_INDEX.replace("__SITE__", SITE_NAME).replace("__STATS__", stats_html)
             .replace("__SECTIONS__", sections))
