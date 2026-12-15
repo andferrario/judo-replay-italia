@@ -149,10 +149,13 @@ a.play::before { content:"▶"; font-size:9px; }
 a.play:hover { background:var(--navy); }
 .none { color:var(--muted); font-size:13px; white-space:nowrap; }
 .ath { margin-bottom:10px; }
-.ath.off { opacity:.5; }
 .head { display:flex; align-items:baseline; gap:10px; }
 .head b { font:800 17px var(--cond); text-transform:uppercase; }
-.head input { transform:translateY(2px); accent-color:var(--blue); width:16px; height:16px; flex:none; }
+.head > span:first-child { flex:1; min-width:0; }
+button.act svg { vertical-align:-2px; }
+.share-one { all:unset; cursor:pointer; flex:none; align-self:center; width:32px; height:32px; border-radius:50%;
+  display:grid; place-items:center; color:var(--blue); background:#e8eefa; }
+.share-one:hover { background:#d6e1f6; }
 .medal { margin-left:auto; font-size:18px; }
 .bouts { margin:8px 0 0 26px; padding:0; list-style:none; }
 .bouts li { display:grid; grid-template-columns:118px 1fr auto auto; gap:10px; align-items:center;
@@ -260,9 +263,9 @@ const ATH = DATA.athletes.map((a, i) => {
   return { ...a, id: i, words, hay: words.join(" ") };
 });
 const PAGE = 40;  // athletes drawn at a time, so typing stays quick on a phone
-const deselected = new Set();
 let visible = [];
 let exportText = () => "";
+const SHARE_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>`;
 
 $("#sub").textContent = DATA.subtitle;
 $("#meta").textContent = `${CATS.length} categorie · ${DATA.contests} incontri`;
@@ -294,10 +297,9 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 
-function toolbar(summary) {
+function toolbar(summary, label = "Condividi") {
   return `<div class="bar"><span class="summary" id="summary">${summary}</span>
-    <button class="act" id="download">Scarica .txt</button>
-    <button class="act primary" id="copy">Copia per WhatsApp</button></div>`;
+    <button class="act primary" id="share">${SHARE_ICON} ${label}</button></div>`;
 }
 
 // ---------- Categories overview ----------
@@ -316,7 +318,7 @@ function showOverview() {
   }
   $("#view").innerHTML = out + (age === null ? "" : "</div>");
   exportText = () => [DATA.header, ...CATS.filter((c) => c.ranking.length).map((c) => categoryText(c, false))].join("\\n\\n");
-  bindExport("podi");
+  $("#share").addEventListener("click", () => share(exportText()));
 }
 
 // ---------- WhatsApp text helpers ----------
@@ -449,7 +451,7 @@ function showCategory(c) {
   out += `<h2>Tabellone</h2>${drawHtml(c)}`;
   $("#view").innerHTML = out;
   exportText = () => [DATA.header, categoryText(c, true)].join("\\n\\n");
-  bindExport(catTitle(c));
+  $("#share").addEventListener("click", () => share(exportText()));
   window.scrollTo({ top: 0 });
 }
 
@@ -504,27 +506,13 @@ function renderSearch(s, clearClub) {
     ? `<div class="chip">Società: <b>${esc(s.club)}</b> <button aria-label="Togli il filtro società">✕</button></div>` : "";
   $("#chip").querySelector("button")?.addEventListener("click", clearClub);
   if (!s.q && !s.region && !s.province && !s.club) return showClubList();
-  $("#results").innerHTML = `<div class="bar"><span class="summary" id="summary"></span>
-      <button class="link" id="all">Seleziona tutti</button> <button class="link" id="none">Nessuno</button>
-      <button class="act" id="download">Scarica .txt</button>
-      <button class="act primary" id="copy">Copia per WhatsApp</button></div>
-    <div id="list"></div>`;
-  $("#all").addEventListener("click", () => { visible.forEach((a) => deselected.delete(a.id)); drawAthletes(); });
-  $("#none").addEventListener("click", () => { visible.forEach((a) => deselected.add(a.id)); drawAthletes(); });
-  $("#list").addEventListener("change", (e) => {
-    const id = Number(e.target.dataset.id);
-    if (e.target.checked) deselected.delete(id); else deselected.add(id);
-    e.target.closest(".ath").classList.toggle("off", !e.target.checked);
-    athleteSummary();
+  $("#results").innerHTML = toolbar("", "") + `<div id="list"></div>`;
+  $("#share").addEventListener("click", () => share(athletesText(visible)));
+  // Each athlete card has its own share button.
+  $("#list").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-share]");
+    if (b) share(athletesText([ATH[Number(b.dataset.share)]]));
   });
-  exportText = () => {
-    const sel = selectedAthletes();
-    const clubs = new Set(sel.map((a) => a.club));
-    const oneClub = clubs.size === 1 && sel[0].club ? sel[0].club : null;
-    const header = oneClub ? `*${oneClub}* · ${DATA.header}` : DATA.header;
-    return [header, ...sel.map((a) => athleteText(a, !oneClub))].join("\\n\\n");
-  };
-  bindExport(s.club || s.q || s.province || s.region);
   renderAthletes(s);
 }
 
@@ -541,11 +529,10 @@ function renderAthletes(s) {
 let shown = PAGE;
 function drawAthletes() {
   $("#list").innerHTML = visible.slice(0, shown).map((a) => {
-    const on = !deselected.has(a.id);
-    return `<section class="card ath${on ? "" : " off"}">
-      <div class="head"><input type="checkbox" data-id="${a.id}" ${on ? "checked" : ""} aria-label="Includi ${esc(a.name)}">
-        <span><b>${esc(a.name)}</b> <span class="club">${esc(a.club)} · ${esc(a.category)}</span></span>
-        <span class="medal">${MEDAL[a.medal] || ""}</span></div>
+    return `<section class="card ath">
+      <div class="head"><span><b>${esc(a.name)}</b> <span class="club">${esc(a.club)} · ${esc(a.category)}</span></span>
+        <span class="medal">${MEDAL[a.medal] || ""}</span>
+        <button class="share-one" data-share="${a.id}" aria-label="Condividi ${esc(a.name)}">${SHARE_ICON}</button></div>
       <ul class="bouts">${a.bouts.map((b) => `<li>
         <span class="round">${esc(roundIt(b.round))}</span>
         <span>vs ${nameBtn(b.opponent.name)}</span>
@@ -559,16 +546,22 @@ function drawAthletes() {
   athleteSummary();
 }
 
-const selectedAthletes = () => visible.filter((a) => !deselected.has(a.id));
+// The bouts of these athletes as WhatsApp text, with the club in the heading when they share one.
+function athletesText(list) {
+  const clubs = new Set(list.map((a) => a.club));
+  const oneClub = clubs.size === 1 && list[0].club ? list[0].club : null;
+  const header = oneClub ? `*${oneClub}* · ${DATA.header}` : DATA.header;
+  return [header, ...list.map((a) => athleteText(a, !oneClub))].join("\\n\\n");
+}
 
 function athleteSummary() {
-  const sel = selectedAthletes();
   const m = { gold: 0, silver: 0, bronze: 0 };
   for (const a of visible) if (a.medal) m[a.medal]++;
   const medals = Object.entries(m).filter(([, n]) => n).map(([k, n]) => `${MEDAL[k]} ${n}`).join("  ");
   $("#summary").textContent = `${visible.length} atlet${visible.length === 1 ? "a" : "i"}`
-    + (medals ? ` · ${medals}` : "") + (sel.length !== visible.length ? ` · ${sel.length} selezionati` : "");
-  $("#copy").disabled = $("#download").disabled = sel.length === 0;
+    + (medals ? ` · ${medals}` : "");
+  $("#share").innerHTML = `${SHARE_ICON} ${visible.length === 1 ? "Condividi" : `Condividi i ${visible.length}`}`;
+  $("#share").disabled = visible.length === 0;
 }
 
 function athleteText(a, withClub) {
@@ -603,33 +596,28 @@ function showClubList() {
 }
 
 // ---------- export ----------
-function bindExport(fileHint) {
-  $("#copy").addEventListener("click", copy);
-  $("#download").addEventListener("click", () => download(fileHint ?? $("#q")?.value ?? ""));
-}
 
 function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 1800);
 }
 
-async function copy() {
-  const text = exportText();
+// On a phone, open the phone's share menu (WhatsApp, Telegram, …); elsewhere copy the text.
+async function share(text) {
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ text }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  copy(text);
+}
+
+async function copy(text) {
   try { await navigator.clipboard.writeText(text); }
   catch {
     const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
     ta.select(); document.execCommand("copy"); ta.remove();
   }
-  toast("Copiato");
-}
-
-function download(hint) {
-  const slug = (s) => fold(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const blob = new Blob([exportText() + "\\n"], { type: "text/plain;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = [slug(DATA.title), slug(hint)].filter(Boolean).join("-") + ".txt";
-  a.click(); URL.revokeObjectURL(a.href);
+  toast("Copiato: incollalo su WhatsApp");
 }
 
 // Clicking any athlete name opens their bouts.

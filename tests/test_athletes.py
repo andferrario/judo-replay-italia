@@ -60,7 +60,7 @@ def test_round_label_and_family_name():
 
 def test_page_contains_athletes():
     page = build_page(tournament([bout(ROSSI, BIANCHI, "final", "blue", "2026-11-08T12:00:00+00:00")]))
-    assert "Maria ROSSI" in page and "Copia per WhatsApp" in page
+    assert "Maria ROSSI" in page and "Condividi" in page
 
 
 def test_share_dates_avoid_iso_format():
