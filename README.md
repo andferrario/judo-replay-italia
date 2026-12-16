@@ -35,7 +35,7 @@ The text is kept short for phone screens: one bullet per bout (WhatsApp renders 
 
 ## Online pages
 
-The pages are published as **Judo Replay Italia** at https://andferrario.github.io/judo-replay-italia/. Shared links show a preview card (Open Graph tags and `og.png`, drawn by `scripts/og_image.py`).
+The pages are published as **Judo Replay Italia** at https://andferrario.github.io/judo-replay-italia/. The home and every tournament page link to a feedback form on Tally (`FEEDBACK_URL` in `site.py`), passing the page's name in the hidden field `gara`. Shared links show a preview card (Open Graph tags and `og.png`, drawn by `scripts/og_image.py`).
 
 Every `fetch` and `report` also copies the page into `docs/<slug>/index.html` and rebuilds `docs/index.html`, the list of all tournaments. GitHub Pages serves the `docs/` folder of `main`, so publishing a tournament is a commit and a push:
 

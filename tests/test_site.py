@@ -23,5 +23,6 @@ def test_publish_copies_the_page_and_lists_tournaments_newest_first(tmp_path):
     assert "7<small>NOV</small>" in index
     assert "<b>A1</b>" in index and "14 categorie · 300 incontri" in index
     assert "<b>600</b><span>incontri</span>" in index and "Gare 2026" in index
+    assert "https://tally.so/r/rDKOgM?gara=Home" in index
     assert (site / "og.png").exists() and 'og:image" content="https://' in index
     assert "<b>1</b><span>atleti</span>" in index  # the same athlete in both counts once

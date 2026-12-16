@@ -157,6 +157,8 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
         display:grid; place-items:center; font-size:10px; text-decoration:none; }
 .pbtn:hover { background:var(--navy); }
 .wo { flex:none; margin-right:8px; font-size:10px; line-height:1.2; color:var(--muted); text-align:right; }
+main > .fb { text-align:center; color:var(--muted); font-size:13px; margin:36px 0 0; }
+main > .fb a { color:var(--blue); font-weight:600; }
 .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--navy);
          color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; opacity:0;
          transition:opacity .2s; pointer-events:none; }
@@ -177,6 +179,7 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
 <nav class="tabs"><div class="tabs-in"><a href="#" id="tab-cat">Categorie</a><a href="#search" id="tab-search">Cerca</a></div></nav>
 <main>
   <div id="view"></div>
+  <p class="fb">Un errore nei dati o un link sbagliato? <a href="https://tally.so/r/rDKOgM?gara=Campionato+Italiano+Assoluto+A2" target="_blank" rel="noopener">Segnalalo</a></p>
 </main>
 <div class="toast" id="toast"></div>
 <script>

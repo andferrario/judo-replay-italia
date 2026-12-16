@@ -15,7 +15,7 @@ from pathlib import Path
 from .athletes import records
 from .categories import views
 from .clubs import regions
-from .site import SITE_NAME, SITE_URL, preview_tags
+from .site import SITE_NAME, SITE_URL, feedback_url, preview_tags
 from .tournament import Tournament
 
 
@@ -35,7 +35,8 @@ def build(t: Tournament) -> str:
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     preview = preview_tags(t.title, f"{subtitle}. Ogni incontro con il link al video, dal momento giusto.",
                            f"{SITE_URL}{t.slug}/")
-    return (_TEMPLATE.replace("__PREVIEW__", preview).replace("__SITE__", SITE_NAME)
+    return (_TEMPLATE.replace("__PREVIEW__", preview)
+            .replace("__FEEDBACK__", html.escape(feedback_url(t.title))).replace("__SITE__", SITE_NAME)
             .replace("__TITLE__", html.escape(t.title))
             .replace("__DESCRIPTION__", html.escape(subtitle))
             .replace("__DATES__", html.escape(" ".join(x for x in (t.date_from, t.date_to) if x)))
@@ -236,6 +237,8 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
         display:grid; place-items:center; font-size:10px; text-decoration:none; }
 .pbtn:hover { background:var(--navy); }
 .wo { flex:none; margin-right:8px; font-size:10px; line-height:1.2; color:var(--muted); text-align:right; }
+main > .fb { text-align:center; color:var(--muted); font-size:13px; margin:36px 0 0; }
+main > .fb a { color:var(--blue); font-weight:600; }
 .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--navy);
          color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; opacity:0;
          transition:opacity .2s; pointer-events:none; }
@@ -256,6 +259,7 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
 <nav class="tabs"><div class="tabs-in"><a href="#" id="tab-cat">Categorie</a><a href="#search" id="tab-search">Cerca</a></div></nav>
 <main>
   <div id="view"></div>
+  <p class="fb">Un errore nei dati o un link sbagliato? <a href="__FEEDBACK__" target="_blank" rel="noopener">Segnalalo</a></p>
 </main>
 <div class="toast" id="toast"></div>
 <script>

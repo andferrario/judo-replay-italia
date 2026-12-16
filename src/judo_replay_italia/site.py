@@ -10,11 +10,14 @@ import html
 import json
 import re
 import shutil
+from urllib.parse import urlencode
 from dataclasses import dataclass
 from pathlib import Path
 
 SITE_NAME = "Judo Replay Italia"
 SITE_URL = "https://andferrario.github.io/judo-replay-italia/"
+# Feedback goes to a Tally form; the hidden field "gara" says which page it came from.
+FEEDBACK_URL = "https://tally.so/r/rDKOgM"
 # Link previews (WhatsApp and others) need the image's full address.
 PREVIEW_IMAGE = Path(__file__).with_name("og.png")
 _TITLE = re.compile(r"<title>(.*?)(?: · " + SITE_NAME + r")?</title>", re.S)
@@ -77,6 +80,7 @@ def _page(entries: list[Entry]) -> str:
              (len(set().union(*(e.athletes for e in entries))), "atleti")]
     stats_html = "".join(f'<div><b>{n}</b><span>{label}</span></div>' for n, label in stats)
     return (_INDEX.replace("__PREVIEW__", preview_tags(SITE_NAME, _PITCH, SITE_URL))
+            .replace("__FEEDBACK__", html.escape(feedback_url("Home")))
             .replace("__SITE__", SITE_NAME).replace("__STATS__", stats_html)
             .replace("__SECTIONS__", sections))
 
@@ -93,6 +97,10 @@ def _item(e: Entry) -> str:
 
 
 _PITCH = "Gare italiane di judo, incontro per incontro: scegli l'atleta e guarda il video dal momento giusto."
+
+
+def feedback_url(page: str) -> str:
+    return f"{FEEDBACK_URL}?{urlencode({'gara': page})}"
 
 
 def preview_tags(title: str, description: str, url: str) -> str:
@@ -146,6 +154,9 @@ li a:hover { box-shadow:0 3px 12px rgba(10,42,107,.18); }
 footer { background:var(--navy); color:#9db6e8; font-size:12px; }
 footer .in { padding-top:20px; padding-bottom:24px; }
 footer p { margin:0 0 6px; }
+footer .fb { color:#fff; font-size:14px; margin-bottom:12px; }
+footer .fb a { color:var(--yellow); font-weight:700; text-decoration:none; white-space:nowrap; }
+footer .fb a:hover { text-decoration:underline; }
 footer b { color:#fff; font:800 13px var(--cond); text-transform:uppercase; letter-spacing:.1em; }
 @media (max-width:560px) { h1 { font-size:32px; } .stats { gap:20px; } .stats b { font-size:26px; } }
 </style>
@@ -162,6 +173,7 @@ __SECTIONS__
 </main>
 <footer><div class="in">
   <p><b>__SITE__</b></p>
+  <p class="fb">Hai trovato un errore o hai un suggerimento? <a href="__FEEDBACK__" target="_blank" rel="noopener">Scrivici →</a></p>
   <p>Progetto indipendente, non affiliato a FIJLKAM né a JudoManager. Risultati e orari: JudoManager. Video: YouTube.</p>
   <p>I link sono calcolati dagli orari ufficiali e possono anticipare o ritardare di qualche secondo.</p>
   <p>Nessun cookie, nessun tracciamento.</p>
