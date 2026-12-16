@@ -11,8 +11,7 @@ Campionato Italiano Assoluto A2 (2026-11-07) – 778 contests
   …
   day 2 mat 4: z00UvFoD3BM ok
   552 contests, 550 placed in a video, 2 walkovers
-Page: tournaments/campionato_italiano_assoluto_a2_2026/index.html
-Site: docs/campionato_italiano_assoluto_a2_2026/index.html
+Page: docs/campionato_italiano_assoluto_a2_2026/index.html
 ```
 
 A whole two-day, four-mat tournament takes a few seconds. The page is in Italian (code and docs stay in English) and has two views:
@@ -39,7 +38,7 @@ The text is kept short for phone screens: one bullet per bout (WhatsApp renders 
 
 The pages are published as **Judo Replay Italia** at https://andferrario.github.io/judo-replay-italia/. The home and every tournament page link to a feedback form on Tally (`FEEDBACK_URL` in `site.py`), passing the page's name in the hidden field `gara`. Shared links show a preview card (Open Graph tags and `og.png`, drawn by `scripts/og_image.py`).
 
-Every `fetch` and `report` also copies the page into `docs/<slug>/index.html` and rebuilds `docs/index.html`, the list of all tournaments. GitHub Pages serves the `docs/` folder of `main`, so publishing a tournament is a commit and a push:
+Every `fetch` and `report` writes the page into `docs/<slug>/index.html` and rebuilds `docs/index.html`, the list of all tournaments. A tournament page holds only its title, link preview and data; the code and styles all pages share are in `docs/assets/` (`app.js`, `site.css`, from `src/judo_replay_italia/assets/`), so a change to the site's look or behaviour changes those two files, not every page. To see the site locally, serve the folder (`python3 -m http.server -d docs`). GitHub Pages serves the `docs/` folder of `main`, so publishing a tournament is a commit and a push:
 
 ```
 .tools/uv run judoreplay fetch <JudoManager link>
@@ -83,9 +82,9 @@ To keep the Python interpreter inside the project too, run the first install as 
 uv run judoreplay fetch "https://portal.judomanager.com/competition/<competition>/watch"
 ```
 
-Output goes to `tournaments/<competition>/`: `tournament.json` with all the data and `index.html`, the page to open in a browser.
+The fetched data goes to `tournaments/<competition>/tournament.json`; the page goes to `docs/`.
 
-Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream start times already saved; `--refresh-videos` asks YouTube again. `judoreplay report tournaments/<competition>` rebuilds the page from the saved JSON.
+Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream start times already saved; `--refresh-videos` asks YouTube again. `judoreplay report tournaments/<competition>` rebuilds the page from the saved JSON, and `judoreplay report --all` rebuilds every saved tournament and copies the shared assets (pages whose data did not change come out identical).
 
 ### Correcting a start time
 

@@ -1,7 +1,8 @@
 """A static site of tournament pages, ready for GitHub Pages.
 
-Each tournament page is copied to ``<site>/<slug>/index.html`` and ``<site>/index.html``
-lists them all, newest first. Only the pages go into the site, not the fetched data.
+Each tournament page goes to ``<site>/<slug>/index.html``, the code and styles they share to
+``<site>/assets/``, and ``<site>/index.html`` lists the tournaments, newest first. Only the pages
+go into the site, not the fetched data.
 """
 
 from __future__ import annotations
@@ -20,6 +21,8 @@ SITE_URL = "https://andferrario.github.io/judo-replay-italia/"
 FEEDBACK_URL = "https://tally.so/r/rDKOgM"
 # Link previews (WhatsApp and others) need the image's full address.
 PREVIEW_IMAGE = Path(__file__).with_name("og.png")
+# Code and styles shared by every tournament page.
+ASSETS = Path(__file__).with_name("assets")
 _TITLE = re.compile(r"<title>(.*?)(?: · " + SITE_NAME + r")?</title>", re.S)
 _DESCRIPTION = re.compile(r'<meta name="description" content="(.*?)">')
 _DATES = re.compile(r'<meta name="jm-dates" content="(.*?)">')
@@ -39,12 +42,13 @@ class Entry:
     athletes: set[str]  # names, to count people across tournaments
 
 
-def publish(page: Path, slug: str, site: Path) -> Path:
-    """Copy a tournament page into the site and rebuild the site's index."""
+def publish(page: str, slug: str, site: Path) -> Path:
+    """Write a tournament page into the site, with the shared assets, and rebuild the index."""
     out = site / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(page, out)
+    out.write_text(page, encoding="utf-8")
     shutil.copyfile(PREVIEW_IMAGE, site / PREVIEW_IMAGE.name)
+    shutil.copytree(ASSETS, site / ASSETS.name, dirs_exist_ok=True)
     write_index(site)
     return out
 

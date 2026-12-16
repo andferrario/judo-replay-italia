@@ -24,8 +24,10 @@ def main(argv: list[str] | None = None) -> int:
     p_fetch.add_argument("--refresh-videos", action="store_true",
                          help="ask YouTube again for stream start times already saved")
 
-    p_report = sub.add_parser("report", help="rebuild the page of a saved tournament")
-    p_report.add_argument("folder", type=Path, help="tournament folder, e.g. tournaments/<slug>")
+    p_report = sub.add_parser("report", help="rebuild the page of saved tournaments")
+    p_report.add_argument("folders", type=Path, nargs="*", help="tournament folders, e.g. tournaments/<slug>")
+    p_report.add_argument("--all", type=Path, nargs="?", const=Path("tournaments"), metavar="DIR",
+                          help="every tournament saved in DIR (default: tournaments)")
     for p in (p_fetch, p_report):
         p.add_argument("--site", type=Path, default=Path("docs"),
                        help="also copy the page into this static site (default: docs)")
@@ -34,8 +36,15 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.command == "report":
-        t = Tournament.load(args.folder / "tournament.json")
-        return _write_page(t, args.folder, args.site, args.corrections)
+        folders = list(args.folders)
+        if args.all:
+            folders += sorted(p.parent for p in args.all.glob("*/tournament.json"))
+        if not folders:
+            parser.error("report needs tournament folders or --all")
+        for folder in folders:
+            if _write_page(Tournament.load(folder / "tournament.json"), args.site, args.corrections):
+                return 1
+        return 0
 
     try:
         comp = fetch(args.url)
@@ -53,10 +62,10 @@ def main(argv: list[str] | None = None) -> int:
     placed = sum(c.offset is not None for c in t.contests)
     walkovers = sum(c.walkover for c in t.contests)
     print(f"  {len(t.contests)} contests, {placed} placed in a video, {walkovers} walkovers")
-    return _write_page(t, folder, args.site, args.corrections)
+    return _write_page(t, args.site, args.corrections)
 
 
-def _write_page(t: Tournament, folder: Path, site_dir: Path, corrections_dir: Path) -> int:
+def _write_page(t: Tournament, site_dir: Path, corrections_dir: Path) -> int:
     # Applied to the page only: tournament.json keeps JudoManager's own times.
     try:
         fixed = corrections.apply(t, corrections_dir / f"{t.slug}.json")
@@ -65,9 +74,7 @@ def _write_page(t: Tournament, folder: Path, site_dir: Path, corrections_dir: Pa
         return 1
     if fixed:
         print(f"  {fixed} start times corrected by hand")
-    page = report.write(t, folder)
-    print(f"Page: {page.resolve()}")
-    print(f"Site: {site.publish(page, t.slug, site_dir).resolve()}")
+    print(f"Page: {site.publish(report.build(t), t.slug, site_dir).resolve()}")
     return 0
 
 

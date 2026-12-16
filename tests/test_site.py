@@ -7,14 +7,11 @@ def page(title, description, dates):
             '<script>\nconst DATA = {"athletes": [{"name": "Maria ROSSI", "club": "GDF"}]};\n</script></html>')
 
 
-def test_publish_copies_the_page_and_lists_tournaments_newest_first(tmp_path):
+def test_publish_writes_the_page_and_lists_tournaments_newest_first(tmp_path):
     site = tmp_path / "docs"
     for slug, title, description, dates in [("a2", "A2", "7–8 novembre 2026 · Rome", "2026-11-07 2026-11-08"),
                                             ("a1", "A1", "12 dicembre 2026 · Milan", "2026-12-12 2026-12-12")]:
-        src = tmp_path / slug / "index.html"
-        src.parent.mkdir()
-        src.write_text(page(title, description, dates), encoding="utf-8")
-        publish(src, slug, site)
+        publish(page(title, description, dates), slug, site)
 
     assert (site / "a1" / "index.html").read_text(encoding="utf-8") == page("A1", "12 dicembre 2026 · Milan", "2026-12-12 2026-12-12")
     index = (site / "index.html").read_text(encoding="utf-8")
@@ -25,4 +22,5 @@ def test_publish_copies_the_page_and_lists_tournaments_newest_first(tmp_path):
     assert "<b>600</b><span>incontri</span>" in index and "Gare 2026" in index
     assert "https://tally.so/r/rDKOgM?gara=Home" in index
     assert (site / "og.png").exists() and 'og:image" content="https://' in index
+    assert (site / "assets" / "app.js").exists() and (site / "assets" / "site.css").exists()
     assert "<b>1</b><span>atleti</span>" in index  # the same athlete in both counts once
