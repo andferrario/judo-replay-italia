@@ -16,7 +16,7 @@ from dataclasses import asdict
 from .athletes import records
 from .categories import views
 from .clubs import regions
-from .site import SITE_NAME, SITE_URL, feedback_url, preview_tags
+from .site import SITE_NAME, SITE_URL, STATS_TAG, feedback_url, preview_tags
 from .tournament import Tournament
 
 
@@ -37,7 +37,7 @@ def build(t: Tournament) -> str:
     preview = preview_tags(t.title, f"{subtitle}. Ogni incontro con il link al video, dal momento giusto.",
                            f"{SITE_URL}{t.slug}/")
     return (_TEMPLATE.replace("__PREVIEW__", preview)
-            .replace("__FEEDBACK__", html.escape(feedback_url(t.title))).replace("__SITE__", SITE_NAME)
+            .replace("__FEEDBACK__", html.escape(feedback_url(t.title))).replace("__SITE__", SITE_NAME).replace("__STATS__", STATS_TAG)
             .replace("__TITLE__", html.escape(t.title))
             .replace("__DESCRIPTION__", html.escape(subtitle))
             .replace("__DATES__", html.escape(" ".join(x for x in (t.date_from, t.date_to) if x)))
@@ -96,6 +96,7 @@ __PREVIEW__
 <meta name="jm-dates" content="__DATES__">
 <meta name="jm-counts" content="__COUNTS__">
 <link rel="stylesheet" href="../assets/site.css">
+__STATS__
 </head>
 <body>
 <header class="hero"><div class="hero-in">
@@ -112,6 +113,7 @@ __PREVIEW__
 <script>
 const DATA = __DATA__;
 </script>
+<script src="../assets/stats.js"></script>
 <script src="../assets/app.js"></script>
 </body>
 </html>

@@ -22,5 +22,6 @@ def test_publish_writes_the_page_and_lists_tournaments_newest_first(tmp_path):
     assert "<b>600</b><span>incontri</span>" in index and "Gare 2026" in index
     assert "https://tally.so/r/rDKOgM?gara=Home" in index
     assert (site / "og.png").exists() and 'og:image" content="https://' in index
+    assert 'data-domains="andferrario.github.io"' in index and '<script src="assets/stats.js"></script>' in index
     assert (site / "assets" / "app.js").exists() and (site / "assets" / "site.css").exists()
     assert "<b>1</b><span>atleti</span>" in index  # the same athlete in both counts once

@@ -59,7 +59,12 @@ function route() {
   const search = ["search", "athletes", "clubs"].includes(path);  // the last two: links from older pages
   $("#tab-cat").classList.toggle("on", !search);
   $("#tab-search").classList.toggle("on", search);
-  if (path.startsWith("category/")) return showCategory(CATS[Number(path.split("/")[1])]);
+  if (path.startsWith("category/")) {
+    const c = CATS[Number(path.split("/")[1])];
+    if (c) stat("Vista", catTitle(c));
+    return showCategory(c);
+  }
+  stat("Vista", search ? "Cerca" : "Categorie");
   if (search) {
     const p = (k) => params.get(k) || "";
     return showSearch(p("q"), p("region"), p("province"), p("club"));
@@ -89,7 +94,7 @@ function showOverview() {
   }
   $("#view").innerHTML = out + (age === null ? "" : "</div>");
   exportText = () => [DATA.header, ...CATS.filter((c) => c.ranking.length).map((c) => categoryText(c, false))].join("\n\n");
-  $("#share").addEventListener("click", () => share(exportText()));
+  $("#share").addEventListener("click", () => share(exportText(), "tutte le categorie"));
 }
 
 // ---------- WhatsApp text helpers ----------
@@ -222,7 +227,7 @@ function showCategory(c) {
   out += `<h2>Tabellone</h2>${drawHtml(c)}`;
   $("#view").innerHTML = out;
   exportText = () => [DATA.header, categoryText(c, true)].join("\n\n");
-  $("#share").addEventListener("click", () => share(exportText()));
+  $("#share").addEventListener("click", () => share(exportText(), `categoria ${catTitle(c)}`));
   window.scrollTo({ top: 0 });
 }
 
@@ -260,8 +265,18 @@ function showSearch(query, region, province, club) {
     history.replaceState(null, "", searchHash(state()));
     renderSearch(state(), () => { clubFilter = ""; update(); });
   };
-  let timer;
-  q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 150); });
+  // A search counts once the person stops typing, and only when they typed or picked it.
+  let timer, statTimer, counted = searchLabel(state());
+  const changed = () => {
+    clearTimeout(statTimer);
+    statTimer = setTimeout(() => {
+      const s = state(), label = searchLabel(s);
+      if (label !== counted && (s.q.length >= 3 || s.region || s.province)) stat("Cerca", counted = label);
+    }, 1500);
+  };
+  q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 150); changed(); });
+  reg?.addEventListener("change", changed);
+  prov.addEventListener("change", changed);
   reg?.addEventListener("change", () => {
     const keep = prov.value;
     prov.innerHTML = provinceOptions(reg.value);
@@ -272,17 +287,21 @@ function showSearch(query, region, province, club) {
   update();
 }
 
+// "fiamme" · società FIAMME GIALLE · Lazio · Roma
+const searchLabel = (s) => [s.q && `"${s.q}"`, s.club && `società ${s.club}`, s.region && placeName(s.region),
+                            s.province && placeName(s.province)].filter(Boolean).join(" · ");
+
 function renderSearch(s, clearClub) {
   $("#chip").innerHTML = s.club
     ? `<div class="chip">Società: <b>${esc(s.club)}</b> <button aria-label="Togli il filtro società">✕</button></div>` : "";
   $("#chip").querySelector("button")?.addEventListener("click", clearClub);
   if (!s.q && !s.region && !s.province && !s.club) return showClubList();
   $("#results").innerHTML = toolbar("", `${SHARE_VERB} tutti`) + `<div id="list"></div>`;
-  $("#share").addEventListener("click", () => share(athletesText(visible)));
+  $("#share").addEventListener("click", () => share(athletesText(visible), `ricerca ${searchLabel(s)} · ${visible.length} atleti`));
   // Each athlete card has its own share button.
   $("#list").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-share]");
-    if (b) share(athletesText([ATH[Number(b.dataset.share)]]));
+    if (b) share(athletesText([ATH[Number(b.dataset.share)]]), `atleta ${ATH[Number(b.dataset.share)].name}`);
   });
   renderAthletes(s);
 }
@@ -379,7 +398,8 @@ function toast(msg) {
 }
 
 // On a phone, open the phone's share menu (WhatsApp, Telegram, …); elsewhere copy the text.
-async function share(text) {
+async function share(text, what) {
+  stat("Condividi", what);
   text += `\n\nTutti gli incontri: ${shortLink(DATA.url)}`;
   if (CAN_SHARE) {
     try { await navigator.share({ text }); return; }
@@ -483,6 +503,7 @@ document.addEventListener("click", (e) => {
   const [round, names] = boutLabel(a);
   PLAYER.querySelector(".pl-r").textContent = round;
   PLAYER.querySelector(".pl-n").textContent = names;
+  stat("Guarda", [names, round].filter(Boolean).join(" · "));
   PLAYER.querySelector(".pl-yt").href = a.href;
   PLAYER.hidden = false;
   PLAYER.classList.remove("idle");
@@ -494,6 +515,7 @@ document.addEventListener("click", (e) => {
 // "Apri su YouTube" carries on from where the player is now. While an ad plays, or before the
 // video has started, the player reports a time near 0:00: then it opens at the bout instead.
 PLAYER.querySelector(".pl-yt").addEventListener("click", (e) => {
+  stat("Apri su YouTube", PLAYER.querySelector(".pl-n").textContent);
   if (!ytReady) return;
   const now = Math.floor(yt.getCurrentTime());
   const t = ytCheck || now < 5 ? ytWanted.t : now;

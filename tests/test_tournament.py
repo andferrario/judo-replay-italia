@@ -126,6 +126,7 @@ def test_page_holds_the_data_and_uses_the_shared_assets():
     page = build_page(build(comp, videos_of(comp), source="test"))
     assert '<link rel="stylesheet" href="../assets/site.css">' in page
     assert '<script src="../assets/app.js"></script>' in page
+    assert 'data-domains="andferrario.github.io"' in page and '<script src="../assets/stats.js"></script>' in page
     assert "Lucia BIANCHI" in page
     assert "function boutRow" not in page and "#player {" not in page  # code and styles stay shared
 

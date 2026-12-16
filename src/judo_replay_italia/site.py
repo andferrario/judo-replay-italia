@@ -21,7 +21,11 @@ SITE_URL = "https://andferrario.github.io/judo-replay-italia/"
 FEEDBACK_URL = "https://tally.so/r/rDKOgM"
 # Link previews (WhatsApp and others) need the image's full address.
 PREVIEW_IMAGE = Path(__file__).with_name("og.png")
-# Code and styles shared by every tournament page.
+# Visit statistics: Umami Cloud, no cookies. It sends only from the public site; the page itself
+# says when (stats.js in the assets), since Umami's own page tracking is off.
+STATS_TAG = ('<script defer src="https://cloud.umami.is/script.js" data-website-id="65c95302-e5cf-4a72-9370-9871830394ed"'
+             ' data-domains="andferrario.github.io" data-auto-track="false" data-exclude-hash="true"></script>')
+# Code and styles shared by every page.
 ASSETS = Path(__file__).with_name("assets")
 _TITLE = re.compile(r"<title>(.*?)(?: · " + SITE_NAME + r")?</title>", re.S)
 _DESCRIPTION = re.compile(r'<meta name="description" content="(.*?)">')
@@ -85,6 +89,7 @@ def _page(entries: list[Entry]) -> str:
     stats_html = "".join(f'<div><b>{n}</b><span>{label}</span></div>' for n, label in stats)
     return (_INDEX.replace("__PREVIEW__", preview_tags(SITE_NAME, _PITCH, SITE_URL))
             .replace("__FEEDBACK__", html.escape(feedback_url("Home")))
+            .replace("__STATS__TAG", STATS_TAG)
             .replace("__SITE__", SITE_NAME).replace("__STATS__", stats_html)
             .replace("__SECTIONS__", sections))
 
@@ -164,6 +169,7 @@ footer .fb a:hover { text-decoration:underline; }
 footer b { color:#fff; font:800 13px var(--cond); text-transform:uppercase; letter-spacing:.1em; }
 @media (max-width:560px) { h1 { font-size:32px; } .stats { gap:20px; } .stats b { font-size:26px; } }
 </style>
+__STATS__TAG
 </head>
 <body>
 <header class="hero"><div class="in">
@@ -180,8 +186,9 @@ __SECTIONS__
   <p class="fb">Hai trovato un errore o hai un suggerimento? <a href="__FEEDBACK__" target="_blank" rel="noopener">Scrivici →</a></p>
   <p>Progetto indipendente, non affiliato a FIJLKAM né a JudoManager. Risultati e orari: JudoManager. Video: YouTube.</p>
   <p>I link sono calcolati dagli orari ufficiali e possono anticipare o ritardare di qualche secondo.</p>
-  <p>Nessun cookie, nessun tracciamento.</p>
+  <p>Nessun cookie: statistiche di visita anonime con Umami. I video sono riprodotti da YouTube, con le sue regole sulla privacy.</p>
 </div></footer>
+<script src="assets/stats.js"></script>
 </body>
 </html>
 """
