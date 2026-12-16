@@ -1,6 +1,8 @@
 [
   {"white": "Francesco LAPI", "blue": "Matteo GUALANDI", "start": "4:29",
    "why": "JudoManager logged the start about 7 minutes late (reported 2026-12-16)"},
+  {"white": "Pietro SANTORO", "blue": "Alex Faustin NTIPADEM NOUNI", "start": "3:52",
+   "why": "The camera came on about 27 s into the contest; before 3:52 the video shows nothing (reported 2026-12-16)"},
 
   {"white": "Flavia FAVORINI", "blue": "Aurelia VENDITTO", "start": "0:40", "video": "zjeeEX0Il74",
    "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"},
