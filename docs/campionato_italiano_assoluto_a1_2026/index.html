@@ -648,10 +648,32 @@ function seek(v) {
   if (v.id === ytVideo) yt.seekTo(v.t, true);
   else { yt.loadVideoById({ videoId: v.id, startSeconds: v.t }); ytVideo = v.id; }
   yt.playVideo();
+  startAnyway();
+}
+// Videos start muted: every browser lets a muted video start by itself, while Safari on iPhone
+// plays sound only right after a tap, and the first video waits for the player to load. The
+// stream's sound is mostly the hall anyway; YouTube's own button turns it on, and it stays on for
+// the next bouts. In case a video still does not start, it is muted and started again.
+let ytTimer = 0;
+function startAnyway() {
+  clearTimeout(ytTimer);
+  ytTimer = setTimeout(() => {
+    const s = yt.getPlayerState();
+    if (s !== YT.PlayerState.PLAYING && s !== YT.PlayerState.BUFFERING) { yt.mute(); yt.playVideo(); }
+  }, 1500);
+}
+// Safari on iPhone may also forget the start time when the video does not start by itself
+// and play from 0:00 once tapped: the first time it plays, it is moved to the bout.
+let ytCheck = false;
+function onYtState(e) {
+  if (e.data !== YT.PlayerState.PLAYING || !ytCheck) return;
+  ytCheck = false;
+  if (ytVideo === ytWanted.id && Math.abs(yt.getCurrentTime() - ytWanted.t) > 3) yt.seekTo(ytWanted.t, true);
 }
 // The YouTube player script loads only when the first video is asked for.
 function playMoment(v) {
   ytWanted = v;
+  ytCheck = true;
   if (ytReady) return seek(v);
   if (yt) return;
   yt = "loading";
@@ -660,8 +682,11 @@ function playMoment(v) {
     ytVideo = first.id;
     yt = new YT.Player("pl-frame", {
       videoId: first.id,
-      playerVars: { start: first.t, autoplay: 1, playsinline: 1, rel: 0 },
-      events: { onReady: () => { ytReady = true; if (ytWanted !== first) seek(ytWanted); else yt.playVideo(); } },
+      playerVars: { start: first.t, autoplay: 1, mute: 1, playsinline: 1, rel: 0 },
+      events: {
+        onReady: () => { ytReady = true; if (ytWanted !== first) seek(ytWanted); else { yt.playVideo(); startAnyway(); } },
+        onStateChange: onYtState,
+      },
     });
   };
   const s = document.createElement("script");
@@ -690,9 +715,11 @@ document.addEventListener("click", (e) => {
 PLAYER.querySelector(".pl-yt").addEventListener("click", (e) => {
   if (!ytReady) return;
   e.currentTarget.href = `https://youtu.be/${ytVideo}?t=${Math.floor(yt.getCurrentTime())}`;
+  clearTimeout(ytTimer);
   yt.pauseVideo();
 });
 PLAYER.querySelector(".pl-x").addEventListener("click", () => {
+  clearTimeout(ytTimer);
   if (ytReady) yt.pauseVideo();
   PLAYER.hidden = true;
   PLAYER.classList.add("idle");
