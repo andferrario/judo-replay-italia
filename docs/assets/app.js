@@ -25,7 +25,7 @@ const CATS = DATA.categories.map((c, i) => ({ ...c, id: i }));
 // with a word that starts with it ("como": Como clubs before Giacomo).
 const tokens = (s) => fold(s).split(/[^a-z0-9]+/).filter(Boolean);
 const ATH = DATA.athletes.map((a, i) => {
-  const words = tokens([a.name, a.club, a.category].join(" "));
+  const words = tokens([a.name, a.club, a.category, a.age].join(" "));
   return { ...a, id: i, words, hay: words.join(" ") };
 });
 const PAGE = 40;  // athletes drawn at a time, so typing stays quick on a phone
@@ -43,9 +43,12 @@ const AGE_IT = { Seniors: "Seniores", Juniors: "Juniores", Cadets: "Cadetti", Ve
 const ageIt = (a) => a.split(/ - | /).map((w) => AGE_IT[w] || w).join(" ");
 const ROUND_IT = { "Quarter-final": "Quarti", "Semi-final": "Semifinale", "Repechage final": "Finale ripescaggi",
                    "Bronze": "Bronzo", "Final": "Finale" };
-const roundIt = (r) => ROUND_IT[r] || r.replace(/^Repechage /, "Ripescaggio ");
+const roundIt = (r) => ROUND_IT[r] || r.replace(/^Repechage /, "Ripescaggio ").replace(/^round (\d+)$/, "Girone · $1° turno");
 const nameBtn = (name, label = name) => `<button class="name" data-name="${esc(name)}">${esc(label)}</button>`;
 const catTitle = (c) => `${c.name} ${ageIt(c.age)}`;
+// An athlete's category with the age group when the weight alone is ambiguous ("-66 kg" in Master M2 and M4).
+const AMBIGUOUS = new Set(CATS.map((c) => c.name).filter((n, i, all) => all.indexOf(n) !== i));
+const athCat = (a) => (AMBIGUOUS.has(a.category) && a.age ? `${a.category} ${ageIt(a.age)}` : a.category);
 // "-60 kg Seniores Maschile" → "60-kg-seniores-maschile", "+78 kg" → "oltre-78-kg-…": a category's
 // address keeps working when the list of categories changes, unlike its position in the list.
 const catSlug = (c) => catTitle(c).replace(/^\+/, "oltre-").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -344,7 +347,7 @@ function renderSearch(s, clearClub) {
     const b = e.target.closest("button[data-share]");
     if (!b) return;
     const a = ATH[Number(b.dataset.share)];
-    share(`${a.name}${a.category ? ` · ${a.category}` : ""}${a.medal ? ` ${MEDAL[a.medal]}` : ""} · ${DATA.header}\n`
+    share(`${a.name}${a.category ? ` · ${athCat(a)}` : ""}${a.medal ? ` ${MEDAL[a.medal]}` : ""} · ${DATA.header}\n`
           + `Tutti i suoi incontri con i video: ${shareLink(searchHash({ q: a.name }))}`, `atleta ${a.name}`);
   });
   renderAthletes(s);
@@ -375,7 +378,7 @@ function boutRow(b) {
 function drawAthletes() {
   $("#list").innerHTML = visible.slice(0, shown).map((a) => {
     return `<section class="card ath">
-      <div class="head"><span><b>${esc(a.name)}</b> <span class="club">${esc(a.club)} · ${esc(a.category)}</span></span>
+      <div class="head"><span><b>${esc(a.name)}</b> <span class="club">${esc(a.club)} · ${esc(athCat(a))}</span></span>
         <span class="medal">${MEDAL[a.medal] || ""}</span>
         <button class="share-one" data-share="${a.id}" aria-label="${SHARE_VERB} ${esc(a.name)}">${SHARE_ICON}</button></div>
       <div class="bouts">${a.bouts.map(boutRow).join("")}</div></section>`;

@@ -38,7 +38,11 @@ class AthleteRecord:
     medal: str | None  # "gold", "silver", "bronze"
     province: str = ""
     region: str = ""
+    age: str = ""  # JudoManager age group, e.g. "Seniors - Male", "Veterans M2"
     bouts: list[Bout] = field(default_factory=list)
+
+
+MEDALS = {1: "gold", 2: "silver", 3: "bronze"}
 
 
 def round_label(name: str) -> str:
@@ -56,7 +60,7 @@ def records(t: Tournament) -> list[AthleteRecord]:
         for side, me, other in (("white", c.white, c.blue), ("blue", c.blue, c.white)):
             key = (me.name, me.club)
             rec = by_athlete.setdefault(
-                key, AthleteRecord(me.name, me.club, c.category, None, me.province, me.region))
+                key, AthleteRecord(me.name, me.club, c.category, None, me.province, me.region, c.age))
             won = None if c.winner is None else c.winner == side
             bout = Bout(round_label(c.round), other, won, c.walkover, link)
             rank = ROUND_ORDER.index(c.round) if c.round in ROUND_ORDER else len(ROUND_ORDER)
@@ -68,6 +72,11 @@ def records(t: Tournament) -> list[AthleteRecord]:
             elif won and c.round == "bronze":
                 rec.medal = "bronze"
 
+    # The official ranking also covers categories without a final, such as round-robin pools.
+    for p in t.placings:
+        rec = by_athlete.get((p.athlete.name, p.athlete.club))
+        if rec and p.place in MEDALS:
+            rec.medal = MEDALS[p.place]
     for key, rec in by_athlete.items():
         rec.bouts = [b for _, b in sorted(order[key], key=lambda x: x[0])]
     return sorted(by_athlete.values(), key=lambda r: (family_name(r.name), r.name))
