@@ -2,7 +2,8 @@
 
 Two views: Categories (podiums, then each category's ranking and its draw as JudoManager lays
 it out) and Search (athletes by name, club, region and province with their bouts; with nothing
-searched, clubs by region and province). Both can be copied as WhatsApp-ready text.
+searched, clubs by region and province). Each view can be shared as a summary line with a link
+to it.
 The page carries the tournament's data; the code and styles shared by all pages are in
 ``assets/`` (``app.js`` and ``site.css``), copied into the site next to the pages.
 """

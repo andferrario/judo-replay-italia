@@ -20,7 +20,6 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const MEDAL = { gold: "🥇", silver: "🥈", bronze: "🥉" };
-const PLACE_MEDAL = { 1: "🥇", 2: "🥈", 3: "🥉" };
 const CATS = DATA.categories.map((c, i) => ({ ...c, id: i }));
 // Search finds the text anywhere ("kumiai" also finds "ASDKUMIAI"), but lists first the athletes
 // with a word that starts with it ("como": Como clubs before Giacomo).
@@ -31,12 +30,11 @@ const ATH = DATA.athletes.map((a, i) => {
 });
 const PAGE = 40;  // athletes drawn at a time, so typing stays quick on a phone
 let visible = [];
-let exportText = () => "";
 // A phone opens its own share menu (WhatsApp, Telegram, …); a computer copies the text instead.
 const CAN_SHARE = !!navigator.share && matchMedia("(pointer: coarse)").matches;
 const icon = (d) => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const SHARE_ICON = CAN_SHARE ? icon("M12 15V3M7 8l5-5 5 5M5 13v7h14v-7") : icon("M9 9h11v11H9zM5 15H4V4h11v1");
-const SHARE_VERB = CAN_SHARE ? "Condividi" : "Copia";
+const SHARE_VERB = CAN_SHARE ? "Condividi" : "Copia il link di";
 
 $("#sub").textContent = DATA.subtitle;
 $("#meta").textContent = `${CATS.length} categorie · ${DATA.contests} incontri`;
@@ -48,8 +46,13 @@ const ROUND_IT = { "Quarter-final": "Quarti", "Semi-final": "Semifinale", "Repec
 const roundIt = (r) => ROUND_IT[r] || r.replace(/^Repechage /, "Ripescaggio ");
 const nameBtn = (name, label = name) => `<button class="name" data-name="${esc(name)}">${esc(label)}</button>`;
 const catTitle = (c) => `${c.name} ${ageIt(c.age)}`;
+// "-60 kg Seniores Maschile" → "60-kg-seniores-maschile", "+78 kg" → "oltre-78-kg-…": a category's
+// address keeps working when the list of categories changes, unlike its position in the list.
+const catSlug = (c) => catTitle(c).replace(/^\+/, "oltre-").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const catHash = (c) => `#category/${catSlug(c)}`;
 
-// ---------- routing: #  |  #category/<id>  |  #search?q=&region=&province=&club= ----------
+// ---------- routing: #  |  #category/<slug> (or <position>, in older links)  |  #search?q=&region=&province=&club= ----------
 const OTHER = "Other";
 const placeName = (n) => (n === OTHER ? "Altro" : n);  // athletes whose region or province is unknown
 const searchHash = (o) => "#search?" + new URLSearchParams(Object.entries(o).filter(([, v]) => v));
@@ -60,7 +63,8 @@ function route() {
   $("#tab-cat").classList.toggle("on", !search);
   $("#tab-search").classList.toggle("on", search);
   if (path.startsWith("category/")) {
-    const c = CATS[Number(path.split("/")[1])];
+    const key = path.slice("category/".length);
+    const c = /^\d+$/.test(key) ? CATS[Number(key)] : CATS.find((x) => catSlug(x) === key);
     if (c) stat("Vista", catTitle(c));
     return showCategory(c);
   }
@@ -73,7 +77,7 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 
-function toolbar(summary, label = CAN_SHARE ? "Condividi" : "Copia testo") {
+function toolbar(summary, label = CAN_SHARE ? "Condividi" : "Copia link") {
   return `<div class="bar"><span class="summary" id="summary">${summary}</span>
     <button class="act primary" id="share">${SHARE_ICON} ${label}</button></div>`;
 }
@@ -88,17 +92,15 @@ function showOverview() {
   let out = toolbar(`${CATS.length} categorie`), age = null;
   for (const c of CATS) {
     if (c.age !== age) { out += (age === null ? "" : "</div>") + `<h2>${esc(ageIt(c.age))}</h2><div class="grid">`; age = c.age; }
-    out += `<a class="card cat" href="#category/${c.id}">
+    out += `<a class="card cat" href="${catHash(c)}">
       <div class="cat-name">${esc(c.name)} <span>${c.athletes} atleti</span></div>
       <ul class="podium">${podiumLines(c) || `<li class="club">Nessun risultato</li>`}</ul></a>`;
   }
   $("#view").innerHTML = out + (age === null ? "" : "</div>");
-  exportText = () => [DATA.header, ...CATS.filter((c) => c.ranking.length).map((c) => categoryText(c, false))].join("\n\n");
-  $("#share").addEventListener("click", () => share(exportText(), "tutte le categorie"));
+  $("#share").addEventListener("click", () =>
+    share(`${DATA.header}\nPodi, tabelloni e video di ogni incontro: ${shareLink()}`, "tutte le categorie"));
 }
 
-// ---------- WhatsApp text helpers ----------
-// Short lines so nothing wraps badly on a phone; one bullet per bout or placing.
 const isFamily = (w) => w === w.toUpperCase() && /\p{L}/u.test(w);
 function shortName(name) {           // "Aaron Isaac Serse FRAZZINI" → "A. FRAZZINI"
   const words = name.split(" ");
@@ -106,24 +108,8 @@ function shortName(name) {           // "Aaron Isaac Serse FRAZZINI" → "A. FRA
   if (!family.length) return name;
   return (given.length ? given[0][0] + ". " : "") + family.join(" ");
 }
-function surname(name) {             // "Giuseppe BRACCIOFORTE" → "Braccioforte"
-  const family = name.split(" ").filter(isFamily);
-  if (!family.length) return name;
-  return family.map((w) => w.toLowerCase().replace(/(^|[\s'-])\p{L}/gu, (m) => m.toUpperCase())).join(" ");
-}
-const ROUND_SHORT = { "Quarter-final": "Quarti", "Semi-final": "Semi", "Repechage final": "Rip F", "Final": "Finale", "Bronze": "Bronzo" };
-const shortRound = (r) => ROUND_SHORT[r] || r.replace(/^Repechage /, "Rip ");
-const shortLink = (l) => l.replace(/^https?:\/\//, "");
-const shortCat = (c) => `${c.name} · ${ageIt(c.age)}`;
 
 // ---------- Category detail ----------
-function categoryText(c, full) {
-  const lines = c.ranking.filter((r) => full || r.place <= 3).map((r) =>
-    `- ${PLACE_MEDAL[r.place] || r.place + "."} ${shortName(r.name)}${r.club ? ` · ${r.club}` : ""}`);
-  if (c.final_link) lines.push(`▶ Finale ${shortLink(c.final_link)}`);
-  return [`*${shortCat(c)}*`, ...lines].join("\n");
-}
-
 // The draw as JudoManager lays it out. Fight numbers run through the draw round by round, so a
 // round's boxes are the fight numbers from its first fight up to the next round's first fight.
 // Main rounds are split into pools A–D, then the semi-finals and final, then the repechage in two halves.
@@ -226,8 +212,10 @@ function showCategory(c) {
   }
   out += `<h2>Tabellone</h2>${drawHtml(c)}`;
   $("#view").innerHTML = out;
-  exportText = () => [DATA.header, categoryText(c, true)].join("\n\n");
-  $("#share").addEventListener("click", () => share(exportText(), `categoria ${catTitle(c)}`));
+  const gold = c.ranking.find((r) => r.place === 1);
+  $("#share").addEventListener("click", () => share(
+    `${catTitle(c)}${gold ? ` · 🥇 ${shortName(gold.name)}` : ""} · ${DATA.header}\n`
+    + `Podio, tabellone e video degli incontri: ${shareLink(catHash(c))}`, `categoria ${catTitle(c)}`));
   window.scrollTo({ top: 0 });
 }
 
@@ -296,12 +284,17 @@ function renderSearch(s, clearClub) {
     ? `<div class="chip">Società: <b>${esc(s.club)}</b> <button aria-label="Togli il filtro società">✕</button></div>` : "";
   $("#chip").querySelector("button")?.addEventListener("click", clearClub);
   if (!s.q && !s.region && !s.province && !s.club) return showClubList();
-  $("#results").innerHTML = toolbar("", `${SHARE_VERB} tutti`) + `<div id="list"></div>`;
-  $("#share").addEventListener("click", () => share(athletesText(visible), `ricerca ${searchLabel(s)} · ${visible.length} atleti`));
+  $("#results").innerHTML = toolbar("") + `<div id="list"></div>`;
+  $("#share").addEventListener("click", () => share(
+    `Ricerca ${searchLabel(s)} · ${$("#summary").textContent} · ${DATA.header}\n`
+    + `Gli incontri con i video: ${shareLink(searchHash(s))}`, `ricerca ${searchLabel(s)} · ${visible.length} atleti`));
   // Each athlete card has its own share button.
   $("#list").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-share]");
-    if (b) share(athletesText([ATH[Number(b.dataset.share)]]), `atleta ${ATH[Number(b.dataset.share)].name}`);
+    if (!b) return;
+    const a = ATH[Number(b.dataset.share)];
+    share(`${a.name}${a.category ? ` · ${a.category}` : ""}${a.medal ? ` ${MEDAL[a.medal]}` : ""} · ${DATA.header}\n`
+          + `Tutti i suoi incontri con i video: ${shareLink(searchHash({ q: a.name }))}`, `atleta ${a.name}`);
   });
   renderAthletes(s);
 }
@@ -342,14 +335,6 @@ function drawAthletes() {
   athleteSummary();
 }
 
-// The bouts of these athletes as WhatsApp text, with the club in the heading when they share one.
-function athletesText(list) {
-  const clubs = new Set(list.map((a) => a.club));
-  const oneClub = clubs.size === 1 && list[0].club ? list[0].club : null;
-  const header = oneClub ? `*${oneClub}* · ${DATA.header}` : DATA.header;
-  return [header, ...list.map((a) => athleteText(a, !oneClub))].join("\n\n");
-}
-
 function athleteSummary() {
   const m = { gold: 0, silver: 0, bronze: 0 };
   for (const a of visible) if (a.medal) m[a.medal]++;
@@ -357,17 +342,6 @@ function athleteSummary() {
   $("#summary").textContent = `${visible.length} atlet${visible.length === 1 ? "a" : "i"}`
     + (medals ? ` · ${medals}` : "");
   $("#share").disabled = visible.length === 0;
-}
-
-function athleteText(a, withClub) {
-  const head = `*${shortName(a.name)}*` + (withClub && a.club ? ` (${a.club})` : "")
-             + (a.category ? ` · ${a.category}` : "") + (a.medal ? ` ${MEDAL[a.medal]}` : "");
-  const lines = a.bouts.map((b) => {
-    const res = b.won ? "✅ " : b.won === false ? "❌ " : "";
-    const tail = b.walkover ? " (senza incontro)" : b.link ? ` ${shortLink(b.link)}` : "";
-    return `- ${res}${shortRound(b.round)} vs ${surname(b.opponent.name)}${tail}`;
-  });
-  return [head, ...lines].join("\n");
 }
 
 // Nothing searched yet: every club, grouped by region (closed) and province.
@@ -390,7 +364,10 @@ function showClubList() {
       : DATA.regions.map((r) => `<div class="region-in card">${provinces(r)}</div>`).join(""));
 }
 
-// ---------- export ----------
+// ---------- sharing ----------
+// A summary line and a link to the same view of the site, so what is shared stays up to date.
+// utm_source tells the visit statistics that a visit came from a shared link, whatever app carried it.
+const shareLink = (hash = "") => `${DATA.url}?utm_source=shared${hash}`;
 
 function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
@@ -400,7 +377,6 @@ function toast(msg) {
 // On a phone, open the phone's share menu (WhatsApp, Telegram, …); elsewhere copy the text.
 async function share(text, what) {
   stat("Condividi", what);
-  text += `\n\nTutti gli incontri: ${shortLink(DATA.url)}`;
   if (CAN_SHARE) {
     try { await navigator.share({ text }); return; }
     catch (e) { if (e.name === "AbortError") return; }
@@ -414,7 +390,7 @@ async function copy(text) {
     const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
     ta.select(); document.execCommand("copy"); ta.remove();
   }
-  toast("Testo copiato");
+  toast("Link copiato");
 }
 
 // Clicking any athlete name opens their bouts.

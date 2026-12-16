@@ -21,18 +21,14 @@ A whole two-day, four-mat tournament takes a few seconds. The page is in Italian
 
 Every bout with a video plays in a player on the page instead of opening YouTube: choosing another bout of the same live stream just moves the video to its moment. (Opened in the YouTube app, a second link to a video already open there often kept the old position.) On phones, tablets and smaller computers the player appears at the bottom; on screens 1400 px wide or more it has a fixed place on the right of the page. A button in the player opens the video on YouTube from where it is.
 
-Click any name to see that athlete's bouts. The **Condividi** button shares the podiums, a category, or the athletes found by the search (each athlete card also has its own share button) as plain text ready for a WhatsApp group. On a phone it is labelled Condividi and opens the phone's share menu; on a computer it is labelled Copia and copies the text. The text ends with a link to the tournament page:
+Click any name to see that athlete's bouts. The **Condividi** button shares what is on screen — the podiums, a category, the athletes found by the search, or one athlete (each athlete card has its own button) — as one summary line and a link that opens the same view of the site, so what is shared stays up to date. On a phone it opens the phone's share menu; on a computer it is labelled Copia link and copies the text:
 
 ```
-*JUDO CLUB* · Campionato Italiano Assoluto A2 · 7–8 nov 2026
-
-*M. ROSSI* · -57 kg 🥇
-- ✅ 1/32 vs Bianchi youtu.be/VIDEO_ID?t=10663
-- ✅ Quarti vs Verdi youtu.be/VIDEO_ID?t=14074
-- ✅ Finale vs Neri youtu.be/OTHER_ID?t=19190
+Maria ROSSI · -57 kg Seniores Femminile 🥇 · Campionato Italiano Assoluto A2 · 7–8 nov 2026
+Tutti i suoi incontri con i video: https://andferrario.github.io/judo-replay-italia/campionato_italiano_assoluto_a2_2026/?utm_source=shared#search?q=Maria+ROSSI
 ```
 
-The text is kept short for phone screens: one bullet per bout (WhatsApp renders `- ` lines as a list, so wrapped lines stay aligned), initial and family name, short round names (Quarti, Semi, Rip 2), links without `https://`, and the club once in the header when all exported athletes share it.
+A category's address uses its name (`#category/57-kg-seniores-femminile`), so a shared link keeps working when the list of categories changes; addresses with its position (`#category/3`) still open. `utm_source=shared` lets the visit statistics count visits from shared links, whatever app carried them.
 
 ## Online pages
 
