@@ -16,3 +16,6 @@ tournaments/
 
 # IDE
 .idea/
+
+# Local Claude Code settings (dev server)
+.claude/
