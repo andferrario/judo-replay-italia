@@ -172,8 +172,55 @@ function tree(cols) {
 const hasContest = (cols) => cols.some((col) => col.slots.some(Boolean));
 const panel = (title, kind, cols) => `<section class="panel ${kind}"><div class="panel-h">${title}</div>${tree(cols)}</section>`;
 
+// Round-robin pools ("round 1", "round 2", …): everyone meets everyone, so there is no tree to draw.
+// Each pool shows its contests turn by turn, and a table of wins and losses.
+const isPoolRound = (r) => /^round \d+$/.test(r);
+const poolEntries = (c) => c.draw.filter((e) => isPoolRound(e.round) && e.blue);
+const onlyOnePool = (c) => c.draw.every((e) => isPoolRound(e.round)) && new Set(c.draw.map((e) => e.pool)).size === 1;
+
+// Wins and losses of each athlete of a pool, in the order of the official ranking (which settles ties).
+function poolRecord(c, es) {
+  const rec = new Map();
+  const add = (a, won) => {
+    const r = rec.get(a.name) || rec.set(a.name, { name: a.name, club: a.club, won: 0, lost: 0 }).get(a.name);
+    if (won === true) r.won++; else if (won === false) r.lost++;
+  };
+  for (const e of es) {
+    const done = e.winner === "white" || e.winner === "blue";
+    add(e.white, done ? e.winner === "white" : null);
+    add(e.blue, done ? e.winner === "blue" : null);
+  }
+  const place = new Map(c.ranking.map((r) => [r.name, r.place]));
+  return [...rec.values()].sort((a, b) =>
+    (place.get(a.name) ?? 99) - (place.get(b.name) ?? 99) || b.won - a.won || a.lost - b.lost);
+}
+
+function recordRows(c, rows) {
+  const place = new Map(c.ranking.map((r) => [r.name, r.place]));
+  return `<ul class="ranking record"><li class="rec-h"><span class="pl"></span><span class="rec-n">Atleta</span><b>V</b><b>P</b></li>${rows.map((r) => {
+    const p = place.get(r.name);
+    return `<li><span class="pl p${Math.min(p || 4, 4)}">${p || ""}</span>
+      <span class="rec-n">${nameBtn(r.name)} <span class="club">${esc(r.club)}</span></span>
+      <b class="rec-w">${r.won}</b><b class="rec-l">${r.lost}</b></li>`;
+  }).join("")}</ul>`;
+}
+
+function poolsHtml(c, withTable) {
+  const byPool = new Map();
+  for (const e of poolEntries(c)) (byPool.get(e.pool) || byPool.set(e.pool, []).get(e.pool)).push(e);
+  const many = byPool.size > 1;
+  return [...byPool.entries()].sort((a, b) => a[0] - b[0]).map(([pool, es], k) => {
+    const turns = new Map();
+    for (const e of es) (turns.get(e.round) || turns.set(e.round, []).get(e.round)).push(e);
+    const body = [...turns.entries()].sort((a, b) => parseInt(a[0].slice(6)) - parseInt(b[0].slice(6)))
+      .map(([r, xs]) => `<div class="turn"><h5>${r.slice(6)}° turno</h5>${xs.map(matchCard).join("")}</div>`).join("");
+    const table = withTable ? `<div class="pool-table">${recordRows(c, poolRecord(c, es))}</div>` : "";
+    return `<section class="panel pool"><div class="panel-h">Girone${many ? " " + "ABCDEFGH"[k] : ""}</div>${table}<div class="turns">${body}</div></section>`;
+  }).join("");
+}
+
 function drawHtml(c) {
-  const rounds = drawRounds(c);
+  const rounds = drawRounds({ draw: c.draw.filter((e) => !isPoolRound(e.round)) });
   const main = rounds.filter((r) => isMainRound(r.round));
   const last = rounds.filter((r) => r.round === "semi-final" || r.round === "final");
   const rep = rounds.filter((r) => isRepRound(r.round));
@@ -205,12 +252,16 @@ function showCategory(c) {
   let out = `<p><a class="back" href="#">← Tutte le categorie</a></p>
     <h2 style="font-size:24px;margin-top:8px">${esc(catTitle(c))} <span class="count">· ${c.athletes} atleti</span></h2>`;
   out += toolbar("");
-  if (c.ranking.length) {
+  const pool = onlyOnePool(c) && poolEntries(c).length;
+  if (pool) {
+    out += `<div class="card">${recordRows(c, poolRecord(c, poolEntries(c)))}</div>`;
+  } else if (c.ranking.length) {
     out += `<div class="card"><ul class="ranking">${c.ranking.map((r) =>
       `<li><span class="pl p${Math.min(r.place, 4)}">${r.place}</span>
         <span>${nameBtn(r.name)} <span class="club">${esc(r.club)}</span></span></li>`).join("")}</ul></div>`;
   }
-  out += `<h2>Tabellone</h2>${drawHtml(c)}`;
+  out += pool ? `<h2>Incontri</h2>${poolsHtml(c, false)}`
+    : `<h2>Tabellone</h2>${poolEntries(c).length ? poolsHtml(c, true) : ""}${drawHtml(c)}`;
   $("#view").innerHTML = out;
   const gold = c.ranking.find((r) => r.place === 1);
   $("#share").addEventListener("click", () => share(
