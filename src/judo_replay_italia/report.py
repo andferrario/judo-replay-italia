@@ -791,10 +791,13 @@ document.addEventListener("click", (e) => {
   markPlaying();
   playMoment(v);
 });
-// "Apri su YouTube" carries on from where the player is now.
+// "Apri su YouTube" carries on from where the player is now. While an ad plays, or before the
+// video has started, the player reports a time near 0:00: then it opens at the bout instead.
 PLAYER.querySelector(".pl-yt").addEventListener("click", (e) => {
   if (!ytReady) return;
-  e.currentTarget.href = `https://youtu.be/${ytVideo}?t=${Math.floor(yt.getCurrentTime())}`;
+  const now = Math.floor(yt.getCurrentTime());
+  const t = ytCheck || now < 5 ? ytWanted.t : now;
+  e.currentTarget.href = `https://youtu.be/${ytVideo}?t=${t}`;
   clearTimeout(ytTimer);
   yt.pauseVideo();
 });
