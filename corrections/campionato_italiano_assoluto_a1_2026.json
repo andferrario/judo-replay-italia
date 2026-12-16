@@ -1,4 +1,5 @@
 [
+  {"day": 1, "mat": 5, "from": "0:21:40", "shift": -142, "why": "The broadcast lost about 2:20 around minute 21; checked on Prejalmini, Frosoni and Pagliaro"},
   {"white": "Francesco LAPI", "blue": "Matteo GUALANDI", "start": "4:29",
    "why": "JudoManager logged the start about 7 minutes late (reported 2026-12-16)"},
   {"white": "Pietro SANTORO", "blue": "Alex Faustin NTIPADEM NOUNI", "start": "3:52",
