@@ -239,10 +239,50 @@ h2 a:hover, .prov-name:hover, .club-row:hover .club-name { color:var(--blue); }
 .wo { flex:none; margin-right:8px; font-size:10px; line-height:1.2; color:var(--muted); text-align:right; }
 main > .fb { text-align:center; color:var(--muted); font-size:13px; margin:36px 0 0; }
 main > .fb a { color:var(--blue); font-weight:600; }
-.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--navy);
+.toast { position:fixed; z-index:30; left:50%; bottom:24px; transform:translateX(-50%); background:var(--navy);
          color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; opacity:0;
          transition:opacity .2s; pointer-events:none; }
 .toast.show { opacity:1; }
+/* Video player: phones, tablets and smaller computers get it docked at the bottom once a bout is chosen. */
+#player { position:fixed; z-index:20; left:0; right:0; bottom:0; background:var(--navy); color:#fff;
+          box-shadow:0 -4px 18px rgba(10,42,107,.35); }
+#player[hidden] { display:none; }
+.pl-bar { display:flex; align-items:center; gap:10px; padding:8px 10px 8px 14px; }
+.pl-t { flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.25; }
+.pl-r { font:800 12px var(--cond); text-transform:uppercase; letter-spacing:.06em; color:var(--yellow); }
+.pl-n { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pl-yt { flex:none; cursor:pointer; user-select:none; display:flex; align-items:center; gap:5px; height:32px; padding:0 10px;
+         border-radius:16px; background:rgba(255,255,255,.12); color:#fff; text-decoration:none; font-size:14px; }
+.pl-yt:hover { background:rgba(255,255,255,.24); }
+.pl-yt b { width:20px; height:14px; border-radius:4px; background:#f00; display:grid; place-items:center; font-size:7px; color:#fff; }
+.pl-x { all:unset; cursor:pointer; flex:none; width:32px; height:32px; display:grid; place-items:center; border-radius:50%;
+        background:rgba(255,255,255,.12); font-size:15px; }
+.pl-v { position:relative; height:min(56.25vw, 45vh); background:#000; }
+.pl-v iframe, .pl-v > div { position:absolute; inset:0; width:100%; height:100%; border:0; }
+body.pl-open { padding-bottom:calc(min(56.25vw, 45vh) + 56px); }
+a.bout.playing { background:#dbe6fb; box-shadow:inset 0 0 0 2px var(--blue); }
+a.bout.playing .go { color:var(--navy); }
+a.pbtn.playing { background:var(--yellow); color:var(--navy); }
+.pl-empty { display:none; }
+/* Wide screens: the page always sits on the left and the player always has its place on the right,
+   empty until a bout is chosen, so nothing moves when a video starts. */
+@media (min-width:1400px) {
+  .hero-in, main, .tabs-in { margin-left:24px; }
+  #player, #player[hidden] { display:block; top:var(--pl-top, 200px); bottom:auto; left:auto; right:24px;
+    width:min(1100px, calc(100vw - 900px - 72px), calc((100vh - var(--pl-top, 200px) - 70px) * 16 / 9));
+    border-radius:14px; overflow:hidden; }
+  body.pl-open { padding-bottom:0; }
+  .pl-v { height:auto; aspect-ratio:16/9; }
+  #player.idle { background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(10,42,107,.12); }
+  #player.idle .pl-r { color:var(--blue); }
+  #player.idle .pl-yt, #player.idle .pl-x { display:none; }
+  #player.idle .pl-v { background:#eef2f8; }
+  #player.idle .pl-v > :not(.pl-empty) { visibility:hidden; }
+  #player.idle .pl-empty { display:flex; z-index:1; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; color:var(--muted); font-size:15px; text-align:center; padding:0 24px; box-sizing:border-box; }
+  .pl-empty p { margin:0; line-height:1.5; }
+  .pl-empty svg { color:#b8c4dc; }
+}
 @media (max-width:560px) {
   h1 { font-size:26px; }
   input[type=search], .filters select { font-size:16px; }
@@ -262,6 +302,18 @@ main > .fb a { color:var(--blue); font-weight:600; }
   <p class="fb">Un errore nei dati o un link sbagliato? <a href="__FEEDBACK__" target="_blank" rel="noopener">Segnalalo</a></p>
 </main>
 <div class="toast" id="toast"></div>
+<div id="player" class="idle" hidden>
+  <div class="pl-bar">
+    <div class="pl-t"><span class="pl-r">Video</span><span class="pl-n">Nessun incontro selezionato</span></div>
+    <a class="pl-yt" target="_blank" rel="noopener" title="Apri su YouTube" aria-label="Apri su YouTube"><b>▶</b>↗</a>
+    <button class="pl-x" aria-label="Chiudi il video">✕</button>
+  </div>
+  <div class="pl-v">
+    <div class="pl-empty"><svg width="64" height="44" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="6"/><path d="M27 14v16l13-8z" stroke-linejoin="round"/></svg>
+      <p>Premi <b>Guarda</b> o <b>▶</b> su un incontro<br>per vederlo qui.</p></div>
+    <div id="pl-frame"></div>
+  </div>
+</div>
 <script>
 const DATA = __DATA__;
 const $ = (s) => document.querySelector(s);
@@ -650,6 +702,91 @@ $("#view").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-name]");
   if (b) location.hash = searchHash({ q: b.dataset.name });
 });
+
+// Video player. Every link to a moment of a YouTube video plays in one player on the page:
+// a second bout of the same live stream only moves the playhead. Opening the links in the
+// YouTube app instead often kept the old position when that video was already open there.
+const PLAYER = $("#player");
+let yt = null, ytReady = false, ytVideo = null, ytWanted = null, playingHref = null;
+const ytMoment = (url) => { const m = url.match(/youtu\\.be\\/([\\w-]+)\\?t=(\\d+)/); return m && { id: m[1], t: +m[2] }; };
+
+function boutLabel(a) {
+  if (a.classList.contains("bout")) {
+    const who = a.closest(".ath")?.querySelector(".head b")?.textContent || "";
+    return [a.querySelector(".round")?.firstChild?.textContent.trim() || "", `${who} ${a.querySelector(".opp")?.textContent || ""}`];
+  }
+  const sides = [...(a.closest(".m")?.querySelectorAll(".m-side") || [])].map((s) => s.textContent.trim());
+  return [a.closest(".b-col")?.querySelector("h5")?.textContent || "", sides.join(" vs ")];
+}
+function markPlaying() {
+  document.querySelectorAll("a.playing").forEach((a) => a.classList.remove("playing"));
+  if (playingHref) $("#view").querySelectorAll(`a[href="${playingHref}"]`).forEach((a) => a.classList.add("playing"));
+}
+new MutationObserver(markPlaying).observe($("#view"), { childList: true, subtree: true });
+
+function seek(v) {
+  if (v.id === ytVideo) yt.seekTo(v.t, true);
+  else { yt.loadVideoById({ videoId: v.id, startSeconds: v.t }); ytVideo = v.id; }
+  yt.playVideo();
+}
+// The YouTube player script loads only when the first video is asked for.
+function playMoment(v) {
+  ytWanted = v;
+  if (ytReady) return seek(v);
+  if (yt) return;
+  yt = "loading";
+  window.onYouTubeIframeAPIReady = () => {
+    const first = ytWanted;
+    ytVideo = first.id;
+    yt = new YT.Player("pl-frame", {
+      videoId: first.id,
+      playerVars: { start: first.t, autoplay: 1, playsinline: 1, rel: 0 },
+      events: { onReady: () => { ytReady = true; if (ytWanted !== first) seek(ytWanted); else yt.playVideo(); } },
+    });
+  };
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  document.head.append(s);
+}
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href*="youtu.be/"]');
+  if (!a || a.closest("#player") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const v = ytMoment(a.href);
+  if (!v) return;
+  e.preventDefault();
+  const [round, names] = boutLabel(a);
+  PLAYER.querySelector(".pl-r").textContent = round;
+  PLAYER.querySelector(".pl-n").textContent = names;
+  PLAYER.querySelector(".pl-yt").href = a.href;
+  PLAYER.hidden = false;
+  PLAYER.classList.remove("idle");
+  document.body.classList.add("pl-open");
+  playingHref = a.getAttribute("href");
+  markPlaying();
+  playMoment(v);
+});
+// "Apri su YouTube" carries on from where the player is now.
+PLAYER.querySelector(".pl-yt").addEventListener("click", (e) => {
+  if (!ytReady) return;
+  e.currentTarget.href = `https://youtu.be/${ytVideo}?t=${Math.floor(yt.getCurrentTime())}`;
+  yt.pauseVideo();
+});
+PLAYER.querySelector(".pl-x").addEventListener("click", () => {
+  if (ytReady) yt.pauseVideo();
+  PLAYER.hidden = true;
+  PLAYER.classList.add("idle");
+  document.body.classList.remove("pl-open");
+  PLAYER.querySelector(".pl-r").textContent = "Video";
+  PLAYER.querySelector(".pl-n").textContent = "Nessun incontro selezionato";
+  playingHref = null;
+  markPlaying();
+});
+// On wide screens the player sits just under the blue header, and under the sticky tabs once the header scrolls away.
+const placePlayer = () => document.body.style.setProperty("--pl-top", `${$(".tabs").getBoundingClientRect().bottom + 16}px`);
+addEventListener("scroll", placePlayer, { passive: true });
+addEventListener("resize", placePlayer);
+placePlayer();
 route();
 </script>
 </body>

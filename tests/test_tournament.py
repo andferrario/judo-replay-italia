@@ -120,6 +120,15 @@ def test_save_load_and_page(tmp_path):
     assert "Lucia BIANCHI" in page
 
 
+def test_page_plays_videos_in_its_own_player():
+    comp = competition([contest()])
+    page = build_page(build(comp, videos_of(comp), source="test"))
+    assert '<div id="player" class="idle" hidden>' in page
+    # The pattern that reads a link's video and second must reach the page with its backslashes intact.
+    assert r"/youtu\.be\/([\w-]+)\?t=(\d+)/" in page
+    assert "https://www.youtube.com/iframe_api" in page
+
+
 def test_build_keeps_fight_numbers_pools_and_byes():
     comp = competition([
         contest(fightNo=2, pool=1),
