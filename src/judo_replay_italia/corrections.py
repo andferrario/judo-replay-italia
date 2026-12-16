@@ -14,6 +14,9 @@ An entry with a ``"day"`` and ``"mat"`` instead of two athletes is about a whole
 
 * ``"video": "<YouTube id>"`` is one more stream of that mat, for when the broadcast stopped and
   restarted in a new video. It is read on ``fetch``, and each contest goes to the video that covers it.
+* ``"from": "3:48:00", "shift": -22`` moves the links of that mat from that moment of its video on
+  by that many seconds: the broadcast was cut for a while, so the video lacks those seconds and
+  every later contest is earlier in it than its time says. Add ``"video"`` when the mat has two.
 * ``"times": "wrong"`` says JudoManager's times for that mat are wrong (contests overlapping each
   other), so its contests get no link rather than a wrong one.
 """
@@ -57,7 +60,7 @@ def extra_videos(path: Path) -> list[Video]:
     """More streams of a mat, beyond the one JudoManager links."""
     out = []
     for e in _entries(path):
-        if "mat" in e and "video" in e:
+        if "mat" in e and "video" in e and "shift" not in e:
             _check_id(path, f"day {e['day']} mat {e['mat']}", e["video"])
             out.append(Video(video_id=e["video"], day=int(e["day"]), mat=int(e["mat"])))
     return out
@@ -72,8 +75,14 @@ def apply(t: Tournament, path: Path) -> int:
                 for c in t.contests:
                     if c.day == int(e["day"]) and c.mat == int(e["mat"]):
                         c.offset = None
+            elif "shift" in e:
+                start, shift = seconds(e["from"]), int(e["shift"])
+                for c in t.contests:
+                    if (c.day == int(e["day"]) and c.mat == int(e["mat"]) and c.offset is not None
+                            and c.offset >= start and e.get("video", c.video_id) == c.video_id):
+                        c.offset = max(c.offset + shift, 0)
             elif "video" not in e:
-                raise CorrectionError(f"{path}: day {e['day']} mat {e['mat']}: say \"video\" or \"times\"")
+                raise CorrectionError(f"{path}: day {e['day']} mat {e['mat']}: say \"video\", \"shift\" or \"times\"")
             continue
         pair = {e["white"].casefold(), e["blue"].casefold()}
         found = [c for c in t.contests

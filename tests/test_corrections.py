@@ -75,3 +75,10 @@ def test_a_mat_can_have_another_stream_or_wrong_times(tmp_path):
     assert t.contests[0].offset is None
     with pytest.raises(CorrectionError, match="video"):
         apply(t, write(tmp_path, [{"day": 2, "mat": 3}]))
+
+
+def test_a_cut_in_the_broadcast_shifts_the_later_contests(tmp_path):
+    t = tournament(contest(), contest(personWhite=person(3, "Anna", "VERDI")))
+    t.contests[0].offset, t.contests[1].offset = 600, 4000
+    apply(t, write(tmp_path, [{"day": 2, "mat": 3, "from": "1:00:00", "shift": -22}]))
+    assert sorted(c.offset for c in t.contests) == [600, 3978]
