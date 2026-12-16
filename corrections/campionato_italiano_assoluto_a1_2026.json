@@ -1,4 +1,19 @@
 [
   {"white": "Francesco LAPI", "blue": "Matteo GUALANDI", "start": "4:29",
-   "why": "JudoManager logged the start about 7 minutes late (reported 2026-12-16)"}
+   "why": "JudoManager logged the start about 7 minutes late (reported 2026-12-16)"},
+
+  {"white": "Flavia FAVORINI", "blue": "Aurelia VENDITTO", "start": "0:40", "video": "zjeeEX0Il74",
+   "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"},
+  {"white": "Mario TINELLI", "blue": "Francesco CROCIANI", "start": "5:00", "video": "zjeeEX0Il74",
+   "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"},
+  {"white": "Nadia SIMEOLI", "blue": "Nicolle D'ISANTO", "start": "13:30", "video": "zjeeEX0Il74",
+   "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"},
+  {"white": "Francesco CARGNELUTTI", "blue": "Angelo PANTANO", "start": "18:00", "video": "zjeeEX0Il74",
+   "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"},
+  {"white": "Claudia SPEROTTI", "blue": "Cinzia CAPONETTO", "start": "26:00", "video": "zjeeEX0Il74",
+   "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"},
+  {"white": "Lucio TAVOLETTA", "blue": "Federico BOSIS", "start": "34:10", "video": "zjeeEX0Il74",
+   "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"},
+  {"white": "Sofia KUBLER", "blue": "Alessia GIORDANO", "start": "43:40", "video": "zjeeEX0Il74",
+   "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"}
 ]

@@ -98,7 +98,7 @@ Now and then JudoManager records a contest's start late, and its link opens near
 ]
 ```
 
-`start` is the moment in that contest's video (`m:ss` or `h:mm:ss`); add `"round"` if the two athletes met twice. Corrections are applied every time the page is built, so a new `fetch` keeps them, and `tournament.json` keeps JudoManager's own times.
+`start` is the moment in that contest's video (`m:ss` or `h:mm:ss`); add `"round"` if the two athletes met twice, and `"video": "<YouTube id>"` if the contest is in another video than the one JudoManager links, or in none (the A1 2026 finals of the first session are only in a "Finali" video uploaded later). Corrections are applied every time the page is built, so a new `fetch` keeps them, and `tournament.json` keeps JudoManager's own times.
 
 ## Caveats
 

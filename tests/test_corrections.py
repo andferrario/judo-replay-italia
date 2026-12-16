@@ -51,3 +51,14 @@ def test_apply_rejects_unknown_and_ambiguous_contests(tmp_path):
         apply(t, write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "1:00"}]))
     apply(t, write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "1:00", "round": "Final"}]))
     assert [c.offset for c in t.contests if c.round == "Final"] == [60]
+
+
+def test_apply_can_move_a_contest_to_another_video(tmp_path):
+    t = tournament(contest())
+    t.contests[0].video_id, t.contests[0].offset = "", None  # no video linked in JudoManager
+    apply(t, write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "5:00",
+                               "video": "zjeeEX0Il74"}]))
+    assert t.short_link(t.contests[0]) == "https://youtu.be/zjeeEX0Il74?t=300"
+    with pytest.raises(CorrectionError, match="video id"):
+        apply(t, write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "5:00",
+                                   "video": "https://youtu.be/zjeeEX0Il74"}]))
