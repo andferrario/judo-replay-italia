@@ -97,6 +97,8 @@ __PREVIEW__
 <meta name="jm-dates" content="__DATES__">
 <meta name="jm-counts" content="__COUNTS__">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 __STATS__
 </head>
 <body>
