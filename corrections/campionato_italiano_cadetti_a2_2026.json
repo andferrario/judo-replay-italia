@@ -1,0 +1,4 @@
+[
+  {"day": 1, "mat": 5, "times": "wrong",
+   "why": "JudoManager puts 122 of tatami 5's contests between 06:55 and 08:00 UTC, overlapping each other"}
+]
