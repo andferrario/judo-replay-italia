@@ -87,6 +87,19 @@ Output goes to `tournaments/<competition>/`: `tournament.json` with all the data
 
 Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream start times already saved; `--refresh-videos` asks YouTube again. `judoreplay report tournaments/<competition>` rebuilds the page from the saved JSON.
 
+### Correcting a start time
+
+Now and then JudoManager records a contest's start late, and its link opens near the end of the contest. Write the real start in `corrections/<competition>.json` and rebuild the page:
+
+```json
+[
+  {"white": "Francesco LAPI", "blue": "Matteo GUALANDI", "start": "4:29",
+   "why": "JudoManager logged the start about 7 minutes late"}
+]
+```
+
+`start` is the moment in that contest's video (`m:ss` or `h:mm:ss`); add `"round"` if the two athletes met twice. Corrections are applied every time the page is built, so a new `fetch` keeps them, and `tournament.json` keeps JudoManager's own times.
+
 ## Caveats
 
 - The JudoManager data API is the one its public portal uses. It is not documented and may change without notice; all code that depends on it is in `judomanager.py`.

@@ -1,0 +1,53 @@
+import json
+
+import pytest
+
+from judo_replay_italia.corrections import CorrectionError, apply, seconds
+from judo_replay_italia.tournament import build
+
+from test_tournament import competition, contest, person, videos_of
+
+
+def tournament(*contests):
+    comp = competition(list(contests))
+    return build(comp, videos_of(comp), source="test")
+
+
+def write(tmp_path, entries):
+    path = tmp_path / "fix.json"
+    path.write_text(json.dumps(entries))
+    return path
+
+
+def test_seconds_reads_minutes_and_hours():
+    assert seconds("4:29") == 269
+    assert seconds("1:02:03") == 3723
+    for bad in ("429", "4:75", "a:10", "1:2:3:4"):
+        with pytest.raises(CorrectionError):
+            seconds(bad)
+
+
+def test_apply_moves_the_named_contest_whatever_the_side(tmp_path):
+    t = tournament(contest())
+    path = write(tmp_path, [{"white": "lucia bianchi", "blue": "Maria ROSSI", "start": "4:29"}])
+    assert apply(t, path) == 1
+    assert t.contests[0].offset == 269
+    assert t.link(t.contests[0]).endswith("t=269s")
+
+
+def test_apply_without_a_file_changes_nothing(tmp_path):
+    t = tournament(contest())
+    before = t.contests[0].offset
+    assert apply(t, tmp_path / "missing.json") == 0
+    assert t.contests[0].offset == before
+
+
+def test_apply_rejects_unknown_and_ambiguous_contests(tmp_path):
+    t = tournament(contest(), contest(roundName="Final", personWhite=person(2, "Lucia", "BIANCHI"),
+                                      personBlue=person(1, "MARIA", "Rossi")))
+    with pytest.raises(CorrectionError, match="no contest"):
+        apply(t, write(tmp_path, [{"white": "Anna VERDI", "blue": "Maria ROSSI", "start": "1:00"}]))
+    with pytest.raises(CorrectionError, match="round"):
+        apply(t, write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "1:00"}]))
+    apply(t, write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "1:00", "round": "Final"}]))
+    assert [c.offset for c in t.contests if c.round == "Final"] == [60]

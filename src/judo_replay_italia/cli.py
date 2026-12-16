@@ -7,7 +7,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import __version__, report, site
+from . import __version__, corrections, report, site
 from .judomanager import JudoManagerError, fetch
 from .tournament import Tournament, Video, build, videos_of
 from .youtube import stream_info
@@ -29,12 +29,13 @@ def main(argv: list[str] | None = None) -> int:
     for p in (p_fetch, p_report):
         p.add_argument("--site", type=Path, default=Path("docs"),
                        help="also copy the page into this static site (default: docs)")
+        p.add_argument("--corrections", type=Path, default=Path("corrections"),
+                       help="folder of hand-corrected start times, <slug>.json (default: corrections)")
 
     args = parser.parse_args(argv)
     if args.command == "report":
         t = Tournament.load(args.folder / "tournament.json")
-        _write_page(t, args.folder, args.site)
-        return 0
+        return _write_page(t, args.folder, args.site, args.corrections)
 
     try:
         comp = fetch(args.url)
@@ -52,14 +53,22 @@ def main(argv: list[str] | None = None) -> int:
     placed = sum(c.offset is not None for c in t.contests)
     walkovers = sum(c.walkover for c in t.contests)
     print(f"  {len(t.contests)} contests, {placed} placed in a video, {walkovers} walkovers")
-    _write_page(t, folder, args.site)
-    return 0
+    return _write_page(t, folder, args.site, args.corrections)
 
 
-def _write_page(t: Tournament, folder: Path, site_dir: Path) -> None:
+def _write_page(t: Tournament, folder: Path, site_dir: Path, corrections_dir: Path) -> int:
+    # Applied to the page only: tournament.json keeps JudoManager's own times.
+    try:
+        fixed = corrections.apply(t, corrections_dir / f"{t.slug}.json")
+    except corrections.CorrectionError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+    if fixed:
+        print(f"  {fixed} start times corrected by hand")
     page = report.write(t, folder)
     print(f"Page: {page.resolve()}")
     print(f"Site: {site.publish(page, t.slug, site_dir).resolve()}")
+    return 0
 
 
 def _resolve_streams(videos: list[Video], saved: Path, refresh: bool) -> None:
