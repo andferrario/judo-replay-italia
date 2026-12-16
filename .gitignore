@@ -8,9 +8,6 @@ dist/
 build/
 *.egg-info/
 
-# Fetched tournaments
-tournaments/
-
 # macOS
 .DS_Store
 

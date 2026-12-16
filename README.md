@@ -42,10 +42,10 @@ Every `fetch` and `report` writes the page into `docs/<slug>/index.html` and reb
 
 ```
 .tools/uv run judoreplay fetch <JudoManager link>
-git add docs && git commit -m "Add <tournament>" && git push
+git add docs tournaments && git commit -m "Add <tournament>" && git push
 ```
 
-Only the pages go online. The fetched data in `tournaments/` stays local. Use `--site <folder>` to write the site somewhere else.
+The fetched data in `tournaments/` is kept in git too, so every page can be rebuilt (for a new page format, say) even if JudoManager drops an old competition, and YouTube is not asked again for the stream start times. Use `--site <folder>` to write the site somewhere else.
 
 ## How it works
 
