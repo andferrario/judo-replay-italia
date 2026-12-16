@@ -153,3 +153,16 @@ def test_build_keeps_fight_numbers_pools_and_byes():
     t.categories = [Category("Seniors - Female", "-63 kg")]
     draw = views(t)[0].draw
     assert [(e.fight, e.blue is None) for e in draw] == [(1, True), (2, False)]
+
+
+def test_build_uses_the_restarted_stream_of_the_same_mat():
+    # JudoManager links VID3, which stopped at 09:00; the broadcast went on in VID3B from 09:10.
+    comp = competition([contest(), contest(timeStart="2026-11-08T09:30:00")])
+    videos = videos_of(comp) + [Video("VID3B", day=2, mat=3)]
+    videos[1].stream_start, videos[1].duration = START, 3600
+    videos[2].stream_start, videos[2].duration = START + 4400, 3600
+    t = build(comp, videos, source="test")
+    early, late = sorted(t.contests, key=lambda c: c.time_utc)
+    assert (early.video_id, early.offset) == ("VID3", 131)
+    expected = int(parse_utc("2026-11-08T09:30:00").timestamp() - (START + 4400)) - LEAD_SECONDS
+    assert (late.video_id, late.offset) == ("VID3B", expected)

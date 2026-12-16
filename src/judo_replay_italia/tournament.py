@@ -134,7 +134,9 @@ def videos_of(comp: Competition) -> list[Video]:
 
 def build(comp: Competition, videos: list[Video], source: str) -> Tournament:
     days = {f["idFragment"]: int(f.get("day") or 0) for f in comp.fragments}
-    by_slot = {(v.day, v.mat): v for v in videos}
+    by_slot: dict[tuple[int, int], list[Video]] = {}
+    for v in videos:
+        by_slot.setdefault((v.day, v.mat), []).append(v)
     by_id = {v.video_id: v for v in videos}
 
     contests, byes = [], []
@@ -150,8 +152,8 @@ def build(comp: Competition, videos: list[Video], source: str) -> Tournament:
             continue
         day = days.get(c.get("idFragment"), 0)
         mat = int(c.get("mat") or 0)
-        video = by_id.get(c.get("ytId") or "") or by_slot.get((day, mat))
         time_utc = parse_utc(c.get("timeStart"))
+        video = _video_for(by_id.get(c.get("ytId") or ""), by_slot.get((day, mat), []), time_utc)
         walkover = time_utc is None and not c.get("duration")
         contests.append(Contest(
             day=day,
@@ -236,6 +238,16 @@ def parse_utc(value: str | None) -> datetime | None:
         return None
     dt = datetime.fromisoformat(value.rstrip("Z"))
     return dt.replace(tzinfo=timezone.utc)
+
+
+def _video_for(linked: Video | None, of_mat: list[Video], time_utc: datetime | None) -> Video | None:
+    """The video JudoManager links, unless another stream of the same mat is the one covering the contest
+    (the broadcast stopped and restarted in a new video)."""
+    candidates = ([linked] if linked else []) + [v for v in of_mat if v is not linked]
+    for v in candidates:
+        if offset_in_video(time_utc, v) is not None:
+            return v
+    return candidates[0] if candidates else None
 
 
 def offset_in_video(time_utc: datetime | None, video: Video | None) -> int | None:

@@ -9,6 +9,13 @@ athletes, with the moment of the video where they really start::
 Add ``"round": "1/32"`` when the same two athletes meet twice, and ``"video": "<YouTube id>"``
 when the contest is in another video than the one JudoManager links (or in none at all). The
 corrections are applied each time the page is built, so they survive a new fetch from JudoManager.
+
+An entry with a ``"day"`` and ``"mat"`` instead of two athletes is about a whole mat:
+
+* ``"video": "<YouTube id>"`` is one more stream of that mat, for when the broadcast stopped and
+  restarted in a new video. It is read on ``fetch``, and each contest goes to the video that covers it.
+* ``"times": "wrong"`` says JudoManager's times for that mat are wrong (contests overlapping each
+  other), so its contests get no link rather than a wrong one.
 """
 from __future__ import annotations
 
@@ -16,7 +23,7 @@ import json
 import re
 from pathlib import Path
 
-from .tournament import Tournament
+from .tournament import Tournament, Video
 
 
 class CorrectionError(ValueError):
@@ -37,12 +44,37 @@ def seconds(moment: str) -> int:
     return total
 
 
+def _entries(path: Path) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+
+def _check_id(path: Path, who: str, video: str) -> None:
+    if not re.fullmatch(r"[\w-]{11}", video):
+        raise CorrectionError(f"{path}: {who}: not a YouTube video id: {video!r}")
+
+
+def extra_videos(path: Path) -> list[Video]:
+    """More streams of a mat, beyond the one JudoManager links."""
+    out = []
+    for e in _entries(path):
+        if "mat" in e and "video" in e:
+            _check_id(path, f"day {e['day']} mat {e['mat']}", e["video"])
+            out.append(Video(video_id=e["video"], day=int(e["day"]), mat=int(e["mat"])))
+    return out
+
+
 def apply(t: Tournament, path: Path) -> int:
     """Move the corrected contests of ``t`` to their real start; returns how many were corrected."""
-    if not path.exists():
-        return 0
-    entries = json.loads(path.read_text(encoding="utf-8"))
+    entries = _entries(path)
     for e in entries:
+        if "mat" in e:
+            if e.get("times") == "wrong":
+                for c in t.contests:
+                    if c.day == int(e["day"]) and c.mat == int(e["mat"]):
+                        c.offset = None
+            elif "video" not in e:
+                raise CorrectionError(f"{path}: day {e['day']} mat {e['mat']}: say \"video\" or \"times\"")
+            continue
         pair = {e["white"].casefold(), e["blue"].casefold()}
         found = [c for c in t.contests
                  if {c.white.name.casefold(), c.blue.name.casefold()} == pair
@@ -53,8 +85,7 @@ def apply(t: Tournament, path: Path) -> int:
         if len(found) > 1:
             raise CorrectionError(f"{path}: {who} met more than once, add its \"round\"")
         if "video" in e:
-            if not re.fullmatch(r"[\w-]{11}", e["video"]):
-                raise CorrectionError(f"{path}: {who}: not a YouTube video id: {e['video']!r}")
+            _check_id(path, who, e["video"])
             found[0].video_id = e["video"]
         found[0].offset = seconds(e["start"])
     return len(entries)

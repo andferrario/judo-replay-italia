@@ -55,6 +55,12 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{comp.title} ({comp.date_from}) – {len(comp.contests)} contests")
 
     videos = videos_of(comp)
+    try:
+        extra = corrections.extra_videos(args.corrections / f"{comp.slug}.json")
+    except corrections.CorrectionError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+    videos += [v for v in extra if v.video_id not in {w.video_id for w in videos}]
     _resolve_streams(videos, folder / "tournament.json", refresh=args.refresh_videos)
 
     t = build(comp, videos, source=args.url)
@@ -73,7 +79,7 @@ def _write_page(t: Tournament, site_dir: Path, corrections_dir: Path) -> int:
         print(f"Error: {e}", file=sys.stderr)
         return 1
     if fixed:
-        print(f"  {fixed} start times corrected by hand")
+        print(f"  {fixed} hand corrections applied")
     print(f"Page: {site.publish(report.build(t), t.slug, site_dir).resolve()}")
     return 0
 

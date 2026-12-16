@@ -62,3 +62,16 @@ def test_apply_can_move_a_contest_to_another_video(tmp_path):
     with pytest.raises(CorrectionError, match="video id"):
         apply(t, write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "5:00",
                                    "video": "https://youtu.be/zjeeEX0Il74"}]))
+
+
+def test_a_mat_can_have_another_stream_or_wrong_times(tmp_path):
+    from judo_replay_italia.corrections import extra_videos
+    path = write(tmp_path, [{"day": 2, "mat": 3, "video": "733f3stBarY", "why": "restarted"},
+                            {"day": 2, "mat": 3, "times": "wrong"}])
+    assert [(v.video_id, v.day, v.mat) for v in extra_videos(path)] == [("733f3stBarY", 2, 3)]
+    t = tournament(contest())
+    t.contests[0].offset = 131
+    apply(t, path)
+    assert t.contests[0].offset is None
+    with pytest.raises(CorrectionError, match="video"):
+        apply(t, write(tmp_path, [{"day": 2, "mat": 3}]))
