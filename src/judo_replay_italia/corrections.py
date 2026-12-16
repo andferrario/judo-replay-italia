@@ -7,8 +7,9 @@ athletes, with the moment of the video where they really start::
       "why": "JudoManager logged the start 7 minutes late"}]
 
 Add ``"round": "1/32"`` when the same two athletes meet twice, and ``"video": "<YouTube id>"``
-when the contest is in another video than the one JudoManager links (or in none at all). The
-corrections are applied each time the page is built, so they survive a new fetch from JudoManager.
+when the contest is in another video than the one JudoManager links (or in none at all).
+``"winner": "<athlete>"`` names who won a contest JudoManager left without a result, with or
+without a ``"start"``. The corrections are applied each time the page is built, so they survive a new fetch from JudoManager.
 
 An entry with a ``"day"`` and ``"mat"`` instead of two athletes is about a whole mat:
 
@@ -93,8 +94,17 @@ def apply(t: Tournament, path: Path) -> int:
             raise CorrectionError(f"{path}: no contest {who}")
         if len(found) > 1:
             raise CorrectionError(f"{path}: {who} met more than once, add its \"round\"")
+        c = found[0]
+        if "winner" in e:
+            side = {c.white.name.casefold(): "white", c.blue.name.casefold(): "blue"}.get(e["winner"].casefold())
+            if not side:
+                raise CorrectionError(f"{path}: {who}: the winner must be one of the two")
+            c.winner = side
+        elif "start" not in e:
+            raise CorrectionError(f"{path}: {who}: say \"start\" or \"winner\"")
         if "video" in e:
             _check_id(path, who, e["video"])
-            found[0].video_id = e["video"]
-        found[0].offset = seconds(e["start"])
+            c.video_id = e["video"]
+        if "start" in e:
+            c.offset = seconds(e["start"])
     return len(entries)

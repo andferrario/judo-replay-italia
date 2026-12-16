@@ -82,3 +82,12 @@ def test_a_cut_in_the_broadcast_shifts_the_later_contests(tmp_path):
     t.contests[0].offset, t.contests[1].offset = 600, 4000
     apply(t, write(tmp_path, [{"day": 2, "mat": 3, "from": "1:00:00", "shift": -22}]))
     assert sorted(c.offset for c in t.contests) == [600, 3978]
+
+
+def test_a_correction_can_name_the_winner(tmp_path):
+    t = tournament(contest())
+    t.contests[0].winner, before = None, t.contests[0].offset
+    apply(t, write(tmp_path, [{"white": "Lucia BIANCHI", "blue": "Maria ROSSI", "winner": "maria rossi"}]))
+    assert (t.contests[0].winner, t.contests[0].offset) == ("white", before)
+    with pytest.raises(CorrectionError, match="winner"):
+        apply(t, write(tmp_path, [{"white": "Lucia BIANCHI", "blue": "Maria ROSSI", "winner": "Anna VERDI"}]))
