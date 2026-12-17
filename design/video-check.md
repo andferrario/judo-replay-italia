@@ -1,6 +1,6 @@
 # Design: checking contest start times against the video
 
-Status: **proposal**, to be discussed before any code is written.
+Status: **agreed**, steps 1–2 of the plan done.
 
 ## Goal
 
@@ -57,50 +57,54 @@ keeps opening `LEAD_SECONDS` (10) before that, which also covers broadcasts wher
 bow before the scoreboard appears. It stays one constant, to be revisited once whole tournaments
 have been checked.
 
-### Two kinds of frames
+### Pictures and reading
 
-* **Light** (low resolution, ~40 KB): only to tell whether the scoreboard is there and whether it
-  is the same as in another frame (a fingerprint of the names area, ignoring clock and scores).
-* **Sharp** (the best resolution offered, usually 1080p): read with OCR, to find the names.
-  One or two per contest.
+Measured on A2 day 2 mat 3 and on the Master (see "Test results").
 
-### Finding one contest
+* **Thumbnails**: the preview images YouTube shows over the progress bar, 320x180, one about
+  every 10 s (the exact interval is in YouTube's data), nine per sheet. A sheet is ~45 KB and
+  takes ~0.35 s, so a whole 5-hour video is ~220 small requests, under half a minute. Their
+  moment is exact to a fraction of a second.
+* **Frames**: the video's 360p HLS segments, 6 s each. One download (0.1–1 s) gives every second
+  in it; ffmpeg decodes them in under 0.2 s. The segment list is fetched once per video. 360p
+  reads every scoreboard seen so far; 1080p takes ~5 s a frame and adds nothing.
+* **OCR**: Apple Vision in its accurate mode, ~0.3 s a frame, on the whole frame. The fast mode
+  misreads clocks and codes and would save little, since downloads take most of the time.
+  Reading the whole frame means no scoreboard area to find or remember: big captions,
+  scoreboards that move and other broadcasters need nothing special.
 
-The expected moment is JudoManager's time with the hand corrections applied.
+**Thumbnails suggest, frames confirm.** No correction is ever based on a thumbnail: a wrong or
+missing thumbnail reading only costs time, never a wrong link. Without thumbnails (YouTube
+removing them, say) the check still works, only slower.
 
-1. Read a sharp frame a little after the expected moment (about 20 s, when the contest is surely
-   on). If it shows the two athletes, take the fingerprint of that scoreboard.
-2. Go back with light frames and halve the interval until the second where the scoreboard
-   changes to this one: about 7 frames for a 2-minute window.
-3. If step 1 does not find the athletes, take light frames every ~10 s across a window, group
-   them by fingerprint, and read one sharp frame per group until the athletes appear. If they do
-   not, widen the window and try again.
+### What a picture says
 
-### Windows come from the neighbours
+Every reading becomes one *clue*: the contest's surnames recognised, the clock at full time
+(contest about to start), the clock running, a result banner ("IPPON"), a pause screen, or
+nothing. In thumbnails the big start-of-contest caption is readable (A1, A2) while small
+scoreboards are not (Master), but their clock is, and a clock back at full time marks a new
+contest.
 
-On one mat contests follow each other in JudoManager's order. Once a contest is found, the next
-one must start after it, and before the following found one. So the search goes contest by
-contest along each video, and every found contest narrows the window of the next. The first
-window of a video is sized by its static findings (for example at least the length of its cut).
+### Finding the contests of one video
 
-When widening the window between two found contests still finds nothing, the whole stretch
-between them is scanned, and only that stretch. If the contest is still not there, it keeps
-JudoManager's time and goes in the report as an anomaly.
+1. **Overview.** Read every thumbnail. The clues give a rough timeline of contest starts, each
+   within ~10 s.
+2. **Match** those starts to JudoManager's contests of that mat, in order: by names where
+   readable, otherwise by order and expected time.
+3. **Confirm and refine** each: download the segments around the start and find the first
+   second whose frame shows the contest's names. A contest counts as found only here.
+4. **Fall back** for contests the overview did not place: search around the expected moment (its
+   JudoManager time, hand corrections applied), in a window bounded by the found contests
+   before and after it, with a frame every ~10 s, widening up to those neighbours. Still not
+   there: it keeps JudoManager's time and goes in the report as an anomaly.
 
 ### Recognising the names
 
 We do not need to *read* unknown names: we need to *recognise* two names we know. The text read
-from the frame is compared with the two expected surnames, with tolerance for OCR errors
-("SCARS0" is SCARSO). One surname clearly recognised is enough when the other is hidden (an
-"Ippon" banner, a graphic); a later frame is tried when neither is.
-
-### Where the scoreboard is
-
-Not written anywhere by hand. On the first frame of a video, OCR reads the whole frame and the
-scoreboard is where the expected names are. That area is remembered as a hint for the next
-frames, so OCR reads a small crop (faster, fewer sponsor texts in the way). When the names are not
-in the hint, the whole frame is read again and the hint moves: this covers scoreboards that move,
-big name captions before the scoreboard, and every broadcaster without configuring any.
+is compared with the two expected surnames, with tolerance for OCR errors ("SCARS0" is SCARSO).
+One surname clearly recognised is enough when the other is hidden (an "Ippon" banner, a
+graphic). The same athlete can fight twice on one mat, so a match uses both surnames when both
+are readable, and always JudoManager's order.
 
 ## 3. Deciding the corrections
 
@@ -151,25 +155,28 @@ behind small interfaces, so either can be replaced without touching the rest.
 ```
 checks.py                   static checks: tournament → findings                      (pure)
 verify/
-  model.py                  Finding, Observation, Correction, Anomaly                 (data)
-  frames.py                 interface: frame(video, second, light|sharp) → image
-  frames_youtube.py         its implementation: yt-dlp for the stream address, ffmpeg for one frame
+  model.py                  Finding, Clue, Observation, Correction, Anomaly           (data)
+  video.py                  interface: thumbnails(video), frames(video, from, to) → (second, image)
+  video_youtube.py          its implementation: yt-dlp, storyboards, HLS segments, ffmpeg
   ocr.py                    interface: read(image) → text boxes with positions
   ocr_vision.py             its implementation: Apple Vision through pyobjc (macOS)
-  scoreboard.py             fingerprint, same/different, name recognition, board area (pure)
-  search.py                 finding contests along a video, given frames and OCR      (pure logic)
+  clues.py                  text read → clue: names recognised, clock, banner, pause  (pure)
+  search.py                 overview, matching, refining, fallback along one video    (pure logic)
   decide.py                 observations + findings → corrections + anomalies         (pure)
   report.py                 the Markdown report
 ```
 
-* **Tests**: `search.py` and `decide.py` run against a fake video (a timeline of which scoreboard
-  is on screen at each second), so every case (cut, late time, missing contest, moving board) is
-  a fast test. A few real frames, cropped, test the OCR and fingerprint code.
+* **Tests**: `search.py` and `decide.py` run against a fake video (a timeline of what is on
+  screen at each second, with blurred thumbnails), so every case (cut, late time, missing
+  contest, unreadable thumbnails, same athlete twice) is a fast test. A few real frames and
+  thumbnails test `clues.py` and the OCR.
 * **Dependencies**: the video ones (ffmpeg, image handling, pyobjc) are an optional extra
   (`uv sync --extra video`), so GitHub Actions keeps installing only what `export` needs.
-* **Network manners**: frames and readings are cached on disk, so a second run or a run stopped
-  halfway does not download again; requests are few at a time, with retries and pauses when
-  YouTube slows down.
+* **Network manners**: at most 4 downloads at a time (more is not faster), with retries and
+  pauses when YouTube slows down.
+* **Working folder**: thumbnails, segments and readings go in a folder of the project that git
+  ignores, so a run stopped halfway resumes without downloading again. It is emptied when a run
+  ends. The report goes in another ignored folder and stays until the next run.
 
 ### Where it runs
 
@@ -177,21 +184,25 @@ On the Mac. Later, if publishing should start it, a GitHub "self-hosted runner" 
 would run it from GitHub with the Mac's connection and Apple Vision. A Linux server would need
 another OCR behind `ocr.py` (RapidOCR is the candidate).
 
-## 6. Choices to settle with a test first
+## 6. Test results (2026-12-17)
 
-* **Apple Vision on this Mac** (Intel, no Xcode): does it run from Python, how fast, how
-  accurately on our scoreboards.
-* **One frame at a given second**: ffmpeg seeking straight into the stream address versus
-  judo-matchmat's trick of downloading the start of an HLS segment. The first gives the exact
-  second and is standard; the second is proven fast. Measure both.
+A throwaway script, on this Mac (Intel i9, macOS 26, no Xcode).
 
-Both are a throwaway script, not part of the code.
+* **Apple Vision** installs from PyPI (`pyobjc-framework-Vision`) and runs without Xcode. Accurate
+  mode: 0.27 s at 360p, 0.55 s at 1080p. It read every name, club, clock, category and round on
+  three scoreboards: A2's big caption, A2's small board during a final, the Master's board.
+* **Frames**: YouTube's direct https formats answer 403; HLS works. ffmpeg seeking into HLS gives
+  the exact second (360p and 1080p frames match). Time per frame: ~2 s at 360p, ~5 s at 1080p,
+  of which the segment download is 0.7–1 s, mostly waiting for the server. Four parallel
+  downloads bring it to ~0.1 s a segment. judo-matchmat's partial-segment trick is not needed.
+* **Thumbnails**: aligned with the video to 0.2 s at the start, middle and end of A2's video.
+  OCR reads A2's big caption ("M. PADALNO", "SCARSO") and pause screens; not the small boards;
+  on the Master, not the names but the clock ("3:00", "2:55", "IPPON").
 
 ## 7. Plan
 
-1. **Fetch again** every tournament with the stream end time and the athletes' `idPerson`.
-2. **Test** the two choices above on A2, day 2, mat 3 (judo-matchmat already found its 40
-   contests there).
+1. ~~**Fetch again** every tournament with the stream end time and the athletes' `idPerson`.~~ Done.
+2. ~~**Test** Apple Vision and frame access on A2, day 2, mat 3.~~ Done, see above.
 3. **Static checks**: `judoreplay check`, tests.
 4. **Verify on one video**, against answers we already know from the hand corrections:
    A2 day 2 mat 1 (−26 s from 4:18:00), Alpe Adria mat 4 (−40 s from the start),
@@ -207,3 +218,8 @@ When the automatic corrections reproduce the hand ones, the hand ones can be del
 * Found contests on `"times": "wrong"` mats get their links.
 * `verify` writes files; committing and publishing stay manual. The run report is not committed.
 * `LEAD_SECONDS` stays 10 for now.
+* 360p only, Vision's accurate mode only.
+* Thumbnails speed up the search but never decide a correction alone.
+* Downloads live in an ignored working folder, emptied at the end of a run.
+* Clean architecture: logic free of YouTube, ffmpeg and Vision, which sit behind `video.py` and
+  `ocr.py`; no abstraction without a second implementation or a test that needs it.
