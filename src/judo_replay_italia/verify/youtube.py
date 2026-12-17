@@ -1,4 +1,4 @@
-"""Pictures of a YouTube video: its thumbnails (storyboard sheets) and frames from its 360p HLS segments.
+"""Pictures of a YouTube video: its thumbnails (storyboard sheets) and frames from its 720p HLS segments.
 
 Everything downloaded is kept in a working folder, so a run stopped halfway does not download it again.
 """
@@ -17,7 +17,7 @@ import yt_dlp
 
 from .ports import Reading, TextReader
 
-HEIGHT = 360  # enough to read every scoreboard seen so far
+HEIGHT = 720  # reads every frame of small scoreboards, where 360p misses one in five
 PARALLEL = 4  # downloads at a time: more is not faster
 RETRIES = 3
 
