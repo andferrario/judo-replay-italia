@@ -39,7 +39,7 @@ The pages are published as **Judo Replay Italia** at https://andferrario.github.
 
 The site's name, address, feedback form and statistics tag are in `frontend/src/site.ts`. Every page links to a feedback form on Tally, passing the page's name in the hidden field `gara`. Shared links show a preview card (Open Graph tags and `og.png`, drawn by `scripts/og_image.py`).
 
-Visits are counted with [Umami Cloud](https://umami.is) (no cookies; events in `assets/stats.js` and `app.js`). Besides each visit, the pages send these events, each with at most one detail since Umami bills every detail as one more event: `Apri gara` (home), `Vista` (a category or Cerca), `Guarda`, `Apri su YouTube`, `Cerca` (once the person stops typing), `Condividi` (what was shared) and `Feedback`. Umami sends only from `andferrario.github.io`, so a local copy of the site counts nothing; with a domain of its own, change `data-domains`.
+Visits are counted with [Umami Cloud](https://umami.is), without cookies; [ANALYTICS.md](ANALYTICS.md) lists the events the pages send and when.
 
 Publishing is automatic: at every push to `main`, GitHub Actions (`.github/workflows/deploy.yml`) runs the tests, exports the data, builds the site with Astro, checks it and puts it on GitHub Pages. Adding a tournament is therefore a fetch, a commit and a push:
 
