@@ -41,16 +41,14 @@ The site's name, address, feedback form and statistics tag are in `frontend/src/
 
 Visits are counted with [Umami Cloud](https://umami.is) (no cookies; events in `assets/stats.js` and `app.js`). Besides each visit, the pages send these events, each with at most one detail since Umami bills every detail as one more event: `Apri gara` (home), `Vista` (a category or Cerca), `Guarda`, `Apri su YouTube`, `Cerca` (once the person stops typing), `Condividi` (what was shared) and `Feedback`. Umami sends only from `andferrario.github.io`, so a local copy of the site counts nothing; with a domain of its own, change `data-domains`.
 
-GitHub Pages serves the `docs/` folder of `main`, so publishing is: fetch, export, build into `docs/`, commit and push:
+Publishing is automatic: at every push to `main`, GitHub Actions (`.github/workflows/deploy.yml`) runs the tests, exports the data, builds the site with Astro, checks it and puts it on GitHub Pages. Adding a tournament is therefore a fetch, a commit and a push:
 
 ```bash
 .tools/uv run judoreplay fetch <JudoManager link>
-.tools/uv run judoreplay export
-(cd frontend && OUT_DIR=../docs npm run build)
-git add docs tournaments && git commit -m "Add <tournament>" && git push
+git add tournaments && git commit -m "Add <tournament>" && git push
 ```
 
-The fetched data in `tournaments/` is kept in git, so every page can be rebuilt even if JudoManager drops an old competition, and YouTube is not asked again for the stream start times. `data/` is not kept: `export` writes it again from `tournaments/` and `corrections/`.
+The fetched data in `tournaments/` is kept in git, so every page can be rebuilt even if JudoManager drops an old competition, and YouTube is not asked again for the stream start times. Neither `data/` nor the built site is kept: the workflow writes them again from `tournaments/` and `corrections/`.
 
 ## How it works
 
