@@ -1,18 +1,10 @@
-"""Per-category view of a tournament: final ranking and contests grouped by round."""
+"""Per-category view of a tournament: final ranking and the draw."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .athletes import round_label
 from .tournament import Athlete, Tournament
-
-# Most important rounds first. Rounds from the quarter-finals on are shown open, earlier ones collapsed.
-DISPLAY_ORDER = [
-    "final", "bronze", "semi-final", "rep-final", "rep-round 3", "rep-round 2", "rep-round 1",
-    "quarter-final", "1/8", "1/16", "1/32", "1/64", "1/128", "1/256",
-]
-OPEN_UNTIL = "quarter-final"
 
 
 @dataclass
@@ -20,15 +12,6 @@ class Ranked:
     place: int
     name: str
     club: str
-
-
-@dataclass
-class CategoryContest:
-    white: Athlete
-    blue: Athlete
-    winner: str | None
-    walkover: bool
-    link: str | None
 
 
 @dataclass
@@ -45,20 +28,11 @@ class DrawEntry:
 
 
 @dataclass
-class RoundGroup:
-    round: str
-    open: bool
-    contests: list[CategoryContest] = field(default_factory=list)
-
-
-@dataclass
 class CategoryView:
     age: str
     name: str
     athletes: int
     ranking: list[Ranked]
-    final_link: str | None
-    rounds: list[RoundGroup]
     draw: list[DrawEntry] = field(default_factory=list)  # contests and byes by fight number
 
 
@@ -68,32 +42,12 @@ def views(t: Tournament) -> list[CategoryView]:
         contests = [c for c in t.contests if c.age == cat.age and c.category == cat.name]
         if not contests:
             continue
-        by_round: dict[str, list] = {}
-        for c in contests:
-            by_round.setdefault(c.round, []).append(c)
-
-        def rank(r: str) -> int:
-            return DISPLAY_ORDER.index(r) if r in DISPLAY_ORDER else len(DISPLAY_ORDER)
-
-        open_rank = DISPLAY_ORDER.index(OPEN_UNTIL)
-        rounds = [
-            RoundGroup(
-                round=round_label(r),
-                open=rank(r) <= open_rank,
-                contests=[CategoryContest(c.white, c.blue, c.winner, c.walkover, t.short_link(c))
-                          for c in sorted(by_round[r], key=lambda c: c.time_utc or "")],
-            )
-            for r in sorted(by_round, key=rank)
-        ]
-        final = next((c for c in by_round.get("final", [])), None)
         names = {a.name for c in contests for a in (c.white, c.blue)}
         out.append(CategoryView(
             age=cat.age,
             name=cat.name,
             athletes=len(names),
             ranking=ranking(t, cat.age, cat.name, contests),
-            final_link=t.short_link(final) if final else None,
-            rounds=rounds,
             draw=draw(t, cat.age, cat.name, contests),
         ))
     return out

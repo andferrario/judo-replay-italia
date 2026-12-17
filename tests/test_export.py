@@ -24,7 +24,7 @@ def test_tournament_data_has_the_contract_fields():
     a = d["athletes"][0]
     assert set(a) == {"name", "club", "province", "region", "age", "category", "medal", "bouts"}
     assert set(a["bouts"][0]) == {"round", "opponent", "won", "walkover", "link"}
-    assert set(d["categories"][0]) == {"age", "name", "athletes", "ranking", "final_link", "rounds", "draw"}
+    assert set(d["categories"][0]) == {"age", "name", "athletes", "ranking", "draw"}
 
 
 def test_index_counts_people_once_and_lists_newest_first():

@@ -33,14 +33,10 @@ CONTESTS = [
 ]
 
 
-def test_view_orders_rounds_and_derives_podium():
+def test_view_lists_the_draw_and_derives_podium():
     (v,) = views(tournament(CONTESTS))  # the -57 kg category has no contests and is skipped
     assert (v.name, v.athletes) == ("-52 kg", 4)
-    assert [(g.round, g.open) for g in v.rounds] == [
-        ("Final", True), ("Bronze", True), ("Semi-final", True), ("1/16", False),
-    ]
     assert [(r.place, r.name) for r in v.ranking] == [(1, "Anna ROSSI"), (2, "Bea BIANCHI"), (3, "Carla VERDI")]
-    assert v.final_link == "https://youtu.be/VID?t=100"
 
 
 def test_official_ranking_wins_over_derived_one():
