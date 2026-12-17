@@ -281,7 +281,8 @@ const hasRegions = DATA.regions.some((r) => r.name !== OTHER);
 function provinceOptions(region) {
   const list = region
     ? (DATA.regions.find((r) => r.name === region)?.provinces || []).map((p) => p.name)
-    : [...new Set(DATA.regions.flatMap((r) => r.provinces.map((p) => p.name)))].sort((a, b) => a.localeCompare(b));
+    : [...new Set(DATA.regions.flatMap((r) => r.provinces.map((p) => p.name)))];
+  list.sort((a, b) => (a === OTHER) - (b === OTHER) || a.localeCompare(b));  // "Altro" last
   return `<option value="">Tutte le province</option>` + list.map((p) => `<option value="${esc(p)}">${esc(placeName(p))}</option>`).join("");
 }
 
