@@ -5,7 +5,7 @@ from ..checks import missing_seconds
 from ..tournament import Tournament, Video, parse_utc
 from .decide import Decision, decide
 from .ports import Viewer
-from .search import Target, find_starts
+from .search import Progress, Target, find_starts
 
 
 def targets_of(t: Tournament, video: Video) -> list[Target]:
@@ -17,5 +17,6 @@ def targets_of(t: Tournament, video: Video) -> list[Target]:
     return [Target(c, round(parse_utc(c.time_utc).timestamp() - video.stream_start)) for c in timed]
 
 
-def verify_video(t: Tournament, video: Video, viewer: Viewer) -> Decision:
-    return decide(video, find_starts(targets_of(t, video), viewer), missing_seconds(video))
+def verify_video(t: Tournament, video: Video, viewer: Viewer,
+                 progress: Progress = lambda step, number, total: None) -> Decision:
+    return decide(video, find_starts(targets_of(t, video), viewer, progress), missing_seconds(video))

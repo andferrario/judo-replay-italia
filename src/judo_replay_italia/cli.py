@@ -6,11 +6,16 @@ import argparse
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from . import __version__, checks, corrections, export
 from .judomanager import JudoManagerError, fetch
 from .tournament import Tournament, Video, build, videos_of
 from .youtube import stream_info
+
+if TYPE_CHECKING:
+    from .verify.isolated import IsolatedReader
+    from .verify.search import Sighting
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -102,29 +107,70 @@ def _check(folder: Path, slugs: list[str]) -> int:
 
 
 def _verify(path: Path, only: list[str], work: Path) -> int:
-    import json
-    import shutil
-
-    from .verify.run import verify_video
-    from .verify.vision import VisionReader
-    from .verify.youtube import YouTubeViewer
+    from .verify.isolated import IsolatedReader
+    from .verify.vision import VisionReader, shrink
 
     if not path.exists():
         print(f"Error: no saved tournament at {path}", file=sys.stderr)
         return 1
     t = Tournament.load(path)
-    for video in [v for v in t.videos if not only or v.video_id in only]:
-        print(f"day {video.day} mat {video.mat} ({video.video_id})", flush=True)
-        d = verify_video(t, video, YouTubeViewer(video.video_id, VisionReader(), work))
-        print(f"  {d.confirmed} confirmed, {len(d.corrections)} corrections, {len(d.missing)} not found")
-        for c in d.corrections:
-            print("  " + json.dumps(c, ensure_ascii=False))
-        for s in d.missing:
-            print(f"  not found: {s.target.contest.white.name} vs {s.target.contest.blue.name}")
-        for a in d.anomalies:
-            print(f"  anomaly: {a}")
-        shutil.rmtree(work / video.video_id, ignore_errors=True)
-    return 0
+    reader = IsolatedReader(VisionReader, retouch=shrink)
+    failed = 0
+    try:
+        for video in [v for v in t.videos if not only or v.video_id in only]:
+            print(f"day {video.day} mat {video.mat} ({video.video_id})", flush=True)
+            try:
+                _verify_video(t, video, reader, work)
+            except Exception as e:  # one video's trouble (network, YouTube) must not stop the others
+                failed += 1
+                print(f"  failed: {e!r}; what was read is kept, run again to resume", flush=True)
+    finally:
+        reader.close()
+    return 1 if failed else 0
+
+
+def _verify_video(t: Tournament, video: Video, reader: IsolatedReader, work: Path) -> None:
+    import json
+    import shutil
+
+    from .verify.remembered import RememberingViewer
+    from .verify.run import verify_video
+    from .verify.youtube import YouTubeViewer
+
+    retouched, unread = reader.retouched, reader.unread
+    folder = work / video.video_id
+    d = verify_video(t, video, RememberingViewer(YouTubeViewer(video.video_id, reader, work), folder), _progress)
+    print(f"  {d.confirmed} confirmed, {len(d.corrections)} corrections, {len(d.missing)} not found")
+    if reader.retouched > retouched or reader.unread > unread:
+        print(f"  the text reader crashed: {reader.retouched - retouched} pictures read on a second try, "
+              f"{reader.unread - unread} unread")
+    for s in d.sightings:
+        print(f"  {_contest_line(s)}")
+    for c in d.corrections:
+        print("  " + json.dumps(c, ensure_ascii=False))
+    for s in d.missing:
+        print(f"  not found: {s.target.contest.white.name} vs {s.target.contest.blue.name}")
+    for a in d.anomalies:
+        print(f"  anomaly: {a}")
+    shutil.rmtree(folder, ignore_errors=True)
+
+
+def _contest_line(s: Sighting) -> str:
+    """Where JudoManager puts a contest, where its clock starts and by how much it is off."""
+    from .corrections import moment
+
+    if s.start is not None:
+        where = f"{moment(s.start):>8} {s.delta:+5d}"
+    else:
+        where = "no clock" if s.board is not None else "not found"
+    board = f"board {moment(s.board)}" if s.board is not None else ""
+    return f"{moment(max(0, s.target.expected)):>8} -> {where:>14}  {board:16} {s.target.contest.white.name} vs {s.target.contest.blue.name}"
+
+
+def _progress(step: str, number: int, total: int, every: int = 10) -> None:
+    """A line every few contests, so a run of hours shows where it is."""
+    if number == 1 or number % every == 0 or number == total:
+        print(f"  {step} {number}/{total}", flush=True)
 
 
 def _summary(findings: list[checks.Finding], shown: int = 3) -> list[str]:

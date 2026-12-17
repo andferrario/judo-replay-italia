@@ -23,6 +23,7 @@ EXAMPLES = 3  # contests quoted as evidence of a shift
 @dataclass
 class Decision:
     video: Video
+    sightings: list[Sighting] = field(default_factory=list)  # every contest, in JudoManager's order
     corrections: list[dict] = field(default_factory=list)  # shifts first, then starts
     confirmed: int = 0  # contests found where expected
     missing: list[Sighting] = field(default_factory=list)  # contests not found
@@ -30,7 +31,7 @@ class Decision:
 
 
 def decide(video: Video, sightings: list[Sighting], missing_seconds: int | None) -> Decision:
-    d = Decision(video, missing=[s for s in sightings if s.start is None])
+    d = Decision(video, sightings, missing=[s for s in sightings if s.start is None])
     found = [s for s in sightings if s.start is not None]
     shifts, starts, level, i = [], [], 0, 0
     while i < len(found):

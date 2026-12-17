@@ -12,12 +12,15 @@ That is the moment JudoManager records (hajime), so where its time is right the 
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 
 from ..tournament import Contest
 from .clock import clocks, full_time, running
 from .names import shows, surname_of
 from .ports import Reading, Viewer
+
+Progress = Callable[[str, int, int], None]  # step, contest number (from 1), contests
 
 STEP_SECONDS = 10  # between frames when probing a stretch of video
 REACH_SECONDS = 600  # how far from its expected second a contest is searched without thumbnails
@@ -59,17 +62,21 @@ class Sighting:
         return self.start - self.target.expected
 
 
-def find_starts(targets: list[Target], viewer: Viewer) -> list[Sighting]:
-    """``targets`` in JudoManager's order; the sightings come back in the same order."""
+def find_starts(targets: list[Target], viewer: Viewer, progress: Progress = lambda step, number, total: None
+                ) -> list[Sighting]:
+    """``targets`` in JudoManager's order; the sightings come back in the same order. ``progress``
+    hears which contest is being searched for, then which is being timed."""
     targets = _with_distinctive_names(targets)
     frames = _Frames(viewer)
     suggested = _from_thumbnails(targets, viewer.thumbnails())
     hits = [_confirm(t, s, frames) if s is not None else None for t, s in zip(targets, suggested)]
     for i, t in enumerate(targets):
+        progress("searching", i + 1, len(targets))
         if hits[i] is None:
             hits[i] = _probe(t, frames, *_bounds(hits, i, viewer.duration))
     sightings, floor = [], 0
-    for t, hit in zip(targets, hits):
+    for i, (t, hit) in enumerate(zip(targets, hits)):
+        progress("timing", i + 1, len(targets))
         if hit is None:
             sightings.append(Sighting(t, None))
             continue

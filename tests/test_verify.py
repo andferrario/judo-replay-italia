@@ -63,6 +63,13 @@ def test_start_is_where_the_clock_starts_running():
     assert video.frames_read < 40
 
 
+def test_progress_names_each_contest_searched_for_then_timed():
+    video = FakeVideo({(133, 400): ("M. PADALINO C. SCARSO", 151), (457, 700): ("C. BARDUCA R. RAIMONDI", 470)})
+    heard = []
+    find_starts([Target(A, 150), Target(B, 470)], video, lambda *step: heard.append(step))
+    assert heard == [("searching", 1, 2), ("searching", 2, 2), ("timing", 1, 2), ("timing", 2, 2)]
+
+
 def test_unreadable_thumbnails_fall_back_to_frames_around_the_expected_second():
     video = FakeVideo({(133, 400): ("PADALINO SCARSO", 140), (457, 700): ("BARDUCA RAIMONDI", 475)},
                       thumb=lambda _: "")
