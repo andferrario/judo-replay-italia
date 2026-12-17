@@ -12,6 +12,7 @@
       "mat": 1,
       "title": "Mat 1",
       "stream_start": 1775892323.0,
+      "stream_end": 1775909635.0,
       "duration": 17287
     },
     {
@@ -20,6 +21,7 @@
       "mat": 2,
       "title": "Mat 2",
       "stream_start": 1775892348.0,
+      "stream_end": 1775909618.0,
       "duration": 17270
     },
     {
@@ -28,6 +30,7 @@
       "mat": 3,
       "title": "Mat 3",
       "stream_start": 1775892374.0,
+      "stream_end": 1775909653.0,
       "duration": 17277
     }
   ],
@@ -45,13 +48,15 @@
         "name": "Daniel LOMBARDO",
         "club": "SSDARL ACCADEMIA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 136374
       },
       "blue": {
         "name": "Marco DI CUGNO",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 133820
       },
       "winner": "white",
       "walkover": false,
@@ -71,13 +76,15 @@
         "name": "Lorenzo MAGGI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 136573
       },
       "blue": {
         "name": "Domenico PUGLIANO",
         "club": "DOJO SUGIYAMA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 187854
       },
       "winner": "white",
       "walkover": false,
@@ -97,13 +104,15 @@
         "name": "Denis BORODIN",
         "club": "JUDOSENSHINSAREZZO",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 131345
       },
       "blue": {
         "name": "Michael AMATO",
         "club": "life in sport asd",
         "province": "Catanzaro",
-        "region": "Calabria"
+        "region": "Calabria",
+        "person_id": 330478
       },
       "winner": "white",
       "walkover": false,
@@ -123,13 +132,15 @@
         "name": "Gabriele Mauro FARINA",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 134368
       },
       "blue": {
         "name": "Guido ANTINORI",
         "club": "TOMITA",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 300744
       },
       "winner": "white",
       "walkover": false,
@@ -149,13 +160,15 @@
         "name": "Marco DI CUGNO",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 133820
       },
       "blue": {
         "name": "Domenico PUGLIANO",
         "club": "DOJO SUGIYAMA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 187854
       },
       "winner": "white",
       "walkover": false,
@@ -175,13 +188,15 @@
         "name": "Lorenzo MAGGI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 136573
       },
       "blue": {
         "name": "Daniel LOMBARDO",
         "club": "SSDARL ACCADEMIA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 136374
       },
       "winner": "blue",
       "walkover": false,
@@ -201,13 +216,15 @@
         "name": "Denis BORODIN",
         "club": "JUDOSENSHINSAREZZO",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 131345
       },
       "blue": {
         "name": "Michael AMATO",
         "club": "life in sport asd",
         "province": "Catanzaro",
-        "region": "Calabria"
+        "region": "Calabria",
+        "person_id": 330478
       },
       "winner": "white",
       "walkover": false,
@@ -227,13 +244,15 @@
         "name": "Gabriele Mauro FARINA",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 134368
       },
       "blue": {
         "name": "Alessandro LAMPINEN",
         "club": "SINERGY LODI",
         "province": "Lodi",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 290567
       },
       "winner": "white",
       "walkover": false,
@@ -253,13 +272,15 @@
         "name": "Lorenzo MAGGI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 136573
       },
       "blue": {
         "name": "Marco DI CUGNO",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 133820
       },
       "winner": "blue",
       "walkover": false,
@@ -279,13 +300,15 @@
         "name": "Daniel LOMBARDO",
         "club": "SSDARL ACCADEMIA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 136374
       },
       "blue": {
         "name": "Domenico PUGLIANO",
         "club": "DOJO SUGIYAMA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 187854
       },
       "winner": "white",
       "walkover": false,
@@ -305,13 +328,15 @@
         "name": "Guido ANTINORI",
         "club": "TOMITA",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 300744
       },
       "blue": {
         "name": "Alessandro LAMPINEN",
         "club": "SINERGY LODI",
         "province": "Lodi",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 290567
       },
       "winner": "white",
       "walkover": false,
@@ -331,13 +356,15 @@
         "name": "Simone GIANNONE",
         "club": "KUMIAI S.S.D. a R.L.",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300435
       },
       "blue": {
         "name": "Danilo MARCUZZO",
         "club": "ASD AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 325431
       },
       "winner": "white",
       "walkover": false,
@@ -357,13 +384,15 @@
         "name": "Alessandro SANSOVINI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 282351
       },
       "blue": {
         "name": "Angelo CAPASSO",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300422
       },
       "winner": "blue",
       "walkover": false,
@@ -383,13 +412,15 @@
         "name": "Alessio BIAGI",
         "club": "C.S. MARASSI",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 291275
       },
       "blue": {
         "name": "Enrico FRANCESCONI",
         "club": "JUDO MONDOLFO",
         "province": "Pesaro e Urbino",
-        "region": "Marche"
+        "region": "Marche",
+        "person_id": 134817
       },
       "winner": "blue",
       "walkover": false,
@@ -409,13 +440,15 @@
         "name": "Mattia MAZZOCATO",
         "club": "T.F.C. - TEAM",
         "province": "Treviso",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 137174
       },
       "blue": {
         "name": "Marco MURGIA",
         "club": "asd judo pra ge",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 330411
       },
       "winner": "white",
       "walkover": false,
@@ -435,13 +468,15 @@
         "name": "Simone GIANNONE",
         "club": "KUMIAI S.S.D. a R.L.",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300435
       },
       "blue": {
         "name": "Daniele PASSERINI",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 138494
       },
       "winner": "white",
       "walkover": false,
@@ -461,13 +496,15 @@
         "name": "Danilo MARCUZZO",
         "club": "ASD AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 325431
       },
       "blue": {
         "name": "Alessandro SANSOVINI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 282351
       },
       "winner": "blue",
       "walkover": false,
@@ -487,13 +524,15 @@
         "name": "Enrico FRANCESCONI",
         "club": "JUDO MONDOLFO",
         "province": "Pesaro e Urbino",
-        "region": "Marche"
+        "region": "Marche",
+        "person_id": 134817
       },
       "blue": {
         "name": "Marco MURGIA",
         "club": "asd judo pra ge",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 330411
       },
       "winner": "white",
       "walkover": false,
@@ -513,13 +552,15 @@
         "name": "Mattia MAZZOCATO",
         "club": "T.F.C. - TEAM",
         "province": "Treviso",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 137174
       },
       "blue": {
         "name": "Alessio BIAGI",
         "club": "C.S. MARASSI",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 291275
       },
       "winner": "white",
       "walkover": false,
@@ -539,13 +580,15 @@
         "name": "Angelo CAPASSO",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300422
       },
       "blue": {
         "name": "Daniele PASSERINI",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 138494
       },
       "winner": "blue",
       "walkover": false,
@@ -565,13 +608,15 @@
         "name": "Simone GIANNONE",
         "club": "KUMIAI S.S.D. a R.L.",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300435
       },
       "blue": {
         "name": "Alessandro SANSOVINI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 282351
       },
       "winner": "white",
       "walkover": false,
@@ -591,13 +636,15 @@
         "name": "Mattia MAZZOCATO",
         "club": "T.F.C. - TEAM",
         "province": "Treviso",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 137174
       },
       "blue": {
         "name": "Enrico FRANCESCONI",
         "club": "JUDO MONDOLFO",
         "province": "Pesaro e Urbino",
-        "region": "Marche"
+        "region": "Marche",
+        "person_id": 134817
       },
       "winner": "blue",
       "walkover": false,
@@ -617,13 +664,15 @@
         "name": "Alessio BIAGI",
         "club": "C.S. MARASSI",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 291275
       },
       "blue": {
         "name": "Marco MURGIA",
         "club": "asd judo pra ge",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 330411
       },
       "winner": "white",
       "walkover": false,
@@ -643,13 +692,15 @@
         "name": "Danilo MARCUZZO",
         "club": "ASD AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 325431
       },
       "blue": {
         "name": "Daniele PASSERINI",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 138494
       },
       "winner": "blue",
       "walkover": false,
@@ -669,13 +720,15 @@
         "name": "Simone GIANNONE",
         "club": "KUMIAI S.S.D. a R.L.",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300435
       },
       "blue": {
         "name": "Angelo CAPASSO",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300422
       },
       "winner": "white",
       "walkover": false,
@@ -695,13 +748,15 @@
         "name": "Alessio GIUGNO",
         "club": "RONINBRESCIA",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 188741
       },
       "blue": {
         "name": "Stefano CHERUBINI",
         "club": "LE SORGIVE MN",
         "province": "Mantova",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 132514
       },
       "winner": "blue",
       "walkover": false,
@@ -721,13 +776,15 @@
         "name": "Andrea SILIPO",
         "club": "life in sport asd",
         "province": "Catanzaro",
-        "region": "Calabria"
+        "region": "Calabria",
+        "person_id": 399275
       },
       "blue": {
         "name": "Davide LANZONI",
         "club": "DojoEquipe",
         "province": "Bologna",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 664548
       },
       "winner": "blue",
       "walkover": false,
@@ -747,13 +804,15 @@
         "name": "Alessandro SANSOVINI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 282351
       },
       "blue": {
         "name": "Daniele PASSERINI",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 138494
       },
       "winner": "blue",
       "walkover": false,
@@ -773,13 +832,15 @@
         "name": "Danilo MARCUZZO",
         "club": "ASD AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 325431
       },
       "blue": {
         "name": "Angelo CAPASSO",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300422
       },
       "winner": "blue",
       "walkover": false,
@@ -799,13 +860,15 @@
         "name": "Giulio VALENTI",
         "club": "A.S.D JBLAVEZZARO",
         "province": "Novara",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 334453
       },
       "blue": {
         "name": "Damiano LEONI",
         "club": "JUDO CLUB PRATO",
         "province": "Prato",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 414629
       },
       "winner": "white",
       "walkover": false,
@@ -825,13 +888,15 @@
         "name": "Stefano MARCI",
         "club": "KARALIS JUDO",
         "province": "Cagliari",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 309808
       },
       "blue": {
         "name": "Daniele CARBONE",
         "club": "JDCAPRIATE SGERVASIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 299632
       },
       "winner": "white",
       "walkover": false,
@@ -851,13 +916,15 @@
         "name": "Lorenzo CIONI",
         "club": "VENTODORIENTELI",
         "province": "Livorno",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 221030
       },
       "blue": {
         "name": "Davide TURCO",
         "club": "C.U.S. TORINO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 284143
       },
       "winner": "blue",
       "walkover": false,
@@ -877,13 +944,15 @@
         "name": "Stefano CHERUBINI",
         "club": "LE SORGIVE MN",
         "province": "Mantova",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 132514
       },
       "blue": {
         "name": "Mauro FERRETTI",
         "club": "ASD BRA/ARTIMARZIALI",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 134545
       },
       "winner": "white",
       "walkover": false,
@@ -903,13 +972,15 @@
         "name": "Davide LANZONI",
         "club": "DojoEquipe",
         "province": "Bologna",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 664548
       },
       "blue": {
         "name": "Giulio VALENTI",
         "club": "A.S.D JBLAVEZZARO",
         "province": "Novara",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 334453
       },
       "winner": "white",
       "walkover": false,
@@ -929,13 +1000,15 @@
         "name": "Daniele CARBONE",
         "club": "JDCAPRIATE SGERVASIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 299632
       },
       "blue": {
         "name": "Davide TURCO",
         "club": "C.U.S. TORINO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 284143
       },
       "winner": "blue",
       "walkover": false,
@@ -955,13 +1028,15 @@
         "name": "Lorenzo CIONI",
         "club": "VENTODORIENTELI",
         "province": "Livorno",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 221030
       },
       "blue": {
         "name": "Stefano MARCI",
         "club": "KARALIS JUDO",
         "province": "Cagliari",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 309808
       },
       "winner": "blue",
       "walkover": false,
@@ -981,13 +1056,15 @@
         "name": "Andrea SILIPO",
         "club": "life in sport asd",
         "province": "Catanzaro",
-        "region": "Calabria"
+        "region": "Calabria",
+        "person_id": 399275
       },
       "blue": {
         "name": "Damiano LEONI",
         "club": "JUDO CLUB PRATO",
         "province": "Prato",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 414629
       },
       "winner": "white",
       "walkover": false,
@@ -1007,13 +1084,15 @@
         "name": "Alessio GIUGNO",
         "club": "RONINBRESCIA",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 188741
       },
       "blue": {
         "name": "Giulio VALENTI",
         "club": "A.S.D JBLAVEZZARO",
         "province": "Novara",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 334453
       },
       "winner": "white",
       "walkover": false,
@@ -1033,13 +1112,15 @@
         "name": "Lorenzo CIONI",
         "club": "VENTODORIENTELI",
         "province": "Livorno",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 221030
       },
       "blue": {
         "name": "Daniele CARBONE",
         "club": "JDCAPRIATE SGERVASIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 299632
       },
       "winner": "white",
       "walkover": false,
@@ -1059,13 +1140,15 @@
         "name": "Stefano MARCI",
         "club": "KARALIS JUDO",
         "province": "Cagliari",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 309808
       },
       "blue": {
         "name": "Davide TURCO",
         "club": "C.U.S. TORINO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 284143
       },
       "winner": "white",
       "walkover": false,
@@ -1085,13 +1168,15 @@
         "name": "Andrea SILIPO",
         "club": "life in sport asd",
         "province": "Catanzaro",
-        "region": "Calabria"
+        "region": "Calabria",
+        "person_id": 399275
       },
       "blue": {
         "name": "Mauro FERRETTI",
         "club": "ASD BRA/ARTIMARZIALI",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 134545
       },
       "winner": "white",
       "walkover": false,
@@ -1111,13 +1196,15 @@
         "name": "Stefano CHERUBINI",
         "club": "LE SORGIVE MN",
         "province": "Mantova",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 132514
       },
       "blue": {
         "name": "Davide LANZONI",
         "club": "DojoEquipe",
         "province": "Bologna",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 664548
       },
       "winner": "white",
       "walkover": false,
@@ -1137,13 +1224,15 @@
         "name": "Federico FLAVIANELLI",
         "club": "SAMURAI JESI",
         "province": "Ancona",
-        "region": "Marche"
+        "region": "Marche",
+        "person_id": 293464
       },
       "blue": {
         "name": "Daniel CIBULKA",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 414302
       },
       "winner": "white",
       "walkover": false,
@@ -1163,13 +1252,15 @@
         "name": "Giulio ROSINI",
         "club": "TOMITA",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 418276
       },
       "blue": {
         "name": "Roberto POLI",
         "club": "JUDORIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 414871
       },
       "winner": "white",
       "walkover": false,
@@ -1189,13 +1280,15 @@
         "name": "Massimo GUAZZONE",
         "club": "JUDO ALBESE",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 410902
       },
       "blue": {
         "name": "Davide CAPRA",
         "club": "ASD BRA/ARTIMARZIALI",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300407
       },
       "winner": "white",
       "walkover": false,
@@ -1215,13 +1308,15 @@
         "name": "Giordano FAUSTI",
         "club": "BLU DREAM",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 400406
       },
       "blue": {
         "name": "Daniele COSTANTINI",
         "club": "PAL. MAGNO",
         "province": "Viterbo",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 668438
       },
       "winner": "white",
       "walkover": false,
@@ -1241,13 +1336,15 @@
         "name": "Matteo LOMBARDI",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 664550
       },
       "blue": {
         "name": "Federico FLAVIANELLI",
         "club": "SAMURAI JESI",
         "province": "Ancona",
-        "region": "Marche"
+        "region": "Marche",
+        "person_id": 293464
       },
       "winner": "blue",
       "walkover": false,
@@ -1267,13 +1364,15 @@
         "name": "Giulio ROSINI",
         "club": "TOMITA",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 418276
       },
       "blue": {
         "name": "Davide CAVAZZI",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 345057
       },
       "winner": "blue",
       "walkover": false,
@@ -1293,13 +1392,15 @@
         "name": "Massimo GUAZZONE",
         "club": "JUDO ALBESE",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 410902
       },
       "blue": {
         "name": "Davide CAPRA",
         "club": "ASD BRA/ARTIMARZIALI",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300407
       },
       "winner": "blue",
       "walkover": false,
@@ -1319,13 +1420,15 @@
         "name": "Giordano FAUSTI",
         "club": "BLU DREAM",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 400406
       },
       "blue": {
         "name": "Pavel GURGHIS",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300455
       },
       "winner": "blue",
       "walkover": false,
@@ -1345,13 +1448,15 @@
         "name": "Massimo GUAZZONE",
         "club": "JUDO ALBESE",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 410902
       },
       "blue": {
         "name": "Davide CAPRA",
         "club": "ASD BRA/ARTIMARZIALI",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300407
       },
       "winner": "blue",
       "walkover": false,
@@ -1371,13 +1476,15 @@
         "name": "Pavel GURGHIS",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300455
       },
       "blue": {
         "name": "Daniele COSTANTINI",
         "club": "PAL. MAGNO",
         "province": "Viterbo",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 668438
       },
       "winner": "white",
       "walkover": false,
@@ -1397,13 +1504,15 @@
         "name": "Daniel CIBULKA",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 414302
       },
       "blue": {
         "name": "Giulio ROSINI",
         "club": "TOMITA",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 418276
       },
       "winner": "blue",
       "walkover": false,
@@ -1423,13 +1532,15 @@
         "name": "Roberto POLI",
         "club": "JUDORIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 414871
       },
       "blue": {
         "name": "Matteo LOMBARDI",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 664550
       },
       "winner": "blue",
       "walkover": false,
@@ -1449,13 +1560,15 @@
         "name": "Federico FLAVIANELLI",
         "club": "SAMURAI JESI",
         "province": "Ancona",
-        "region": "Marche"
+        "region": "Marche",
+        "person_id": 293464
       },
       "blue": {
         "name": "Davide CAVAZZI",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 345057
       },
       "winner": "white",
       "walkover": false,
@@ -1475,13 +1588,15 @@
         "name": "Federica FARAONE",
         "club": "C.U.S. PERUGIA",
         "province": "Perugia",
-        "region": "Umbria"
+        "region": "Umbria",
+        "person_id": 143658
       },
       "blue": {
         "name": "Maria Elisa BALDERI",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 299991
       },
       "winner": "blue",
       "walkover": false,
@@ -1501,13 +1616,15 @@
         "name": "Erica BRACCHI",
         "club": "SINERGY LODI",
         "province": "Lodi",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 221626
       },
       "blue": {
         "name": "Gala D'ERRICO",
         "club": "AUDACE ROMA",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 664546
       },
       "winner": "white",
       "walkover": false,
@@ -1527,13 +1644,15 @@
         "name": "Melissa CICUTO",
         "club": "RONINBRESCIA",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300201
       },
       "blue": {
         "name": "Michela RUBINI",
         "club": "ASD J.C.DOMODOSSOLA",
         "province": "Verbano-Cusio-Ossola",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 413809
       },
       "winner": "white",
       "walkover": false,
@@ -1553,13 +1672,15 @@
         "name": "Federica FARAONE",
         "club": "C.U.S. PERUGIA",
         "province": "Perugia",
-        "region": "Umbria"
+        "region": "Umbria",
+        "person_id": 143658
       },
       "blue": {
         "name": "Maria Elisa BALDERI",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 299991
       },
       "winner": "blue",
       "walkover": false,
@@ -1579,13 +1700,15 @@
         "name": "Erica BRACCHI",
         "club": "SINERGY LODI",
         "province": "Lodi",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 221626
       },
       "blue": {
         "name": "Ersida TUCI",
         "club": "Judo Club Bosa",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 398679
       },
       "winner": "white",
       "walkover": false,
@@ -1605,13 +1728,15 @@
         "name": "Melissa CICUTO",
         "club": "RONINBRESCIA",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300201
       },
       "blue": {
         "name": "Giorgia NOVERO",
         "club": "ASD CENTRO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300121
       },
       "winner": "blue",
       "walkover": false,
@@ -1631,13 +1756,15 @@
         "name": "Gala D'ERRICO",
         "club": "AUDACE ROMA",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 664546
       },
       "blue": {
         "name": "Ersida TUCI",
         "club": "Judo Club Bosa",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 398679
       },
       "winner": "white",
       "walkover": false,
@@ -1657,13 +1784,15 @@
         "name": "Michela RUBINI",
         "club": "ASD J.C.DOMODOSSOLA",
         "province": "Verbano-Cusio-Ossola",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 413809
       },
       "blue": {
         "name": "Giorgia NOVERO",
         "club": "ASD CENTRO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300121
       },
       "winner": "blue",
       "walkover": false,
@@ -1683,13 +1812,15 @@
         "name": "Stefania MUSSINO",
         "club": "JUDO NUBRET",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300987
       },
       "blue": {
         "name": "Alessandra D'AMARIO",
         "club": "KWAI AMIATINO",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 316323
       },
       "winner": "blue",
       "walkover": false,
@@ -1709,13 +1840,15 @@
         "name": "Andretta BERTONE",
         "club": "KODOKAN RHO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300613
       },
       "blue": {
         "name": "Ilenia PAOLETTI",
         "club": "BUDOKAN ISTITUTE",
         "province": "Bologna",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 300633
       },
       "winner": "white",
       "walkover": false,
@@ -1735,13 +1868,15 @@
         "name": "Cristina MAGINI",
         "club": "KWAI AMIATINO",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300725
       },
       "blue": {
         "name": "Melissa Sara LAZZARI",
         "club": "ASD PIOLTELLO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300080
       },
       "winner": "white",
       "walkover": false,
@@ -1761,13 +1896,15 @@
         "name": "Stefania MUSSINO",
         "club": "JUDO NUBRET",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300987
       },
       "blue": {
         "name": "Claudia CORIASCO",
         "club": "ASD CENTRO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 143213
       },
       "winner": "blue",
       "walkover": false,
@@ -1787,13 +1924,15 @@
         "name": "Andretta BERTONE",
         "club": "KODOKAN RHO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300613
       },
       "blue": {
         "name": "Cristina MARSILI",
         "club": "JUDO CLUB FORNACI",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300416
       },
       "winner": "blue",
       "walkover": false,
@@ -1813,13 +1952,15 @@
         "name": "Cristina MAGINI",
         "club": "KWAI AMIATINO",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300725
       },
       "blue": {
         "name": "Melissa Sara LAZZARI",
         "club": "ASD PIOLTELLO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300080
       },
       "winner": "white",
       "walkover": false,
@@ -1839,13 +1980,15 @@
         "name": "Alessandra D'AMARIO",
         "club": "KWAI AMIATINO",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 316323
       },
       "blue": {
         "name": "Claudia CORIASCO",
         "club": "ASD CENTRO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 143213
       },
       "winner": "white",
       "walkover": false,
@@ -1865,13 +2008,15 @@
         "name": "Ilenia PAOLETTI",
         "club": "BUDOKAN ISTITUTE",
         "province": "Bologna",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 300633
       },
       "blue": {
         "name": "Cristina MARSILI",
         "club": "JUDO CLUB FORNACI",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300416
       },
       "winner": "blue",
       "walkover": false,
@@ -1891,13 +2036,15 @@
         "name": "Rosanna DELL'ACCIO",
         "club": "JUDO PAVIA",
         "province": "Pavia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 299690
       },
       "blue": {
         "name": "Francesca GARDINI",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 143902
       },
       "winner": "white",
       "walkover": false,
@@ -1917,13 +2064,15 @@
         "name": "Giuseppe INFANTINO",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 284352
       },
       "blue": {
         "name": "Armando VETTORI",
         "club": "YAMA ARASHI SAVONA",
         "province": "Savona",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 300887
       },
       "winner": "blue",
       "walkover": false,
@@ -1943,13 +2092,15 @@
         "name": "Rosanna DELL'ACCIO",
         "club": "JUDO PAVIA",
         "province": "Pavia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 299690
       },
       "blue": {
         "name": "Francesca GARDINI",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 143902
       },
       "winner": "blue",
       "walkover": false,
@@ -1969,13 +2120,15 @@
         "name": "Armando VETTORI",
         "club": "YAMA ARASHI SAVONA",
         "province": "Savona",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 300887
       },
       "blue": {
         "name": "Massimo FIORI",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 337989
       },
       "winner": "white",
       "walkover": false,
@@ -1995,13 +2148,15 @@
         "name": "Rosanna DELL'ACCIO",
         "club": "JUDO PAVIA",
         "province": "Pavia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 299690
       },
       "blue": {
         "name": "Francesca GARDINI",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 143902
       },
       "winner": "white",
       "walkover": false,
@@ -2021,13 +2176,15 @@
         "name": "Rony FALETRA",
         "club": "JUDO TREZZO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 329201
       },
       "blue": {
         "name": "Luciano DE GIOSA",
         "club": "JJ MAGENTA",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 675898
       },
       "winner": "blue",
       "walkover": false,
@@ -2047,13 +2204,15 @@
         "name": "Oscar NICCACCI",
         "club": "JUDO CLUBDERUTA",
         "province": "Perugia",
-        "region": "Umbria"
+        "region": "Umbria",
+        "person_id": 299825
       },
       "blue": {
         "name": "Fabrizio CERUTI",
         "club": "PRO RECCO JUDO",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 300944
       },
       "winner": "blue",
       "walkover": false,
@@ -2073,13 +2232,15 @@
         "name": "Davide CAVAZZI",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 345057
       },
       "blue": {
         "name": "Matteo ALCIATI",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 399970
       },
       "winner": "white",
       "walkover": true,
@@ -2099,13 +2260,15 @@
         "name": "Pavel GURGHIS",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300455
       },
       "blue": {
         "name": "Daniel ANGELINO",
         "club": "ENERGY MEDIGLIA",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 130327
       },
       "winner": "white",
       "walkover": true,
@@ -2125,13 +2288,15 @@
         "name": "Daniel ANGELINO",
         "club": "ENERGY MEDIGLIA",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 130327
       },
       "blue": {
         "name": "Daniele COSTANTINI",
         "club": "PAL. MAGNO",
         "province": "Viterbo",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 668438
       },
       "winner": "blue",
       "walkover": true,
@@ -2151,13 +2316,15 @@
         "name": "Roberto POLI",
         "club": "JUDORIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 414871
       },
       "blue": {
         "name": "Matteo ALCIATI",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 399970
       },
       "winner": "white",
       "walkover": true,
@@ -2177,13 +2344,15 @@
         "name": "Giordano FAUSTI",
         "club": "BLU DREAM",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 400406
       },
       "blue": {
         "name": "Daniel ANGELINO",
         "club": "ENERGY MEDIGLIA",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 130327
       },
       "winner": "white",
       "walkover": true,
@@ -2203,13 +2372,15 @@
         "name": "Noemi GUASTALLI SCARPETTA",
         "club": "BUYUKAN JUDO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 350947
       },
       "blue": {
         "name": "Erika CORAGLIA",
         "club": "BUYUKAN JUDO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 675892
       },
       "winner": "white",
       "walkover": true,
@@ -2229,13 +2400,15 @@
         "name": "Noemi GUASTALLI SCARPETTA",
         "club": "BUYUKAN JUDO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 350947
       },
       "blue": {
         "name": "Erika CORAGLIA",
         "club": "BUYUKAN JUDO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 675892
       },
       "winner": "white",
       "walkover": true,
@@ -2255,13 +2428,15 @@
         "name": "Giuseppe INFANTINO",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 284352
       },
       "blue": {
         "name": "Massimo FIORI",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 337989
       },
       "winner": "white",
       "walkover": true,
@@ -2281,13 +2456,15 @@
         "name": "Francesco PORCELLONI",
         "club": "KWAI AMIATINO",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300735
       },
       "blue": {
         "name": "Vincenzo BARRETTA",
         "club": "ORIZON JUDO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 301036
       },
       "winner": "blue",
       "walkover": false,
@@ -2307,13 +2484,15 @@
         "name": "Marco MARCHESELLI",
         "club": "JUDO CLUB PRATO",
         "province": "Prato",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 325996
       },
       "blue": {
         "name": "Daniele MANNINA",
         "club": "JUDO SAKURA MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 283717
       },
       "winner": "blue",
       "walkover": false,
@@ -2333,13 +2512,15 @@
         "name": "Carlo BOTRUGNO",
         "club": "ASD KODOKAN EMPOLI",
         "province": "Firenze",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 131396
       },
       "blue": {
         "name": "Alessandro FRISO",
         "club": "TEAM CAFASSE",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 338633
       },
       "winner": "blue",
       "walkover": false,
@@ -2359,13 +2540,15 @@
         "name": "Christian GEROIN",
         "club": "JK SOMMAVILLA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 395700
       },
       "blue": {
         "name": "Daniele MUNNO",
         "club": "JUDO MESTRE 2001",
         "province": "Venezia",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 137799
       },
       "winner": "white",
       "walkover": false,
@@ -2385,13 +2568,15 @@
         "name": "Arcangelo ROCIOLA",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 358989
       },
       "blue": {
         "name": "Damiano RIZZELLI",
         "club": "C.S. RIBAUDO",
         "province": "Lecce",
-        "region": "Puglia"
+        "region": "Puglia",
+        "person_id": 271732
       },
       "winner": "white",
       "walkover": false,
@@ -2411,13 +2596,15 @@
         "name": "Francesco PORCELLONI",
         "club": "KWAI AMIATINO",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300735
       },
       "blue": {
         "name": "Vincenzo BARRETTA",
         "club": "ORIZON JUDO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 301036
       },
       "winner": "blue",
       "walkover": false,
@@ -2437,13 +2624,15 @@
         "name": "Daniele MANNINA",
         "club": "JUDO SAKURA MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 283717
       },
       "blue": {
         "name": "Alessandro FRISO",
         "club": "TEAM CAFASSE",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 338633
       },
       "winner": "white",
       "walkover": false,
@@ -2463,13 +2652,15 @@
         "name": "Carlo BOTRUGNO",
         "club": "ASD KODOKAN EMPOLI",
         "province": "Firenze",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 131396
       },
       "blue": {
         "name": "Marco MARCHESELLI",
         "club": "JUDO CLUB PRATO",
         "province": "Prato",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 325996
       },
       "winner": "blue",
       "walkover": false,
@@ -2489,13 +2680,15 @@
         "name": "Daniele MUNNO",
         "club": "JUDO MESTRE 2001",
         "province": "Venezia",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 137799
       },
       "blue": {
         "name": "Damiano RIZZELLI",
         "club": "C.S. RIBAUDO",
         "province": "Lecce",
-        "region": "Puglia"
+        "region": "Puglia",
+        "person_id": 271732
       },
       "winner": "white",
       "walkover": false,
@@ -2515,13 +2708,15 @@
         "name": "Arcangelo ROCIOLA",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 358989
       },
       "blue": {
         "name": "Christian GEROIN",
         "club": "JK SOMMAVILLA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 395700
       },
       "winner": "blue",
       "walkover": false,
@@ -2541,13 +2736,15 @@
         "name": "Carlo BOTRUGNO",
         "club": "ASD KODOKAN EMPOLI",
         "province": "Firenze",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 131396
       },
       "blue": {
         "name": "Daniele MANNINA",
         "club": "JUDO SAKURA MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 283717
       },
       "winner": "blue",
       "walkover": false,
@@ -2567,13 +2764,15 @@
         "name": "Marco MARCHESELLI",
         "club": "JUDO CLUB PRATO",
         "province": "Prato",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 325996
       },
       "blue": {
         "name": "Alessandro FRISO",
         "club": "TEAM CAFASSE",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 338633
       },
       "winner": "white",
       "walkover": false,
@@ -2593,13 +2792,15 @@
         "name": "Arcangelo ROCIOLA",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 358989
       },
       "blue": {
         "name": "Daniele MUNNO",
         "club": "JUDO MESTRE 2001",
         "province": "Venezia",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 137799
       },
       "winner": "blue",
       "walkover": false,
@@ -2619,13 +2820,15 @@
         "name": "Christian GEROIN",
         "club": "JK SOMMAVILLA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 395700
       },
       "blue": {
         "name": "Damiano RIZZELLI",
         "club": "C.S. RIBAUDO",
         "province": "Lecce",
-        "region": "Puglia"
+        "region": "Puglia",
+        "person_id": 271732
       },
       "winner": "white",
       "walkover": false,
@@ -2645,13 +2848,15 @@
         "name": "Nicolae FOLTEA",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 134712
       },
       "blue": {
         "name": "Moreno CARNEVALE",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 330198
       },
       "winner": "blue",
       "walkover": false,
@@ -2671,13 +2876,15 @@
         "name": "Simone GORI",
         "club": "ASD KODOKAN EMPOLI",
         "province": "Firenze",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 643931
       },
       "blue": {
         "name": "Lillo MONTALTO MONELLA",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 285244
       },
       "winner": "white",
       "walkover": false,
@@ -2697,13 +2904,15 @@
         "name": "Angelo STIVILLA",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 675899
       },
       "blue": {
         "name": "Guelfo CARBONE",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 132055
       },
       "winner": "blue",
       "walkover": false,
@@ -2723,13 +2932,15 @@
         "name": "Simone GORI",
         "club": "ASD KODOKAN EMPOLI",
         "province": "Firenze",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 643931
       },
       "blue": {
         "name": "Guilherme JACOPI",
         "club": "ASD CENTRO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 345242
       },
       "winner": "white",
       "walkover": false,
@@ -2749,13 +2960,15 @@
         "name": "Angelo STIVILLA",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 675899
       },
       "blue": {
         "name": "Guelfo CARBONE",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 132055
       },
       "winner": "white",
       "walkover": false,
@@ -2775,13 +2988,15 @@
         "name": "Massimo DE LUCA",
         "club": "S.G. TRIESTINA",
         "province": "Trieste",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 133521
       },
       "blue": {
         "name": "Omar PEZZOTTA",
         "club": "KDK JUDO BG",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 138785
       },
       "winner": "blue",
       "walkover": false,
@@ -2801,13 +3016,15 @@
         "name": "Nicolae FOLTEA",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 134712
       },
       "blue": {
         "name": "Guilherme JACOPI",
         "club": "ASD CENTRO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 345242
       },
       "winner": "blue",
       "walkover": false,
@@ -2827,13 +3044,15 @@
         "name": "Angelo STIVILLA",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 675899
       },
       "blue": {
         "name": "Guelfo CARBONE",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 132055
       },
       "winner": "white",
       "walkover": false,
@@ -2853,13 +3072,15 @@
         "name": "Moreno CARNEVALE",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 330198
       },
       "blue": {
         "name": "Simone GORI",
         "club": "ASD KODOKAN EMPOLI",
         "province": "Firenze",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 643931
       },
       "winner": "blue",
       "walkover": false,
@@ -2879,13 +3100,15 @@
         "name": "Costel TIMOFTE",
         "club": "DE BIANCHI JUDO",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 410947
       },
       "blue": {
         "name": "Luca DIOMAIUTA",
         "club": "YAWARA VERONA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 280628
       },
       "winner": "blue",
       "walkover": false,
@@ -2905,13 +3128,15 @@
         "name": "Christian PARISI",
         "club": "TalentiSportingClub",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 277414
       },
       "blue": {
         "name": "Michelangelo LANZA",
         "club": "ASD J.C.DOMODOSSOLA",
         "province": "Verbano-Cusio-Ossola",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300833
       },
       "winner": "blue",
       "walkover": false,
@@ -2931,13 +3156,15 @@
         "name": "Massimo DE LUCA",
         "club": "S.G. TRIESTINA",
         "province": "Trieste",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 133521
       },
       "blue": {
         "name": "Marco VERANI",
         "club": "TalentiSportingClub",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 353766
       },
       "winner": "white",
       "walkover": false,
@@ -2957,13 +3184,15 @@
         "name": "Luca Bruno Matteo MINUTO",
         "club": "ASD AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 272390
       },
       "blue": {
         "name": "Davide BRONZIN",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 412846
       },
       "winner": "white",
       "walkover": false,
@@ -2983,13 +3212,15 @@
         "name": "Fabrizio FLORIS",
         "club": "jigorokano isil",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 424945
       },
       "blue": {
         "name": "Marco MALATESTA",
         "club": "IZUMO SPORT ASD",
         "province": "Arezzo",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 136633
       },
       "winner": "blue",
       "walkover": false,
@@ -3009,13 +3240,15 @@
         "name": "Omar PEZZOTTA",
         "club": "KDK JUDO BG",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 138785
       },
       "blue": {
         "name": "Marco VERANI",
         "club": "TalentiSportingClub",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 353766
       },
       "winner": "white",
       "walkover": false,
@@ -3035,13 +3268,15 @@
         "name": "Luca DIOMAIUTA",
         "club": "YAWARA VERONA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 280628
       },
       "blue": {
         "name": "Ruslan CANTIR",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 131924
       },
       "winner": "blue",
       "walkover": false,
@@ -3061,13 +3296,15 @@
         "name": "Giovanni LO PICCOLO",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 413543
       },
       "blue": {
         "name": "Gabriele CARMINATI",
         "club": "JUDO SAKURA MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 190495
       },
       "winner": "blue",
       "walkover": false,
@@ -3087,13 +3324,15 @@
         "name": "Maurizio MISSANA",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 433588
       },
       "blue": {
         "name": "Vito COSTANZA",
         "club": "CRS AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 133035
       },
       "winner": "white",
       "walkover": false,
@@ -3113,13 +3352,15 @@
         "name": "Alex PRUSSIANI",
         "club": "JUDORIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 184951
       },
       "blue": {
         "name": "Giovanni Rosario DELL'AQUILA",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 133702
       },
       "winner": "blue",
       "walkover": false,
@@ -3139,13 +3380,15 @@
         "name": "Alessandro Rosario Vittorio SPATA",
         "club": "TITANIA CLUB CT",
         "province": "Catania",
-        "region": "Sicilia"
+        "region": "Sicilia",
+        "person_id": 675890
       },
       "blue": {
         "name": "Michelangelo LANZA",
         "club": "ASD J.C.DOMODOSSOLA",
         "province": "Verbano-Cusio-Ossola",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300833
       },
       "winner": "white",
       "walkover": false,
@@ -3165,13 +3408,15 @@
         "name": "Luca Bruno Matteo MINUTO",
         "club": "ASD AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 272390
       },
       "blue": {
         "name": "Marco MALATESTA",
         "club": "IZUMO SPORT ASD",
         "province": "Arezzo",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 136633
       },
       "winner": "blue",
       "walkover": false,
@@ -3191,13 +3436,15 @@
         "name": "Davide BRONZIN",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 412846
       },
       "blue": {
         "name": "Fabrizio FLORIS",
         "club": "jigorokano isil",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 424945
       },
       "winner": "white",
       "walkover": false,
@@ -3217,13 +3464,15 @@
         "name": "Ruslan CANTIR",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 131924
       },
       "blue": {
         "name": "Gabriele CARMINATI",
         "club": "JUDO SAKURA MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 190495
       },
       "winner": "white",
       "walkover": false,
@@ -3243,13 +3492,15 @@
         "name": "Maurizio MISSANA",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 433588
       },
       "blue": {
         "name": "Giovanni Rosario DELL'AQUILA",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 133702
       },
       "winner": "blue",
       "walkover": false,
@@ -3269,13 +3520,15 @@
         "name": "Christian PARISI",
         "club": "TalentiSportingClub",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 277414
       },
       "blue": {
         "name": "Luca Bruno Matteo MINUTO",
         "club": "ASD AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 272390
       },
       "winner": "blue",
       "walkover": false,
@@ -3295,13 +3548,15 @@
         "name": "Davide BRONZIN",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 412846
       },
       "blue": {
         "name": "Michelangelo LANZA",
         "club": "ASD J.C.DOMODOSSOLA",
         "province": "Verbano-Cusio-Ossola",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300833
       },
       "winner": "white",
       "walkover": false,
@@ -3321,13 +3576,15 @@
         "name": "Luca DIOMAIUTA",
         "club": "YAWARA VERONA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 280628
       },
       "blue": {
         "name": "Giovanni LO PICCOLO",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 413543
       },
       "winner": "white",
       "walkover": false,
@@ -3347,13 +3604,15 @@
         "name": "Vito COSTANZA",
         "club": "CRS AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 133035
       },
       "blue": {
         "name": "Alex PRUSSIANI",
         "club": "JUDORIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 184951
       },
       "winner": "white",
       "walkover": false,
@@ -3373,13 +3632,15 @@
         "name": "Alessandro Rosario Vittorio SPATA",
         "club": "TITANIA CLUB CT",
         "province": "Catania",
-        "region": "Sicilia"
+        "region": "Sicilia",
+        "person_id": 675890
       },
       "blue": {
         "name": "Marco MALATESTA",
         "club": "IZUMO SPORT ASD",
         "province": "Arezzo",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 136633
       },
       "winner": "blue",
       "walkover": false,
@@ -3399,13 +3660,15 @@
         "name": "Luca DIOMAIUTA",
         "club": "YAWARA VERONA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 280628
       },
       "blue": {
         "name": "Maurizio MISSANA",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 433588
       },
       "winner": "blue",
       "walkover": false,
@@ -3425,13 +3688,15 @@
         "name": "Vito COSTANZA",
         "club": "CRS AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 133035
       },
       "blue": {
         "name": "Gabriele CARMINATI",
         "club": "JUDO SAKURA MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 190495
       },
       "winner": null,
       "walkover": false,
@@ -3451,13 +3716,15 @@
         "name": "Ruslan CANTIR",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 131924
       },
       "blue": {
         "name": "Giovanni Rosario DELL'AQUILA",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 133702
       },
       "winner": "white",
       "walkover": false,
@@ -3477,13 +3744,15 @@
         "name": "Roman CEBANU",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132387
       },
       "blue": {
         "name": "Gianni Alex BASSO",
         "club": "ANCES NOVATE",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 130788
       },
       "winner": "blue",
       "walkover": false,
@@ -3503,13 +3772,15 @@
         "name": "Ivan MANDRILE",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 184672
       },
       "blue": {
         "name": "Massimo SILIPO",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 274899
       },
       "winner": "white",
       "walkover": false,
@@ -3529,13 +3800,15 @@
         "name": "Riccardo ABATE",
         "club": "DOJO SUGIYAMA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 324001
       },
       "blue": {
         "name": "Davide ROCCO",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 319118
       },
       "winner": "white",
       "walkover": false,
@@ -3555,13 +3828,15 @@
         "name": "Lorenzo SOLDINI",
         "club": "JUDO GRF",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 279551
       },
       "blue": {
         "name": "Sergiu TIOSA",
         "club": "JUDO MALEGNO",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 391769
       },
       "winner": "blue",
       "walkover": false,
@@ -3581,13 +3856,15 @@
         "name": "Massimo LAURENZI",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300961
       },
       "blue": {
         "name": "Luca SPECCHIA",
         "club": "C.S. RIBAUDO",
         "province": "Lecce",
-        "region": "Puglia"
+        "region": "Puglia",
+        "person_id": 675896
       },
       "winner": "white",
       "walkover": false,
@@ -3607,13 +3884,15 @@
         "name": "Gianni Alex BASSO",
         "club": "ANCES NOVATE",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 130788
       },
       "blue": {
         "name": "Massimo SILIPO",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 274899
       },
       "winner": "blue",
       "walkover": false,
@@ -3633,13 +3912,15 @@
         "name": "Ivan MANDRILE",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 184672
       },
       "blue": {
         "name": "Roman CEBANU",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132387
       },
       "winner": "blue",
       "walkover": false,
@@ -3659,13 +3940,15 @@
         "name": "Davide ROCCO",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 319118
       },
       "blue": {
         "name": "Sergiu TIOSA",
         "club": "JUDO MALEGNO",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 391769
       },
       "winner": "blue",
       "walkover": false,
@@ -3685,13 +3968,15 @@
         "name": "Lorenzo SOLDINI",
         "club": "JUDO GRF",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 279551
       },
       "blue": {
         "name": "Riccardo ABATE",
         "club": "DOJO SUGIYAMA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 324001
       },
       "winner": "blue",
       "walkover": false,
@@ -3711,13 +3996,15 @@
         "name": "Massimo LAURENZI",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300961
       },
       "blue": {
         "name": "Luca SPECCHIA",
         "club": "C.S. RIBAUDO",
         "province": "Lecce",
-        "region": "Puglia"
+        "region": "Puglia",
+        "person_id": 675896
       },
       "winner": "white",
       "walkover": false,
@@ -3737,13 +4024,15 @@
         "name": "Ivan MANDRILE",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 184672
       },
       "blue": {
         "name": "Gianni Alex BASSO",
         "club": "ANCES NOVATE",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 130788
       },
       "winner": "blue",
       "walkover": false,
@@ -3763,13 +4052,15 @@
         "name": "Roman CEBANU",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132387
       },
       "blue": {
         "name": "Massimo SILIPO",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 274899
       },
       "winner": "blue",
       "walkover": false,
@@ -3789,13 +4080,15 @@
         "name": "Lorenzo SOLDINI",
         "club": "JUDO GRF",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 279551
       },
       "blue": {
         "name": "Davide ROCCO",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 319118
       },
       "winner": "blue",
       "walkover": false,
@@ -3815,13 +4108,15 @@
         "name": "Riccardo ABATE",
         "club": "DOJO SUGIYAMA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 324001
       },
       "blue": {
         "name": "Sergiu TIOSA",
         "club": "JUDO MALEGNO",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 391769
       },
       "winner": "blue",
       "walkover": false,
@@ -3841,13 +4136,15 @@
         "name": "Andrea Giuseppe LEOBONO",
         "club": "JITAKYOEI MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300205
       },
       "blue": {
         "name": "Alberto BERNOCCO",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 391378
       },
       "winner": "white",
       "walkover": false,
@@ -3867,13 +4164,15 @@
         "name": "Alberto FOZZI",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 134791
       },
       "blue": {
         "name": "Filippo OGGERO",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 138087
       },
       "winner": "white",
       "walkover": false,
@@ -3893,13 +4192,15 @@
         "name": "Fabio Aldo BRAMBILLA",
         "club": "POLISPORTNIPPON",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 329936
       },
       "blue": {
         "name": "Valerio FOGLIATTO",
         "club": "ASD CARMAGNOLA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 296465
       },
       "winner": "white",
       "walkover": false,
@@ -3919,13 +4220,15 @@
         "name": "Roberto COSTANZI",
         "club": "X2 SPOLETO",
         "province": "Perugia",
-        "region": "Umbria"
+        "region": "Umbria",
+        "person_id": 133036
       },
       "blue": {
         "name": "Vittorio PLATI'",
         "club": "life in sport asd",
         "province": "Catanzaro",
-        "region": "Calabria"
+        "region": "Calabria",
+        "person_id": 139069
       },
       "winner": "blue",
       "walkover": false,
@@ -3945,13 +4248,15 @@
         "name": "Andrea Giuseppe LEOBONO",
         "club": "JITAKYOEI MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300205
       },
       "blue": {
         "name": "Alessandro DE NARDI",
         "club": "MARINA MILITARE",
         "province": "La Spezia",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 317482
       },
       "winner": "white",
       "walkover": false,
@@ -3971,13 +4276,15 @@
         "name": "Alberto FOZZI",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 134791
       },
       "blue": {
         "name": "Claudio BARBONI",
         "club": "ASD JUDO OK AREZZO",
         "province": "Arezzo",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 357532
       },
       "winner": "white",
       "walkover": false,
@@ -3997,13 +4304,15 @@
         "name": "Valerio FOGLIATTO",
         "club": "ASD CARMAGNOLA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 296465
       },
       "blue": {
         "name": "Vittorio PLATI'",
         "club": "life in sport asd",
         "province": "Catanzaro",
-        "region": "Calabria"
+        "region": "Calabria",
+        "person_id": 139069
       },
       "winner": "white",
       "walkover": false,
@@ -4023,13 +4332,15 @@
         "name": "Roberto COSTANZI",
         "club": "X2 SPOLETO",
         "province": "Perugia",
-        "region": "Umbria"
+        "region": "Umbria",
+        "person_id": 133036
       },
       "blue": {
         "name": "Fabio Aldo BRAMBILLA",
         "club": "POLISPORTNIPPON",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 329936
       },
       "winner": "blue",
       "walkover": false,
@@ -4049,13 +4360,15 @@
         "name": "Alberto BERNOCCO",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 391378
       },
       "blue": {
         "name": "Claudio BARBONI",
         "club": "ASD JUDO OK AREZZO",
         "province": "Arezzo",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 357532
       },
       "winner": "white",
       "walkover": false,
@@ -4075,13 +4388,15 @@
         "name": "Filippo OGGERO",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 138087
       },
       "blue": {
         "name": "Alessandro DE NARDI",
         "club": "MARINA MILITARE",
         "province": "La Spezia",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 317482
       },
       "winner": "blue",
       "walkover": false,
@@ -4101,13 +4416,15 @@
         "name": "Roberto COSTANZI",
         "club": "X2 SPOLETO",
         "province": "Perugia",
-        "region": "Umbria"
+        "region": "Umbria",
+        "person_id": 133036
       },
       "blue": {
         "name": "Valerio FOGLIATTO",
         "club": "ASD CARMAGNOLA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 296465
       },
       "winner": "blue",
       "walkover": false,
@@ -4127,13 +4444,15 @@
         "name": "Fabio Aldo BRAMBILLA",
         "club": "POLISPORTNIPPON",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 329936
       },
       "blue": {
         "name": "Vittorio PLATI'",
         "club": "life in sport asd",
         "province": "Catanzaro",
-        "region": "Calabria"
+        "region": "Calabria",
+        "person_id": 139069
       },
       "winner": "white",
       "walkover": false,
@@ -4153,13 +4472,15 @@
         "name": "Andrea Giuseppe LEOBONO",
         "club": "JITAKYOEI MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300205
       },
       "blue": {
         "name": "Alberto FOZZI",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 134791
       },
       "winner": "white",
       "walkover": false,
@@ -4179,13 +4500,15 @@
         "name": "Valentino TAMIAZZO",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 414357
       },
       "blue": {
         "name": "Moreno CARNEVALE",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 330198
       },
       "winner": "blue",
       "walkover": true,
@@ -4205,13 +4528,15 @@
         "name": "Lillo MONTALTO MONELLA",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 285244
       },
       "blue": {
         "name": "Valentino TAMIAZZO",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 414357
       },
       "winner": "white",
       "walkover": true,
@@ -4231,13 +4556,15 @@
         "name": "Simone STINCA",
         "club": "ASD JUDOKWAI MESTRE",
         "province": "Venezia",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 140895
       },
       "blue": {
         "name": "Alessio MELONI",
         "club": "KARALIS JUDO",
         "province": "Cagliari",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 299581
       },
       "winner": "blue",
       "walkover": false,
@@ -4257,13 +4584,15 @@
         "name": "Angelo PICCIONI",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 296273
       },
       "blue": {
         "name": "Viktor CHOVNYK",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132583
       },
       "winner": "blue",
       "walkover": false,
@@ -4283,13 +4612,15 @@
         "name": "Massimo INZILLO",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 391800
       },
       "blue": {
         "name": "Marco BORGHI",
         "club": "GYMNIC CLUB",
         "province": "Varese",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 413941
       },
       "winner": "blue",
       "walkover": false,
@@ -4309,13 +4640,15 @@
         "name": "Simone STINCA",
         "club": "ASD JUDOKWAI MESTRE",
         "province": "Venezia",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 140895
       },
       "blue": {
         "name": "Alessio MELONI",
         "club": "KARALIS JUDO",
         "province": "Cagliari",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 299581
       },
       "winner": "blue",
       "walkover": false,
@@ -4335,13 +4668,15 @@
         "name": "Enrico BERSANETTI",
         "club": "DAICHI TEN",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 185097
       },
       "blue": {
         "name": "Fabio Stefano BROCCHIERI",
         "club": "AMISANIANO",
         "province": "Pavia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300240
       },
       "winner": "blue",
       "walkover": false,
@@ -4361,13 +4696,15 @@
         "name": "Angelo PICCIONI",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 296273
       },
       "blue": {
         "name": "Gabriele VERONA",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300031
       },
       "winner": "blue",
       "walkover": false,
@@ -4387,13 +4724,15 @@
         "name": "Viktor CHOVNYK",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132583
       },
       "blue": {
         "name": "Massimo INZILLO",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 391800
       },
       "winner": "blue",
       "walkover": false,
@@ -4413,13 +4752,15 @@
         "name": "Fabio Stefano BROCCHIERI",
         "club": "AMISANIANO",
         "province": "Pavia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300240
       },
       "blue": {
         "name": "Davide MARAVITA",
         "club": "GYMNASIUM",
         "province": "Pavia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 319207
       },
       "winner": "white",
       "walkover": false,
@@ -4439,13 +4780,15 @@
         "name": "Marco BORGHI",
         "club": "GYMNIC CLUB",
         "province": "Varese",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 413941
       },
       "blue": {
         "name": "Gabriele VERONA",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300031
       },
       "winner": "white",
       "walkover": false,
@@ -4465,13 +4808,15 @@
         "name": "Angelo PICCIONI",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 296273
       },
       "blue": {
         "name": "Massimo INZILLO",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 391800
       },
       "winner": "blue",
       "walkover": false,
@@ -4491,13 +4836,15 @@
         "name": "Enrico BERSANETTI",
         "club": "DAICHI TEN",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 185097
       },
       "blue": {
         "name": "Davide MARAVITA",
         "club": "GYMNASIUM",
         "province": "Pavia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 319207
       },
       "winner": "white",
       "walkover": false,
@@ -4517,13 +4864,15 @@
         "name": "Viktor CHOVNYK",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132583
       },
       "blue": {
         "name": "Gabriele VERONA",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300031
       },
       "winner": "blue",
       "walkover": false,
@@ -4543,13 +4892,15 @@
         "name": "Angelo PICCIONI",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 296273
       },
       "blue": {
         "name": "Marco BORGHI",
         "club": "GYMNIC CLUB",
         "province": "Varese",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 413941
       },
       "winner": "blue",
       "walkover": false,
@@ -4569,13 +4920,15 @@
         "name": "Andrea CAPPANERA",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 318779
       },
       "blue": {
         "name": "Luca GUERRAZZI",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 675895
       },
       "winner": "white",
       "walkover": false,
@@ -4595,13 +4948,15 @@
         "name": "Leonid CARAMAN",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132034
       },
       "blue": {
         "name": "Omar Roberto LAZZARI",
         "club": "ASD PIOLTELLO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300089
       },
       "winner": "white",
       "walkover": false,
@@ -4621,13 +4976,15 @@
         "name": "Massimo INZILLO",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 391800
       },
       "blue": {
         "name": "Gabriele VERONA",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300031
       },
       "winner": "blue",
       "walkover": false,
@@ -4647,13 +5004,15 @@
         "name": "Gabriele DE MARNI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 319110
       },
       "blue": {
         "name": "Alessio CARNEVALE",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 132130
       },
       "winner": "blue",
       "walkover": false,
@@ -4673,13 +5032,15 @@
         "name": "Salvatore BASOLU",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 130776
       },
       "blue": {
         "name": "Andrea DIMATTIA",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 430628
       },
       "winner": "blue",
       "walkover": false,
@@ -4699,13 +5060,15 @@
         "name": "Andrea CAPPANERA",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 318779
       },
       "blue": {
         "name": "Paolo COMITTI",
         "club": "CIRCOLO GDF CO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 403064
       },
       "winner": "blue",
       "walkover": false,
@@ -4725,13 +5088,15 @@
         "name": "Leonid CARAMAN",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132034
       },
       "blue": {
         "name": "Denis FRATTE",
         "club": "DAICHI TEN",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 306671
       },
       "winner": "white",
       "walkover": false,
@@ -4751,13 +5116,15 @@
         "name": "Alessio CARNEVALE",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 132130
       },
       "blue": {
         "name": "Andrea DIMATTIA",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 430628
       },
       "winner": "blue",
       "walkover": false,
@@ -4777,13 +5144,15 @@
         "name": "Salvatore BASOLU",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 130776
       },
       "blue": {
         "name": "Gabriele DE MARNI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 319110
       },
       "winner": "blue",
       "walkover": false,
@@ -4803,13 +5172,15 @@
         "name": "Luca GUERRAZZI",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 675895
       },
       "blue": {
         "name": "Denis FRATTE",
         "club": "DAICHI TEN",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 306671
       },
       "winner": "blue",
       "walkover": false,
@@ -4829,13 +5200,15 @@
         "name": "Omar Roberto LAZZARI",
         "club": "ASD PIOLTELLO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300089
       },
       "blue": {
         "name": "Andrea CAPPANERA",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 318779
       },
       "winner": "blue",
       "walkover": false,
@@ -4855,13 +5228,15 @@
         "name": "Salvatore BASOLU",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 130776
       },
       "blue": {
         "name": "Alessio CARNEVALE",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 132130
       },
       "winner": "blue",
       "walkover": false,
@@ -4881,13 +5256,15 @@
         "name": "Gabriele DE MARNI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 319110
       },
       "blue": {
         "name": "Andrea DIMATTIA",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 430628
       },
       "winner": "blue",
       "walkover": false,
@@ -4907,13 +5284,15 @@
         "name": "Paolo COMITTI",
         "club": "CIRCOLO GDF CO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 403064
       },
       "blue": {
         "name": "Leonid CARAMAN",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132034
       },
       "winner": "blue",
       "walkover": false,
@@ -4933,13 +5312,15 @@
         "name": "Daniele Augusto GIGLIONI",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 135333
       },
       "blue": {
         "name": "Omar Luigi ZOLLER",
         "club": "SINERGY LODI",
         "province": "Lodi",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 332224
       },
       "winner": "blue",
       "walkover": false,
@@ -4959,13 +5340,15 @@
         "name": "Francesco DE LUCA",
         "club": "MARINA MILITARE",
         "province": "La Spezia",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 298401
       },
       "blue": {
         "name": "Paolo MIDIRI",
         "club": "TalentiSportingClub",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 277382
       },
       "winner": "blue",
       "walkover": false,
@@ -4985,13 +5368,15 @@
         "name": "Francesco PASCALI",
         "club": "KODOKAN PANDOLFINI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 675893
       },
       "blue": {
         "name": "Giacomo GIGANTE",
         "club": "J.C.S. DONATO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 186144
       },
       "winner": "white",
       "walkover": false,
@@ -5011,13 +5396,15 @@
         "name": "Mauro TOSADORI",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 318796
       },
       "blue": {
         "name": "Christiano SILVANI",
         "club": "ISAO OKANO CLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 284445
       },
       "winner": "blue",
       "walkover": false,
@@ -5037,13 +5424,15 @@
         "name": "Luca MARANIN",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 329823
       },
       "blue": {
         "name": "Omar Luigi ZOLLER",
         "club": "SINERGY LODI",
         "province": "Lodi",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 332224
       },
       "winner": "blue",
       "walkover": false,
@@ -5063,13 +5452,15 @@
         "name": "Paolo MIDIRI",
         "club": "TalentiSportingClub",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 277382
       },
       "blue": {
         "name": "Pasquale IACOMINO",
         "club": "OLIMPICA SA",
         "province": "Salerno",
-        "region": "Campania"
+        "region": "Campania",
+        "person_id": 300006
       },
       "winner": "white",
       "walkover": false,
@@ -5089,13 +5480,15 @@
         "name": "Giacomo GIGANTE",
         "club": "J.C.S. DONATO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 186144
       },
       "blue": {
         "name": "Christiano SILVANI",
         "club": "ISAO OKANO CLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 284445
       },
       "winner": "blue",
       "walkover": false,
@@ -5115,13 +5508,15 @@
         "name": "Mauro TOSADORI",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 318796
       },
       "blue": {
         "name": "Francesco PASCALI",
         "club": "KODOKAN PANDOLFINI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 675893
       },
       "winner": "blue",
       "walkover": false,
@@ -5141,13 +5536,15 @@
         "name": "Daniele Augusto GIGLIONI",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 135333
       },
       "blue": {
         "name": "Pasquale IACOMINO",
         "club": "OLIMPICA SA",
         "province": "Salerno",
-        "region": "Campania"
+        "region": "Campania",
+        "person_id": 300006
       },
       "winner": "blue",
       "walkover": false,
@@ -5167,13 +5564,15 @@
         "name": "Francesco DE LUCA",
         "club": "MARINA MILITARE",
         "province": "La Spezia",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 298401
       },
       "blue": {
         "name": "Luca MARANIN",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 329823
       },
       "winner": "blue",
       "walkover": false,
@@ -5193,13 +5592,15 @@
         "name": "Mauro TOSADORI",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 318796
       },
       "blue": {
         "name": "Giacomo GIGANTE",
         "club": "J.C.S. DONATO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 186144
       },
       "winner": "blue",
       "walkover": false,
@@ -5219,13 +5620,15 @@
         "name": "Francesco PASCALI",
         "club": "KODOKAN PANDOLFINI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 675893
       },
       "blue": {
         "name": "Christiano SILVANI",
         "club": "ISAO OKANO CLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 284445
       },
       "winner": "blue",
       "walkover": false,
@@ -5245,13 +5648,15 @@
         "name": "Omar Luigi ZOLLER",
         "club": "SINERGY LODI",
         "province": "Lodi",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 332224
       },
       "blue": {
         "name": "Paolo MIDIRI",
         "club": "TalentiSportingClub",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 277382
       },
       "winner": "blue",
       "walkover": false,
@@ -5271,13 +5676,15 @@
         "name": "Luca SPADINI",
         "club": "JUDO ROSIGNANO",
         "province": "Livorno",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 140759
       },
       "blue": {
         "name": "Ivan D'AURIA",
         "club": "ASD Borgo Prati",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 178380
       },
       "winner": "white",
       "walkover": false,
@@ -5297,13 +5704,15 @@
         "name": "Valerio ROMEO",
         "club": "CUS SIENA",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300453
       },
       "blue": {
         "name": "Gianluca ZORZI",
         "club": "JUDO KIAI",
         "province": "Venezia",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 418420
       },
       "winner": "white",
       "walkover": false,
@@ -5323,13 +5732,15 @@
         "name": "Alessandro Sergio BENGALA",
         "club": "JUDO BRUGHERIO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 212703
       },
       "blue": {
         "name": "Giovanni MANUPPELLI",
         "club": "JUDO FAENZA",
         "province": "Ravenna",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 664551
       },
       "winner": "blue",
       "walkover": false,
@@ -5349,13 +5760,15 @@
         "name": "Fernando MARVERTI",
         "club": "ASD RONIN VERONA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 300363
       },
       "blue": {
         "name": "Ivan D'AURIA",
         "club": "ASD Borgo Prati",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 178380
       },
       "winner": "white",
       "walkover": false,
@@ -5375,13 +5788,15 @@
         "name": "Valerio ROMEO",
         "club": "CUS SIENA",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300453
       },
       "blue": {
         "name": "Gianluca ZORZI",
         "club": "JUDO KIAI",
         "province": "Venezia",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 418420
       },
       "winner": "blue",
       "walkover": false,
@@ -5401,13 +5816,15 @@
         "name": "Oscar NICCACCI",
         "club": "JUDO CLUBDERUTA",
         "province": "Perugia",
-        "region": "Umbria"
+        "region": "Umbria",
+        "person_id": 299825
       },
       "blue": {
         "name": "Luciano DE GIOSA",
         "club": "JJ MAGENTA",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 675898
       },
       "winner": "blue",
       "walkover": false,
@@ -5427,13 +5844,15 @@
         "name": "Rony FALETRA",
         "club": "JUDO TREZZO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 329201
       },
       "blue": {
         "name": "Fabrizio CERUTI",
         "club": "PRO RECCO JUDO",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 300944
       },
       "winner": "blue",
       "walkover": false,
@@ -5453,13 +5872,15 @@
         "name": "Luca SPADINI",
         "club": "JUDO ROSIGNANO",
         "province": "Livorno",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 140759
       },
       "blue": {
         "name": "Fernando MARVERTI",
         "club": "ASD RONIN VERONA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 300363
       },
       "winner": "white",
       "walkover": false,
@@ -5479,13 +5900,15 @@
         "name": "Valerio ROMEO",
         "club": "CUS SIENA",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300453
       },
       "blue": {
         "name": "Gianluca ZORZI",
         "club": "JUDO KIAI",
         "province": "Venezia",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 418420
       },
       "winner": "blue",
       "walkover": false,
@@ -5505,13 +5928,15 @@
         "name": "Alessandro Sergio BENGALA",
         "club": "JUDO BRUGHERIO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 212703
       },
       "blue": {
         "name": "Francesco Maria DESERVENTI",
         "club": "ASD JUDO CLUB NOVI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 344899
       },
       "winner": "white",
       "walkover": false,
@@ -5531,13 +5956,15 @@
         "name": "Luciano DE GIOSA",
         "club": "JJ MAGENTA",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 675898
       },
       "blue": {
         "name": "Fabrizio CERUTI",
         "club": "PRO RECCO JUDO",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 300944
       },
       "winner": "white",
       "walkover": false,
@@ -5557,13 +5984,15 @@
         "name": "Rony FALETRA",
         "club": "JUDO TREZZO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 329201
       },
       "blue": {
         "name": "Oscar NICCACCI",
         "club": "JUDO CLUBDERUTA",
         "province": "Perugia",
-        "region": "Umbria"
+        "region": "Umbria",
+        "person_id": 299825
       },
       "winner": "white",
       "walkover": false,
@@ -5583,13 +6012,15 @@
         "name": "Giovanni MANUPPELLI",
         "club": "JUDO FAENZA",
         "province": "Ravenna",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 664551
       },
       "blue": {
         "name": "Francesco Maria DESERVENTI",
         "club": "ASD JUDO CLUB NOVI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 344899
       },
       "winner": "white",
       "walkover": false,
@@ -5609,13 +6040,15 @@
         "name": "Diana ARRIGONI",
         "club": "ASD J.C.DOMODOSSOLA",
         "province": "Verbano-Cusio-Ossola",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300828
       },
       "blue": {
         "name": "Giada FALLANI",
         "club": "JUDO CLUB PRATO",
         "province": "Prato",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 325962
       },
       "winner": "blue",
       "walkover": false,
@@ -5635,13 +6068,15 @@
         "name": "Alessandra BURATTINI",
         "club": "IPPON ACCADEMY",
         "province": "Trento",
-        "region": "Trentino-Alto Adige/Südtirol"
+        "region": "Trentino-Alto Adige/Südtirol",
+        "person_id": 142721
       },
       "blue": {
         "name": "Enrica CATTAI",
         "club": "KODOKAN V.VENETO",
         "province": "Treviso",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 414160
       },
       "winner": "blue",
       "walkover": false,
@@ -5661,13 +6096,15 @@
         "name": "Diana ARRIGONI",
         "club": "ASD J.C.DOMODOSSOLA",
         "province": "Verbano-Cusio-Ossola",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300828
       },
       "blue": {
         "name": "Giada FALLANI",
         "club": "JUDO CLUB PRATO",
         "province": "Prato",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 325962
       },
       "winner": "blue",
       "walkover": false,
@@ -5687,13 +6124,15 @@
         "name": "Alessandra BURATTINI",
         "club": "IPPON ACCADEMY",
         "province": "Trento",
-        "region": "Trentino-Alto Adige/Südtirol"
+        "region": "Trentino-Alto Adige/Südtirol",
+        "person_id": 142721
       },
       "blue": {
         "name": "Enrica CATTAI",
         "club": "KODOKAN V.VENETO",
         "province": "Treviso",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 414160
       },
       "winner": "blue",
       "walkover": false,
@@ -5713,13 +6152,15 @@
         "name": "Mauro D'ANDRIA",
         "club": "C.S. RIBAUDO",
         "province": "Lecce",
-        "region": "Puglia"
+        "region": "Puglia",
+        "person_id": 302845
       },
       "blue": {
         "name": "Davide MARAVITA",
         "club": "GYMNASIUM",
         "province": "Pavia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 319207
       },
       "winner": "blue",
       "walkover": true,
@@ -5739,13 +6180,15 @@
         "name": "Mauro D'ANDRIA",
         "club": "C.S. RIBAUDO",
         "province": "Lecce",
-        "region": "Puglia"
+        "region": "Puglia",
+        "person_id": 302845
       },
       "blue": {
         "name": "Enrico BERSANETTI",
         "club": "DAICHI TEN",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 185097
       },
       "winner": "blue",
       "walkover": true,
@@ -5765,13 +6208,15 @@
         "name": "Mauro D'ANDRIA",
         "club": "C.S. RIBAUDO",
         "province": "Lecce",
-        "region": "Puglia"
+        "region": "Puglia",
+        "person_id": 302845
       },
       "blue": {
         "name": "Fabio Stefano BROCCHIERI",
         "club": "AMISANIANO",
         "province": "Pavia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300240
       },
       "winner": "blue",
       "walkover": true,
@@ -5791,13 +6236,15 @@
         "name": "Viktor CHOVNYK",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132583
       },
       "blue": {
         "name": "Marco BORGHI",
         "club": "GYMNIC CLUB",
         "province": "Varese",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 413941
       },
       "winner": "blue",
       "walkover": true,
@@ -5817,13 +6264,15 @@
         "name": "Alessio BENVENUTI",
         "club": "JUDO PIOMBINO",
         "province": "Livorno",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 664540
       },
       "blue": {
         "name": "Fernando MARVERTI",
         "club": "ASD RONIN VERONA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 300363
       },
       "winner": "blue",
       "walkover": true,
@@ -5843,13 +6292,15 @@
         "name": "Luca SPADINI",
         "club": "JUDO ROSIGNANO",
         "province": "Livorno",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 140759
       },
       "blue": {
         "name": "Alessio BENVENUTI",
         "club": "JUDO PIOMBINO",
         "province": "Livorno",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 664540
       },
       "winner": "white",
       "walkover": true,
@@ -5869,13 +6320,15 @@
         "name": "Alessio BENVENUTI",
         "club": "JUDO PIOMBINO",
         "province": "Livorno",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 664540
       },
       "blue": {
         "name": "Ivan D'AURIA",
         "club": "ASD Borgo Prati",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 178380
       },
       "winner": "blue",
       "walkover": true,
@@ -5895,13 +6348,15 @@
         "name": "Francesco CHIELLA",
         "club": "JUDO GROSSETO",
         "province": "Grosseto",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 319211
       },
       "blue": {
         "name": "Massimo FIORI",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 337989
       },
       "winner": "blue",
       "walkover": true,
@@ -5921,13 +6376,15 @@
         "name": "Francesco CHIELLA",
         "club": "JUDO GROSSETO",
         "province": "Grosseto",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 319211
       },
       "blue": {
         "name": "Giuseppe INFANTINO",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 284352
       },
       "winner": "blue",
       "walkover": true,
@@ -5947,13 +6404,15 @@
         "name": "Francesco CHIELLA",
         "club": "JUDO GROSSETO",
         "province": "Grosseto",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 319211
       },
       "blue": {
         "name": "Armando VETTORI",
         "club": "YAMA ARASHI SAVONA",
         "province": "Savona",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 300887
       },
       "winner": "blue",
       "walkover": true,
@@ -6152,7 +6611,8 @@
         "name": "Maria Elisa BALDERI",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 299991
       }
     },
     {
@@ -6163,7 +6623,8 @@
         "name": "Federica FARAONE",
         "club": "C.U.S. PERUGIA",
         "province": "Perugia",
-        "region": "Umbria"
+        "region": "Umbria",
+        "person_id": 143658
       }
     },
     {
@@ -6174,7 +6635,8 @@
         "name": "Noemi GUASTALLI SCARPETTA",
         "club": "BUYUKAN JUDO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 350947
       }
     },
     {
@@ -6185,7 +6647,8 @@
         "name": "Erica BRACCHI",
         "club": "SINERGY LODI",
         "province": "Lodi",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 221626
       }
     },
     {
@@ -6196,7 +6659,8 @@
         "name": "Gala D'ERRICO",
         "club": "AUDACE ROMA",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 664546
       }
     },
     {
@@ -6207,7 +6671,8 @@
         "name": "Ersida TUCI",
         "club": "Judo Club Bosa",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 398679
       }
     },
     {
@@ -6218,7 +6683,8 @@
         "name": "Giorgia NOVERO",
         "club": "ASD CENTRO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300121
       }
     },
     {
@@ -6229,7 +6695,8 @@
         "name": "Melissa CICUTO",
         "club": "RONINBRESCIA",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300201
       }
     },
     {
@@ -6240,7 +6707,8 @@
         "name": "Michela RUBINI",
         "club": "ASD J.C.DOMODOSSOLA",
         "province": "Verbano-Cusio-Ossola",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 413809
       }
     },
     {
@@ -6251,7 +6719,8 @@
         "name": "Alessandra D'AMARIO",
         "club": "KWAI AMIATINO",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 316323
       }
     },
     {
@@ -6262,7 +6731,8 @@
         "name": "Claudia CORIASCO",
         "club": "ASD CENTRO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 143213
       }
     },
     {
@@ -6273,7 +6743,8 @@
         "name": "Stefania MUSSINO",
         "club": "JUDO NUBRET",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300987
       }
     },
     {
@@ -6284,7 +6755,8 @@
         "name": "Cristina MAGINI",
         "club": "KWAI AMIATINO",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300725
       }
     },
     {
@@ -6295,7 +6767,8 @@
         "name": "Melissa Sara LAZZARI",
         "club": "ASD PIOLTELLO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300080
       }
     },
     {
@@ -6306,7 +6779,8 @@
         "name": "Cristina MARSILI",
         "club": "JUDO CLUB FORNACI",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300416
       }
     },
     {
@@ -6317,7 +6791,8 @@
         "name": "Andretta BERTONE",
         "club": "SONKEI JUDO",
         "province": "",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300613
       }
     },
     {
@@ -6328,7 +6803,8 @@
         "name": "Ilenia PAOLETTI",
         "club": "BUDOKAN ISTITUTE",
         "province": "Bologna",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 300633
       }
     },
     {
@@ -6339,7 +6815,8 @@
         "name": "Rosanna DELL'ACCIO",
         "club": "JUDO PAVIA",
         "province": "Pavia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 299690
       }
     },
     {
@@ -6350,7 +6827,8 @@
         "name": "Francesca GARDINI",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 143902
       }
     },
     {
@@ -6361,7 +6839,8 @@
         "name": "Enrica CATTAI",
         "club": "KODOKAN V.VENETO",
         "province": "Treviso",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 414160
       }
     },
     {
@@ -6372,7 +6851,8 @@
         "name": "Alessandra BURATTINI",
         "club": "IPPON ACCADEMY",
         "province": "Trento",
-        "region": "Trentino-Alto Adige/Südtirol"
+        "region": "Trentino-Alto Adige/Südtirol",
+        "person_id": 142721
       }
     },
     {
@@ -6383,7 +6863,8 @@
         "name": "Giada FALLANI",
         "club": "JUDO CLUB PRATO",
         "province": "Prato",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 325962
       }
     },
     {
@@ -6394,7 +6875,8 @@
         "name": "Diana ARRIGONI",
         "club": "ASD J.C.DOMODOSSOLA",
         "province": "Verbano-Cusio-Ossola",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300828
       }
     },
     {
@@ -6405,7 +6887,8 @@
         "name": "Daniel LOMBARDO",
         "club": "SSDARL ACCADEMIA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 136374
       }
     },
     {
@@ -6416,7 +6899,8 @@
         "name": "Marco DI CUGNO",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 133820
       }
     },
     {
@@ -6427,7 +6911,8 @@
         "name": "Lorenzo MAGGI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 136573
       }
     },
     {
@@ -6438,7 +6923,8 @@
         "name": "Domenico PUGLIANO",
         "club": "ASD JIGORO KANO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 187854
       }
     },
     {
@@ -6449,7 +6935,8 @@
         "name": "Denis BORODIN",
         "club": "JUDOSENSHINSAREZZO",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 131345
       }
     },
     {
@@ -6460,7 +6947,8 @@
         "name": "Michael AMATO",
         "club": "life in sport asd",
         "province": "Catanzaro",
-        "region": "Calabria"
+        "region": "Calabria",
+        "person_id": 330478
       }
     },
     {
@@ -6471,7 +6959,8 @@
         "name": "Gabriele Mauro FARINA",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 134368
       }
     },
     {
@@ -6482,7 +6971,8 @@
         "name": "Guido ANTINORI",
         "club": "TOMITA",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 300744
       }
     },
     {
@@ -6493,7 +6983,8 @@
         "name": "Alessandro LAMPINEN",
         "club": "SINERGY LODI",
         "province": "Lodi",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 290567
       }
     },
     {
@@ -6504,7 +6995,8 @@
         "name": "Pavel GURGHIS",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300455
       }
     },
     {
@@ -6515,7 +7007,8 @@
         "name": "Giordano FAUSTI",
         "club": "JUDOSENSHINSAREZZO",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 400406
       }
     },
     {
@@ -6526,7 +7019,8 @@
         "name": "Daniele COSTANTINI",
         "club": "PAL. MAGNO",
         "province": "Viterbo",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 668438
       }
     },
     {
@@ -6537,7 +7031,8 @@
         "name": "Davide CAPRA",
         "club": "ASD BRA/ARTIMARZIALI",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300407
       }
     },
     {
@@ -6548,7 +7043,8 @@
         "name": "Massimo GUAZZONE",
         "club": "JUDO ALBESE",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 410902
       }
     },
     {
@@ -6559,7 +7055,8 @@
         "name": "Enrico FRANCESCONI",
         "club": "JUDO MONDOLFO",
         "province": "Pesaro e Urbino",
-        "region": "Marche"
+        "region": "Marche",
+        "person_id": 134817
       }
     },
     {
@@ -6570,7 +7067,8 @@
         "name": "Mattia MAZZOCATO",
         "club": "MONTEGRAPPA S.S.D",
         "province": "",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 137174
       }
     },
     {
@@ -6581,7 +7079,8 @@
         "name": "Alessio BIAGI",
         "club": "C.S. MARASSI",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 291275
       }
     },
     {
@@ -6592,7 +7091,8 @@
         "name": "Marco MURGIA",
         "club": "asd judo pra ge",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 330411
       }
     },
     {
@@ -6603,7 +7103,8 @@
         "name": "Simone GIANNONE",
         "club": "KUMIAI S.S.D. a R.L.",
         "province": "Torino",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300435
       }
     },
     {
@@ -6614,7 +7115,8 @@
         "name": "Daniele PASSERINI",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 138494
       }
     },
     {
@@ -6625,7 +7127,8 @@
         "name": "Angelo CAPASSO",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300422
       }
     },
     {
@@ -6636,7 +7139,8 @@
         "name": "Alessandro SANSOVINI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 282351
       }
     },
     {
@@ -6647,7 +7151,8 @@
         "name": "Danilo MARCUZZO",
         "club": "ASD AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 325431
       }
     },
     {
@@ -6658,7 +7163,8 @@
         "name": "Stefano MARCI",
         "club": "KARALIS JUDO",
         "province": "Cagliari",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 309808
       }
     },
     {
@@ -6669,7 +7175,8 @@
         "name": "Davide TURCO",
         "club": "KUMIAI S.S.D. a R.L.",
         "province": "Torino",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 284143
       }
     },
     {
@@ -6680,7 +7187,8 @@
         "name": "Lorenzo CIONI",
         "club": "VENTODORIENTELI",
         "province": "Livorno",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 221030
       }
     },
     {
@@ -6691,7 +7199,8 @@
         "name": "Daniele CARBONE",
         "club": "JDCAPRIATE SGERVASIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 299632
       }
     },
     {
@@ -6702,7 +7211,8 @@
         "name": "Stefano CHERUBINI",
         "club": "LE SORGIVE MN",
         "province": "Mantova",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 132514
       }
     },
     {
@@ -6713,7 +7223,8 @@
         "name": "Davide LANZONI",
         "club": "DojoEquipe",
         "province": "Bologna",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 664548
       }
     },
     {
@@ -6724,7 +7235,8 @@
         "name": "Alessio GIUGNO",
         "club": "RONINBRESCIA",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 188741
       }
     },
     {
@@ -6735,7 +7247,8 @@
         "name": "Andrea SILIPO",
         "club": "life in sport asd",
         "province": "Catanzaro",
-        "region": "Calabria"
+        "region": "Calabria",
+        "person_id": 399275
       }
     },
     {
@@ -6746,7 +7259,8 @@
         "name": "Giulio VALENTI",
         "club": "A.S.D JBLAVEZZARO",
         "province": "Novara",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 334453
       }
     },
     {
@@ -6757,7 +7271,8 @@
         "name": "Mauro FERRETTI",
         "club": "ASD BRA/ARTIMARZIALI",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 134545
       }
     },
     {
@@ -6768,7 +7283,8 @@
         "name": "Damiano LEONI",
         "club": "JUDO CLUB PRATO",
         "province": "Prato",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 414629
       }
     },
     {
@@ -6779,7 +7295,8 @@
         "name": "Federico FLAVIANELLI",
         "club": "SAMURAI JESI",
         "province": "Ancona",
-        "region": "Marche"
+        "region": "Marche",
+        "person_id": 293464
       }
     },
     {
@@ -6790,7 +7307,8 @@
         "name": "Davide CAVAZZI",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 345057
       }
     },
     {
@@ -6801,7 +7319,8 @@
         "name": "Giulio ROSINI",
         "club": "TOMITA",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 418276
       }
     },
     {
@@ -6812,7 +7331,8 @@
         "name": "Matteo LOMBARDI",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 664550
       }
     },
     {
@@ -6823,7 +7343,8 @@
         "name": "Daniel CIBULKA",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 414302
       }
     },
     {
@@ -6834,7 +7355,8 @@
         "name": "Roberto POLI",
         "club": "JUDORIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 414871
       }
     },
     {
@@ -6845,7 +7367,8 @@
         "name": "Vincenzo BARRETTA",
         "club": "ORIZON JUDO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 301036
       }
     },
     {
@@ -6856,7 +7379,8 @@
         "name": "Francesco PORCELLONI",
         "club": "KWAI AMIATINO",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300735
       }
     },
     {
@@ -6867,7 +7391,8 @@
         "name": "Daniele MANNINA",
         "club": "JUDO SAKURA MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 283717
       }
     },
     {
@@ -6878,7 +7403,8 @@
         "name": "Marco MARCHESELLI",
         "club": "JUDO CLUB PRATO",
         "province": "Prato",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 325996
       }
     },
     {
@@ -6889,7 +7415,8 @@
         "name": "Alessandro FRISO",
         "club": "TEAM CAFASSE",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 338633
       }
     },
     {
@@ -6900,7 +7427,8 @@
         "name": "Carlo BOTRUGNO",
         "club": "ASD KODOKAN EMPOLI",
         "province": "Firenze",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 131396
       }
     },
     {
@@ -6911,7 +7439,8 @@
         "name": "Christian GEROIN",
         "club": "ASD RONIN VERONA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 395700
       }
     },
     {
@@ -6922,7 +7451,8 @@
         "name": "Daniele MUNNO",
         "club": "JUDO MESTRE 2001",
         "province": "Venezia",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 137799
       }
     },
     {
@@ -6933,7 +7463,8 @@
         "name": "Arcangelo ROCIOLA",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 358989
       }
     },
     {
@@ -6944,7 +7475,8 @@
         "name": "Damiano RIZZELLI",
         "club": "C.S. RIBAUDO",
         "province": "Lecce",
-        "region": "Puglia"
+        "region": "Puglia",
+        "person_id": 271732
       }
     },
     {
@@ -6955,7 +7487,8 @@
         "name": "Simone GORI",
         "club": "ASD KODOKAN EMPOLI",
         "province": "Firenze",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 643931
       }
     },
     {
@@ -6966,7 +7499,8 @@
         "name": "Moreno CARNEVALE",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 330198
       }
     },
     {
@@ -6977,7 +7511,8 @@
         "name": "Guilherme JACOPI",
         "club": "ASD CENTRO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 345242
       }
     },
     {
@@ -6988,7 +7523,8 @@
         "name": "Lillo MONTALTO MONELLA",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 285244
       }
     },
     {
@@ -6999,7 +7535,8 @@
         "name": "Nicolae FOLTEA",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 134712
       }
     },
     {
@@ -7010,7 +7547,8 @@
         "name": "Angelo STIVILLA",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 675899
       }
     },
     {
@@ -7021,7 +7559,8 @@
         "name": "Guelfo CARBONE",
         "club": "A.S.D. YUBIKAI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 132055
       }
     },
     {
@@ -7032,7 +7571,8 @@
         "name": "Massimo LAURENZI",
         "club": "JUDO SYONEN DAN",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300961
       }
     },
     {
@@ -7043,7 +7583,8 @@
         "name": "Luca SPECCHIA",
         "club": "C.S. RIBAUDO",
         "province": "Lecce",
-        "region": "Puglia"
+        "region": "Puglia",
+        "person_id": 675896
       }
     },
     {
@@ -7054,7 +7595,8 @@
         "name": "Sergiu TIOSA",
         "club": "JUDO MALEGNO",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 391769
       }
     },
     {
@@ -7065,7 +7607,8 @@
         "name": "Riccardo ABATE",
         "club": "DOJO SUGIYAMA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 324001
       }
     },
     {
@@ -7076,7 +7619,8 @@
         "name": "Davide ROCCO",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 319118
       }
     },
     {
@@ -7087,7 +7631,8 @@
         "name": "Lorenzo SOLDINI",
         "club": "HARMONY",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 279551
       }
     },
     {
@@ -7098,7 +7643,8 @@
         "name": "Marco MALATESTA",
         "club": "IZUMO SPORT ASD",
         "province": "Arezzo",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 136633
       }
     },
     {
@@ -7109,7 +7655,8 @@
         "name": "Alessandro Rosario Vittorio SPATA",
         "club": "TITANIA CLUB CT",
         "province": "Catania",
-        "region": "Sicilia"
+        "region": "Sicilia",
+        "person_id": 675890
       }
     },
     {
@@ -7120,7 +7667,8 @@
         "name": "Davide BRONZIN",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 412846
       }
     },
     {
@@ -7131,7 +7679,8 @@
         "name": "Luca Bruno Matteo MINUTO",
         "club": "ASD AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 272390
       }
     },
     {
@@ -7142,7 +7691,8 @@
         "name": "Christian PARISI",
         "club": "TalentiSportingClub",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 277414
       }
     },
     {
@@ -7153,7 +7703,8 @@
         "name": "Michelangelo LANZA",
         "club": "ASD J.C.DOMODOSSOLA",
         "province": "Verbano-Cusio-Ossola",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 300833
       }
     },
     {
@@ -7164,7 +7715,8 @@
         "name": "Fabrizio FLORIS",
         "club": "jigorokano isil",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 424945
       }
     },
     {
@@ -7175,7 +7727,8 @@
         "name": "Omar PEZZOTTA",
         "club": "KDK JUDO BG",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 138785
       }
     },
     {
@@ -7186,7 +7739,8 @@
         "name": "Massimo DE LUCA",
         "club": "S.G. TRIESTINA",
         "province": "Trieste",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 133521
       }
     },
     {
@@ -7197,7 +7751,8 @@
         "name": "Marco VERANI",
         "club": "TalentiSportingClub",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 353766
       }
     },
     {
@@ -7208,7 +7763,8 @@
         "name": "Ruslan CANTIR",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 131924
       }
     },
     {
@@ -7219,7 +7775,8 @@
         "name": "Giovanni Rosario DELL'AQUILA",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 133702
       }
     },
     {
@@ -7230,7 +7787,8 @@
         "name": "Maurizio MISSANA",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 433588
       }
     },
     {
@@ -7241,7 +7799,8 @@
         "name": "Vito COSTANZA",
         "club": "CRS AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 133035
       }
     },
     {
@@ -7252,7 +7811,8 @@
         "name": "Gabriele CARMINATI",
         "club": "JUDO SAKURA MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 190495
       }
     },
     {
@@ -7263,7 +7823,8 @@
         "name": "Luca DIOMAIUTA",
         "club": "YAWARA VERONA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 280628
       }
     },
     {
@@ -7274,7 +7835,8 @@
         "name": "Alex PRUSSIANI",
         "club": "JUDORIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 184951
       }
     },
     {
@@ -7285,7 +7847,8 @@
         "name": "Giovanni LO PICCOLO",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 413543
       }
     },
     {
@@ -7296,7 +7859,8 @@
         "name": "Gianni Alex BASSO",
         "club": "ANCES NOVATE",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 130788
       }
     },
     {
@@ -7307,7 +7871,8 @@
         "name": "Massimo SILIPO",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 274899
       }
     },
     {
@@ -7318,7 +7883,8 @@
         "name": "Ivan MANDRILE",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 184672
       }
     },
     {
@@ -7329,7 +7895,8 @@
         "name": "Roman CEBANU",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132387
       }
     },
     {
@@ -7340,7 +7907,8 @@
         "name": "Leonid CARAMAN",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132034
       }
     },
     {
@@ -7351,7 +7919,8 @@
         "name": "Paolo COMITTI",
         "club": "CIRCOLO GDF CO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 403064
       }
     },
     {
@@ -7362,7 +7931,8 @@
         "name": "Andrea CAPPANERA",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 318779
       }
     },
     {
@@ -7373,7 +7943,8 @@
         "name": "Denis FRATTE",
         "club": "DAICHI TEN",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 306671
       }
     },
     {
@@ -7384,7 +7955,8 @@
         "name": "Luca GUERRAZZI",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 675895
       }
     },
     {
@@ -7395,7 +7967,8 @@
         "name": "Omar Roberto LAZZARI",
         "club": "ASD PIOLTELLO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300089
       }
     },
     {
@@ -7406,7 +7979,8 @@
         "name": "Alessio MELONI",
         "club": "KARALIS JUDO",
         "province": "Cagliari",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 299581
       }
     },
     {
@@ -7417,7 +7991,8 @@
         "name": "Simone STINCA",
         "club": "ASD JUDOKWAI MESTRE",
         "province": "Venezia",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 140895
       }
     },
     {
@@ -7428,7 +8003,8 @@
         "name": "Fabio Stefano BROCCHIERI",
         "club": "AMISANIANO",
         "province": "Pavia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300240
       }
     },
     {
@@ -7439,7 +8015,8 @@
         "name": "Enrico BERSANETTI",
         "club": "DAICHI TEN",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 185097
       }
     },
     {
@@ -7450,7 +8027,8 @@
         "name": "Davide MARAVITA",
         "club": "A.S.D. J.C.R.",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 319207
       }
     },
     {
@@ -7461,7 +8039,8 @@
         "name": "Marco BORGHI",
         "club": "GYMNIC CLUB",
         "province": "Varese",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 413941
       }
     },
     {
@@ -7472,7 +8051,8 @@
         "name": "Gabriele VERONA",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300031
       }
     },
     {
@@ -7483,7 +8063,8 @@
         "name": "Massimo INZILLO",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 391800
       }
     },
     {
@@ -7494,7 +8075,8 @@
         "name": "Viktor CHOVNYK",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 132583
       }
     },
     {
@@ -7505,7 +8087,8 @@
         "name": "Angelo PICCIONI",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 296273
       }
     },
     {
@@ -7516,7 +8099,8 @@
         "name": "Andrea DIMATTIA",
         "club": "POLISPORTNIPPON",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 430628
       }
     },
     {
@@ -7527,7 +8111,8 @@
         "name": "Alessio CARNEVALE",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 132130
       }
     },
     {
@@ -7538,7 +8123,8 @@
         "name": "Gabriele DE MARNI",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 319110
       }
     },
     {
@@ -7549,7 +8135,8 @@
         "name": "Salvatore BASOLU",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 130776
       }
     },
     {
@@ -7560,7 +8147,8 @@
         "name": "Luciano DE GIOSA",
         "club": "JJ MAGENTA",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 675898
       }
     },
     {
@@ -7571,7 +8159,8 @@
         "name": "Fabrizio CERUTI",
         "club": "PRO RECCO JUDO",
         "province": "Genova",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 300944
       }
     },
     {
@@ -7582,7 +8171,8 @@
         "name": "Rony FALETRA",
         "club": "JUDO TREZZO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 329201
       }
     },
     {
@@ -7593,7 +8183,8 @@
         "name": "Oscar NICCACCI",
         "club": "JUDO CLUBDERUTA",
         "province": "Perugia",
-        "region": "Umbria"
+        "region": "Umbria",
+        "person_id": 299825
       }
     },
     {
@@ -7604,7 +8195,8 @@
         "name": "Giovanni MANUPPELLI",
         "club": "JUDO FAENZA",
         "province": "Ravenna",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 664551
       }
     },
     {
@@ -7615,7 +8207,8 @@
         "name": "Alessandro Sergio BENGALA",
         "club": "JUDO BRUGHERIO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 212703
       }
     },
     {
@@ -7626,7 +8219,8 @@
         "name": "Francesco Maria DESERVENTI",
         "club": "ASD JUDO CLUB NOVI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 344899
       }
     },
     {
@@ -7637,7 +8231,8 @@
         "name": "Paolo MIDIRI",
         "club": "TalentiSportingClub",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 277382
       }
     },
     {
@@ -7648,7 +8243,8 @@
         "name": "Omar Luigi ZOLLER",
         "club": "SINERGY LODI",
         "province": "Lodi",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 332224
       }
     },
     {
@@ -7659,7 +8255,8 @@
         "name": "Luca MARANIN",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 329823
       }
     },
     {
@@ -7670,7 +8267,8 @@
         "name": "Pasquale IACOMINO",
         "club": "OLIMPICA SA",
         "province": "Salerno",
-        "region": "Campania"
+        "region": "Campania",
+        "person_id": 300006
       }
     },
     {
@@ -7681,7 +8279,8 @@
         "name": "Daniele Augusto GIGLIONI",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 135333
       }
     },
     {
@@ -7692,7 +8291,8 @@
         "name": "Francesco DE LUCA",
         "club": "MARINA MILITARE",
         "province": "La Spezia",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 298401
       }
     },
     {
@@ -7703,7 +8303,8 @@
         "name": "Christiano SILVANI",
         "club": "ISAO OKANO CLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 284445
       }
     },
     {
@@ -7714,7 +8315,8 @@
         "name": "Francesco PASCALI",
         "club": "KODOKAN PANDOLFINI",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 675893
       }
     },
     {
@@ -7725,7 +8327,8 @@
         "name": "Giacomo GIGANTE",
         "club": "J.C.S. DONATO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 186144
       }
     },
     {
@@ -7736,7 +8339,8 @@
         "name": "Mauro TOSADORI",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 318796
       }
     },
     {
@@ -7747,7 +8351,8 @@
         "name": "Luca SPADINI",
         "club": "JUDO ROSIGNANO",
         "province": "Livorno",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 140759
       }
     },
     {
@@ -7758,7 +8363,8 @@
         "name": "Fernando MARVERTI",
         "club": "ASD RONIN VERONA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 300363
       }
     },
     {
@@ -7769,7 +8375,8 @@
         "name": "Ivan D'AURIA",
         "club": "ASD Borgo Prati",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 178380
       }
     },
     {
@@ -7780,7 +8387,8 @@
         "name": "Gianluca ZORZI",
         "club": "JUDO KIAI",
         "province": "Venezia",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 418420
       }
     },
     {
@@ -7791,7 +8399,8 @@
         "name": "Valerio ROMEO",
         "club": "CUS SIENA",
         "province": "Siena",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 300453
       }
     },
     {
@@ -7802,7 +8411,8 @@
         "name": "Andrea Giuseppe LEOBONO",
         "club": "JITAKYOEI MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300205
       }
     },
     {
@@ -7813,7 +8423,8 @@
         "name": "Alberto FOZZI",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 134791
       }
     },
     {
@@ -7824,7 +8435,8 @@
         "name": "Alberto BERNOCCO",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 391378
       }
     },
     {
@@ -7835,7 +8447,8 @@
         "name": "Alessandro DE NARDI",
         "club": "MARINA MILITARE",
         "province": "La Spezia",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 317482
       }
     },
     {
@@ -7846,7 +8459,8 @@
         "name": "Claudio BARBONI",
         "club": "ASD JUDO OK AREZZO",
         "province": "Arezzo",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 357532
       }
     },
     {
@@ -7857,7 +8471,8 @@
         "name": "Filippo OGGERO",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 138087
       }
     },
     {
@@ -7868,7 +8483,8 @@
         "name": "Fabio Aldo BRAMBILLA",
         "club": "POLISPORTNIPPON",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 329936
       }
     },
     {
@@ -7879,7 +8495,8 @@
         "name": "Valerio FOGLIATTO",
         "club": "ASD CARMAGNOLA",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 296465
       }
     },
     {
@@ -7890,7 +8507,8 @@
         "name": "Vittorio PLATI'",
         "club": "life in sport asd",
         "province": "Catanzaro",
-        "region": "Calabria"
+        "region": "Calabria",
+        "person_id": 139069
       }
     },
     {
@@ -7901,7 +8519,8 @@
         "name": "Roberto COSTANZI",
         "club": "X2 SPOLETO",
         "province": "Perugia",
-        "region": "Umbria"
+        "region": "Umbria",
+        "person_id": 133036
       }
     },
     {
@@ -7912,7 +8531,8 @@
         "name": "Armando VETTORI",
         "club": "YAMA ARASHI SAVONA",
         "province": "Savona",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 300887
       }
     },
     {
@@ -7923,7 +8543,8 @@
         "name": "Giuseppe INFANTINO",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 284352
       }
     },
     {
@@ -7934,7 +8555,8 @@
         "name": "Massimo FIORI",
         "club": "A.S.D. JUDO TEIKO",
         "province": "Nuoro",
-        "region": "Sardegna"
+        "region": "Sardegna",
+        "person_id": 337989
       }
     }
   ],
@@ -7949,7 +8571,8 @@
         "name": "Mauro FERRETTI",
         "club": "ASD BRA/ARTIMARZIALI",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 134545
       }
     },
     {
@@ -7962,7 +8585,8 @@
         "name": "Alessio GIUGNO",
         "club": "RONINBRESCIA",
         "province": "Brescia",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 188741
       }
     },
     {
@@ -7975,7 +8599,8 @@
         "name": "Matteo LOMBARDI",
         "club": "REN SHU KAN",
         "province": "Lucca",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 664550
       }
     },
     {
@@ -7988,7 +8613,8 @@
         "name": "Daniel CIBULKA",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 414302
       }
     },
     {
@@ -8001,7 +8627,8 @@
         "name": "Valentino TAMIAZZO",
         "club": "SAISEI",
         "province": "Alessandria",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 414357
       }
     },
     {
@@ -8014,7 +8641,8 @@
         "name": "Guilherme JACOPI",
         "club": "ASD CENTRO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 345242
       }
     },
     {
@@ -8027,7 +8655,8 @@
         "name": "Nicolae FOLTEA",
         "club": "TEAM EVOLUTION",
         "province": "Rimini",
-        "region": "Emilia-Romagna"
+        "region": "Emilia-Romagna",
+        "person_id": 134712
       }
     },
     {
@@ -8040,7 +8669,8 @@
         "name": "Lillo MONTALTO MONELLA",
         "club": "DLF UDINE",
         "province": "Udine",
-        "region": "Friuli-Venezia Giulia"
+        "region": "Friuli-Venezia Giulia",
+        "person_id": 285244
       }
     },
     {
@@ -8053,7 +8683,8 @@
         "name": "Alessandro Rosario Vittorio SPATA",
         "club": "TITANIA CLUB CT",
         "province": "Catania",
-        "region": "Sicilia"
+        "region": "Sicilia",
+        "person_id": 675890
       }
     },
     {
@@ -8066,7 +8697,8 @@
         "name": "Christian PARISI",
         "club": "TalentiSportingClub",
         "province": "Roma",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 277414
       }
     },
     {
@@ -8079,7 +8711,8 @@
         "name": "Ruslan CANTIR",
         "club": "RONIN LATINA",
         "province": "Latina",
-        "region": "Lazio"
+        "region": "Lazio",
+        "person_id": 131924
       }
     },
     {
@@ -8092,7 +8725,8 @@
         "name": "Giovanni LO PICCOLO",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 413543
       }
     },
     {
@@ -8105,7 +8739,8 @@
         "name": "Gabriele CARMINATI",
         "club": "JUDO SAKURA MI",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 190495
       }
     },
     {
@@ -8118,7 +8753,8 @@
         "name": "Maurizio MISSANA",
         "club": "EISHOCLUB",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 433588
       }
     },
     {
@@ -8131,7 +8767,8 @@
         "name": "Vito COSTANZA",
         "club": "CRS AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 133035
       }
     },
     {
@@ -8144,7 +8781,8 @@
         "name": "Alex PRUSSIANI",
         "club": "JUDORIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 184951
       }
     },
     {
@@ -8157,7 +8795,8 @@
         "name": "Giovanni Rosario DELL'AQUILA",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 133702
       }
     },
     {
@@ -8170,7 +8809,8 @@
         "name": "Luca DIOMAIUTA",
         "club": "YAWARA VERONA",
         "province": "Verona",
-        "region": "Veneto"
+        "region": "Veneto",
+        "person_id": 280628
       }
     },
     {
@@ -8183,7 +8823,8 @@
         "name": "Giovanni LO PICCOLO",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 413543
       }
     },
     {
@@ -8196,7 +8837,8 @@
         "name": "Vito COSTANZA",
         "club": "CRS AKIYAMA TO",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 133035
       }
     },
     {
@@ -8209,7 +8851,8 @@
         "name": "Alex PRUSSIANI",
         "club": "JUDORIO",
         "province": "Bergamo",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 184951
       }
     },
     {
@@ -8222,7 +8865,8 @@
         "name": "Paolo COMITTI",
         "club": "CIRCOLO GDF CO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 403064
       }
     },
     {
@@ -8235,7 +8879,8 @@
         "name": "Denis FRATTE",
         "club": "DAICHI TEN",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 306671
       }
     },
     {
@@ -8248,7 +8893,8 @@
         "name": "Luca GUERRAZZI",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 675895
       }
     },
     {
@@ -8261,7 +8907,8 @@
         "name": "Omar Roberto LAZZARI",
         "club": "ASD PIOLTELLO",
         "province": "Milano",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 300089
       }
     },
     {
@@ -8274,7 +8921,8 @@
         "name": "Luca MARANIN",
         "club": "ASD ACC. ARTI M.LI",
         "province": "Torino",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 329823
       }
     },
     {
@@ -8287,7 +8935,8 @@
         "name": "Pasquale IACOMINO",
         "club": "OLIMPICA SA",
         "province": "Salerno",
-        "region": "Campania"
+        "region": "Campania",
+        "person_id": 300006
       }
     },
     {
@@ -8300,7 +8949,8 @@
         "name": "Daniele Augusto GIGLIONI",
         "club": "TOKYO 64 JUDO",
         "province": "Como",
-        "region": "Lombardia"
+        "region": "Lombardia",
+        "person_id": 135333
       }
     },
     {
@@ -8313,7 +8963,8 @@
         "name": "Francesco DE LUCA",
         "club": "MARINA MILITARE",
         "province": "La Spezia",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 298401
       }
     },
     {
@@ -8326,7 +8977,8 @@
         "name": "Alessandro DE NARDI",
         "club": "MARINA MILITARE",
         "province": "La Spezia",
-        "region": "Liguria"
+        "region": "Liguria",
+        "person_id": 317482
       }
     },
     {
@@ -8339,7 +8991,8 @@
         "name": "Claudio BARBONI",
         "club": "ASD JUDO OK AREZZO",
         "province": "Arezzo",
-        "region": "Toscana"
+        "region": "Toscana",
+        "person_id": 357532
       }
     },
     {
@@ -8352,7 +9005,8 @@
         "name": "Alberto BERNOCCO",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 391378
       }
     },
     {
@@ -8365,7 +9019,8 @@
         "name": "Filippo OGGERO",
         "club": "ASD KODOKAN CUNEO",
         "province": "Cuneo",
-        "region": "Piemonte"
+        "region": "Piemonte",
+        "person_id": 138087
       }
     }
   ]
