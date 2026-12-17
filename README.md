@@ -91,6 +91,8 @@ The fetched data goes to `tournaments/<competition>/tournament.json`. Running `f
 
 `judoreplay check [<competition>…]` lists what the saved data alone says is wrong with the links, without looking at any video: broadcasts the video lacks seconds of, mats whose start times are too close to be true, contests whose time falls outside their video, mats without a video. It reads JudoManager's data as fetched, so problems already fixed by hand corrections still show. It is the first step of checking start times against the video, see [design/video-check.md](design/video-check.md).
 
+`judoreplay verify <competition> [--video <YouTube id>]` then looks at the videos themselves (on a Mac: `uv sync --extra video` first). For each contest it finds the second its clock starts and prints the corrections it would make, in the format of the hand ones, with what it read on screen as evidence. Downloads go to `.verify/`, which git ignores, and are deleted at the end.
+
 ### Correcting a start time
 
 Now and then JudoManager records a contest's start late, and its link opens near the end of the contest. Write the real start in `corrections/<competition>.json` then export and build the site again:
