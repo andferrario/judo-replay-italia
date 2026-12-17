@@ -38,7 +38,17 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--tournaments", type=Path, default=Path("tournaments"),
                          help="folder of saved tournaments (default: tournaments)")
 
+    p_verify = sub.add_parser("verify", help="check contest start times against the video (needs --extra video)")
+    p_verify.add_argument("slug", help="tournament to verify")
+    p_verify.add_argument("--video", action="append", default=[], help="only this video (repeatable)")
+    p_verify.add_argument("--tournaments", type=Path, default=Path("tournaments"),
+                          help="folder of saved tournaments (default: tournaments)")
+    p_verify.add_argument("--work", type=Path, default=Path(".verify"),
+                          help="working folder for downloads, emptied at the end (default: .verify)")
+
     args = parser.parse_args(argv)
+    if args.command == "verify":
+        return _verify(args.tournaments / args.slug / "tournament.json", args.video, args.work)
     if args.command == "check":
         return _check(args.tournaments, args.slugs)
     if args.command == "export":
@@ -88,6 +98,32 @@ def _check(folder: Path, slugs: list[str]) -> int:
         print(f"{t.slug}: {len(findings) or 'no'} finding{'s' * (len(findings) != 1)}")
         for line in _summary(findings):
             print(f"  {line}")
+    return 0
+
+
+def _verify(path: Path, only: list[str], work: Path) -> int:
+    import json
+    import shutil
+
+    from .verify.run import verify_video
+    from .verify.vision import VisionReader
+    from .verify.youtube import YouTubeViewer
+
+    if not path.exists():
+        print(f"Error: no saved tournament at {path}", file=sys.stderr)
+        return 1
+    t = Tournament.load(path)
+    for video in [v for v in t.videos if not only or v.video_id in only]:
+        print(f"day {video.day} mat {video.mat} ({video.video_id})", flush=True)
+        d = verify_video(t, video, YouTubeViewer(video.video_id, VisionReader(), work))
+        print(f"  {d.confirmed} confirmed, {len(d.corrections)} corrections, {len(d.missing)} not found")
+        for c in d.corrections:
+            print("  " + json.dumps(c, ensure_ascii=False))
+        for s in d.missing:
+            print(f"  not found: {s.target.contest.white.name} vs {s.target.contest.blue.name}")
+        for a in d.anomalies:
+            print(f"  anomaly: {a}")
+        shutil.rmtree(work / video.video_id, ignore_errors=True)
     return 0
 
 

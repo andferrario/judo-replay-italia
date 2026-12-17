@@ -12,6 +12,14 @@ dependencies = [
     "yt-dlp>=2025.1.1",
 ]
 
+[project.optional-dependencies]
+# Checking start times against the video (`judoreplay verify`): runs on a Mac.
+video = [
+    "imageio-ffmpeg>=0.5",
+    "pyobjc-framework-Vision>=10; sys_platform == 'darwin'",
+    "pyobjc-framework-Quartz>=10; sys_platform == 'darwin'",
+]
+
 [project.scripts]
 judoreplay = "judo_replay_italia.cli:main"
 

@@ -17,6 +17,9 @@ build/
 # Local Claude Code settings (dev server)
 .claude/
 
+# Working folder and reports of `judoreplay verify`
+/.verify/
+
 # Website data, written by `judoreplay export`
 /data/
 
