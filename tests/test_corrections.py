@@ -91,3 +91,9 @@ def test_a_correction_can_name_the_winner(tmp_path):
     assert (t.contests[0].winner, t.contests[0].offset) == ("white", before)
     with pytest.raises(CorrectionError, match="winner"):
         apply(t, write(tmp_path, [{"white": "Lucia BIANCHI", "blue": "Maria ROSSI", "winner": "Anna VERDI"}]))
+
+
+def test_a_correction_can_tidy_the_title(tmp_path):
+    t = tournament(contest())
+    apply(t, write(tmp_path, [{"title": "Trofeo Italia Judo Master - Piemonte"}]))
+    assert t.title == "Trofeo Italia Judo Master - Piemonte"

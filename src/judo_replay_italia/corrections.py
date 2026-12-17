@@ -11,6 +11,8 @@ when the contest is in another video than the one JudoManager links (or in none 
 ``"winner": "<athlete>"`` names who won a contest JudoManager left without a result, with or
 without a ``"start"``. The corrections are applied each time the page is built, so they survive a new fetch from JudoManager.
 
+An entry ``{"title": "..."}`` replaces the tournament's title, when JudoManager's is untidy.
+
 An entry with a ``"day"`` and ``"mat"`` instead of two athletes is about a whole mat:
 
 * ``"video": "<YouTube id>"`` is one more stream of that mat, for when the broadcast stopped and
@@ -71,6 +73,9 @@ def apply(t: Tournament, path: Path) -> int:
     """Move the corrected contests of ``t`` to their real start; returns how many were corrected."""
     entries = _entries(path)
     for e in entries:
+        if "title" in e:
+            t.title = e["title"]
+            continue
         if "mat" in e:
             if e.get("times") == "wrong":
                 for c in t.contests:

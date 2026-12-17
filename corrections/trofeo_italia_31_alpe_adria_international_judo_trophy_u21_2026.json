@@ -1,4 +1,5 @@
 [
+  {"title": "31° Alpe Adria International Judo Trophy (U21)", "why": "JudoManager writes \"Trofeo Italia_31 Alpe Adria…\"; 31st edition, as on the broadcast"},
   {"day": 1, "mat": 4, "from": "0:00", "shift": -40, "why": "Every contest starts 30-40 s before its link: the broadcast lost those seconds before the first contest"},
   {"white": "Natan GIVANNI", "blue": "Ismael MEHABRA", "winner": "Ismael MEHABRA",
    "why": "JudoManager never closed the contest; Givanni went on to the repechage, so he lost"}
