@@ -11,7 +11,7 @@ Campionato Italiano Assoluto A2 (2026-11-07) – 778 contests
   …
   day 2 mat 4: z00UvFoD3BM ok
   552 contests, 550 placed in a video, 2 walkovers
-Page: docs/campionato_italiano_assoluto_a2_2026/index.html
+Saved: tournaments/campionato_italiano_assoluto_a2_2026/tournament.json
 ```
 
 A whole two-day, four-mat tournament takes a few seconds. The page is in Italian (code and docs stay in English) and has two views:
@@ -32,18 +32,25 @@ A category's address uses its name (`#category/57-kg-seniores-femminile`), so a 
 
 ## Online pages
 
-The pages are published as **Judo Replay Italia** at https://andferrario.github.io/judo-replay-italia/. The home and every tournament page link to a feedback form on Tally (`FEEDBACK_URL` in `site.py`), passing the page's name in the hidden field `gara`. Shared links show a preview card (Open Graph tags and `og.png`, drawn by `scripts/og_image.py`).
+The pages are published as **Judo Replay Italia** at https://andferrario.github.io/judo-replay-italia/. The project has two halves that meet in a data contract ([CONTRACT.md](CONTRACT.md)):
 
-Every `fetch` and `report` writes the page into `docs/<slug>/index.html` and rebuilds `docs/index.html`, the list of all tournaments. A tournament page holds only its title, link preview and data; the code and styles all pages share are in `docs/assets/` (`app.js`, `site.css`, from `src/judo_replay_italia/assets/`), so a change to the site's look or behaviour changes those two files, not every page. The same folder holds the icon: `favicon.svg` for browser tabs and `apple-touch-icon.png` (180 px, square: iOS rounds the corners itself) for a phone's home screen. To see the site locally, serve the folder (`python3 -m http.server -d docs`).
+- **The Python package** (`src/`) fetches each tournament from JudoManager and YouTube into `tournaments/<slug>/tournament.json` and, with `judoreplay export`, writes the website's data into `data/`, with the hand corrections applied.
+- **The website** (`frontend/`, built with [Astro](https://astro.build)) reads `data/` and builds static pages: the home (`src/pages/index.astro`) and one page per tournament (`src/pages/[slug]/index.astro`). A tournament page holds only its title, link preview and data; the code and styles every page shares are in `frontend/public/assets/` (`app.js`, `site.css`), so a change to the site's look or behaviour changes those files, not every page. The same folder holds the icon: `favicon.svg` for browser tabs and `apple-touch-icon.png` (180 px, square: iOS rounds the corners itself) for a phone's home screen.
 
-Visits are counted with [Umami Cloud](https://umami.is) (no cookies; `STATS_TAG` in `site.py`, events in `assets/stats.js` and `app.js`). Besides each visit, the pages send these events, each with at most one detail since Umami bills every detail as one more event: `Apri gara` (home), `Vista` (a category or Cerca), `Guarda`, `Apri su YouTube`, `Cerca` (once the person stops typing), `Condividi` (what was shared) and `Feedback`. Umami sends only from `andferrario.github.io`, so a local copy of the site counts nothing; with a domain of its own, change `data-domains`. GitHub Pages serves the `docs/` folder of `main`, so publishing a tournament is a commit and a push:
+The site's name, address, feedback form and statistics tag are in `frontend/src/site.ts`. Every page links to a feedback form on Tally, passing the page's name in the hidden field `gara`. Shared links show a preview card (Open Graph tags and `og.png`, drawn by `scripts/og_image.py`).
 
-```
+Visits are counted with [Umami Cloud](https://umami.is) (no cookies; events in `assets/stats.js` and `app.js`). Besides each visit, the pages send these events, each with at most one detail since Umami bills every detail as one more event: `Apri gara` (home), `Vista` (a category or Cerca), `Guarda`, `Apri su YouTube`, `Cerca` (once the person stops typing), `Condividi` (what was shared) and `Feedback`. Umami sends only from `andferrario.github.io`, so a local copy of the site counts nothing; with a domain of its own, change `data-domains`.
+
+GitHub Pages serves the `docs/` folder of `main`, so publishing is: fetch, export, build into `docs/`, commit and push:
+
+```bash
 .tools/uv run judoreplay fetch <JudoManager link>
+.tools/uv run judoreplay export
+(cd frontend && OUT_DIR=../docs npm run build)
 git add docs tournaments && git commit -m "Add <tournament>" && git push
 ```
 
-The fetched data in `tournaments/` is kept in git too, so every page can be rebuilt (for a new page format, say) even if JudoManager drops an old competition, and YouTube is not asked again for the stream start times. Use `--site <folder>` to write the site somewhere else.
+The fetched data in `tournaments/` is kept in git, so every page can be rebuilt even if JudoManager drops an old competition, and YouTube is not asked again for the stream start times. `data/` is not kept: `export` writes it again from `tournaments/` and `corrections/`.
 
 ## How it works
 
@@ -64,7 +71,7 @@ The method assumes one uninterrupted stream per mat and day. If a stream was sto
 
 ## Install
 
-You need [uv](https://docs.astral.sh/uv/). Everything else is installed inside the project folder.
+You need [uv](https://docs.astral.sh/uv/) for the Python package and [Node](https://nodejs.org) for the website. Everything else is installed inside the project folder.
 
 ```bash
 git clone https://github.com/andferrario/judo-replay-italia.git
@@ -80,15 +87,13 @@ To keep the Python interpreter inside the project too, run the first install as 
 uv run judoreplay fetch "https://portal.judomanager.com/competition/<competition>/watch"
 ```
 
-The fetched data goes to `tournaments/<competition>/tournament.json`; the page goes to `docs/`.
-
-Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream start times already saved; `--refresh-videos` asks YouTube again. `judoreplay report tournaments/<competition>` rebuilds the page from the saved JSON, and `judoreplay report --all` rebuilds every saved tournament and copies the shared assets (pages whose data did not change come out identical).
+The fetched data goes to `tournaments/<competition>/tournament.json`. Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream start times already saved; `--refresh-videos` asks YouTube again.
 
 `judoreplay export` writes the website's data, with the corrections applied, into `data/`: `index.json` and one `tournaments/<competition>.json` each. That is the contract between this package and the website, described in [CONTRACT.md](CONTRACT.md).
 
 ### Correcting a start time
 
-Now and then JudoManager records a contest's start late, and its link opens near the end of the contest. Write the real start in `corrections/<competition>.json` and rebuild the page:
+Now and then JudoManager records a contest's start late, and its link opens near the end of the contest. Write the real start in `corrections/<competition>.json` then export and build the site again:
 
 ```json
 [
@@ -97,7 +102,7 @@ Now and then JudoManager records a contest's start late, and its link opens near
 ]
 ```
 
-`start` is the moment in that contest's video (`m:ss` or `h:mm:ss`); add `"round"` if the two athletes met twice, and `"video": "<YouTube id>"` if the contest is in another video than the one JudoManager links, or in none (the A1 2026 finals of the first session are only in a "Finali" video uploaded later). An entry may also name the `"winner"` of a contest JudoManager left without a result. Entries with a `"day"` and `"mat"` instead of two athletes are about a whole mat: `"video"` adds a stream that restarted in a new video, `"from": "h:mm:ss", "shift": -30` moves that mat's links from that moment of the video on (the broadcast was cut and the video lacks those seconds), and `"times": "wrong"` drops the links of a mat whose JudoManager times overlap. Corrections are applied every time the page is built, so a new `fetch` keeps them, and `tournament.json` keeps JudoManager's own times.
+`start` is the moment in that contest's video (`m:ss` or `h:mm:ss`); add `"round"` if the two athletes met twice, and `"video": "<YouTube id>"` if the contest is in another video than the one JudoManager links, or in none (the A1 2026 finals of the first session are only in a "Finali" video uploaded later). An entry may also name the `"winner"` of a contest JudoManager left without a result. Entries with a `"day"` and `"mat"` instead of two athletes are about a whole mat: `"video"` adds a stream that restarted in a new video, `"from": "h:mm:ss", "shift": -30` moves that mat's links from that moment of the video on (the broadcast was cut and the video lacks those seconds), and `"times": "wrong"` drops the links of a mat whose JudoManager times overlap. Corrections are applied on every `export`, so a new `fetch` keeps them, and `tournament.json` keeps JudoManager's own times.
 
 ## Caveats
 
@@ -107,7 +112,11 @@ Now and then JudoManager records a contest's start late, and its link opens near
 ## Development
 
 ```bash
-uv run pytest
+uv run pytest                      # the Python package
+uv run judoreplay export           # data for the site
+cd frontend && npm install         # once
+npm run dev                        # the site at http://localhost:4321/judo-replay-italia/, reloading on changes
+npm run build && npm test          # build into frontend/dist and check it
 ```
 
 ## License

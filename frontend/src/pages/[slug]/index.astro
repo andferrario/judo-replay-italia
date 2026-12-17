@@ -1,0 +1,47 @@
+---
+// One tournament: the page carries its data; app.js (shared by all pages) draws the
+// categories and the search from it.
+import { SITE_NAME, SITE_URL, STATS_TAG, feedbackUrl, previewTags, readData, shareDates, tournamentSlugs } from "../../site";
+
+export function getStaticPaths() {
+  return tournamentSlugs().map((slug) => ({ params: { slug } }));
+}
+
+const t = readData(`tournaments/${Astro.params.slug}.json`);
+const subtitle = [shareDates(t.date_from, t.date_to, true), t.venue].filter(Boolean).join(" · ");
+const url = `${SITE_URL}${t.slug}/`;
+// app.js also reads the dates as shared text and the page's own address.
+const data = { ...t, subtitle, url, header: [t.title, shareDates(t.date_from, t.date_to)].filter(Boolean).join(" · ") };
+const payload = `const DATA = ${JSON.stringify(data).replace(/<\//g, "<\\/")};`;
+const preview = previewTags(t.title, `${subtitle}. Ogni incontro con il link al video, dal momento giusto.`, url);
+---
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t.title} · {SITE_NAME}</title>
+<meta name="description" content={subtitle}>
+<Fragment set:html={preview} />
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<Fragment set:html={STATS_TAG} />
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <a class="home" href="../">← {SITE_NAME}</a>
+  <div class="eyebrow" id="sub"></div>
+  <h1>{t.title}</h1>
+  <div class="meta" id="meta"></div>
+</div></header>
+<nav class="tabs"><div class="tabs-in"><a href="#" id="tab-cat">Categorie</a><a href="#search" id="tab-search">Cerca</a></div></nav>
+<main>
+  <div id="view"></div>
+  <p class="fb">Un errore nei dati o un link sbagliato? <a href={feedbackUrl(t.title)} target="_blank" rel="noopener">Segnalalo</a></p>
+</main>
+<script is:inline set:html={payload} />
+<script is:inline src="../assets/stats.js"></script>
+<script is:inline src="../assets/app.js"></script>
+</body>
+</html>

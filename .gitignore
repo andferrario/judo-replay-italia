@@ -19,3 +19,7 @@ build/
 
 # Website data, written by `judoreplay export`
 /data/
+
+# Website build
+frontend/node_modules/
+frontend/.astro/

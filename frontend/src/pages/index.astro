@@ -1,0 +1,101 @@
+---
+// The home page: the tournaments by year, newest first, and the site's totals.
+import { PITCH, SITE_NAME, SITE_URL, STATS_TAG, feedbackUrl, previewTags, readData, shareDates } from "../site";
+
+const { tournaments, totals } = readData("index.json");
+const MONTHS = "GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC".split(" ");
+const years = new Map<string, any[]>();
+for (const t of tournaments) {
+  const year = t.date_from.slice(0, 4) || "Altre";
+  years.set(year, [...(years.get(year) ?? []), t]);
+}
+const stats = [
+  [totals.tournaments, totals.tournaments !== 1 ? "gare" : "gara"],
+  [totals.contests, "incontri"],
+  [totals.athletes, "atleti"],
+];
+const day = (t: any) => (t.date_from ? String(Number(t.date_from.slice(8, 10))) : "");
+const month = (t: any) => (t.date_from ? MONTHS[Number(t.date_from.slice(5, 7)) - 1] : "");
+const venueLine = (t: any) => [shareDates(t.date_from, t.date_to, true), t.venue].filter(Boolean).join(" · ");
+---
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{SITE_NAME}</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content={PITCH}>
+<Fragment set:html={previewTags(SITE_NAME, PITCH, SITE_URL)} />
+<style is:inline>
+:root { --blue:#0f4fc4; --navy:#0a2a6b; --yellow:#ffd23f; --bg:#eef2f8; --fg:#0b1f44; --muted:#6b7a99;
+        --cond:"Avenir Next Condensed", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", sans-serif; }
+* { box-sizing:border-box; }
+html, body { height:100%; }
+body { margin:0; background:var(--bg); color:var(--fg); display:flex; flex-direction:column;
+       font:15px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+.in { max-width:900px; margin:0 auto; padding:0 16px; }
+.hero { background:linear-gradient(135deg, var(--navy), var(--blue)); color:#fff; }
+.hero .in { padding-top:36px; padding-bottom:28px; }
+.brand { display:inline-block; background:var(--yellow); color:var(--navy); font:800 12px var(--cond);
+         letter-spacing:.14em; text-transform:uppercase; padding:3px 8px; border-radius:4px; }
+h1 { font:800 40px/1 var(--cond); text-transform:uppercase; margin:12px 0 10px; letter-spacing:.01em; }
+.hero p { margin:0; opacity:.9; max-width:520px; font-size:16px; }
+.stats { display:flex; gap:28px; margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,.2); }
+.stats b { display:block; font:800 30px/1 var(--cond); }
+.stats span { font-size:12px; text-transform:uppercase; letter-spacing:.1em; opacity:.8; }
+main { flex:1; width:100%; padding-bottom:32px; }
+h2 { font:800 18px var(--cond); text-transform:uppercase; letter-spacing:.06em; color:var(--navy); margin:26px 0 10px; }
+ul { list-style:none; padding:0; margin:0; }
+li a { display:flex; align-items:stretch; background:#fff; border-radius:10px; margin-bottom:10px; overflow:hidden;
+       color:inherit; text-decoration:none; box-shadow:0 1px 2px rgba(10,42,107,.08); }
+li a:hover { box-shadow:0 3px 12px rgba(10,42,107,.18); }
+.date { background:var(--blue); color:#fff; width:68px; flex:none; display:grid; place-content:center; text-align:center;
+        font:800 26px/1 var(--cond); padding:12px 0; }
+.date small { display:block; font-size:12px; letter-spacing:.1em; margin-top:2px; }
+.txt { flex:1; padding:12px 14px; min-width:0; }
+.txt b { display:block; font:800 18px/1.1 var(--cond); text-transform:uppercase; margin-bottom:2px; }
+.txt span { display:block; color:var(--muted); font-size:13px; }
+.txt .n { color:var(--blue); font-weight:600; font-size:12px; margin-top:2px; }
+.go { flex:none; display:grid; place-items:center; padding:0 16px; color:var(--blue); font-size:20px; }
+footer { background:var(--navy); color:#9db6e8; font-size:12px; }
+footer .in { padding-top:20px; padding-bottom:24px; }
+footer p { margin:0 0 6px; }
+footer .fb { color:#fff; font-size:14px; margin-bottom:12px; }
+footer .fb a { color:var(--yellow); font-weight:700; text-decoration:none; white-space:nowrap; }
+footer .fb a:hover { text-decoration:underline; }
+footer b { color:#fff; font:800 13px var(--cond); text-transform:uppercase; letter-spacing:.1em; }
+@media (max-width:560px) { h1 { font-size:32px; } .stats { gap:20px; } .stats b { font-size:26px; } }
+</style>
+<Fragment set:html={STATS_TAG} />
+</head>
+<body>
+<header class="hero"><div class="in">
+  <span class="brand">Judo · Italia</span>
+  <h1>{SITE_NAME}</h1>
+  <p>{PITCH}</p>
+  <div class="stats">{stats.map(([n, label]) => <div><b>{n}</b><span>{label}</span></div>)}</div>
+</div></header>
+<main class="in">
+{[...years].map(([year, ts]) => (
+<Fragment>
+<h2>Gare {year}</h2>
+<ul>
+{ts.map((t) => (
+  <li><a href={`${t.slug}/`}><span class="date">{day(t)}<small>{month(t)}</small></span><span class="txt"><b>{t.title}</b><span>{venueLine(t)}</span><span class="n">{t.contests ? `${t.categories} categorie · ${t.contests} incontri` : ""}</span></span><span class="go">→</span></a></li>
+))}
+</ul>
+</Fragment>
+))}
+</main>
+<footer><div class="in">
+  <p><b>{SITE_NAME}</b></p>
+  <p class="fb">Hai trovato un errore o hai un suggerimento? <a href={feedbackUrl("Home")} target="_blank" rel="noopener">Scrivici →</a></p>
+  <p>Progetto indipendente, non affiliato a FIJLKAM né a JudoManager. Risultati e orari: JudoManager. Video: YouTube.</p>
+  <p>I link sono calcolati dagli orari ufficiali e possono anticipare o ritardare di qualche secondo.</p>
+  <p>Nessun cookie: statistiche di visita anonime con Umami. I video sono riprodotti da YouTube, con le sue regole sulla privacy.</p>
+</div></footer>
+<script is:inline src="assets/stats.js"></script>
+</body>
+</html>

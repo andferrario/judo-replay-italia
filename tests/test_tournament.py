@@ -3,8 +3,6 @@ from datetime import datetime, timezone
 import pytest
 
 from judo_replay_italia.judomanager import Competition, JudoManagerError, slug_from_url
-from judo_replay_italia.report import build as build_page
-from judo_replay_italia.site import ASSETS
 from judo_replay_italia.tournament import (
     LEAD_SECONDS,
     Tournament,
@@ -110,32 +108,11 @@ def test_build_drops_stale_copies_of_a_contest():
     assert [(c.time_utc is not None, c.walkover) for c in t.contests] == [(True, False), (False, True)]
 
 
-def test_save_load_and_page(tmp_path):
+def test_save_and_load(tmp_path):
     comp = competition([contest(personWhite=person(1, "X", "</script><b>"))])
-    videos = videos_of(comp)
-    t = build(comp, videos, source="test")
+    t = build(comp, videos_of(comp), source="test")
     t.save(tmp_path / "tournament.json")
     assert Tournament.load(tmp_path / "tournament.json") == t
-    page = build_page(t)
-    assert "</script><b>" not in page
-    assert "Lucia BIANCHI" in page
-
-
-def test_page_holds_the_data_and_uses_the_shared_assets():
-    comp = competition([contest()])
-    page = build_page(build(comp, videos_of(comp), source="test"))
-    assert '<link rel="stylesheet" href="../assets/site.css">' in page
-    assert '<script src="../assets/app.js"></script>' in page
-    assert 'data-domains="andferrario.github.io"' in page and '<script src="../assets/stats.js"></script>' in page
-    assert "Lucia BIANCHI" in page
-    assert "function boutRow" not in page and "#player {" not in page  # code and styles stay shared
-
-
-def test_shared_code_plays_videos_in_its_own_player():
-    app = (ASSETS / "app.js").read_text(encoding="utf-8")
-    assert '<div id="player" class="idle" hidden>' in app
-    assert r"/youtu\.be\/([\w-]+)\?t=(\d+)/" in app
-    assert "https://www.youtube.com/iframe_api" in app
 
 
 def test_build_keeps_fight_numbers_pools_and_byes():

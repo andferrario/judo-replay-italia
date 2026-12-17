@@ -1,5 +1,4 @@
 from judo_replay_italia.athletes import family_name, records, round_label
-from judo_replay_italia.report import build as build_page
 from judo_replay_italia.tournament import Athlete, Contest, Tournament
 
 ROSSI = Athlete("Maria ROSSI", "GDF")
@@ -56,18 +55,3 @@ def test_round_label_and_family_name():
     assert round_label("1/32") == "1/32"
     assert family_name("Anna Vittoria DE LUCA") == "DE LUCA"
     assert family_name("Angelica DEMATTÈ") == "DEMATTÈ"
-
-
-def test_page_contains_athletes():
-    page = build_page(tournament([bout(ROSSI, BIANCHI, "final", "blue", "2026-11-08T12:00:00+00:00")]))
-    assert "Maria ROSSI" in page
-
-
-def test_share_dates_avoid_iso_format():
-    from judo_replay_italia.report import share_dates
-    assert share_dates("2026-11-07", "2026-11-08") == "7–8 nov 2026"
-    assert share_dates("2026-11-07", "2026-11-07") == "7 nov 2026"
-    assert share_dates("2026-10-31", "2026-11-01") == "31 ott – 1 nov 2026"
-    assert share_dates("2026-12-31", "2027-01-01") == "31 dic 2026 – 1 gen 2027"
-    assert share_dates("2026-11-07", "2026-11-08", long=True) == "7–8 novembre 2026"
-    assert share_dates("", "") == ""

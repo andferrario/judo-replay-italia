@@ -7,7 +7,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import __version__, corrections, export, report, site
+from . import __version__, corrections, export
 from .judomanager import JudoManagerError, fetch
 from .tournament import Tournament, Video, build, videos_of
 from .youtube import stream_info
@@ -18,28 +18,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_fetch = sub.add_parser("fetch", help="fetch a tournament and build its page")
+    p_fetch = sub.add_parser("fetch", help="fetch a tournament and save it in tournaments/<slug>")
     p_fetch.add_argument("url", help="JudoManager competition link (or its slug)")
     p_fetch.add_argument("-o", "--out", type=Path, default=Path("tournaments"), help="output folder")
     p_fetch.add_argument("--refresh-videos", action="store_true",
                          help="ask YouTube again for stream start times already saved")
+    p_fetch.add_argument("--corrections", type=Path, default=Path("corrections"),
+                         help="folder of hand corrections, read for a mat's extra streams (default: corrections)")
 
-    p_report = sub.add_parser("report", help="rebuild the page of saved tournaments")
-    p_report.add_argument("folders", type=Path, nargs="*", help="tournament folders, e.g. tournaments/<slug>")
-    p_report.add_argument("--all", type=Path, nargs="?", const=Path("tournaments"), metavar="DIR",
-                          help="every tournament saved in DIR (default: tournaments)")
     p_export = sub.add_parser("export", help="write the website's data (see CONTRACT.md)")
     p_export.add_argument("--tournaments", type=Path, default=Path("tournaments"),
                           help="folder of saved tournaments (default: tournaments)")
     p_export.add_argument("-o", "--out", type=Path, default=Path("data"), help="output folder (default: data)")
     p_export.add_argument("--corrections", type=Path, default=Path("corrections"),
                           help="folder of hand corrections, <slug>.json (default: corrections)")
-
-    for p in (p_fetch, p_report):
-        p.add_argument("--site", type=Path, default=Path("docs"),
-                       help="also copy the page into this static site (default: docs)")
-        p.add_argument("--corrections", type=Path, default=Path("corrections"),
-                       help="folder of hand-corrected start times, <slug>.json (default: corrections)")
 
     args = parser.parse_args(argv)
     if args.command == "export":
@@ -50,16 +42,6 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Error: {e}", file=sys.stderr)
             return 1
         print(f"{len(data)} tournaments written to {args.out.resolve()}")
-        return 0
-    if args.command == "report":
-        folders = list(args.folders)
-        if args.all:
-            folders += sorted(p.parent for p in args.all.glob("*/tournament.json"))
-        if not folders:
-            parser.error("report needs tournament folders or --all")
-        for folder in folders:
-            if _write_page(Tournament.load(folder / "tournament.json"), args.site, args.corrections):
-                return 1
         return 0
 
     try:
@@ -84,19 +66,7 @@ def main(argv: list[str] | None = None) -> int:
     placed = sum(c.offset is not None for c in t.contests)
     walkovers = sum(c.walkover for c in t.contests)
     print(f"  {len(t.contests)} contests, {placed} placed in a video, {walkovers} walkovers")
-    return _write_page(t, args.site, args.corrections)
-
-
-def _write_page(t: Tournament, site_dir: Path, corrections_dir: Path) -> int:
-    # Applied to the page only: tournament.json keeps JudoManager's own times.
-    try:
-        fixed = corrections.apply(t, corrections_dir / f"{t.slug}.json")
-    except corrections.CorrectionError as e:
-        print(f"Error: {e}", file=sys.stderr)
-        return 1
-    if fixed:
-        print(f"  {fixed} hand corrections applied")
-    print(f"Page: {site.publish(report.build(t), t.slug, site_dir).resolve()}")
+    print(f"Saved: {(folder / 'tournament.json').resolve()}\nRun `judoreplay export` and build the site to see it.")
     return 0
 
 
