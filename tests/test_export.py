@@ -1,0 +1,49 @@
+import json
+
+from judo_replay_italia.cli import main
+from judo_replay_italia.export import VERSION, index_data, tournament_data, venue
+
+from test_tournament import competition, contest, person, videos_of
+from judo_replay_italia.tournament import build
+
+
+def tournament(*contests):
+    comp = competition(list(contests))
+    return build(comp, videos_of(comp), source="test")
+
+
+def test_venue_drops_the_cut_address():
+    assert venue("Pala Pellicone - Via della Stazione di Castel Fusa") == "Pala Pellicone"
+
+
+def test_tournament_data_has_the_contract_fields():
+    d = tournament_data(tournament(contest()))
+    assert d["version"] == VERSION
+    assert set(d) == {"version", "slug", "title", "date_from", "date_to", "venue", "contests",
+                      "athletes", "regions", "categories"}
+    a = d["athletes"][0]
+    assert set(a) == {"name", "club", "province", "region", "age", "category", "medal", "bouts"}
+    assert set(a["bouts"][0]) == {"round", "opponent", "won", "walkover", "link"}
+    assert set(d["categories"][0]) == {"age", "name", "athletes", "ranking", "final_link", "rounds", "draw"}
+
+
+def test_index_counts_people_once_and_lists_newest_first():
+    one = tournament_data(tournament(contest()))
+    two = one | {"slug": "later", "date_from": "2099-01-01"}
+    idx = index_data([one, two])
+    assert [t["slug"] for t in idx["tournaments"]] == ["later", one["slug"]]
+    assert idx["totals"] == {"tournaments": 2, "contests": 2, "athletes": len(one["athletes"])}
+
+
+def test_export_writes_the_files_with_corrections(tmp_path):
+    t = tournament(contest())
+    t.save(tmp_path / "tournaments" / t.slug / "tournament.json")
+    (tmp_path / "fix").mkdir()
+    (tmp_path / "fix" / f"{t.slug}.json").write_text(json.dumps(
+        [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "4:29"}]))
+    assert main(["export", "--tournaments", str(tmp_path / "tournaments"), "-o", str(tmp_path / "data"),
+                 "--corrections", str(tmp_path / "fix")]) == 0
+    index = json.loads((tmp_path / "data" / "index.json").read_text())
+    page = json.loads((tmp_path / "data" / "tournaments" / f"{t.slug}.json").read_text())
+    assert index["tournaments"][0]["slug"] == t.slug
+    assert page["athletes"][0]["bouts"][0]["link"].endswith("t=269")

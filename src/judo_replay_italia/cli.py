@@ -7,7 +7,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import __version__, corrections, report, site
+from . import __version__, corrections, export, report, site
 from .judomanager import JudoManagerError, fetch
 from .tournament import Tournament, Video, build, videos_of
 from .youtube import stream_info
@@ -28,6 +28,13 @@ def main(argv: list[str] | None = None) -> int:
     p_report.add_argument("folders", type=Path, nargs="*", help="tournament folders, e.g. tournaments/<slug>")
     p_report.add_argument("--all", type=Path, nargs="?", const=Path("tournaments"), metavar="DIR",
                           help="every tournament saved in DIR (default: tournaments)")
+    p_export = sub.add_parser("export", help="write the website's data (see CONTRACT.md)")
+    p_export.add_argument("--tournaments", type=Path, default=Path("tournaments"),
+                          help="folder of saved tournaments (default: tournaments)")
+    p_export.add_argument("-o", "--out", type=Path, default=Path("data"), help="output folder (default: data)")
+    p_export.add_argument("--corrections", type=Path, default=Path("corrections"),
+                          help="folder of hand corrections, <slug>.json (default: corrections)")
+
     for p in (p_fetch, p_report):
         p.add_argument("--site", type=Path, default=Path("docs"),
                        help="also copy the page into this static site (default: docs)")
@@ -35,6 +42,15 @@ def main(argv: list[str] | None = None) -> int:
                        help="folder of hand-corrected start times, <slug>.json (default: corrections)")
 
     args = parser.parse_args(argv)
+    if args.command == "export":
+        folders = sorted(p.parent for p in args.tournaments.glob("*/tournament.json"))
+        try:
+            data = export.export(folders, args.corrections, args.out)
+        except corrections.CorrectionError as e:
+            print(f"Error: {e}", file=sys.stderr)
+            return 1
+        print(f"{len(data)} tournaments written to {args.out.resolve()}")
+        return 0
     if args.command == "report":
         folders = list(args.folders)
         if args.all:

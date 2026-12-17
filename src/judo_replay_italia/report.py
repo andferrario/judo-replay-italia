@@ -12,28 +12,18 @@ from __future__ import annotations
 
 import html
 import json
-from dataclasses import asdict
 
-from .athletes import records
-from .categories import views
-from .clubs import regions
+from .export import tournament_data
 from .site import SITE_NAME, SITE_URL, STATS_TAG, feedback_url, preview_tags
 from .tournament import Tournament
 
 
 def build(t: Tournament) -> str:
-    recs = records(t)
-    subtitle = " · ".join(x for x in (share_dates(t.date_from, t.date_to, long=True), venue(t.place)) if x)
-    data = {
-        "title": t.title,
-        "subtitle": subtitle,
-        "header": " · ".join(x for x in (t.title, share_dates(t.date_from, t.date_to)) if x),
-        "contests": len(t.contests),
-        "url": f"{SITE_URL}{t.slug}/",
-        "athletes": [asdict(r) for r in recs],
-        "regions": [asdict(r) for r in regions(recs)],
-        "categories": [asdict(v) for v in views(t)],
-    }
+    data = tournament_data(t)
+    subtitle = " · ".join(x for x in (share_dates(t.date_from, t.date_to, long=True), data["venue"]) if x)
+    # The page's script still reads the shared dates and its own address from the data.
+    data |= {"subtitle": subtitle, "url": f"{SITE_URL}{t.slug}/",
+             "header": " · ".join(x for x in (t.title, share_dates(t.date_from, t.date_to)) if x)}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     preview = preview_tags(t.title, f"{subtitle}. Ogni incontro con il link al video, dal momento giusto.",
                            f"{SITE_URL}{t.slug}/")
@@ -44,14 +34,6 @@ def build(t: Tournament) -> str:
             .replace("__DATES__", html.escape(" ".join(x for x in (t.date_from, t.date_to) if x)))
             .replace("__COUNTS__", f"{len(data['categories'])} {len(t.contests)}")
             .replace("__DATA__", payload))
-
-
-def venue(place: str) -> str:
-    """'Pala Pellicone - Via della Stazione di Castel Fusa' → 'Pala Pellicone'.
-
-    JudoManager cuts the address short, so only the venue name before it is kept.
-    """
-    return place.split(" - ")[0].strip()
 
 
 MONTHS = "gen feb mar apr mag giu lug ago set ott nov dic".split()

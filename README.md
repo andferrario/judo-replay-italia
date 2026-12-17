@@ -84,6 +84,8 @@ The fetched data goes to `tournaments/<competition>/tournament.json`; the page g
 
 Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream start times already saved; `--refresh-videos` asks YouTube again. `judoreplay report tournaments/<competition>` rebuilds the page from the saved JSON, and `judoreplay report --all` rebuilds every saved tournament and copies the shared assets (pages whose data did not change come out identical).
 
+`judoreplay export` writes the website's data, with the corrections applied, into `data/`: `index.json` and one `tournaments/<competition>.json` each. That is the contract between this package and the website, described in [CONTRACT.md](CONTRACT.md).
+
 ### Correcting a start time
 
 Now and then JudoManager records a contest's start late, and its link opens near the end of the contest. Write the real start in `corrections/<competition>.json` and rebuild the page:
@@ -95,7 +97,7 @@ Now and then JudoManager records a contest's start late, and its link opens near
 ]
 ```
 
-`start` is the moment in that contest's video (`m:ss` or `h:mm:ss`); add `"round"` if the two athletes met twice, and `"video": "<YouTube id>"` if the contest is in another video than the one JudoManager links, or in none (the A1 2026 finals of the first session are only in a "Finali" video uploaded later). Corrections are applied every time the page is built, so a new `fetch` keeps them, and `tournament.json` keeps JudoManager's own times.
+`start` is the moment in that contest's video (`m:ss` or `h:mm:ss`); add `"round"` if the two athletes met twice, and `"video": "<YouTube id>"` if the contest is in another video than the one JudoManager links, or in none (the A1 2026 finals of the first session are only in a "Finali" video uploaded later). An entry may also name the `"winner"` of a contest JudoManager left without a result. Entries with a `"day"` and `"mat"` instead of two athletes are about a whole mat: `"video"` adds a stream that restarted in a new video, `"from": "h:mm:ss", "shift": -30` moves that mat's links from that moment of the video on (the broadcast was cut and the video lacks those seconds), and `"times": "wrong"` drops the links of a mat whose JudoManager times overlap. Corrections are applied every time the page is built, so a new `fetch` keeps them, and `tournament.json` keeps JudoManager's own times.
 
 ## Caveats
 
