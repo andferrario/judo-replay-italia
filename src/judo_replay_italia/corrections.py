@@ -50,6 +50,13 @@ def seconds(moment: str) -> int:
     return total
 
 
+def moment(seconds_in: int) -> str:
+    """The inverse of :func:`seconds`: 4469 as '1:14:29'."""
+    h, rest = divmod(max(0, int(seconds_in)), 3600)
+    m, s = divmod(rest, 60)
+    return f"{h}:{m:02d}:{s:02d}"
+
+
 def _entries(path: Path) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
