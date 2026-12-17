@@ -1,6 +1,6 @@
 # Design: checking contest start times against the video
 
-Status: **agreed**, steps 1–2 of the plan done.
+Status: **agreed**, steps 1–3 of the plan done.
 
 ## Goal
 
@@ -203,7 +203,9 @@ A throwaway script, on this Mac (Intel i9, macOS 26, no Xcode).
 
 1. ~~**Fetch again** every tournament with the stream end time and the athletes' `idPerson`.~~ Done.
 2. ~~**Test** Apple Vision and frame access on A2, day 2, mat 3.~~ Done, see above.
-3. **Static checks**: `judoreplay check`, tests.
+3. ~~**Static checks**: `judoreplay check`, tests.~~ Done: `checks.py`. Thresholds from the data:
+   whole-broadcast noise up to ±17 s, so cuts from 20 s; real start gaps never under 27 s except on
+   the wrong-times mat (median 24 s), so 30 s.
 4. **Verify on one video**, against answers we already know from the hand corrections:
    A2 day 2 mat 1 (−26 s from 4:18:00), Alpe Adria mat 4 (−40 s from the start),
    A1 mat 5 (−142 s from 0:21:40). It must find them by itself.
