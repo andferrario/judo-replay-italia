@@ -28,7 +28,7 @@ Rules:
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "tournaments": [
     {"slug": "campionato_italiano_assoluto_a2_2026", "title": "Campionato Italiano Assoluto A2",
      "date_from": "2026-11-07", "date_to": "2026-11-08", "venue": "Pala Pellicone",
@@ -58,7 +58,7 @@ and `bouts`, in the order they were fought:
 
 | `bouts[]` | |
 |---|---|
-| `round` | `"1/16"`, `"Quarter-final"`, `"Repechage 1"`, `"Repechage final"`, `"Semi-final"`, `"Bronze"`, `"Final"`, or `"round 2"` in a pool |
+| `round` | JudoManager's name: `"1/16"`, `"quarter-final"`, `"rep-round 1"`, `"rep-final"`, `"semi-final"`, `"bronze"`, `"final"`, or `"round 2"` in a pool |
 | `opponent` | `{name, club, province, region}` |
 | `won` | `true`, `false`, or `null` when JudoManager has no result |
 | `walkover` | `true` when the contest was not fought |
@@ -77,12 +77,15 @@ Clubs outside Italy, or whose province is unknown, are under the region `"Other"
 | `age`, `name` | age group and weight |
 | `athletes` | how many took part |
 | `ranking` | `[{place, name, club}]`, the official placings |
-| `final_link` | video link of the final, or `null` |
-| `rounds` | `[{round, open, contests}]`: the contests grouped by round, last round first (round names as in `bouts`); `open` says whether the round is shown unfolded |
 | `draw` | every contest and bye by fight number, to lay out the bracket and the pools |
 
-A contest in `rounds` is `{white, blue, winner, walkover, link}`, with each side an athlete as
-`{name, club, province, region}` and `winner` `"white"`, `"blue"` or `null`. A `draw` entry
-adds `fight` (the fight number), `pool` (`1`–`4` for the bracket's pools, `0` for the final
-block) and `round` (JudoManager's own name: `"1/32"`, `"quarter-final"`, `"rep-round 1"`,
-`"round 1"` in a pool…); a bye has `blue: null`.
+A `draw` entry is `{fight, pool, round, white, blue, winner, walkover, link}`: `fight` is the
+fight number, `pool` is `1`–`4` for the bracket's pools and `0` for the final block, `round` is
+named as in `bouts`, each side is an athlete as `{name, club, province, region}`, and `winner` is
+`"white"`, `"blue"` or `null`. A bye has `blue: null`.
+
+## Versions
+
+- **2** (2026-12-17): `categories[].rounds` and `final_link` removed (the site draws everything
+  from `draw`); `bouts[].round` keeps JudoManager's names, as `draw` does.
+- **1** (2026-12-17): first version.

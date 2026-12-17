@@ -21,7 +21,7 @@ from .categories import views
 from .clubs import regions
 from .tournament import Tournament
 
-VERSION = 1
+VERSION = 2
 
 
 def venue(place: str) -> str:

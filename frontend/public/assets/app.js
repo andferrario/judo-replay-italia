@@ -41,9 +41,10 @@ $("#meta").textContent = `${CATS.length} categorie · ${DATA.contests} incontri`
 // Labels come from JudoManager in English; the page is in Italian.
 const AGE_IT = { Seniors: "Seniores", Juniors: "Juniores", Cadets: "Cadetti", Veterans: "Master", Male: "Maschile", Female: "Femminile" };
 const ageIt = (a) => a.split(/ - | /).map((w) => AGE_IT[w] || w).join(" ");
-const ROUND_IT = { "Quarter-final": "Quarti", "Semi-final": "Semifinale", "Repechage final": "Finale ripescaggi",
-                   "Bronze": "Bronzo", "Final": "Finale" };
-const roundIt = (r) => ROUND_IT[r] || r.replace(/^Repechage /, "Ripescaggio ").replace(/^round (\d+)$/, "Girone · $1° turno");
+// One contest's round, from JudoManager's name ("quarter-final", "rep-round 1", "round 2" in a pool).
+const ROUND_IT = { "quarter-final": "Quarti", "semi-final": "Semifinale", "rep-final": "Finale ripescaggi",
+                   "bronze": "Bronzo", "final": "Finale" };
+const roundIt = (r) => ROUND_IT[r] || r.replace(/^rep-round /, "Ripescaggio ").replace(/^round (\d+)$/, "Girone · $1° turno");
 const nameBtn = (name, label = name) => `<button class="name" data-name="${esc(name)}">${esc(label)}</button>`;
 const catTitle = (c) => `${c.name} ${ageIt(c.age)}`;
 // An athlete's category with the age group when the weight alone is ambiguous ("-66 kg" in Master M2 and M4).

@@ -1,4 +1,4 @@
-from judo_replay_italia.athletes import family_name, records, round_label
+from judo_replay_italia.athletes import family_name, records
 from judo_replay_italia.tournament import Athlete, Contest, Tournament
 
 ROSSI = Athlete("Maria ROSSI", "GDF")
@@ -30,17 +30,17 @@ def test_records_order_results_and_medals():
     assert rossi.medal == "silver"
     assert [(b.round, b.opponent.name, b.won) for b in rossi.bouts] == [
         ("1/16", "Anna DE VERDI", True),
-        ("Final", "Lucia BIANCHI", False),
+        ("final", "Lucia BIANCHI", False),
     ]
     assert rossi.bouts[1].link == "https://youtu.be/VID?t=7089"
 
     assert recs["Lucia BIANCHI"].medal == "gold"
-    assert [b.round for b in recs["Lucia BIANCHI"].bouts] == ["1/32", "Final"]
+    assert [b.round for b in recs["Lucia BIANCHI"].bouts] == ["1/32", "final"]
     assert recs["Lucia BIANCHI"].bouts[0].walkover and recs["Lucia BIANCHI"].bouts[0].link is None
 
     verdi = recs["Anna DE VERDI"]
     assert verdi.medal == "bronze"
-    assert [b.round for b in verdi.bouts] == ["1/32", "1/16", "Bronze"]
+    assert [b.round for b in verdi.bouts] == ["1/32", "1/16", "bronze"]
 
 
 def test_records_sorted_by_family_name():
@@ -49,9 +49,6 @@ def test_records_sorted_by_family_name():
     assert [r.name for r in records(t)] == ["Lucia BIANCHI", "Anna DE VERDI", "Maria ROSSI"]
 
 
-def test_round_label_and_family_name():
-    assert round_label("rep-round 2") == "Repechage 2"
-    assert round_label("rep-final") == "Repechage final"
-    assert round_label("1/32") == "1/32"
+def test_family_name():
     assert family_name("Anna Vittoria DE LUCA") == "DE LUCA"
     assert family_name("Angelica DEMATTÈ") == "DEMATTÈ"
