@@ -173,8 +173,15 @@ def test_contests_where_expected_need_nothing():
 
 def test_a_cut_becomes_one_shift_from_its_first_contest():
     d = decide(VIDEO, sightings([3, 0, -26, -24, -27, -25]), missing_seconds=26)
-    assert [(c["from"], c["shift"]) for c in d.corrections] == [("0:14:50", -27)]
+    assert [(c["from"], c["shift"]) for c in d.corrections] == [("0:14:50", -26)]
     assert d.confirmed == 2 and d.anomalies == []
+
+
+def test_a_shift_follows_most_of_its_run_and_one_further_off_gets_its_own_start():
+    d = decide(VIDEO, sightings([-44, -43, -57, -44, -42]), missing_seconds=44)
+    shift, start = d.corrections
+    assert shift["shift"] == -44 and "4 contests" in shift["why"]
+    assert (start["white"], start["start"]) == ("Paola BRUNI", "0:13:53")
 
 
 def test_two_cuts_add_up():

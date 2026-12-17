@@ -2,7 +2,8 @@
 
 A contest found a little *later* than expected is fine: its link opens a bit early. One found
 *earlier* has a link that misses its start. Runs of contests off by the same amount are a
-broadcast cut and become one shift; a contest off on its own gets its own start.
+broadcast cut and become one shift, by what most of them are off; a contest off on its own, or
+further off than the rest of its run, gets its own start.
 """
 from __future__ import annotations
 
@@ -41,8 +42,10 @@ def decide(video: Video, sightings: list[Sighting], missing_seconds: int | None)
             continue
         run = _run(found, i, level)
         if len(run) >= MIN_RUN:
-            new_level = min(s.delta for s in run)
-            shifts.append(_shift(video, run, new_level - level))
+            new_level = _most_of(run)
+            along = [s for s in run if _fine(s.delta - new_level)]
+            shifts.append(_shift(video, along, new_level - level))
+            starts += [_start(s) for s in run if s not in along]
             level = new_level
             i += len(run)
         else:
@@ -52,6 +55,13 @@ def decide(video: Video, sightings: list[Sighting], missing_seconds: int | None)
     if missing_seconds is not None and abs(-level - missing_seconds) > CUT_NOISE_SECONDS:
         d.anomalies.append(f"the shifts found add up to {-level} s, but the video lacks {missing_seconds} s")
     return d
+
+
+def _most_of(run: list[Sighting]) -> int:
+    """How much most contests of a run are off: the median, the earlier of the two middle ones
+    when they are even, so that half the run at least is not late."""
+    deltas = sorted(s.delta for s in run)
+    return deltas[(len(deltas) - 1) // 2]
 
 
 def _fine(residual: int) -> bool:

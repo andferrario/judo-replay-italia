@@ -66,9 +66,10 @@ Measured on A2 day 2 mat 3 and on the Master (see "Test results").
   every 10 s (the exact interval is in YouTube's data), nine per sheet. A sheet is ~45 KB and
   takes ~0.35 s, so a whole 5-hour video is ~220 small requests, under half a minute. Their
   moment is exact to a fraction of a second.
-* **Frames**: the video's 360p HLS segments, 6 s each. One download (0.1–1 s) gives every second
-  in it; ffmpeg decodes them in under 0.2 s. The segment list is fetched once per video. 360p
-  reads every scoreboard seen so far; 1080p takes ~5 s a frame and adds nothing.
+* **Frames**: the video's 720p HLS segments, 6 s each. One download (0.1–1 s) gives every second
+  in it; ffmpeg decodes them in under 0.2 s. The segment list is fetched once per video. 720p
+  reads the clock of Alpe Adria's small scoreboard in every frame, where 360p misses about one
+  in five; 1080p reads no more and is three times slower.
 * **OCR**: Apple Vision in its accurate mode, ~0.3 s a frame, on the whole frame. The fast mode
   misreads clocks and codes and would save little, since downloads take most of the time.
   Reading the whole frame means no scoreboard area to find or remember: big captions,
@@ -118,6 +119,9 @@ For each found contest: `delta` = where the video shows it − where we expected
   ±3 s of a steady offset (A2: about −5 s), so `LATE_OK` may grow.
 * **Runs become one shift.** Consecutive contests of a video with the same `delta` (within a few
   seconds) are a broadcast cut: one `{"day", "mat", "from", "shift"}` entry from the first of them.
+  The shift is what most of them are off (their median), not the furthest: on Alpe Adria mat 4
+  one contest at −57 s among many at −44 s would otherwise open all the others 13 s early. A
+  contest of the run further off than the shift allows gets its own start.
 * **Isolated ones become one start.** A contest whose `delta` differs from its neighbours gets
   its own `{"white", "blue", "start"}` entry.
 
@@ -164,7 +168,9 @@ verify/
   decide.py                 sightings → corrections in the hand ones' format          (pure)
   run.py                    one video of a tournament: targets, search, decision
   youtube.py                Viewer for YouTube: yt-dlp, storyboards, HLS segments, ffmpeg
+  remembered.py             Viewer that saves every reading, so a stopped run resumes
   vision.py                 TextReader with Apple Vision through pyobjc (macOS)
+  isolated.py               TextReader run in its own process: a crash costs one picture
   report.py                 the Markdown report (step 5)
 ```
 
@@ -176,8 +182,17 @@ verify/
 * **Network manners**: at most 4 downloads at a time (more is not faster), with retries and
   pauses when YouTube slows down.
 * **Working folder**: thumbnails, segments and readings go in a folder of the project that git
-  ignores, so a run stopped halfway resumes without downloading again. It is emptied when a run
-  ends. The report goes in another ignored folder and stays until the next run.
+  ignores, so a run stopped halfway resumes without downloading or reading again. A video's
+  folder is emptied when it is done. The report goes in another ignored folder and stays until
+  the next run.
+* **Robustness**, for runs of hours over whole tournaments:
+  1. Apple Vision aborts the process on some ordinary frames (a memory error in its text
+     detector, always the same frames; the first seen was Alpe Adria mat 4 at 5:59:26). So it
+     runs in a worker process: a crash costs that picture, not the run.
+  2. The picture is read once more 2 pixels smaller, which avoids the fault; only if that fails
+     too it stays unread, like a frame where the text is not seen. The run says how many.
+  3. Every reading is saved as it is made, so a stopped run (crash, network, the Mac asleep)
+     resumes where it stopped; a video that fails is reported and the next one is checked.
 
 ### Where it runs
 
@@ -214,11 +229,13 @@ A throwaway script, on this Mac (Intel i9, macOS 26, no Xcode).
    |---|---|---|---|---|
    | A2 day 2 mat 1 | −26 s from 4:18:00 | −22 s from 5:03:17 (no contest between) | 39 / 39 | 9 min |
    | A1 mat 5 | −142 s from 0:21:40 | −139 s from 0:27:19 (one contest before not timed) | 41 / 42 | 7 min |
-   | Alpe Adria mat 4 | −40 s from the start | −44 s from the start | 34 / 80 | 24 min |
+   | Alpe Adria mat 4, 360p | −40 s from the start | −44 s from the start | 34 / 80 | 24 min |
+   | Alpe Adria mat 4, 720p | −40 s from the start | −43 s from the start, 3 contests apart | 79 / 80 | 53 min |
 
    Timed contests cluster tightly: A2's hajime is 7 s before JudoManager's time for 27 of its
-   39 contests, A1's 133–139 s, Alpe Adria's 39–44 s. Alpe Adria's small scoreboard is hard to
-   read: 46 contests are found but not timed, and stay in the report; the shift still covers them.
+   39 contests, A1's 133–139 s, Alpe Adria's 41–44 s (75 of 80 at −43 or −44). At 360p Alpe
+   Adria's small scoreboard was hard to read and 46 contests were found but not timed; at 720p
+   one is left. Three of its contests are further off (−50, −57, −115 s) and get their own start.
 5. **Corrections and report**, then whole tournaments; tune the thresholds.
 6. **The three held-back tournaments** (Cadetti A2, Juniores A1, Coppa Italia).
 
@@ -226,11 +243,16 @@ When the automatic corrections reproduce the hand ones, the hand ones can be del
 
 ## Settled in discussion
 
+* **Every contest is timed from the video, none left out.** JudoManager's times and the
+  thumbnails only say where to look, never what a start is. Speed-ups are allowed only if they
+  find the same contest with fewer frames (starting from the offset just measured, clocks read
+  on thumbnails); sampling some contests and trusting JudoManager for the rest is ruled out.
+  A run may take hours: it must not stop, and must resume where it stopped.
 * Thresholds start from the values above and are tuned on the first real results.
 * Found contests on `"times": "wrong"` mats get their links.
 * `verify` writes files; committing and publishing stay manual. The run report is not committed.
 * `LEAD_SECONDS` stays 10 for now.
-* 360p only, Vision's accurate mode only.
+* 720p frames only, Vision's accurate mode only.
 * Thumbnails speed up the search but never decide a correction alone.
 * Downloads live in an ignored working folder, emptied at the end of a run.
 * Clean architecture: logic free of YouTube, ffmpeg and Vision, which sit behind `video.py` and
