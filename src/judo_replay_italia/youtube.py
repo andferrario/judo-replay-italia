@@ -1,4 +1,4 @@
-"""When a YouTube live stream started, to turn wall-clock contest times into video offsets."""
+"""When a YouTube live stream started and ended, to turn wall-clock contest times into video offsets."""
 
 from __future__ import annotations
 
@@ -16,15 +16,29 @@ class StreamInfo:
     title: str
     start: float | None  # UTC timestamp of the first frame of the recording
     duration: int
+    end: float | None = None  # UTC timestamp of the end of the broadcast
 
 
 def stream_info(video_id: str) -> StreamInfo:
+    """Start, length and end of a recorded live stream.
+
+    yt-dlp gives the start and the length; only the watch page gives the end, so it is read too.
+    End minus start minus length is what the recording lacks: the broadcast was cut for a while.
+    """
     try:
-        return _from_yt_dlp(video_id)
+        page = _watch_page(video_id)
+    except (requests.RequestException, RuntimeError):
+        page = None  # yt-dlp may still read it; only the end time is lost
+    try:
+        info = _from_yt_dlp(video_id)
     except yt_dlp.utils.DownloadError:
         # yt-dlp cannot read some streams (seen with "made for kids" ones: "This video is not
         # available") that play fine; their watch page still says when the stream started.
-        return _from_watch_page(video_id)
+        if page is None:
+            raise
+        info = _from_watch_page(video_id, page)
+    info.end = _live_time(page, "endTimestamp") if page else None
+    return info
 
 
 def _from_yt_dlp(video_id: str) -> StreamInfo:
@@ -41,7 +55,8 @@ def _from_yt_dlp(video_id: str) -> StreamInfo:
     )
 
 
-def _from_watch_page(video_id: str) -> StreamInfo:
+def _watch_page(video_id: str) -> dict:
+    """The player data embedded in the video's watch page."""
     html = requests.get(f"https://www.youtube.com/watch?v={video_id}", timeout=60,
                         headers={"Accept-Language": "en"}).text
     marker = "ytInitialPlayerResponse = "
@@ -49,14 +64,22 @@ def _from_watch_page(video_id: str) -> StreamInfo:
     if at < 0:
         raise RuntimeError(f"cannot read video {video_id}: no player data in its page")
     player, _ = json.JSONDecoder().raw_decode(html, at + len(marker))
+    return player
+
+
+def _from_watch_page(video_id: str, player: dict) -> StreamInfo:
     if (player.get("playabilityStatus") or {}).get("status") != "OK":
         raise RuntimeError(f"cannot read video {video_id}: {player.get('playabilityStatus')}")
     details = player.get("videoDetails") or {}
-    live = (player.get("microformat") or {}).get("playerMicroformatRenderer", {}).get("liveBroadcastDetails") or {}
-    start = live.get("startTimestamp")
     return StreamInfo(
         video_id=video_id,
         title=details.get("title") or video_id,
-        start=datetime.fromisoformat(start).timestamp() if start else None,
+        start=_live_time(player, "startTimestamp"),
         duration=int(details.get("lengthSeconds") or 0),
     )
+
+
+def _live_time(player: dict, key: str) -> float | None:
+    micro = (player.get("microformat") or {}).get("playerMicroformatRenderer") or {}
+    value = (micro.get("liveBroadcastDetails") or {}).get(key)
+    return datetime.fromisoformat(value).timestamp() if value else None

@@ -32,6 +32,14 @@ def venue(place: str) -> str:
     return place.split(" - ")[0].strip()
 
 
+# Kept in the saved tournaments for later use (stats across tournaments), not part of the contract yet.
+_PRIVATE = {"person_id"}
+
+
+def _public(obj) -> dict:
+    return asdict(obj, dict_factory=lambda items: {k: v for k, v in items if k not in _PRIVATE})
+
+
 def tournament_data(t: Tournament) -> dict:
     """One tournament, as its page needs it. Apply the corrections to ``t`` first."""
     recs = records(t)
@@ -43,9 +51,9 @@ def tournament_data(t: Tournament) -> dict:
         "date_to": t.date_to,
         "venue": venue(t.place),
         "contests": len(t.contests),
-        "athletes": [asdict(r) for r in recs],
-        "regions": [asdict(r) for r in regions(recs)],
-        "categories": [asdict(v) for v in views(t)],
+        "athletes": [_public(r) for r in recs],
+        "regions": [_public(r) for r in regions(recs)],
+        "categories": [_public(v) for v in views(t)],
     }
 
 

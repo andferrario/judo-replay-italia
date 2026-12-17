@@ -20,6 +20,7 @@ class Athlete:
     club: str = ""
     province: str = ""  # of the club, e.g. "Como"
     region: str = ""  # e.g. "Lombardia"
+    person_id: int = 0  # JudoManager's id of the person, the same in every tournament; 0 if unknown
 
 
 @dataclass
@@ -29,7 +30,8 @@ class Video:
     mat: int
     title: str = ""
     stream_start: float | None = None  # UTC timestamp, None when unknown
-    duration: int = 0
+    stream_end: float | None = None  # UTC timestamp of the end of the broadcast, None when unknown
+    duration: int = 0  # length of the recording: shorter than end − start when the broadcast was cut
 
 
 @dataclass
@@ -270,6 +272,7 @@ def athlete(p: dict) -> Athlete:
         province=province,
         # JudoManager does not always send the region, so fall back on the club's province.
         region=(p.get("region") or {}).get("nameOfficial") or region_of_province(province),
+        person_id=int(p.get("idPerson") or 0),
     )
 
 

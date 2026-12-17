@@ -67,6 +67,7 @@ def test_offset_in_video():
 
 def test_athlete_and_club_names():
     assert athlete(person(1, "ANNA vittoria", "Rossi")).name == "Anna Vittoria ROSSI"
+    assert athlete(person(145957, "Anna", "Rossi")).person_id == 145957
     assert club_name({"name": "03MI1448-ISAO OKANO", "intName": None}) == "ISAO OKANO"
     assert club_name({"name": "03MI1448-ISAO OKANO", "intName": "ISAO OKANO CLUB"}) == "ISAO OKANO CLUB"
 

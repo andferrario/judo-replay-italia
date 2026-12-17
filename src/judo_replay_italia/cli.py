@@ -22,7 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     p_fetch.add_argument("url", help="JudoManager competition link (or its slug)")
     p_fetch.add_argument("-o", "--out", type=Path, default=Path("tournaments"), help="output folder")
     p_fetch.add_argument("--refresh-videos", action="store_true",
-                         help="ask YouTube again for stream start times already saved")
+                         help="ask YouTube again for stream times already saved")
     p_fetch.add_argument("--corrections", type=Path, default=Path("corrections"),
                          help="folder of hand corrections, read for a mat's extra streams (default: corrections)")
 
@@ -71,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _resolve_streams(videos: list[Video], saved: Path, refresh: bool) -> None:
-    """Fill each video's stream start, reusing values saved by a previous run."""
+    """Fill each video's stream start and end, reusing values saved by a previous run."""
     known = {}
     if saved.exists() and not refresh:
         known = {v.video_id: v for v in Tournament.load(saved).videos if v.stream_start}
@@ -79,7 +79,7 @@ def _resolve_streams(videos: list[Video], saved: Path, refresh: bool) -> None:
     for v in videos:
         if v.video_id in known:
             k = known[v.video_id]
-            v.title, v.stream_start, v.duration = k.title, k.stream_start, k.duration
+            v.title, v.stream_start, v.stream_end, v.duration = k.title, k.stream_start, k.stream_end, k.duration
         else:
             todo.append(v)
 
@@ -89,7 +89,7 @@ def _resolve_streams(videos: list[Video], saved: Path, refresh: bool) -> None:
         except Exception as e:  # a private or deleted video must not stop the others
             print(f"  day {v.day} mat {v.mat}: cannot read video {v.video_id} ({e})", file=sys.stderr)
             return
-        v.title, v.stream_start, v.duration = info.title, info.start, info.duration
+        v.title, v.stream_start, v.stream_end, v.duration = info.title, info.start, info.end, info.duration
         state = "ok" if info.start else "no stream start time"
         print(f"  day {v.day} mat {v.mat}: {v.video_id} {state}")
 

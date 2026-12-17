@@ -85,7 +85,7 @@ To keep the Python interpreter inside the project too, run the first install as 
 uv run judoreplay fetch "https://portal.judomanager.com/competition/<competition>/watch"
 ```
 
-The fetched data goes to `tournaments/<competition>/tournament.json`. Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream start times already saved; `--refresh-videos` asks YouTube again.
+The fetched data goes to `tournaments/<competition>/tournament.json`. Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream times already saved; `--refresh-videos` asks YouTube again. Besides what the site shows, the saved data keeps each stream's end time (end − start − length is what a cut broadcast lacks) and each athlete's JudoManager id, the same in every tournament.
 
 `judoreplay export` writes the website's data, with the corrections applied, into `data/`: `index.json` and one `tournaments/<competition>.json` each. That is the contract between this package and the website, described in [CONTRACT.md](CONTRACT.md).
 

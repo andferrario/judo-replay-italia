@@ -25,6 +25,7 @@ def test_tournament_data_has_the_contract_fields():
     assert set(a) == {"name", "club", "province", "region", "age", "category", "medal", "bouts"}
     assert set(a["bouts"][0]) == {"round", "opponent", "won", "walkover", "link"}
     assert set(d["categories"][0]) == {"age", "name", "athletes", "ranking", "draw"}
+    assert "person_id" not in json.dumps(d)  # kept in the saved tournament, not in the contract
 
 
 def test_index_counts_people_once_and_lists_newest_first():
