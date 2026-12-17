@@ -7,7 +7,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import __version__, corrections, export
+from . import __version__, checks, corrections, export
 from .judomanager import JudoManagerError, fetch
 from .tournament import Tournament, Video, build, videos_of
 from .youtube import stream_info
@@ -33,7 +33,14 @@ def main(argv: list[str] | None = None) -> int:
     p_export.add_argument("--corrections", type=Path, default=Path("corrections"),
                           help="folder of hand corrections, <slug>.json (default: corrections)")
 
+    p_check = sub.add_parser("check", help="list what the saved data alone says is wrong with the links")
+    p_check.add_argument("slugs", nargs="*", help="tournaments to check (default: all)")
+    p_check.add_argument("--tournaments", type=Path, default=Path("tournaments"),
+                         help="folder of saved tournaments (default: tournaments)")
+
     args = parser.parse_args(argv)
+    if args.command == "check":
+        return _check(args.tournaments, args.slugs)
     if args.command == "export":
         folders = sorted(p.parent for p in args.tournaments.glob("*/tournament.json"))
         try:
@@ -68,6 +75,36 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  {len(t.contests)} contests, {placed} placed in a video, {walkovers} walkovers")
     print(f"Saved: {(folder / 'tournament.json').resolve()}\nRun `judoreplay export` and build the site to see it.")
     return 0
+
+
+def _check(folder: Path, slugs: list[str]) -> int:
+    paths = [folder / s / "tournament.json" for s in slugs] or sorted(folder.glob("*/tournament.json"))
+    for path in paths:
+        if not path.exists():
+            print(f"Error: no saved tournament at {path}", file=sys.stderr)
+            return 1
+        t = Tournament.load(path)
+        findings = checks.check(t)
+        print(f"{t.slug}: {len(findings) or 'no'} finding{'s' * (len(findings) != 1)}")
+        for line in _summary(findings):
+            print(f"  {line}")
+    return 0
+
+
+def _summary(findings: list[checks.Finding], shown: int = 3) -> list[str]:
+    """One line per finding, but only the first few contests outside each video."""
+    lines, outside = [], {}
+    for f in findings:
+        if f.kind is checks.Kind.OUTSIDE:
+            outside.setdefault(f.video_id, []).append(f)
+        else:
+            lines.append(str(f))
+    for group in outside.values():
+        lines += [str(f) for f in group[:shown]]
+        if len(group) > shown:
+            f = group[0]
+            lines.append(f"day {f.day} mat {f.mat} ({f.video_id}): and {len(group) - shown} more contests outside the video")
+    return lines
 
 
 def _resolve_streams(videos: list[Video], saved: Path, refresh: bool) -> None:
