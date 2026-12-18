@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisione link</title>
+<style>
+  :root { --bg: #f6f7f9; --card: #fff; --line: #e3e6ea; --text: #1d232b; --muted: #687280;
+          --blue: #1f5fbf; --ok: #1d8a4e; --bad: #c2362f; --warn: #b7791f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, -apple-system, sans-serif; color: var(--text); background: var(--bg); }
+  header { padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--line); display: flex; gap: 16px;
+           align-items: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 16px; margin: 0; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tabs button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .tabs button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .keys { color: var(--muted); font-size: 12px; margin-left: auto; }
+  main { display: grid; grid-template-columns: minmax(380px, 1fr) minmax(480px, 1.3fr); gap: 16px; padding: 16px; }
+  #list { min-width: 0; }
+  #side { position: sticky; top: 64px; align-self: start; }
+  #player-box { aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+  #player-box iframe, #player { width: 100%; height: 100%; }
+  #now { margin-top: 8px; color: var(--muted); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 6px; }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px;
+         display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center; cursor: pointer; }
+  .row.current { outline: 2px solid var(--blue); }
+  .row .at { font-variant-numeric: tabular-nums; color: var(--blue); font-weight: 600; }
+  .row .who { min-width: 0; }
+  .row .who b { font-weight: 600; }
+  .row .sub { color: var(--muted); font-size: 12px; }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #fdf3e1; color: var(--warn); margin-left: 4px; }
+  .badge.none { background: #fbe9e8; color: var(--bad); }
+  .done-ok { border-left: 4px solid var(--ok); }
+  .done-wrong { border-left: 4px solid var(--bad); }
+  .done-start { border-left: 4px solid var(--blue); }
+  .acts { display: flex; gap: 4px; }
+  .acts button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 3px 7px; cursor: pointer; font-size: 13px; }
+  .acts button.on { background: var(--text); color: #fff; }
+  .near { font-size: 12px; margin-top: 4px; }
+  .near a { color: var(--blue); cursor: pointer; margin-right: 10px; }
+  .count { color: var(--muted); font-weight: normal; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Revisione link</h1>
+  <div class="tabs" id="tabs"></div>
+  <div class="keys">↑ ↓ incontro · <b>O</b> giusto · <b>X</b> sbagliato · <b>S</b> l'inizio è qui · <b>Spazio</b> play/pausa</div>
+</header>
+<main>
+  <div id="list"></div>
+  <div id="side">
+    <div id="player-box"><div id="player"></div></div>
+    <div id="now"></div>
+  </div>
+</main>
+<script>
+const HOW = {
+  hajime: "",
+  started: "iniziato prima del video",
+  no_clock: "cronometro non letto",
+  clock_still: "cronometro mai partito",
+  unusual_length: "durata insolita",
+  not_seen: "mai visto",
+};
+let data, mat = 0, current = null, player, playerVideo = "";
+
+function mmss(s) {
+  if (s == null) return "—";
+  s = Math.floor(s);
+  const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
+  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0");
+}
+
+function rows() { return [...document.querySelectorAll("#list .row[data-i]")]; }
+
+function render() {
+  const m = data.mats[mat];
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  data.mats.forEach((x, i) => {
+    if (!x.contests.length && !x.strays.length) return;
+    const b = document.createElement("button");
+    const doubts = x.contests.filter(c => c.doubt && !c.decision).length;
+    b.textContent = (x.mat ? `G${x.day} T${x.mat}` : `G${x.day} extra`) + (doubts ? ` (${doubts})` : "");
+    b.className = i === mat ? "on" : "";
+    b.onclick = () => { mat = i; current = null; render(); };
+    tabs.appendChild(b);
+  });
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  const doubtful = m.contests.map((c, i) => [c, i]).filter(([c]) => c.doubt);
+  section(list, `Da controllare <span class="count">${doubtful.length}</span>`, doubtful);
+  if (m.strays.length) {
+    const h = document.createElement("h2");
+    h.innerHTML = `Avvistamenti scartati <span class="count">${m.strays.length}</span>`;
+    list.appendChild(h);
+    m.strays.forEach(s => {
+      const r = document.createElement("div");
+      r.className = "row";
+      r.innerHTML = `<span class="at">${mmss(s.first)}</span><div class="who"><b>${s.white}</b> – <b>${s.blue}</b>
+        <div class="sub">visto fuori ordine o due volte, fino a ${mmss(s.last)} · ${s.video}</div></div><span></span>`;
+      r.onclick = () => play(s.video, s.first);
+      list.appendChild(r);
+    });
+  }
+  section(list, `Tutti gli incontri <span class="count">${m.contests.length}</span>`, m.contests.map((c, i) => [c, i]));
+  if (current != null) mark(current);
+}
+
+function section(list, title, items) {
+  const h = document.createElement("h2");
+  h.innerHTML = title;
+  list.appendChild(h);
+  items.forEach(([c, i]) => list.appendChild(row(c, i)));
+}
+
+function row(c, i) {
+  const r = document.createElement("div");
+  r.className = "row" + (c.decision ? " done-" + c.decision : "");
+  r.dataset.i = i;
+  const why = HOW[c.how] ? `<span class="badge ${c.how === "not_seen" ? "none" : ""}">${HOW[c.how]}</span>` : "";
+  let near = "";
+  if (c.how === "not_seen") {
+    near = `<div class="near">${c.previous ? `<a data-near="previous">◀ precedente ${mmss(c.previous.start)}</a>` : ""}${c.next ? `<a data-near="next">successivo ${mmss(c.next.start)} ▶</a>` : ""}</div>`;
+  }
+  r.innerHTML = `<span class="at">${mmss(c.start)}</span>
+    <div class="who"><b>${c.white}</b> – <b>${c.blue}</b>${why}<div class="sub">${c.category} · ${c.round}</div>${near}</div>
+    <div class="acts"><button data-v="ok" title="giusto (O)" class="${c.decision === "ok" ? "on" : ""}">✅</button>
+      <button data-v="wrong" title="sbagliato (X)" class="${c.decision === "wrong" ? "on" : ""}">❌</button>
+      <button data-v="start" title="l'inizio è qui (S)" class="${c.decision === "start" ? "on" : ""}">⏱</button></div>`;
+  r.onclick = e => {
+    const v = e.target.dataset.v, n = e.target.dataset.near;
+    select(i, !v);
+    if (n) play(c[n].video, c[n].start);
+    if (v) decide(i, v);
+  };
+  return r;
+}
+
+function select(i, go = true) {
+  current = i;
+  mark(i);
+  const c = data.mats[mat].contests[i];
+  if (go && c.start != null) play(c.video, c.start);
+  document.getElementById("now").textContent = `${c.white} – ${c.blue} · ${c.category} · ${c.round}`;
+}
+
+function mark(i) {
+  rows().forEach(r => r.classList.toggle("current", +r.dataset.i === i));
+  const r = rows().find(r => +r.dataset.i === i && r.closest("#list"));
+  if (r) r.scrollIntoView({ block: "nearest" });
+}
+
+function play(video, second) {
+  if (!player || !video) return;
+  if (video === playerVideo) {
+    player.seekTo(second, true);
+    player.playVideo();
+  } else {
+    playerVideo = video;
+    player.loadVideoById({ videoId: video, startSeconds: second });
+  }
+}
+
+async function decide(i, verdict) {
+  const c = data.mats[mat].contests[i];
+  if (c.decision === verdict && verdict !== "start") verdict = "";  // a second click takes it back
+  const body = { white: c.white, blue: c.blue, round: c.round, verdict };
+  if (verdict === "start") {
+    if (!player || !playerVideo) return;
+    body.video = playerVideo;
+    body.second = player.getCurrentTime();
+  }
+  await fetch("/decision", { method: "POST", body: JSON.stringify(body) });
+  c.decision = verdict;
+  if (verdict === "start") { c.video = body.video; c.start = body.second; }
+  render();
+}
+
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const order = [...new Set(rows().map(r => +r.dataset.i))];
+  const at = order.indexOf(current);
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const next = order[Math.max(0, Math.min(order.length - 1, at + (e.key === "ArrowDown" ? 1 : -1)))];
+    if (next != null) select(next);
+  } else if (current != null && "oxs".includes(e.key.toLowerCase())) {
+    decide(current, { o: "ok", x: "wrong", s: "start" }[e.key.toLowerCase()]);
+  } else if (e.key === " " && player) {
+    e.preventDefault();
+    player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
+  }
+});
+
+function onYouTubeIframeAPIReady() {
+  playerVideo = data.video;
+  player = new YT.Player("player", { videoId: data.video, playerVars: { rel: 0, playsinline: 1 } });
+}
+
+fetch("/data").then(r => r.json()).then(d => {
+  data = d;
+  document.getElementById("title").textContent = d.title;
+  mat = Math.max(0, d.mats.findIndex(m => m.contests.length));
+  render();
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(s);
+});
+</script>
+</body>
+</html>

@@ -52,7 +52,17 @@ def main(argv: list[str] | None = None) -> int:
     p_match.add_argument("--corrections", type=Path, default=Path("corrections"),
                          help="folder of hand corrections, read for the days' extra videos")
 
+    p_review = sub.add_parser("review", help="open the review page of a matched tournament")
+    p_review.add_argument("slug", help="tournament to review")
+    p_review.add_argument("--tournaments", type=Path, default=Path("tournaments"),
+                          help="folder of saved tournaments (default: tournaments)")
+    p_review.add_argument("--corrections", type=Path, default=Path("corrections"),
+                          help="folder of hand corrections, where the decisions go (default: corrections)")
+    p_review.add_argument("--port", type=int, default=8765, help="local port (default: 8765)")
+
     args = parser.parse_args(argv)
+    if args.command == "review":
+        return _review(args.tournaments / args.slug, args.corrections / f"{args.slug}.json", args.port)
     if args.command == "match":
         return _match(args.tournaments / args.slug, args.work / args.slug, args.corrections / f"{args.slug}.json")
     if args.command == "read":
@@ -159,6 +169,25 @@ def _match(folder: Path, work: Path, corrections_path: Path) -> int:
             print(f"day {r.day} mat {r.mat}: {len(r.timed)} contests: "
                   + ", ".join(f"{n} {k}" for k, n in how.most_common()) + f"; {len(r.strays)} left out")
     print(f"Saved: {(folder / 'starts.json').resolve()}")
+    return 0
+
+
+def _review(folder: Path, corrections_path: Path, port: int) -> int:
+    from .verify.review import serve
+
+    if not (folder / "starts.json").exists():
+        print(f"Error: no {folder / 'starts.json'}; run judoreplay match first", file=sys.stderr)
+        return 1
+    t = Tournament.load(folder / "tournament.json")
+    jm_videos: dict[tuple[int, int], list[str]] = {}
+    for v in t.videos:
+        jm_videos.setdefault((v.day, v.mat), []).append(v.video_id)
+    server = serve(t.title, folder / "starts.json", corrections_path, jm_videos, port)
+    print(f"Review page: http://127.0.0.1:{port}/  (decisions go to {corrections_path}; Ctrl-C to stop)", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
     return 0
 
 

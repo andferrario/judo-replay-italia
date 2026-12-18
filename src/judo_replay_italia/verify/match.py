@@ -25,12 +25,12 @@ from .ports import TextLine
 from .readings import Reading
 
 LEAD_SECONDS = 10  # the link opens this long before hajime
-RUN_GAP = 30.0  # seconds without a sighting that still keep a run going (a banner, a replay)
+RUN_GAP = 600.0  # seconds without a sighting that still keep a run going: a board hidden by replays, a long golden score
 MARGIN = 0.03  # around a learnt place, as a fraction of the picture
 MIN_CONTESTS = 5  # different contests that make a place, fewer on a video with few contests
 ON_TIME = 3.0  # seconds a clock may seem to have started before its scoreboard was first seen
 READ_LATE = 20  # seconds of contest gone when its clock is first read running: too late to time it
-CLOCK_REACH = 0.15  # how far from the names a scoreboard's clock may be, as a fraction of the picture
+CLOCK_REACH = 0.3  # how far from the names a scoreboard's clock may be, as a fraction of the picture
 
 
 @dataclass(frozen=True)
@@ -77,6 +77,7 @@ class Place:
 
     box: Box
     clock: tuple[float, float]
+    frames: int = 0  # frames showing a contest there: the broadcast's board shows one in nearly every frame
 
 
 @dataclass(frozen=True)
@@ -185,9 +186,11 @@ def learn_places(frames: Sequence[Reading], names: Sequence[tuple[str, str]], re
     candidates: list[tuple[Box, int, Reading]] = []
     for r in frames:
         for i, (white, blue) in enumerate(names):
-            w = next((x for x in r.lines if recognise(x, white)), None)
-            b = next((x for x in r.lines if recognise(x, blue)), None)
-            if w is not None and b is not None and w is not b:
+            ws = [x for x in r.lines if recognise(x, white)]
+            bs = [x for x in r.lines if recognise(x, blue)]
+            pairs = [(w, b) for w in ws for b in bs if w is not b]
+            if pairs:  # the two names nearest each other: one board, not a name on the board and one on a screen
+                w, b = min(pairs, key=lambda p: _distance2(Box.of(p[0]).center(), Box.of(p[1]).center()))
                 candidates.append((Box.of(w).union(Box.of(b)), i, r))
     clusters: list[list[tuple[Box, int, Reading]]] = []
     for cand in candidates:
@@ -208,8 +211,10 @@ def learn_places(frames: Sequence[Reading], names: Sequence[tuple[str, str]], re
         if spot is None:
             continue
         box = names_box.union(spot).grown(MARGIN)
-        places.append(Place(box, spot.center()))
-    return places
+        places.append(Place(box, spot.center(), len({id(r) for _, _, r in cluster})))
+    # The broadcast's own board first: the arena's screens of the same mat show the same contest,
+    # but less often and with clocks harder to read.
+    return sorted(places, key=lambda p: -p.frames)
 
 
 def _clock_spot(names: Box, frames: Sequence[Reading]) -> Box | None:
@@ -231,6 +236,10 @@ def _clock_spot(names: Box, frames: Sequence[Reading]) -> Box | None:
     best = max(spots, key=len)
     return Box(median(b.left for b in best), median(b.top for b in best),
                median(b.right for b in best), median(b.bottom for b in best))
+
+
+def _distance2(a: tuple[float, float], b: tuple[float, float]) -> float:
+    return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
 
 
 def _close(a: tuple[float, float], b: tuple[float, float], by: float = 0.02) -> bool:
@@ -339,7 +348,7 @@ def _shown(lines: Sequence[TextLine], names: Sequence[tuple[str, str]], recognis
     """The contests this frame shows inside a scoreboard place, each with the clock read at the
     place's clock spot (None when no clock is read there)."""
     out: dict[int, int | None] = {}
-    for place in places:
+    for place in places:  # the broadcast's board first
         inside = [x for x in lines if place.box.holds(x)]
         if not inside:
             continue
@@ -347,8 +356,9 @@ def _shown(lines: Sequence[TextLine], names: Sequence[tuple[str, str]], recognis
                    and _close((x.left + x.width / 2, x.top + x.height / 2), place.clock)]
         read = clock(at_spot[0].text) if at_spot else None
         for i, (white, blue) in enumerate(names):
-            if i not in out and any(recognise(x, white) for x in inside) and any(recognise(x, blue) for x in inside):
-                out[i] = read
+            if out.get(i) is None and any(recognise(x, white) for x in inside) \
+                    and any(recognise(x, blue) for x in inside):
+                out[i] = read  # a clock read on a later place only fills one not read on the board
     return list(out.items())
 
 
