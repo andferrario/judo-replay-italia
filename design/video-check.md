@@ -249,10 +249,15 @@ A throwaway script, on this Mac (Intel i9, macOS 26, no Xcode).
    tune the thresholds.
 6. **The three held-back tournaments** (Cadetti A2, Juniores A1, Coppa Italia).
 
-When the automatic corrections reproduce the hand ones, the hand ones can be deleted.
+Once a video is checked, its hand corrections of *when* are deleted (see "Settled").
 
 ## Settled in discussion
 
+* **Automatic corrections are the rule, hand ones the exception.** Every checked video gets its
+  automatic corrections; hand corrections only override them for single contests that need it.
+  Once a video is checked, the hand corrections of *when* (shifts, starts) on it are deleted. Hand
+  entries the video cannot give stay: tidied titles, missing winners, extra videos (a mat's
+  restarted stream, finals uploaded apart), contests moved to another video.
 * **Every contest is timed from the video, none left out.** JudoManager's times and the
   thumbnails only say where to look, never what a start is. Speed-ups are allowed only if they
   find the same contest with fewer frames (starting from the offset just measured, clocks read
