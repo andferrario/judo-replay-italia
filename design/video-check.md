@@ -170,7 +170,7 @@ A local page for checking links quickly, many at a time:
   second is taken from the player and the link opens 10 s before it, as for the starts read on the
   video. Hajime is marked rather than the link itself because it is one exact moment, the same the
   tool measures, so the reference compares like with like.
-* **Uncertain contests first**, each with its problem: not found, started before the video,
+* **Uncertain contests first**, each with its problem: not found, hajime not seen,
   clock not read, sighting out of order, video not read. Then every other contest, for checks.
 * The decisions are saved to `corrections/<slug>.json` as hand corrections, which win over
   `starts.json`: "hajime here" as `"start"` (10 s before it), ✅ as `"ok": true` (nothing changes, but it is
