@@ -15,7 +15,7 @@ from .youtube import stream_info
 
 if TYPE_CHECKING:
     from .verify.isolated import IsolatedReader
-    from .verify.search import Sighting
+    from .verify.report import Checked
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -49,11 +49,14 @@ def main(argv: list[str] | None = None) -> int:
     p_verify.add_argument("--tournaments", type=Path, default=Path("tournaments"),
                           help="folder of saved tournaments (default: tournaments)")
     p_verify.add_argument("--work", type=Path, default=Path(".verify"),
-                          help="working folder: readings kept, downloads deleted after each video (default: .verify)")
+                          help="working folder: readings kept, downloads deleted after each video; "
+                               "the report goes here too (default: .verify)")
+    p_verify.add_argument("--corrections", type=Path, default=Path("corrections"),
+                          help="folder where <slug>.auto.json is written (default: corrections)")
 
     args = parser.parse_args(argv)
     if args.command == "verify":
-        return _verify(args.tournaments / args.slug / "tournament.json", args.video, args.work)
+        return _verify(args.tournaments / args.slug / "tournament.json", args.video, args.work, args.corrections)
     if args.command == "check":
         return _check(args.tournaments, args.slugs)
     if args.command == "export":
@@ -106,8 +109,11 @@ def _check(folder: Path, slugs: list[str]) -> int:
     return 0
 
 
-def _verify(path: Path, only: list[str], work: Path) -> int:
+def _verify(path: Path, only: list[str], work: Path, corrections_dir: Path) -> int:
+    from datetime import datetime
+
     from .verify.isolated import IsolatedReader
+    from .verify.report import report
     from .verify.vision import VisionReader, shrink
 
     if not path.exists():
@@ -115,55 +121,42 @@ def _verify(path: Path, only: list[str], work: Path) -> int:
         return 1
     t = Tournament.load(path)
     reader = IsolatedReader(VisionReader, retouch=shrink)
-    failed = 0
+    checked = []
     try:
         for video in [v for v in t.videos if not only or v.video_id in only]:
             print(f"day {video.day} mat {video.mat} ({video.video_id})", flush=True)
-            try:
-                _verify_video(t, video, reader, work)
-            except Exception as e:  # one video's trouble (network, YouTube) must not stop the others
-                failed += 1
-                print(f"  failed: {e!r}; what was read is kept, run again to resume", flush=True)
+            checked.append(_verify_video(t, video, reader, work))
     finally:
         reader.close()
-    return 1 if failed else 0
+    done = [c for c in checked if c.decision is not None]
+    auto = corrections.replace_automatic(corrections_dir / f"{t.slug}.json", {c.video_id for c in done},
+                                         [e for c in done for e in c.decision.corrections])
+    written = work / f"{t.slug}.md"
+    written.write_text(report(t.title, checked, datetime.now().strftime("%Y-%m-%d %H:%M")), encoding="utf-8")
+    print(f"corrections: {auto}\nreport: {written}")
+    return 1 if len(done) < len(checked) else 0
 
 
-def _verify_video(t: Tournament, video: Video, reader: IsolatedReader, work: Path) -> None:
-    import json
-
+def _verify_video(t: Tournament, video: Video, reader: IsolatedReader, work: Path) -> Checked:
     from .verify.remembered import RememberingViewer
+    from .verify.report import Checked
     from .verify.run import verify_video
     from .verify.youtube import YouTubeViewer
 
-    retouched, unread = reader.retouched, reader.unread
-    youtube = YouTubeViewer(video.video_id, reader, work)
-    d = verify_video(t, video, RememberingViewer(youtube, work / video.video_id), _progress)
-    youtube.clean_up()  # the readings stay: a changed rule is tried again in seconds
-    print(f"  {d.confirmed} confirmed, {len(d.corrections)} corrections, {len(d.missing)} not found")
-    if reader.retouched > retouched or reader.unread > unread:
-        print(f"  the text reader crashed: {reader.retouched - retouched} pictures read on a second try, "
-              f"{reader.unread - unread} unread")
-    for s in d.sightings:
-        print(f"  {_contest_line(s)}")
-    for c in d.corrections:
-        print("  " + json.dumps(c, ensure_ascii=False))
-    for s in d.missing:
-        print(f"  not found: {s.target.contest.white.name} vs {s.target.contest.blue.name}")
-    for a in d.anomalies:
-        print(f"  anomaly: {a}")
-
-
-def _contest_line(s: Sighting) -> str:
-    """Where JudoManager puts a contest, where its clock starts and by how much it is off."""
-    from .corrections import moment
-
-    if s.start is not None:
-        where = f"{moment(s.start):>8} {s.delta:+5d}"
-    else:
-        where = "no clock" if s.board is not None else "not found"
-    board = f"board {moment(s.board)}" if s.board is not None else ""
-    return f"{moment(max(0, s.target.expected)):>8} -> {where:>14}  {board:16} {s.target.contest.white.name} vs {s.target.contest.blue.name}"
+    checked = Checked(video.day, video.mat, video.video_id)
+    unread = reader.unread
+    try:
+        youtube = YouTubeViewer(video.video_id, reader, work)
+        checked.decision = verify_video(t, video, RememberingViewer(youtube, work / video.video_id), _progress)
+        youtube.clean_up()  # the readings stay: a changed rule is tried again in seconds
+    except Exception as e:  # one video's trouble (network, YouTube) must not stop the others
+        checked.failed = repr(e)
+        print(f"  failed: {e!r}; what was read is kept, run again to resume", flush=True)
+        return checked
+    checked.unread = reader.unread - unread
+    d = checked.decision
+    print(f"  {d.confirmed} confirmed, {len(d.corrections)} corrections, {len(d.missing)} to check", flush=True)
+    return checked
 
 
 def _progress(step: str, number: int, total: int, every: int = 10) -> None:

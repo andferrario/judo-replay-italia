@@ -133,18 +133,20 @@ an anomaly, with the difference.
 
 ## 4. What it writes
 
-* `corrections/<slug>.auto.json`: the automatic corrections, in the same format as the hand ones,
-  rewritten on every `verify`. A hand correction for the same contest or mat wins over an
-  automatic one. Each entry carries its evidence, as hand ones carry a `why`: the names read, the
-  second found, the frame's moment. This file is data the site is built from, so it is committed,
-  and its diff in the commit shows what a run changed.
-* A report of the run, in a folder git ignores (like a build log, which projects keep out of the
-  repository: what must last is in the corrections and their evidence). Markdown, readable on a
-  phone. It contains:
-  * a summary: contests checked, confirmed, corrected, anomalies;
-  * **every correction**, with its evidence (the names read, the second found, the link);
-  * confirmed contests as a count only;
-  * **anomalies** to check by hand, each with a link to the moment in the video.
+* `corrections/<slug>.auto.json`: the automatic corrections, in the same format as the hand ones.
+  Each run replaces the entries of the videos it checked and keeps the others'. A hand correction
+  wins: an automatic start is dropped for a contest the hand file gives a start, automatic shifts
+  for a mat the hand file shifts. Shifts apply before starts, so a start (a moment of the video)
+  is never shifted again. Each entry carries its evidence, as hand ones carry a `why`: the names
+  read, the second found. This file is data the site is built from, so it is committed, and its
+  diff in the commit shows what a run changed.
+* A report of the run, `.verify/<slug>.md` (ignored by git, like a build log: what must last is in
+  the corrections and their evidence). Markdown. It contains:
+  * a summary per video: contests, timed, confirmed, shifts, starts, to check;
+  * **every correction**, with its evidence (what was read, the moment, its link);
+  * **what to check by hand**, each with a link to the moment in the video: contests whose clock
+    was not read, contests not found, anomalies, unread pictures, videos that failed;
+  * every contest: where JudoManager puts it, where its clock starts, by how much it is off.
 
 `verify` only writes files: committing and publishing stay as today (publishing only after the
 user says so). To revisit if it ever runs on its own.
@@ -171,7 +173,7 @@ verify/
   remembered.py             Viewer that saves every reading, so a stopped run resumes
   vision.py                 TextReader with Apple Vision through pyobjc (macOS)
   isolated.py               TextReader run in its own process: a crash costs one picture
-  report.py                 the Markdown report (step 5)
+  report.py                 the Markdown report of a run
 ```
 
 * **Tests**: `search.py` and `decide.py` run against a fake video (a timeline of scoreboards and
@@ -238,7 +240,9 @@ A throwaway script, on this Mac (Intel i9, macOS 26, no Xcode).
    39 contests, A1's 133–139 s, Alpe Adria's 41–44 s (75 of 80 at −43 or −44). At 360p Alpe
    Adria's small scoreboard was hard to read and 46 contests were found but not timed; at 720p
    one is left. Three of its contests are further off (−50, −57, −115 s) and get their own start.
-5. **Corrections and report**, then whole tournaments; tune the thresholds.
+5. **Corrections and report**: `verify` writes `corrections/<slug>.auto.json` and the report;
+   `export` applies the automatic corrections with the hand ones. Next: whole tournaments, and
+   tune the thresholds.
 6. **The three held-back tournaments** (Cadetti A2, Juniores A1, Coppa Italia).
 
 When the automatic corrections reproduce the hand ones, the hand ones can be deleted.
