@@ -28,7 +28,7 @@ LEAD_SECONDS = 10  # the link opens this long before hajime
 RUN_GAP = 600.0  # seconds without a sighting that still keep a run going: a board hidden by replays, a long golden score
 MARGIN = 0.03  # around a learnt place, as a fraction of the picture
 MIN_CONTESTS = 5  # different contests that make a place, fewer on a video with few contests
-READ_LATE = 20  # seconds of contest gone when its clock is first read running: too late to time it
+READ_LATE = 20  # seconds of contest gone when its board is first seen: too late to trust the clock
 CLOCK_REACH = 0.3  # how far from the names a scoreboard's clock may be, as a fraction of the picture
 
 
@@ -310,8 +310,12 @@ def time_contest(c: Contest, run: Run | None, length: int | None) -> Timed:
     timed.clocks = clocks[max(0, running - 2):running + 3]
     # The overlay often appears only once the clock runs: the arithmetic still says when it started,
     # as long as the video was already on then and not too much of the contest is gone.
-    if not full and (length - value > READ_LATE or hajime < 0):
-        timed.how = STARTED
+    if not full and hajime < 0:
+        timed.how = STARTED  # the video began mid-contest: the link stays where the board appears
+        return timed
+    if not full and length - value > READ_LATE:
+        timed.how = STARTED  # board first seen too late to trust the clock: open READ_LATE before
+        timed.second = max(0.0, run.first - READ_LATE)
         return timed
     timed.how, timed.hajime = HAJIME, hajime
     timed.second = max(0.0, hajime - LEAD_SECONDS)

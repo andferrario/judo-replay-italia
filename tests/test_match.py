@@ -119,7 +119,7 @@ def test_a_clock_on_a_background_screen_is_not_the_contests():
     assert [t.how for t in result.timed] == [HAJIME] * 6
 
 
-def test_a_contest_first_seen_running_opens_where_it_appears():
+def test_a_board_first_seen_late_opens_twenty_seconds_before():
     contests, video = contests_and_video()
     w, b = (s.split()[1] for s in surnames(6))
     contests.append(contest(6, *surnames(6)))
@@ -127,7 +127,7 @@ def test_a_contest_first_seen_running_opens_where_it_appears():
     video.fought(w, b, waiting=0, start_at=200)
     result = match_mat(1, 1, contests, [("v", video.readings)])
     late = result.timed[-1]
-    assert (late.how, late.second) == (STARTED, at)
+    assert (late.how, late.second) == (STARTED, at - 20)
 
 
 def test_a_board_shown_only_once_the_clock_runs_is_timed_by_its_clock():
