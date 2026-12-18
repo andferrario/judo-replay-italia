@@ -1,413 +1,69 @@
 [
-  {
-    "day": 1,
-    "video": "zjeeEX0Il74",
-    "why": "The finals block: the first-round finals are in this video, not in their mat's"
-  },
-  {
-    "day": 1,
-    "mat": 5,
-    "from": "0:21:40",
-    "shift": -142,
-    "why": "The broadcast lost about 2:20 around minute 21; checked on Prejalmini, Frosoni and Pagliaro"
-  },
-  {
-    "white": "Francesco LAPI",
-    "blue": "Matteo GUALANDI",
-    "start": "4:29",
-    "why": "JudoManager logged the start about 7 minutes late (reported 2026-12-16)"
-  },
-  {
-    "white": "Pietro SANTORO",
-    "blue": "Alex Faustin NTIPADEM NOUNI",
-    "start": "3:52",
-    "why": "The camera came on about 27 s into the contest; before 3:52 the video shows nothing (reported 2026-12-16)"
-  },
-  {
-    "white": "Flavia FAVORINI",
-    "blue": "Aurelia VENDITTO",
-    "start": "0:40",
-    "video": "zjeeEX0Il74",
-    "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"
-  },
-  {
-    "white": "Mario TINELLI",
-    "blue": "Francesco CROCIANI",
-    "start": "5:00",
-    "video": "zjeeEX0Il74",
-    "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"
-  },
-  {
-    "white": "Nadia SIMEOLI",
-    "blue": "Nicolle D'ISANTO",
-    "start": "13:30",
-    "video": "zjeeEX0Il74",
-    "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"
-  },
-  {
-    "white": "Francesco CARGNELUTTI",
-    "blue": "Angelo PANTANO",
-    "start": "18:00",
-    "video": "zjeeEX0Il74",
-    "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"
-  },
-  {
-    "white": "Claudia SPEROTTI",
-    "blue": "Cinzia CAPONETTO",
-    "start": "26:00",
-    "video": "zjeeEX0Il74",
-    "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"
-  },
-  {
-    "white": "Lucio TAVOLETTA",
-    "blue": "Federico BOSIS",
-    "start": "34:10",
-    "video": "zjeeEX0Il74",
-    "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"
-  },
-  {
-    "white": "Sofia KUBLER",
-    "blue": "Alessia GIORDANO",
-    "start": "43:40",
-    "video": "zjeeEX0Il74",
-    "why": "First-round finals have no video in JudoManager; they are in FIJLKAM's 'Finali' upload"
-  },
-  {
-    "white": "Vittorio LE GRAZIE",
-    "blue": "Thomas SASSI",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Ettore BALESTRI",
-    "blue": "Bruno ADINOLFI",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Lucio TAVOLETTA",
-    "blue": "Gabriele LAINO",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Gabriele PICCOLO",
-    "blue": "Emiliano CECI",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Lorenzo ROAGNA",
-    "blue": "Jacopo SCARPA",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Lorenzo IOVINE",
-    "blue": "Alessandro ROTA",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Nicola CAROSI",
-    "blue": "Ariel David FEKETE",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Federico BOSIS",
-    "blue": "Alessandro CRISTALLINI",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Marco POSILLIPO",
-    "blue": "Luca CAGGIANO",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Matthew Paul MARASTONI",
-    "blue": "Matteo GORIA",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Alessandro DI STEFANO",
-    "blue": "Alessio MICHELI",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Riccardo ROMA",
-    "blue": "Matteo DI LORENZO",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Gabriele BASSO",
-    "blue": "Luigi BRUDETTI",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Giulio MANENTI",
-    "blue": "Nicolo' ALESSANDRINI",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Cristian ATTANASI",
-    "blue": "Samuele CATALANO",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Fabrizio ESPOSITO",
-    "blue": "Thomas SASSI",
-    "round": "1/16",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Ettore BALESTRI",
-    "blue": "Lucio TAVOLETTA",
-    "round": "1/16",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Gabriele PICCOLO",
-    "blue": "Lorenzo ROAGNA",
-    "round": "1/16",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Lorenzo IOVINE",
-    "blue": "Nicola CAROSI",
-    "round": "1/16",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Federico BOSIS",
-    "blue": "Luca CAGGIANO",
-    "round": "1/16",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Matthew Paul MARASTONI",
-    "blue": "Alessandro DI STEFANO",
-    "round": "1/16",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Riccardo ROMA",
-    "blue": "Luigi BRUDETTI",
-    "round": "1/16",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Nicolo' ALESSANDRINI",
-    "blue": "Samuele CATALANO",
-    "round": "1/16",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Fabrizio ESPOSITO",
-    "blue": "Lucio TAVOLETTA",
-    "round": "quarter-final",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Gabriele PICCOLO",
-    "blue": "Lorenzo IOVINE",
-    "round": "quarter-final",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Federico BOSIS",
-    "blue": "Matthew Paul MARASTONI",
-    "round": "quarter-final",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Luigi BRUDETTI",
-    "blue": "Samuele CATALANO",
-    "round": "quarter-final",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Gabriele LAINO",
-    "blue": "Ettore BALESTRI",
-    "round": "rep-round 1",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Alessandro ROTA",
-    "blue": "Nicola CAROSI",
-    "round": "rep-round 1",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Alessandro CRISTALLINI",
-    "blue": "Luca CAGGIANO",
-    "round": "rep-round 1",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Gabriele BASSO",
-    "blue": "Riccardo ROMA",
-    "round": "rep-round 1",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Alessandro ROTA",
-    "blue": "Gabriele PICCOLO",
-    "round": "rep-round 2",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Luca CAGGIANO",
-    "blue": "Matthew Paul MARASTONI",
-    "round": "rep-round 2",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Riccardo ROMA",
-    "blue": "Samuele CATALANO",
-    "round": "rep-round 2",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Lucio TAVOLETTA",
-    "blue": "Lorenzo IOVINE",
-    "round": "semi-final",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Federico BOSIS",
-    "blue": "Luigi BRUDETTI",
-    "round": "semi-final",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Ettore BALESTRI",
-    "blue": "Gabriele PICCOLO",
-    "round": "rep-final",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Luca CAGGIANO",
-    "blue": "Riccardo ROMA",
-    "round": "rep-final",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Gabriele PICCOLO",
-    "blue": "Luigi BRUDETTI",
-    "round": "bronze",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Riccardo ROMA",
-    "blue": "Lorenzo IOVINE",
-    "round": "bronze",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Pietro SANTORO",
-    "blue": "Alex Faustin NTIPADEM NOUNI",
-    "round": "1/32",
-    "video": "RsC_W-E8who",
-    "start": "0:03:49",
-    "why": "review"
-  },
-  {
-    "white": "Daniel MANGIAPIA",
-    "blue": "Daniel CLOCCHIATTI",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Daniel MANGIAPIA",
-    "blue": "Pietro SALVETTI",
-    "round": "semi-final",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Alex Faustin NTIPADEM NOUNI",
-    "blue": "Salvatore D'ARCO",
-    "round": "rep-final",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Andrea SPICUGLIA",
-    "blue": "Daniel MANGIAPIA",
-    "round": "bronze",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Gabriele ZAMPARELLI",
-    "blue": "Simon VESTALI",
-    "round": "1/32",
-    "video": "bJlAqZXJKFU",
-    "start": "0:04:47",
-    "why": "review"
-  },
-  {
-    "white": "Klajdi BITRI",
-    "blue": "Simone CASARETO",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Thomas PALILLO",
-    "blue": "Nicolo' MORELLI",
-    "round": "1/32",
-    "ok": true,
-    "why": "review"
-  }
+  {"day": 1, "video": "zjeeEX0Il74", "why": "The finals block: the first-round finals are in this video, not in their mat's"},
+  {"white": "Vittorio LE GRAZIE", "blue": "Thomas SASSI", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Ettore BALESTRI", "blue": "Bruno ADINOLFI", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Lucio TAVOLETTA", "blue": "Gabriele LAINO", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Gabriele PICCOLO", "blue": "Emiliano CECI", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Lorenzo ROAGNA", "blue": "Jacopo SCARPA", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Lorenzo IOVINE", "blue": "Alessandro ROTA", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Nicola CAROSI", "blue": "Ariel David FEKETE", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Federico BOSIS", "blue": "Alessandro CRISTALLINI", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Marco POSILLIPO", "blue": "Luca CAGGIANO", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Matthew Paul MARASTONI", "blue": "Matteo GORIA", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Alessandro DI STEFANO", "blue": "Alessio MICHELI", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Riccardo ROMA", "blue": "Matteo DI LORENZO", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Gabriele BASSO", "blue": "Luigi BRUDETTI", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Giulio MANENTI", "blue": "Nicolo' ALESSANDRINI", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Cristian ATTANASI", "blue": "Samuele CATALANO", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Fabrizio ESPOSITO", "blue": "Thomas SASSI", "round": "1/16", "ok": true, "why": "review"},
+  {"white": "Ettore BALESTRI", "blue": "Lucio TAVOLETTA", "round": "1/16", "ok": true, "why": "review"},
+  {"white": "Gabriele PICCOLO", "blue": "Lorenzo ROAGNA", "round": "1/16", "ok": true, "why": "review"},
+  {"white": "Lorenzo IOVINE", "blue": "Nicola CAROSI", "round": "1/16", "ok": true, "why": "review"},
+  {"white": "Federico BOSIS", "blue": "Luca CAGGIANO", "round": "1/16", "ok": true, "why": "review"},
+  {"white": "Matthew Paul MARASTONI", "blue": "Alessandro DI STEFANO", "round": "1/16", "ok": true, "why": "review"},
+  {"white": "Riccardo ROMA", "blue": "Luigi BRUDETTI", "round": "1/16", "ok": true, "why": "review"},
+  {"white": "Nicolo' ALESSANDRINI", "blue": "Samuele CATALANO", "round": "1/16", "ok": true, "why": "review"},
+  {"white": "Fabrizio ESPOSITO", "blue": "Lucio TAVOLETTA", "round": "quarter-final", "ok": true, "why": "review"},
+  {"white": "Gabriele PICCOLO", "blue": "Lorenzo IOVINE", "round": "quarter-final", "ok": true, "why": "review"},
+  {"white": "Federico BOSIS", "blue": "Matthew Paul MARASTONI", "round": "quarter-final", "ok": true, "why": "review"},
+  {"white": "Luigi BRUDETTI", "blue": "Samuele CATALANO", "round": "quarter-final", "ok": true, "why": "review"},
+  {"white": "Gabriele LAINO", "blue": "Ettore BALESTRI", "round": "rep-round 1", "ok": true, "why": "review"},
+  {"white": "Alessandro ROTA", "blue": "Nicola CAROSI", "round": "rep-round 1", "ok": true, "why": "review"},
+  {"white": "Alessandro CRISTALLINI", "blue": "Luca CAGGIANO", "round": "rep-round 1", "ok": true, "why": "review"},
+  {"white": "Gabriele BASSO", "blue": "Riccardo ROMA", "round": "rep-round 1", "ok": true, "why": "review"},
+  {"white": "Alessandro ROTA", "blue": "Gabriele PICCOLO", "round": "rep-round 2", "ok": true, "why": "review"},
+  {"white": "Luca CAGGIANO", "blue": "Matthew Paul MARASTONI", "round": "rep-round 2", "ok": true, "why": "review"},
+  {"white": "Riccardo ROMA", "blue": "Samuele CATALANO", "round": "rep-round 2", "ok": true, "why": "review"},
+  {"white": "Lucio TAVOLETTA", "blue": "Lorenzo IOVINE", "round": "semi-final", "ok": true, "why": "review"},
+  {"white": "Federico BOSIS", "blue": "Luigi BRUDETTI", "round": "semi-final", "ok": true, "why": "review"},
+  {"white": "Ettore BALESTRI", "blue": "Gabriele PICCOLO", "round": "rep-final", "ok": true, "why": "review"},
+  {"white": "Luca CAGGIANO", "blue": "Riccardo ROMA", "round": "rep-final", "ok": true, "why": "review"},
+  {"white": "Gabriele PICCOLO", "blue": "Luigi BRUDETTI", "round": "bronze", "ok": true, "why": "review"},
+  {"white": "Riccardo ROMA", "blue": "Lorenzo IOVINE", "round": "bronze", "ok": true, "why": "review"},
+  {"white": "Pietro SANTORO", "blue": "Alex Faustin NTIPADEM NOUNI", "round": "1/32", "video": "RsC_W-E8who", "start": "0:03:49", "why": "review"},
+  {"white": "Daniel MANGIAPIA", "blue": "Daniel CLOCCHIATTI", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Daniel MANGIAPIA", "blue": "Pietro SALVETTI", "round": "semi-final", "ok": true, "why": "review"},
+  {"white": "Alex Faustin NTIPADEM NOUNI", "blue": "Salvatore D'ARCO", "round": "rep-final", "ok": true, "why": "review"},
+  {"white": "Andrea SPICUGLIA", "blue": "Daniel MANGIAPIA", "round": "bronze", "ok": true, "why": "review"},
+  {"white": "Gabriele ZAMPARELLI", "blue": "Simon VESTALI", "round": "1/32", "video": "bJlAqZXJKFU", "start": "0:04:47", "why": "review"},
+  {"white": "Klajdi BITRI", "blue": "Simone CASARETO", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Thomas PALILLO", "blue": "Nicolo' MORELLI", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Mario TINELLI", "blue": "Francesco CROCIANI", "round": "final", "ok": true, "why": "review"},
+  {"white": "Nadia SIMEOLI", "blue": "Nicolle D'ISANTO", "round": "final", "ok": true, "why": "review"},
+  {"white": "Flavia FAVORINI", "blue": "Aurelia VENDITTO", "round": "final", "ok": true, "why": "review"},
+  {"white": "Francesco CARGNELUTTI", "blue": "Angelo PANTANO", "round": "final", "ok": true, "why": "review"},
+  {"white": "Claudia SPEROTTI", "blue": "Cinzia CAPONETTO", "round": "final", "ok": true, "why": "review"},
+  {"white": "Lucio TAVOLETTA", "blue": "Federico BOSIS", "round": "final", "ok": true, "why": "review"},
+  {"white": "Sofia KUBLER", "blue": "Alessia GIORDANO", "round": "final", "ok": true, "why": "review"},
+  {"white": "Edoardo NOVELLI", "blue": "Jacopo BERNI", "round": "1/16", "video": "4rXOQoySyyg", "start": "0:03:44", "why": "review"},
+  {"white": "Anna IOVINO", "blue": "Aurora FERRO", "round": "semi-final", "ok": true, "why": "review"},
+  {"white": "Sansei Kwadjo ANANI", "blue": "Tommaso FAVA", "round": "final", "ok": true, "why": "review"},
+  {"white": "Angelica TAIT", "blue": "Nissrin AZIZ", "round": "1/32", "video": "KQNr3VlIBdk", "start": "0:03:23", "why": "review"},
+  {"white": "Matteo FRONTAUREA", "blue": "Filippo BORETTI", "round": "1/32", "video": "BcNKgS3pAtQ", "start": "0:02:47", "why": "review"},
+  {"white": "Francesco LAPI", "blue": "Matteo GUALANDI", "round": "1/32", "video": "ruyjGwZl1mc", "start": "0:04:27", "why": "review"},
+  {"white": "Jolanda Maria PREJALMINI", "blue": "Alisia TOMBOLINI", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Antonia LE GRAZIE", "blue": "Diletta MARTINASSO", "round": "1/32", "video": "SoHXECIna2I", "start": "0:01:48", "why": "review"},
+  {"white": "Giorgio CAPPELLO", "blue": "Lorenzo BULDORINI", "round": "rep-final", "ok": true, "why": "review"},
+  {"white": "Alice MARTELLACCI", "blue": "Giulia Italia DE LUCA", "round": "bronze", "ok": true, "why": "review"},
+  {"white": "Giulia SORELLI", "blue": "Elena STORIONE", "round": "bronze", "ok": true, "why": "review"}
 ]
