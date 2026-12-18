@@ -130,6 +130,17 @@ def test_a_contest_first_seen_running_opens_where_it_appears():
     assert (late.how, late.second) == (STARTED, at)
 
 
+def test_a_board_shown_only_once_the_clock_runs_is_timed_by_its_clock():
+    contests, video = contests_and_video()
+    w, b = (s.split()[1] for s in surnames(6))
+    contests.append(contest(6, *surnames(6)))
+    at = video.at
+    video.fought(w, b, waiting=0, start_at=240 - 7 + int(STEP))
+    result = match_mat(1, 1, contests, [("v", video.readings)])
+    late = result.timed[-1]
+    assert (late.how, late.hajime, late.second) == (HAJIME, at - 7, at - 7 - 10)
+
+
 def test_a_contest_never_seen_has_no_link():
     contests, video = contests_and_video()
     contests.insert(3, contest(2, "Carla NEVERSEEN", "Dora ABSENT"))
