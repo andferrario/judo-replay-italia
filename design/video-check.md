@@ -124,6 +124,10 @@ For each found contest: `delta` = where the video shows it − where we expected
   contest of the run further off than the shift allows gets its own start.
 * **Isolated ones become one start.** A contest whose `delta` differs from its neighbours gets
   its own `{"white", "blue", "start"}` entry.
+* **A start lost to a cut opens where the contest appears.** When the broadcast is cut into a
+  contest (the video jumps from another contest's clock to this one's, already running), its
+  hajime is not in the video: it gets a start at the second it appears, rather than being left
+  to check by hand (A1 mat 5: PREJALMINI vs TOMBOLINI appears at 3:38 on the clock).
 
 ### Do the numbers add up
 

@@ -150,6 +150,22 @@ def test_a_contest_seen_only_under_way_is_not_placed():
     assert full_time(("PADALINO 2:37 SCARSO",)) is None
 
 
+def test_a_contest_whose_start_the_broadcast_lost_opens_where_it_appears():
+    # The video jumps from A's last minute into B, its clock already at 3:38 (hajime at 278).
+    video = FakeVideo({(100, 300): ("M. PADALINO C. SCARSO", 130), (300, 340): ("C. BARDUCA R. RAIMONDI", 278)})
+    found = find_starts([Target(A, 130), Target(B, 420)], video)
+    assert (found[1].start, found[1].board, found[1].cut_in) == (None, 300, True)
+    assert "BARDUCA" in found[1].evidence.lines[0]
+    d = decide(VIDEO, found, missing_seconds=None)
+    assert d.missing == [] and [(c["white"], c["start"]) for c in d.corrections] == [("Cristina BARDUCA", "0:05:00")]
+
+
+def test_a_contest_first_seen_under_way_on_its_own_is_left_to_check():
+    video = FakeVideo({(300, 340): ("C. BARDUCA R. RAIMONDI", 278)})
+    [s] = find_starts([Target(B, 300)], video)
+    assert (s.start, s.board, s.cut_in) == (None, 300, False)
+
+
 def test_clocks_of_other_mats_are_not_taken_for_this_one():
     assert clocks(("Lm4:00 1:23", "08MO0401-CORASSORI")) == [240, 83]
     assert full_time(("PADALINO 4:00 SCARSO",)) == 240

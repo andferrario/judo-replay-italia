@@ -94,7 +94,8 @@ def _every_contest(checked: list[Checked]) -> list[str]:
                 "| JudoManager | Clock starts | Off | Scoreboard | Contest |", "|---|---|---|---|---|"]
         for s in c.decision.sightings:
             start = _at(c.video_id, s.start) if s.start is not None else ""
-            off = f"{s.delta:+d}" if s.start is not None else "no clock" if s.board is not None else "not found"
+            off = (f"{s.delta:+d}" if s.start is not None else "start cut" if s.cut_in
+                   else "no clock" if s.board is not None else "not found")
             board = moment(s.board) if s.board is not None else ""
             out.append(f"| {moment(max(0, s.target.expected))} | {start} | {off} | {board} | {_contest(s)} |")
         out.append("")

@@ -54,6 +54,7 @@ class Sighting:
     evidence: Reading | None = None  # the frame read at that second
     board: int | None = None  # first second its scoreboard is on screen, even when the clock was not read
     length: int | None = None  # the contest's length, read on its clock before it started
+    cut_in: bool = False  # its start is not in the video: it appears under way, right after another contest
 
     @property
     def delta(self) -> int:
@@ -84,7 +85,10 @@ def find_starts(targets: list[Target], viewer: Viewer, progress: Progress = lamb
         start, length = _clock_start(frames, board)
         if start is not None and not _still_on_screen(t, frames, start):
             start = None  # the clock that started belongs to the next contest
-        sightings.append(Sighting(t, start, frames.at(start) if start is not None else None, board, length))
+        if start is None and length is None and _cut_in(frames, board):
+            sightings.append(Sighting(t, None, frames.at(board), board, cut_in=True))
+        else:
+            sightings.append(Sighting(t, start, frames.at(start) if start is not None else None, board, length))
         floor = board + 1
     return _usual_length_only(sightings)
 
@@ -99,7 +103,8 @@ def _usual_length_only(sightings: list[Sighting]) -> list[Sighting]:
     usual = Counter(s.length for s in sightings if s.start is not None).most_common(1)
     if not usual:
         return sightings
-    return [s if s.length == usual[0][0] else replace(s, start=None, evidence=None) for s in sightings]
+    return [s if s.start is None or s.length == usual[0][0] else replace(s, start=None, evidence=None)
+            for s in sightings]
 
 
 def _with_distinctive_names(targets: list[Target]) -> list[Target]:
@@ -211,6 +216,16 @@ def _clock_start(frames: _Frames, board: int) -> tuple[int | None, int | None]:
         if state is False:
             before = second
     return None, full
+
+
+def _cut_in(frames: _Frames, board: int) -> bool:
+    """The broadcast was cut into this contest: when its scoreboard appears its clock has already
+    run, and a second before the screen showed another clock, of the contest before."""
+    now = clocks(frames.at(board).lines)
+    before = clocks(frames.at(board - 1).lines) if board > 0 else []
+    under_way = bool(now) and full_time(frames.at(board).lines) is None
+    same_clock = any(c <= b <= c + CLOCK_SLACK_SECONDS for c in now for b in before)
+    return under_way and bool(before) and not same_clock
 
 
 def _first_started(before: int, after: int, started) -> int:

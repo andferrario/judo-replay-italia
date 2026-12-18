@@ -3,7 +3,8 @@
 A contest found a little *later* than expected is fine: its link opens a bit early. One found
 *earlier* has a link that misses its start. Runs of contests off by the same amount are a
 broadcast cut and become one shift, by what most of them are off; a contest off on its own, or
-further off than the rest of its run, gets its own start.
+further off than the rest of its run, gets its own start. A contest whose start the broadcast
+lost, cut into while under way, gets a start where it appears.
 """
 from __future__ import annotations
 
@@ -32,7 +33,7 @@ class Decision:
 
 
 def decide(video: Video, sightings: list[Sighting], missing_seconds: int | None) -> Decision:
-    d = Decision(video, sightings, missing=[s for s in sightings if s.start is None])
+    d = Decision(video, sightings, missing=[s for s in sightings if s.start is None and not s.cut_in])
     found = [s for s in sightings if s.start is not None]
     shifts, starts, level, i = [], [], 0, 0
     while i < len(found):
@@ -51,6 +52,7 @@ def decide(video: Video, sightings: list[Sighting], missing_seconds: int | None)
         else:
             starts.append(_start(video, found[i]))
             i += 1
+    starts += [_cut_in(video, s) for s in sightings if s.cut_in]
     d.corrections = shifts + starts
     if missing_seconds is not None and abs(-level - missing_seconds) > CUT_NOISE_SECONDS:
         d.anomalies.append(f"the shifts found add up to {-level} s, but the video lacks {missing_seconds} s")
@@ -102,8 +104,20 @@ def _start(video: Video, s: Sighting) -> dict:
     }
 
 
+def _cut_in(video: Video, s: Sighting) -> dict:
+    """A contest whose start the broadcast lost: its link opens where it appears."""
+    assert s.board is not None
+    c = s.target.contest
+    return {
+        "white": c.white.name, "blue": c.blue.name, "round": c.round, "video": video.video_id,
+        "start": moment(s.board),
+        "why": "verify: its start is not in the video, which was cut; it appears under way here",
+        "seen": [_seen(s)],
+    }
+
+
 def _seen(s: Sighting) -> dict:
     c = s.target.contest
     read = " · ".join(s.evidence.lines) if s.evidence else ""
     return {"contest": f"{surname_of(c.white.name)} vs {surname_of(c.blue.name)}",
-            "at": moment(s.start), "read": read}
+            "at": moment(s.start if s.start is not None else s.board), "read": read}
