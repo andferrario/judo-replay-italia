@@ -88,11 +88,12 @@ In JudoManager's order, each contest is:
 2. **Searched** around its expected second when the thumbnails did not place it: a frame every
    10 s, outwards up to 10 minutes, between the contests found before and after it.
 3. **Confirmed** on a sharp frame. A contest counts as found only here.
-4. **Traced back** to the first second its scoreboard is on screen: back 10 s at a time, then
-   halving the interval. A name hidden for a moment (a banner, a replay) does not stop it: only
-   three probes in a row without it do.
-5. **Timed** from there forward to the first second its clock runs: a frame every 5 s, then
-   halving. The clock's value before it starts is the contest's length.
+4. **Traced back** to where its scoreboard first appears: back 10 s at a time. A name hidden for
+   a moment (a banner, a replay) does not stop it: only three probes in a row without it do. The
+   exact second, by halving, is needed only when no clock is read there (a contest cut in).
+5. **Timed** from there forward to the first second its clock runs: a frame every 10 s until it
+   runs, then halving. The clock's value before it starts is the contest's length; the time it
+   has lost says by when it started at the latest, so the halving starts from there.
 
 What is not trusted, and goes in the report instead of a correction:
 
@@ -198,7 +199,9 @@ verify/
      detector, always the same frames; the first seen was Alpe Adria mat 4 at 5:59:26). So it
      runs in a worker process: a crash costs that picture, not the run.
   2. The picture is read once more 2 pixels smaller, which avoids the fault; only if that fails
-     too it stays unread, like a frame where the text is not seen. The run says how many.
+     too it stays unread, like a frame where the text is not seen. The run says how many, and an
+     unread picture is not saved, so the next run tries it again. A worker that cannot even start
+     stops the run at once.
   3. Every reading is saved as it is made, so a stopped run (crash, network, the Mac asleep)
      resumes where it stopped; a video that fails is reported and the next one is checked.
 

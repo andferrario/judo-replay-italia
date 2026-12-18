@@ -59,7 +59,8 @@ def test_names_recognised_despite_ocr_errors():
 def test_start_is_where_the_clock_starts_running():
     video = FakeVideo({(133, 400): ("M. PADALINO C. SCARSO", 151), (457, 700): ("C. BARDUCA R. RAIMONDI", 470)})
     found = find_starts([Target(A, 150), Target(B, 470)], video)
-    assert [(s.board, s.start) for s in found] == [(133, 151), (457, 470)]
+    assert [s.start for s in found] == [151, 470]
+    assert [0 <= s.board - appeared < 10 for s, appeared in zip(found, (133, 457))] == [True, True]
     assert video.frames_read < 40
 
 

@@ -29,7 +29,7 @@ AMBIGUITY_SECONDS = 1800  # an athlete fighting again within this time needs bot
 CONFIRM_DELAYS = (0, 3, 6)  # frames tried after a thumbnail's second to confirm it
 MISSES_ALLOWED = 3  # probes in a row without the names before deciding the scoreboard was not there yet
 STILL_ON_SCREEN_DELAYS = (0, 5, 10, 15)  # frames after hajime where the names must be seen again
-CLOCK_STEP_SECONDS = 5  # between frames while waiting for the clock to start
+CLOCK_STEP_SECONDS = 10  # between frames while waiting for the clock to start
 CLOCK_WAIT_SECONDS = 180  # how long after the scoreboard appears the clock may start
 CLOCK_SLACK_SECONDS = 2  # a clock may read this much lower than the time elapsed allows
 
@@ -52,7 +52,7 @@ class Sighting:
     target: Target
     start: int | None  # first second the contest's clock runs; None when not found
     evidence: Reading | None = None  # the frame read at that second
-    board: int | None = None  # first second its scoreboard is on screen, even when the clock was not read
+    board: int | None = None  # a second its scoreboard is first seen, within STEP_SECONDS (exact when no clock is read)
     length: int | None = None  # the contest's length, read on its clock before it started
     cut_in: bool = False  # its start is not in the video: it appears under way, right after another contest
 
@@ -81,15 +81,17 @@ def find_starts(targets: list[Target], viewer: Viewer, progress: Progress = lamb
         if hit is None:
             sightings.append(Sighting(t, None))
             continue
-        board = _first_second(t, frames, hit, floor)
-        start, length = _clock_start(frames, board)
+        before, seen = _first_seen(t, frames, hit, floor)
+        start, length = _clock_start(frames, seen, before)
         if start is not None and not _still_on_screen(t, frames, start):
             start = None  # the clock that started belongs to the next contest
-        if start is None and length is None and _cut_in(frames, board):
-            sightings.append(Sighting(t, None, frames.at(board), board, cut_in=True))
+        if start is None and length is None:  # no clock read: only here the exact second matters
+            seen = _first_second(t, frames, before, seen)
+        if start is None and length is None and _cut_in(frames, seen):
+            sightings.append(Sighting(t, None, frames.at(seen), seen, cut_in=True))
         else:
-            sightings.append(Sighting(t, start, frames.at(start) if start is not None else None, board, length))
-        floor = board + 1
+            sightings.append(Sighting(t, start, frames.at(start) if start is not None else None, seen, length))
+        floor = seen + 1
     return _usual_length_only(sightings)
 
 
@@ -170,8 +172,9 @@ def _probe(t: Target, frames: _Frames, low: int, high: int) -> int | None:
     return None
 
 
-def _first_second(t: Target, frames: _Frames, hit: int, floor: int) -> int:
-    """Go back from a second showing the contest to the first second that does.
+def _first_seen(t: Target, frames: _Frames, hit: int, floor: int) -> tuple[int, int]:
+    """Go back from a second showing the contest to the first probe that does: that second, and
+    the one before, which does not. The scoreboard appeared between the two.
 
     A name hidden for a moment (a result banner, a replay) does not end the contest: going back
     stops only after MISSES_ALLOWED probes in a row without it."""
@@ -182,36 +185,51 @@ def _first_second(t: Target, frames: _Frames, hit: int, floor: int) -> int:
         else:
             misses += 1
         probe -= STEP_SECONDS
-    miss = max(hit - STEP_SECONDS, floor - 1)
-    while hit - miss > 1:
-        mid = (hit + miss) // 2
+    return max(hit - STEP_SECONDS, floor - 1), hit
+
+
+def _first_second(t: Target, frames: _Frames, before: int, hit: int) -> int:
+    """The first second showing the contest, between one that does not and one that does."""
+    while hit - before > 1:
+        mid = (hit + before) // 2
         if frames.shows(t, mid):
             hit = mid
         else:
-            miss = mid
+            before = mid
     return hit
 
 
-def _clock_start(frames: _Frames, board: int) -> tuple[int | None, int | None]:
-    """The first second the clock runs, going forward from the scoreboard's appearance, and the
-    contest's length read on it. Small clocks are not read in every frame: those are skipped."""
-    end = min(board + CLOCK_WAIT_SECONDS + 1, frames.duration)
-    seconds = list(range(board, end, CLOCK_STEP_SECONDS))
+def _clock_start(frames: _Frames, seen: int, appeared: int) -> tuple[int | None, int | None]:
+    """The first second the clock runs, going forward from a second showing the scoreboard, and
+    the contest's length read on it; the scoreboard ``appeared`` after that second. Small clocks
+    are not read in every frame: those are skipped. Once the clock is seen running, the time it
+    shows says how far back it started at most, so the search jumps there."""
+    end = min(seen + CLOCK_WAIT_SECONDS + 1, frames.duration)
+    seconds = list(range(seen, end, CLOCK_STEP_SECONDS))
     read = next((frames.at(s).lines for s in seconds if clocks(frames.at(s).lines)), None)
     full = full_time(read) if read else None
     if full is None:
         return None, None  # no clock, or the contest was already under way
 
+    def since(second: int) -> int:
+        return second - appeared + CLOCK_SLACK_SECONDS
+
     def started(second: int) -> bool | None:
         lines = frames.at(second).lines
-        if running(lines, full, second - board + CLOCK_SLACK_SECONDS):
+        if running(lines, full, since(second)):
             return True
         return False if full in clocks(lines) else None
 
-    before = board
+    before = seen
     for second in seconds[1:]:
         state = started(second)
         if state:
+            # The clock stops in breaks, so it shows no more time gone than has gone: it started
+            # by ``second - gone`` at the latest.
+            gone = min(full - c for c in clocks(frames.at(second).lines) if full - since(second) <= c < full)
+            latest = second - gone + 1
+            if before < latest < second and started(latest):
+                second = latest
             return _first_started(before, second, started) - 1, full  # a second less a second after
         if state is False:
             before = second

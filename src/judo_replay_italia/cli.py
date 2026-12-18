@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -14,7 +15,6 @@ from .tournament import Tournament, Video, build, videos_of
 from .youtube import stream_info
 
 if TYPE_CHECKING:
-    from .verify.isolated import IsolatedReader
     from .verify.report import Checked
 
 
@@ -53,10 +53,13 @@ def main(argv: list[str] | None = None) -> int:
                                "the report goes here too (default: .verify)")
     p_verify.add_argument("--corrections", type=Path, default=Path("corrections"),
                           help="folder where <slug>.auto.json is written (default: corrections)")
+    p_verify.add_argument("--at-once", type=int, default=4,
+                          help="videos checked at the same time (default: 4)")
 
     args = parser.parse_args(argv)
     if args.command == "verify":
-        return _verify(args.tournaments / args.slug / "tournament.json", args.video, args.work, args.corrections)
+        return _verify(args.tournaments / args.slug / "tournament.json", args.video, args.work, args.corrections,
+                       args.at_once)
     if args.command == "check":
         return _check(args.tournaments, args.slugs)
     if args.command == "export":
@@ -109,25 +112,19 @@ def _check(folder: Path, slugs: list[str]) -> int:
     return 0
 
 
-def _verify(path: Path, only: list[str], work: Path, corrections_dir: Path) -> int:
+def _verify(path: Path, only: list[str], work: Path, corrections_dir: Path, at_once: int) -> int:
     from datetime import datetime
 
-    from .verify.isolated import IsolatedReader
     from .verify.report import report
-    from .verify.vision import VisionReader, shrink
 
     if not path.exists():
         print(f"Error: no saved tournament at {path}", file=sys.stderr)
         return 1
     t = Tournament.load(path)
-    reader = IsolatedReader(VisionReader, retouch=shrink)
-    checked = []
-    try:
-        for video in [v for v in t.videos if not only or v.video_id in only]:
-            print(f"day {video.day} mat {video.mat} ({video.video_id})", flush=True)
-            checked.append(_verify_video(t, video, reader, work))
-    finally:
-        reader.close()
+    videos = [v for v in t.videos if not only or v.video_id in only]
+    # Each video on its own: a check uses about one core, mostly waiting on downloads and Vision.
+    with ThreadPoolExecutor(max(1, at_once)) as pool:
+        checked = list(pool.map(lambda v: _verify_video(t, v, work), videos))
     done = [c for c in checked if c.decision is not None]
     auto = corrections.replace_automatic(corrections_dir / f"{t.slug}.json", {c.video_id for c in done},
                                          [e for c in done for e in c.decision.corrections])
@@ -137,32 +134,43 @@ def _verify(path: Path, only: list[str], work: Path, corrections_dir: Path) -> i
     return 1 if len(done) < len(checked) else 0
 
 
-def _verify_video(t: Tournament, video: Video, reader: IsolatedReader, work: Path) -> Checked:
+def _verify_video(t: Tournament, video: Video, work: Path) -> Checked:
+    from .verify.isolated import IsolatedReader
     from .verify.remembered import RememberingViewer
     from .verify.report import Checked
     from .verify.run import verify_video
+    from .verify.vision import VisionReader, shrink
     from .verify.youtube import YouTubeViewer
 
+    name = f"day {video.day} mat {video.mat}"
+
+    def say(text: str) -> None:  # each line names its video: videos checked at once mix their lines
+        print(f"{name}: {text}", flush=True)
+
+    say(f"started ({video.video_id})")
     checked = Checked(video.day, video.mat, video.video_id)
-    unread = reader.unread
+    reader = IsolatedReader(VisionReader, retouch=shrink)
     try:
         youtube = YouTubeViewer(video.video_id, reader, work)
-        checked.decision = verify_video(t, video, RememberingViewer(youtube, work / video.video_id), _progress)
+        checked.decision = verify_video(t, video, RememberingViewer(youtube, work / video.video_id),
+                                        lambda step, number, total: _progress(say, step, number, total))
         youtube.clean_up()  # the readings stay: a changed rule is tried again in seconds
     except Exception as e:  # one video's trouble (network, YouTube) must not stop the others
         checked.failed = repr(e)
-        print(f"  failed: {e!r}; what was read is kept, run again to resume", flush=True)
+        say(f"failed: {e!r}; what was read is kept, run again to resume")
         return checked
-    checked.unread = reader.unread - unread
+    finally:
+        reader.close()
+    checked.unread = reader.unread
     d = checked.decision
-    print(f"  {d.confirmed} confirmed, {len(d.corrections)} corrections, {len(d.missing)} to check", flush=True)
+    say(f"{d.confirmed} confirmed, {len(d.corrections)} corrections, {len(d.missing)} to check")
     return checked
 
 
-def _progress(step: str, number: int, total: int, every: int = 10) -> None:
+def _progress(say: Callable[[str], None], step: str, number: int, total: int, every: int = 10) -> None:
     """A line every few contests, so a run of hours shows where it is."""
     if number == 1 or number % every == 0 or number == total:
-        print(f"  {step} {number}/{total}", flush=True)
+        say(f"{step} {number}/{total}")
 
 
 def _summary(findings: list[checks.Finding], shown: int = 3) -> list[str]:
