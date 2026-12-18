@@ -90,7 +90,8 @@ In JudoManager's order, each contest is:
 3. **Confirmed** on a sharp frame. A contest counts as found only here.
 4. **Traced back** to where its scoreboard first appears: back 10 s at a time. A name hidden for
    a moment (a banner, a replay) does not stop it: only three probes in a row without it do. The
-   exact second, by halving, is needed only when no clock is read there (a contest cut in).
+   exact second, by halving, is needed only when no whole minute is read from there (the clock
+   started within those 10 s, or a contest cut in).
 5. **Timed** from there forward to the first second its clock runs: a frame every 10 s until it
    runs, then halving. The clock's value before it starts is the contest's length; the time it
    has lost says by when it started at the latest, so the halving starts from there.

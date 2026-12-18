@@ -64,6 +64,14 @@ def test_start_is_where_the_clock_starts_running():
     assert video.frames_read < 40
 
 
+
+def test_a_clock_started_soon_after_the_scoreboard_appears_is_timed():
+    # Frames every 10 s from 246 first see the scoreboard at 256, its clock already running.
+    video = FakeVideo({(250, 500): ("C. SCARSO V. GIORDANO", 253)}, thumb=lambda _: "")
+    found = find_starts([Target(A, 246)], video)
+    assert [(s.start, s.board) for s in found] == [(253, 250)]
+
+
 def test_progress_names_each_contest_searched_for_then_timed():
     video = FakeVideo({(133, 400): ("M. PADALINO C. SCARSO", 151), (457, 700): ("C. BARDUCA R. RAIMONDI", 470)})
     heard = []

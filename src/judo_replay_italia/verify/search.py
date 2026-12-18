@@ -83,10 +83,11 @@ def find_starts(targets: list[Target], viewer: Viewer, progress: Progress = lamb
             continue
         before, seen = _first_seen(t, frames, hit, floor)
         start, length = _clock_start(frames, seen, before)
+        if length is None:  # no whole minute read: the clock may have started before ``seen``
+            seen = _first_second(t, frames, before, seen)
+            start, length = _clock_start(frames, seen, before)
         if start is not None and not _still_on_screen(t, frames, start):
             start = None  # the clock that started belongs to the next contest
-        if start is None and length is None:  # no clock read: only here the exact second matters
-            seen = _first_second(t, frames, before, seen)
         if start is None and length is None and _cut_in(frames, seen):
             sightings.append(Sighting(t, None, frames.at(seen), seen, cut_in=True))
         else:
