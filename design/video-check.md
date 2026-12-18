@@ -87,8 +87,9 @@ A video read to the end gets a `<video>.done` file; `match` warns about videos w
 
 ### Running
 
-* **At most 4 videos at a time**, each one step after the other (download, decode, OCR). No
-  pipeline: the Mac stays usable. Measured (section 9): 1.2–1.4 s per frame, so about 70–85 min
+* **At most 6 videos at a time** (a day's mats), each one step after the other (download, decode,
+  OCR). No pipeline: the Mac stays usable. Reading waits mostly on YouTube (3–9 s a picture on
+  A1, the Mac nearly idle), so more videos at once cost little. Measured (section 9): 1.2–1.4 s per frame, so about 70–85 min
   for a 6-hour video; a day of 4 mats in about 1.5–2 hours.
 * **YouTube says "too many requests"** (or a download fails): wait and retry, with growing
   pauses. If it goes on, that video stops, is reported as not read, and keeps what it read.
@@ -227,7 +228,7 @@ GitHub Actions installs only what `export` needs.
 
 1. This document, approved.
 2. Remove the old check (one commit).
-3. Reading: `judoreplay read`, resumable, 4 videos at a time.
+3. Reading: `judoreplay read`, resumable, 6 videos at a time.
 4. Matching: places, sightings, runs, timing, `starts.json`; tests on saved readings.
 5. Review page.
 6. One day and mat reviewed by the user: the reference. Then the hard cases.

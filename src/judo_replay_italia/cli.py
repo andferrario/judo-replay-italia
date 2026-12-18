@@ -40,7 +40,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="folder of saved tournaments (default: tournaments)")
     p_read.add_argument("--work", type=Path, default=Path(".verify"),
                         help="where what is read goes, <work>/<slug>/<video>.jsonl (default: .verify)")
-    p_read.add_argument("--at-once", type=int, default=4, help="videos read at the same time (default: 4)")
+    p_read.add_argument("--at-once", type=int, default=6, help="videos read at the same time (default: 6, a day's mats)")
     p_read.add_argument("--corrections", type=Path, default=Path("corrections"),
                         help="folder of hand corrections, read for the days' extra videos")
 
