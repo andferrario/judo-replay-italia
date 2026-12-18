@@ -22,6 +22,11 @@ An entry with a ``"day"`` and ``"mat"`` instead of two athletes is about a whole
   every later contest is earlier in it than its time says. Add ``"video"`` when the mat has two.
 * ``"times": "wrong"`` says JudoManager's times for that mat are wrong (contests overlapping each
   other), so its contests get no link rather than a wrong one.
+
+Next to the hand file, ``<slug>.auto.json`` holds the corrections ``judoreplay verify`` found in
+the videos, in the same format. A hand correction wins: an automatic start is dropped for a
+contest the hand file gives a start, and automatic shifts for a mat the hand file shifts. Shifts
+apply before starts, so a start, which is a moment of the video, is never shifted again.
 """
 from __future__ import annotations
 
@@ -29,7 +34,7 @@ import json
 import re
 from pathlib import Path
 
-from .tournament import Tournament, Video
+from .tournament import Contest, Tournament, Video
 
 
 class CorrectionError(ValueError):
@@ -76,47 +81,94 @@ def extra_videos(path: Path) -> list[Video]:
     return out
 
 
+def auto_path(path: Path) -> Path:
+    """Where ``judoreplay verify`` writes its corrections, next to the hand file ``path``."""
+    return path.with_name(f"{path.stem}.auto.json")
+
+
+def replace_automatic(path: Path, video_ids: set[str], entries: list[dict]) -> Path:
+    """Write ``entries`` as the automatic corrections of the videos ``video_ids``, keeping the
+    other videos' ones; ``path`` is the hand file. Returns the file written."""
+    auto = auto_path(path)
+    kept = [e for e in _entries(auto) if e.get("video") not in video_ids]
+    auto.write_text(json.dumps(kept + entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return auto
+
+
 def apply(t: Tournament, path: Path) -> int:
-    """Move the corrected contests of ``t`` to their real start; returns how many were corrected."""
-    entries = _entries(path)
-    for e in entries:
+    """Apply the hand corrections in ``path`` and the automatic ones next to it to ``t``; returns
+    how many entries were applied."""
+    hand, auto = _entries(path), _entries(auto_path(path))
+    hand_shifted = {_mat(e) for e in hand if "shift" in e}
+    entries = [(path, e) for e in hand] + [(auto_path(path), e) for e in auto
+                                           if not ("shift" in e and _mat(e) in hand_shifted)]
+    entries.sort(key=lambda pe: _order(pe[1]))  # stable: hand entries stay before automatic ones
+    started: set[int] = set()  # contests given a start by hand
+    applied = 0
+    for source, e in entries:
         if "title" in e:
             t.title = e["title"]
-            continue
-        if "mat" in e:
-            if e.get("times") == "wrong":
-                for c in t.contests:
-                    if c.day == int(e["day"]) and c.mat == int(e["mat"]):
-                        c.offset = None
-            elif "shift" in e:
-                start, shift = seconds(e["from"]), int(e["shift"])
-                for c in t.contests:
-                    if (c.day == int(e["day"]) and c.mat == int(e["mat"]) and c.offset is not None
-                            and c.offset >= start and e.get("video", c.video_id) == c.video_id):
-                        c.offset = max(c.offset + shift, 0)
-            elif "video" not in e:
-                raise CorrectionError(f"{path}: day {e['day']} mat {e['mat']}: say \"video\", \"shift\" or \"times\"")
-            continue
-        pair = {e["white"].casefold(), e["blue"].casefold()}
-        found = [c for c in t.contests
-                 if {c.white.name.casefold(), c.blue.name.casefold()} == pair
-                 and ("round" not in e or c.round == e["round"])]
-        who = f"{e['white']} vs {e['blue']}"
-        if not found:
-            raise CorrectionError(f"{path}: no contest {who}")
-        if len(found) > 1:
-            raise CorrectionError(f"{path}: {who} met more than once, add its \"round\"")
-        c = found[0]
-        if "winner" in e:
-            side = {c.white.name.casefold(): "white", c.blue.name.casefold(): "blue"}.get(e["winner"].casefold())
-            if not side:
-                raise CorrectionError(f"{path}: {who}: the winner must be one of the two")
-            c.winner = side
-        elif "start" not in e:
-            raise CorrectionError(f"{path}: {who}: say \"start\" or \"winner\"")
-        if "video" in e:
-            _check_id(path, who, e["video"])
-            c.video_id = e["video"]
-        if "start" in e:
-            c.offset = seconds(e["start"])
-    return len(entries)
+        elif "mat" in e:
+            _apply_to_mat(t, source, e)
+        else:
+            c = _contest(t, source, e)
+            if source != path and "start" in e and id(c) in started:
+                continue
+            _apply_to_contest(source, e, c)
+            if source == path and "start" in e:
+                started.add(id(c))
+        applied += 1
+    return applied
+
+
+def _order(e: dict) -> int:
+    if "shift" in e:
+        return 1
+    return 2 if "white" in e else 0
+
+
+def _mat(e: dict) -> tuple[int, int]:
+    return int(e["day"]), int(e["mat"])
+
+
+def _apply_to_mat(t: Tournament, path: Path, e: dict) -> None:
+    on_mat = [c for c in t.contests if (c.day, c.mat) == _mat(e)]
+    if e.get("times") == "wrong":
+        for c in on_mat:
+            c.offset = None
+    elif "shift" in e:
+        start, shift = seconds(e["from"]), int(e["shift"])
+        for c in on_mat:
+            if c.offset is not None and c.offset >= start and e.get("video", c.video_id) == c.video_id:
+                c.offset = max(c.offset + shift, 0)
+    elif "video" not in e:
+        raise CorrectionError(f"{path}: day {e['day']} mat {e['mat']}: say \"video\", \"shift\" or \"times\"")
+
+
+def _contest(t: Tournament, path: Path, e: dict) -> Contest:
+    pair = {e["white"].casefold(), e["blue"].casefold()}
+    found = [c for c in t.contests
+             if {c.white.name.casefold(), c.blue.name.casefold()} == pair
+             and ("round" not in e or c.round == e["round"])]
+    who = f"{e['white']} vs {e['blue']}"
+    if not found:
+        raise CorrectionError(f"{path}: no contest {who}")
+    if len(found) > 1:
+        raise CorrectionError(f"{path}: {who} met more than once, add its \"round\"")
+    return found[0]
+
+
+def _apply_to_contest(path: Path, e: dict, c: Contest) -> None:
+    who = f"{e['white']} vs {e['blue']}"
+    if "winner" in e:
+        side = {c.white.name.casefold(): "white", c.blue.name.casefold(): "blue"}.get(e["winner"].casefold())
+        if not side:
+            raise CorrectionError(f"{path}: {who}: the winner must be one of the two")
+        c.winner = side
+    elif "start" not in e:
+        raise CorrectionError(f"{path}: {who}: say \"start\" or \"winner\"")
+    if "video" in e:
+        _check_id(path, who, e["video"])
+        c.video_id = e["video"]
+    if "start" in e:
+        c.offset = seconds(e["start"])

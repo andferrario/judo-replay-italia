@@ -97,3 +97,50 @@ def test_a_correction_can_tidy_the_title(tmp_path):
     t = tournament(contest())
     apply(t, write(tmp_path, [{"title": "Trofeo Italia Judo Master - Piemonte"}]))
     assert t.title == "Trofeo Italia Judo Master - Piemonte"
+
+
+def write_auto(tmp_path, entries):
+    (tmp_path / "fix.auto.json").write_text(json.dumps(entries))
+
+
+def two_contests():
+    t = tournament(contest(), contest(personWhite=person(3, "Anna", "VERDI")))
+    t.contests[0].offset, t.contests[1].offset = 600, 4000
+    return t
+
+
+def test_automatic_corrections_apply_next_to_the_hand_ones(tmp_path):
+    t = two_contests()
+    write_auto(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "9:00"},
+                          {"day": 2, "mat": 3, "from": "1:00:00", "shift": -40}])
+    assert apply(t, tmp_path / "fix.json") == 2
+    assert [c.offset for c in t.contests] == [540, 3960]
+
+
+def test_a_hand_correction_wins_over_an_automatic_one(tmp_path):
+    t = two_contests()
+    write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "8:00"},
+                     {"day": 2, "mat": 3, "from": "1:00:00", "shift": -22}])
+    write_auto(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "9:00"},
+                          {"day": 2, "mat": 3, "from": "1:00:00", "shift": -40}])
+    apply(t, tmp_path / "fix.json")
+    assert [c.offset for c in t.contests] == [480, 3978]
+
+
+def test_a_start_is_never_shifted_again(tmp_path):
+    t = two_contests()
+    write(tmp_path, [{"white": "Anna VERDI", "blue": "Lucia BIANCHI", "start": "1:10:00"},
+                     {"day": 2, "mat": 3, "from": "1:00:00", "shift": -22}])
+    apply(t, tmp_path / "fix.json")
+    assert t.contests[1].offset == 4200
+
+
+def test_verify_replaces_only_the_corrections_of_the_videos_it_checked(tmp_path):
+    from judo_replay_italia.corrections import replace_automatic
+
+    write_auto(tmp_path, [{"day": 1, "mat": 1, "video": "aaaaaaaaaaa", "from": "0:10:00", "shift": -5},
+                          {"day": 1, "mat": 2, "video": "bbbbbbbbbbb", "from": "0:20:00", "shift": -9}])
+    new = {"day": 1, "mat": 1, "video": "aaaaaaaaaaa", "from": "0:11:00", "shift": -7}
+    path = replace_automatic(tmp_path / "fix.json", {"aaaaaaaaaaa"}, [new])
+    assert path.name == "fix.auto.json"
+    assert [e["shift"] for e in json.loads(path.read_text())] == [-9, -7]
