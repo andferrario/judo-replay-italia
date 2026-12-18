@@ -183,7 +183,8 @@ def _review(folder: Path, corrections_path: Path, port: int) -> int:
     for v in t.videos:
         jm_videos.setdefault((v.day, v.mat), []).append(v.video_id)
     server = serve(t.title, folder / "starts.json", corrections_path, jm_videos, port)
-    print(f"Review page: http://127.0.0.1:{port}/  (decisions go to {corrections_path}; Ctrl-C to stop)", flush=True)
+    # "localhost", not 127.0.0.1: YouTube refuses to embed some videos in a page served from a bare IP.
+    print(f"Review page: http://localhost:{port}/  (decisions go to {corrections_path}; Ctrl-C to stop)", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
