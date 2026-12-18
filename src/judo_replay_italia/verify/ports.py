@@ -1,4 +1,4 @@
-"""What the video check needs from a text reader: the lines of text in a picture, with where they are."""
+"""What the video check needs from the outside: pictures of a video, and the text in a picture."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -22,3 +22,10 @@ class TextLine:
 class TextReader(Protocol):
     def read(self, image: bytes) -> list[TextLine]:
         """The lines of text in an encoded image (PNG, JPEG); raises Unreadable if it cannot tell."""
+
+
+class Pictures(Protocol):
+    starts: list[float]  # the second of each picture of a whole reading: one per segment of the video
+
+    def picture(self, second: float) -> bytes | None:
+        """The picture at this second, PNG-encoded; None past the end of the video."""
