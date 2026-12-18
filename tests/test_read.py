@@ -7,7 +7,7 @@ from judo_replay_italia.tournament import Athlete, Contest, Tournament, Video
 from judo_replay_italia.verify.ports import TextLine, Unreadable
 from judo_replay_italia.verify.read import CannotRead, mats_without_video, read_tournament, read_video
 from judo_replay_italia.verify.readings import Reading, ReadingsFile
-from judo_replay_italia.verify.youtube import Expired, choose_format, parse_playlist, polite_get
+from judo_replay_italia.verify.youtube import Expired, choose_format, parse_playlist, polite_get, spaced
 
 
 class FakePictures:
@@ -157,3 +157,8 @@ def test_youtube_refusing_for_too_long_stops_the_video():
 def test_an_expired_address_is_told_apart():
     with pytest.raises(Expired):
         polite_get("u", lambda s: None, lambda url, timeout: Answer(403))
+
+
+def test_short_segments_are_read_one_every_few_seconds():
+    assert spaced([0.0, 3.2, 6.4, 9.6, 12.8, 16.0], 5.0) == [0.0, 6.4, 12.8]
+    assert spaced([0.0, 7.0, 14.0], 5.0) == [0.0, 7.0, 14.0]

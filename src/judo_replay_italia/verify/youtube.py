@@ -15,6 +15,7 @@ import requests
 import yt_dlp
 
 HEIGHT = 720  # reads every frame of small scoreboards, where 360p misses one in five
+SPACING = 5.0  # seconds at least between two pictures of a whole reading: segments may be 3 s or 7 s
 PAUSES = (2, 4, 8, 16, 32, 64, 128, 256)  # seconds between tries: about 8 minutes in all
 
 
@@ -27,20 +28,21 @@ class YouTubePictures:
         self.video_id = video_id
         self._sleep = sleep
         self.height = 0
-        self.starts: list[float] = []
+        self.starts: list[float] = []  # one picture every SPACING seconds or so, each at a segment's start
+        self._starts: list[float] = []  # every segment's
         self._urls: list[str] = []
         self._open()
 
     def picture(self, second: float) -> bytes | None:
-        if not self.starts or second >= self._end:
+        if not self._starts or second >= self._end:
             return None
-        i = max(0, bisect_right(self.starts, second) - 1)
+        i = max(0, bisect_right(self._starts, second) - 1)
         segment = self._segment(i)
         import imageio_ffmpeg  # only where videos are read: it is in the optional "video" extra
 
         # Seek after opening: a segment's timestamps continue the broadcast's, they do not start at 0.
         return subprocess.run(
-            [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", "pipe:0", "-ss", f"{second - self.starts[i]:.2f}",
+            [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", "pipe:0", "-ss", f"{second - self._starts[i]:.2f}",
              "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"],
             input=segment, capture_output=True, check=True).stdout or None
 
@@ -57,9 +59,19 @@ class YouTubePictures:
         chosen = choose_format(info["formats"])
         self.height = chosen["height"]
         segments = parse_playlist(polite_get(chosen["url"], self._sleep).decode())
-        self.starts = [start for start, _, _ in segments]
+        self._starts = [start for start, _, _ in segments]
+        self.starts = spaced(self._starts, SPACING)
         self._urls = [url for _, _, url in segments]
         self._end = segments[-1][0] + segments[-1][1] if segments else 0.0
+
+
+def spaced(starts: list[float], spacing: float) -> list[float]:
+    """The segment starts to read, at least ``spacing`` seconds apart."""
+    out: list[float] = []
+    for s in starts:
+        if not out or s - out[-1] >= spacing:
+            out.append(s)
+    return out
 
 
 def choose_format(formats: list[dict]) -> dict:
