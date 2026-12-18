@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from ..corrections import seconds
-from .match import HAJIME, NOT_SEEN
+from .match import HAJIME, LEAD_SECONDS, NOT_SEEN
 
 PAGE = Path(__file__).with_name("review.html")
 REVIEW = "review"  # the "why" of the entries this page writes
@@ -51,7 +51,8 @@ def decide(entries: list[dict], decision: dict) -> list[dict]:
     """The hand corrections with ``decision`` in place of any earlier review of the same contest.
 
     ``decision``: white, blue, round, verdict ("ok", "wrong", "start" or "" to forget), and for
-    "start" the video and second where the link should open.
+    "start" the video and the second of hajime, marked by the user: the link opens LEAD_SECONDS
+    before it, as for the starts read on the video.
     """
     key = _key(decision)
     kept = [e for e in entries if not ("white" in e and _key(e) == key and e.get("why") == REVIEW)]
@@ -62,7 +63,7 @@ def decide(entries: list[dict], decision: dict) -> list[dict]:
         entry["wrong"] = True
     elif decision["verdict"] == "start":
         entry["video"] = decision["video"]
-        entry["start"] = _moment(decision["second"])
+        entry["start"] = _moment(decision["second"] - LEAD_SECONDS)
     else:
         return kept
     entry["why"] = REVIEW

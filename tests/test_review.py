@@ -27,7 +27,7 @@ def test_a_decision_replaces_the_earlier_review_of_the_same_contest():
     two = decide(one, {"white": "Ada ROSSI", "blue": "Eva BIANCHI", "round": "1/32", "verdict": "start",
                        "video": "v", "second": 3725.6})
     assert two == entries + [{"white": "Ada ROSSI", "blue": "Eva BIANCHI", "round": "1/32", "video": "v",
-                              "start": "1:02:05", "why": "review"}]
+                              "start": "1:01:55", "why": "review"}]
     assert decide(two, {"white": "Ada ROSSI", "blue": "Eva BIANCHI", "round": "1/32", "verdict": ""}) == entries
     rows = page_data("T", starts_data(), two, {})["mats"][0]["contests"]
-    assert (rows[0]["decision"], rows[0]["start"]) == ("start", 3725)
+    assert (rows[0]["decision"], rows[0]["start"]) == ("start", 3715)
