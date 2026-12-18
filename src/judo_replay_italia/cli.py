@@ -49,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     p_verify.add_argument("--tournaments", type=Path, default=Path("tournaments"),
                           help="folder of saved tournaments (default: tournaments)")
     p_verify.add_argument("--work", type=Path, default=Path(".verify"),
-                          help="working folder for downloads, emptied at the end (default: .verify)")
+                          help="working folder: readings kept, downloads deleted after each video (default: .verify)")
 
     args = parser.parse_args(argv)
     if args.command == "verify":
@@ -131,15 +131,15 @@ def _verify(path: Path, only: list[str], work: Path) -> int:
 
 def _verify_video(t: Tournament, video: Video, reader: IsolatedReader, work: Path) -> None:
     import json
-    import shutil
 
     from .verify.remembered import RememberingViewer
     from .verify.run import verify_video
     from .verify.youtube import YouTubeViewer
 
     retouched, unread = reader.retouched, reader.unread
-    folder = work / video.video_id
-    d = verify_video(t, video, RememberingViewer(YouTubeViewer(video.video_id, reader, work), folder), _progress)
+    youtube = YouTubeViewer(video.video_id, reader, work)
+    d = verify_video(t, video, RememberingViewer(youtube, work / video.video_id), _progress)
+    youtube.clean_up()  # the readings stay: a changed rule is tried again in seconds
     print(f"  {d.confirmed} confirmed, {len(d.corrections)} corrections, {len(d.missing)} not found")
     if reader.retouched > retouched or reader.unread > unread:
         print(f"  the text reader crashed: {reader.retouched - retouched} pictures read on a second try, "
@@ -152,7 +152,6 @@ def _verify_video(t: Tournament, video: Video, reader: IsolatedReader, work: Pat
         print(f"  not found: {s.target.contest.white.name} vs {s.target.contest.blue.name}")
     for a in d.anomalies:
         print(f"  anomaly: {a}")
-    shutil.rmtree(folder, ignore_errors=True)
 
 
 def _contest_line(s: Sighting) -> str:

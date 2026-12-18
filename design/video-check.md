@@ -182,8 +182,10 @@ verify/
 * **Network manners**: at most 4 downloads at a time (more is not faster), with retries and
   pauses when YouTube slows down.
 * **Working folder**: thumbnails, segments and readings go in a folder of the project that git
-  ignores, so a run stopped halfway resumes without downloading or reading again. A video's
-  folder is emptied when it is done. The report goes in another ignored folder and stays until
+  ignores, so a run stopped halfway resumes without downloading or reading again. When a video
+  is done its downloads (hundreds of MB) are deleted and its readings (a few hundred KB) stay:
+  a changed rule is tried again in seconds, without the video. Deleting a video's folder makes
+  the next run read it again, as needed after changing how frames are taken or read. The report goes in another ignored folder and stays until
   the next run.
 * **Robustness**, for runs of hours over whole tournaments:
   1. Apple Vision aborts the process on some ordinary frames (a memory error in its text
@@ -254,6 +256,6 @@ When the automatic corrections reproduce the hand ones, the hand ones can be del
 * `LEAD_SECONDS` stays 10 for now.
 * 720p frames only, Vision's accurate mode only.
 * Thumbnails speed up the search but never decide a correction alone.
-* Downloads live in an ignored working folder, emptied at the end of a run.
+* Downloads live in an ignored working folder and are deleted after each video; readings stay.
 * Clean architecture: logic free of YouTube, ffmpeg and Vision, which sit behind `video.py` and
   `ocr.py`; no abstraction without a second implementation or a test that needs it.

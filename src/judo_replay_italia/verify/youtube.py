@@ -1,10 +1,12 @@
 """Pictures of a YouTube video: its thumbnails (storyboard sheets) and frames from its 720p HLS segments.
 
-Everything downloaded is kept in a working folder, so a run stopped halfway does not download it again.
+Everything downloaded is kept in a ``downloads`` folder of the video's working folder, so a run
+stopped halfway does not download it again, until ``clean_up``.
 """
 from __future__ import annotations
 
 import math
+import shutil
 import subprocess
 import time
 from bisect import bisect_right
@@ -26,7 +28,7 @@ class YouTubeViewer:
     def __init__(self, video_id: str, reader: TextReader, work: Path):
         self.video_id = video_id
         self._reader = reader
-        self._work = work / video_id
+        self._work = work / video_id / "downloads"
         self._work.mkdir(parents=True, exist_ok=True)
         info = yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True}).extract_info(
             f"https://www.youtube.com/watch?v={video_id}", download=False)
@@ -55,6 +57,10 @@ class YouTubeViewer:
         if not png:  # past the last picture of the segment: nothing to read
             return Reading(second, ())
         return Reading(second, tuple(line.text for line in self._reader.read(png)))
+
+    def clean_up(self) -> None:
+        """Delete what was downloaded: hundreds of MB for a long video."""
+        shutil.rmtree(self._work, ignore_errors=True)
 
     def _tiles(self, i: int, sheet: bytes) -> list[Reading]:
         """Read a whole sheet at once and give each tile its lines, by where they are."""
