@@ -155,6 +155,10 @@ main > .fb a { color:var(--blue); font-weight:600; }
          border-radius:16px; background:rgba(255,255,255,.12); color:#fff; text-decoration:none; font-size:14px; }
 .pl-yt:hover { background:rgba(255,255,255,.24); }
 .pl-yt b { width:20px; height:14px; border-radius:4px; background:#f00; display:grid; place-items:center; font-size:7px; color:#fff; }
+.pl-sh { all:unset; cursor:pointer; flex:none; display:flex; align-items:center; gap:6px; height:32px; padding:0 12px;
+         border-radius:16px; background:var(--yellow); color:var(--navy); font-size:14px; font-weight:700; }
+.pl-sh[hidden] { display:none; }
+@media (max-width:480px) { .pl-sh { padding:0; width:32px; justify-content:center; } .pl-sh span { display:none; } }
 .pl-x { all:unset; cursor:pointer; flex:none; width:32px; height:32px; display:grid; place-items:center; border-radius:50%;
         background:rgba(255,255,255,.12); font-size:15px; }
 .pl-v { position:relative; height:min(56.25vw, 45vh); background:#000; }
@@ -162,6 +166,9 @@ main > .fb a { color:var(--blue); font-weight:600; }
 body.pl-open { padding-bottom:calc(min(56.25vw, 45vh) + 56px); }
 a.bout.playing { background:#dbe6fb; box-shadow:inset 0 0 0 2px var(--blue); }
 a.bout.playing .go { color:var(--navy); }
+.m.shared { box-shadow:0 0 0 3px var(--yellow), 0 0 0 5px var(--navy); }
+/* A shared contest is centred in what the docked player leaves visible. */
+body.pl-open .m.shared { scroll-margin-bottom:calc(min(56.25vw, 45vh) + 56px); }
 a.pbtn.playing { background:var(--yellow); color:var(--navy); }
 .pl-empty { display:none; }
 /* Wide screens: the page always sits on the left and the player always has its place on the right,
@@ -172,10 +179,11 @@ a.pbtn.playing { background:var(--yellow); color:var(--navy); }
     width:min(1100px, calc(100vw - 900px - 72px), calc((100vh - var(--pl-top, 200px) - 70px) * 16 / 9));
     border-radius:14px; overflow:hidden; }
   body.pl-open { padding-bottom:0; }
+  body.pl-open .m.shared { scroll-margin-bottom:0; }
   .pl-v { height:auto; aspect-ratio:16/9; }
   #player.idle { background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(10,42,107,.12); }
   #player.idle .pl-r { color:var(--blue); }
-  #player.idle .pl-yt, #player.idle .pl-x { display:none; }
+  #player.idle .pl-yt, #player.idle .pl-x, #player.idle .pl-sh { display:none; }
   #player.idle .pl-v { background:#eef2f8; }
   #player.idle .pl-v > :not(.pl-empty) { visibility:hidden; }
   #player.idle .pl-empty { display:flex; z-index:1; flex-direction:column; align-items:center; justify-content:center;

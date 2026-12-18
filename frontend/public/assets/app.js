@@ -70,7 +70,7 @@ function route() {
     const key = path.slice("category/".length);
     const c = /^\d+$/.test(key) ? CATS[Number(key)] : CATS.find((x) => catSlug(x) === key);
     if (c) stat("Vista", catTitle(c));
-    return showCategory(c);
+    return showCategory(c, Number(params.get("incontro")));
   }
   stat("Vista", search ? "Cerca" : "Categorie");
   if (search) {
@@ -159,7 +159,7 @@ function matchCard(x) {
   if (!x.blue) return `<div class="m"><div class="m-sides">${sideName(x.white, true)}<div class="m-side bye">passa il turno</div></div></div>`;
   const end = x.walkover ? `<span class="wo">senza<br>incontro</span>`
     : x.link ? `<a class="pbtn" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="Guarda su YouTube">▶</a>` : "";
-  return `<div class="m"><div class="m-sides">${sideName(x.white, x.winner === "white")}${sideName(x.blue, x.winner === "blue")}</div>${end}</div>`;
+  return `<div class="m" data-fight="${x.fight}"><div class="m-sides">${sideName(x.white, x.winner === "white")}${sideName(x.blue, x.winner === "blue")}</div>${end}</div>`;
 }
 // Lines join each pair of boxes to the box they lead to when the next round has half as many;
 // otherwise (repechage rounds of equal size) each box gets a straight line to the next column.
@@ -258,7 +258,9 @@ function drawHtml(c) {
   return out;
 }
 
-function showCategory(c) {
+// fight: the contest a shared link points to. The page scrolls to it, marks it and puts its video
+// in the player, paused: it waits for ▶, so it does not play while nobody is watching yet.
+function showCategory(c, fight) {
   if (!c) return showOverview();
   let out = `<p><a class="back" href="#">← Tutte le categorie</a></p>
     <h2 style="font-size:24px;margin-top:8px">${esc(catTitle(c))} <span class="count">· ${c.athletes} atleti</span></h2>`;
@@ -277,7 +279,15 @@ function showCategory(c) {
   $("#share").addEventListener("click", () => share(
     `${catTitle(c)} · ${DATA.header}\n${podiumText(c)}`
     + `Tabellone e video degli incontri: ${shareLink(catHash(c))}`, `categoria ${catTitle(c)}`));
-  window.scrollTo({ top: 0 });
+  const shared = fight && $(`#view .m[data-fight="${fight}"]`);
+  if (shared) {
+    shared.classList.add("shared");
+    const video = shared.querySelector('a[href*="youtu.be/"]');
+    if (video) openBout(video, false);  // first, so the scroll leaves room for a player docked at the bottom
+    shared.scrollIntoView({ block: "center", inline: "center" });
+  } else {
+    window.scrollTo({ top: 0 });
+  }
 }
 
 // ---------- Search: athletes by name, club, region and province; clubs by region when nothing is searched ----------
@@ -465,6 +475,9 @@ $("#view").addEventListener("click", (e) => {
 // a second bout of the same live stream only moves the playhead. Opening the links in the
 // YouTube app instead often kept the old position when that video was already open there.
 const PLAYER = $("#player");
+let playing = null;  // {c, e}: the category and draw entry of the contest in the player, to share it
+PLAYER.querySelector(".pl-yt").insertAdjacentHTML("beforebegin",
+  `<button class="pl-sh" hidden aria-label="${CAN_SHARE ? "Condividi" : "Copia il link di"} questo incontro">${SHARE_ICON}<span>${CAN_SHARE ? "Condividi" : "Copia link"}</span></button>`);
 let yt = null, ytReady = false, ytVideo = null, ytWanted = null, playingHref = null;
 const ytMoment = (url) => { const m = url.match(/youtu\.be\/([\w-]+)\?t=(\d+)/); return m && { id: m[1], t: +m[2] }; };
 
@@ -488,6 +501,11 @@ function seek(v) {
   yt.playVideo();
   startAnyway();
 }
+// A contest opened from a shared link waits in the player, at its start, for ▶.
+function cue(v) {
+  yt.cueVideoById({ videoId: v.id, startSeconds: v.t });
+  ytVideo = v.id;
+}
 // Videos start muted: every browser lets a muted video start by itself, while Safari on iPhone
 // plays sound only right after a tap, and the first video waits for the player to load. The
 // stream's sound is mostly the hall anyway; YouTube's own button turns it on, and it stays on for
@@ -509,10 +527,10 @@ function onYtState(e) {
   if (ytVideo === ytWanted.id && Math.abs(yt.getCurrentTime() - ytWanted.t) > 3) yt.seekTo(ytWanted.t, true);
 }
 // The YouTube player script loads only when the first video is asked for.
-function playMoment(v) {
+function playMoment(v, play = true) {
   ytWanted = v;
   ytCheck = true;
-  if (ytReady) return seek(v);
+  if (ytReady) return play ? seek(v) : cue(v);
   if (yt) return;
   yt = "loading";
   window.onYouTubeIframeAPIReady = () => {
@@ -520,9 +538,13 @@ function playMoment(v) {
     ytVideo = first.id;
     yt = new YT.Player("pl-frame", {
       videoId: first.id,
-      playerVars: { start: first.t, autoplay: 1, mute: 1, playsinline: 1, rel: 0 },
+      playerVars: { start: first.t, autoplay: play ? 1 : 0, mute: 1, playsinline: 1, rel: 0 },
       events: {
-        onReady: () => { ytReady = true; if (ytWanted !== first) seek(ytWanted); else { yt.playVideo(); startAnyway(); } },
+        onReady: () => {
+          ytReady = true;
+          if (ytWanted !== first) seek(ytWanted);
+          else if (play) { yt.playVideo(); startAnyway(); }
+        },
         onStateChange: onYtState,
       },
     });
@@ -535,21 +557,27 @@ function playMoment(v) {
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href*="youtu.be/"]');
   if (!a || a.closest("#player") || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  const v = ytMoment(a.href);
-  if (!v) return;
+  if (!ytMoment(a.href)) return;
   e.preventDefault();
+  openBout(a, true);
+});
+// Puts a contest's video in the player: playing when its link was tapped, paused when a shared link points to it.
+function openBout(a, play) {
+  const v = ytMoment(a.href);
   const [round, names] = boutLabel(a);
   PLAYER.querySelector(".pl-r").textContent = round;
   PLAYER.querySelector(".pl-n").textContent = names;
-  stat("Guarda", [names, round].filter(Boolean).join(" · "));
+  if (play) stat("Guarda", [names, round].filter(Boolean).join(" · "));
   PLAYER.querySelector(".pl-yt").href = a.href;
   PLAYER.hidden = false;
   PLAYER.classList.remove("idle");
   document.body.classList.add("pl-open");
   playingHref = a.getAttribute("href");
+  playing = contestOf(playingHref);
+  PLAYER.querySelector(".pl-sh").hidden = !playing;
   markPlaying();
-  playMoment(v);
-});
+  playMoment(v, play);
+}
 // "Apri su YouTube" carries on from where the player is now. While an ad plays, or before the
 // video has started, the player reports a time near 0:00: then it opens at the bout instead.
 PLAYER.querySelector(".pl-yt").addEventListener("click", (e) => {
@@ -561,6 +589,21 @@ PLAYER.querySelector(".pl-yt").addEventListener("click", (e) => {
   clearTimeout(ytTimer);
   yt.pauseVideo();
 });
+// The contest of a video link, found in the draws: athletes' bouts carry the same link.
+function contestOf(href) {
+  for (const c of CATS) {
+    const e = c.draw.find((x) => x.link === href);
+    if (e) return { c, e };
+  }
+  return null;
+}
+// The winner is left out, so the link does not give the result away.
+PLAYER.querySelector(".pl-sh").addEventListener("click", () => {
+  const { c, e } = playing;
+  const names = `${shortName(e.white.name)} vs ${shortName(e.blue.name)}`;
+  share(`🥋 ${names} · ${roundIt(e.round)}\n${catTitle(c)} · ${DATA.header}\n`
+    + `Guarda l'incontro: ${shareLink(`${catHash(c)}?incontro=${e.fight}`)}`, `incontro ${names} · ${catTitle(c)}`);
+});
 PLAYER.querySelector(".pl-x").addEventListener("click", () => {
   clearTimeout(ytTimer);
   if (ytReady) yt.pauseVideo();
@@ -570,6 +613,8 @@ PLAYER.querySelector(".pl-x").addEventListener("click", () => {
   PLAYER.querySelector(".pl-r").textContent = "Video";
   PLAYER.querySelector(".pl-n").textContent = "Nessun incontro selezionato";
   playingHref = null;
+  playing = null;
+  PLAYER.querySelector(".pl-sh").hidden = true;
   markPlaying();
 });
 // On wide screens the player sits just under the blue header, and under the sticky tabs once the header scrolls away.
