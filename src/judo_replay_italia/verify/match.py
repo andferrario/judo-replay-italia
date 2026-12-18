@@ -310,12 +310,8 @@ def time_contest(c: Contest, run: Run | None, length: int | None) -> Timed:
     timed.clocks = clocks[max(0, running - 2):running + 3]
     # The overlay often appears only once the clock runs: the arithmetic still says when it started,
     # as long as the video was already on then and not too much of the contest is gone.
-    if not full and hajime < 0:
-        timed.how = STARTED  # the video began mid-contest: the link stays where the board appears
-        return timed
-    if not full and length - value > READ_LATE:
-        timed.how = STARTED  # board first seen too late to trust the clock: open READ_LATE before
-        timed.second = max(0.0, run.first - READ_LATE)
+    if not full and (hajime < 0 or length - value > READ_LATE):
+        timed.how = STARTED  # began before the video, or seen too late: the link opens where it appears
         return timed
     timed.how, timed.hajime = HAJIME, hajime
     timed.second = max(0.0, hajime - LEAD_SECONDS)

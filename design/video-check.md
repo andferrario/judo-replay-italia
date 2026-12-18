@@ -138,11 +138,9 @@ clock of a run, read again unchanged on the next sighting).
    frame (and not before the last frame still at full length): exact to about a second, with no
    more frames to read. **Link: hajime − 10 s.** This holds too when the board appears only once
    the clock runs (often, on real broadcasts): the clock still says when it started.
-2. **Hajime not seen**, two cases, both in the review page as "hajime not seen":
-   * the video began mid-contest (by the clock, hajime is before the video): **link where the board
-     first appears**;
-   * the board is first seen with more than 20 s of the contest gone (the frames before, 5–7 s
-     apart, did not show it): **link 20 s before it first appears**.
+2. **Hajime not seen**: the video began mid-contest (by the clock, hajime is before the video), or
+   the board is first seen with more than 20 s of the contest gone. **Link: where the board first
+   appears.** It goes in the review page as "hajime not seen".
 3. **Not seen at all**: no run. **No link.** It goes in the review page with links to the previous
    and the next contest of the mat, where to start looking.
 
