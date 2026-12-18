@@ -92,6 +92,13 @@ function podiumLines(c) {
     .map((r) => `<li><span class="pl p${r.place}">${r.place}</span>${esc(r.name)} <span class="club">${esc(r.club)}</span></li>`).join("");
 }
 
+// The podium as shared text, one line per medallist: "🥉 L. BIANCHI · CS Esercito".
+const PLACE_MEDAL = { 1: MEDAL.gold, 2: MEDAL.silver, 3: MEDAL.bronze };
+function podiumText(c) {
+  return c.ranking.filter((r) => r.place <= 3)
+    .map((r) => `${PLACE_MEDAL[r.place]} ${shortName(r.name)}${r.club ? ` · ${r.club}` : ""}\n`).join("");
+}
+
 function showOverview() {
   let out = toolbar(`${CATS.length} categorie`), age = null;
   for (const c of CATS) {
@@ -267,10 +274,9 @@ function showCategory(c) {
   out += pool ? `<h2>Incontri</h2>${poolsHtml(c, false)}`
     : `<h2>Tabellone</h2>${poolEntries(c).length ? poolsHtml(c, true) : ""}${drawHtml(c)}`;
   $("#view").innerHTML = out;
-  const gold = c.ranking.find((r) => r.place === 1);
   $("#share").addEventListener("click", () => share(
-    `${catTitle(c)}${gold ? ` · 🥇 ${shortName(gold.name)}` : ""} · ${DATA.header}\n`
-    + `Podio, tabellone e video degli incontri: ${shareLink(catHash(c))}`, `categoria ${catTitle(c)}`));
+    `${catTitle(c)} · ${DATA.header}\n${podiumText(c)}`
+    + `Tabellone e video degli incontri: ${shareLink(catHash(c))}`, `categoria ${catTitle(c)}`));
   window.scrollTo({ top: 0 });
 }
 
