@@ -41,10 +41,23 @@ def main(argv: list[str] | None = None) -> int:
     p_read.add_argument("--work", type=Path, default=Path(".verify"),
                         help="where what is read goes, <work>/<slug>/<video>.jsonl (default: .verify)")
     p_read.add_argument("--at-once", type=int, default=4, help="videos read at the same time (default: 4)")
+    p_read.add_argument("--corrections", type=Path, default=Path("corrections"),
+                        help="folder of hand corrections, read for the days' extra videos")
+
+    p_match = sub.add_parser("match", help="match what was read to the contests and time them")
+    p_match.add_argument("slug", help="tournament to match")
+    p_match.add_argument("--tournaments", type=Path, default=Path("tournaments"),
+                         help="folder of saved tournaments; starts.json goes next to tournament.json")
+    p_match.add_argument("--work", type=Path, default=Path(".verify"), help="where `read` put what it read")
+    p_match.add_argument("--corrections", type=Path, default=Path("corrections"),
+                         help="folder of hand corrections, read for the days' extra videos")
 
     args = parser.parse_args(argv)
+    if args.command == "match":
+        return _match(args.tournaments / args.slug, args.work / args.slug, args.corrections / f"{args.slug}.json")
     if args.command == "read":
-        return _read(args.tournaments / args.slug / "tournament.json", args.video, args.work, args.at_once)
+        return _read(args.tournaments / args.slug / "tournament.json", args.video, args.work, args.at_once,
+                     args.corrections)
     if args.command == "export":
         folders = sorted(p.parent for p in args.tournaments.glob("*/tournament.json"))
         try:
@@ -81,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
-def _read(path: Path, video_ids: list[str], work: Path, at_once: int) -> int:
+def _read(path: Path, video_ids: list[str], work: Path, at_once: int, corrections_dir: Path) -> int:
     from .verify.isolated import IsolatedReader
     from .verify.read import CannotRead, mats_without_video, read_tournament
     from .verify.vision import VisionReader, shrink
@@ -91,6 +104,7 @@ def _read(path: Path, video_ids: list[str], work: Path, at_once: int) -> int:
         print(f"Error: no saved tournament at {path}", file=sys.stderr)
         return 1
     t = Tournament.load(path)
+    t.videos += corrections.day_videos(corrections_dir / f"{t.slug}.json")
     missing = mats_without_video(t)
     if missing:
         for day, mat in missing:
@@ -106,6 +120,46 @@ def _read(path: Path, video_ids: list[str], work: Path, at_once: int) -> int:
     failed = [d for d in done if d.failed]
     print(f"{len(done) - len(failed)} of {len(done)} videos read into {(work / t.slug).resolve()}")
     return 1 if failed else 0
+
+
+def _match(folder: Path, work: Path, corrections_path: Path) -> int:
+    from collections import Counter
+
+    from .verify import starts
+    from .verify.match import match_tournament
+    from .verify.readings import ReadingsFile
+
+    if not (folder / "tournament.json").exists():
+        print(f"Error: no saved tournament at {folder}", file=sys.stderr)
+        return 1
+    t = Tournament.load(folder / "tournament.json")
+    mat_videos: dict[tuple[int, int], list[str]] = {}
+    for v in sorted(t.videos, key=lambda v: (v.day, v.mat, v.stream_start or float("inf"))):
+        mat_videos.setdefault((v.day, v.mat), []).append(v.video_id)
+    day_videos: dict[int, list[str]] = {}
+    for v in corrections.day_videos(corrections_path):
+        day_videos.setdefault(v.day, []).append(v.video_id)
+    every = [v for ids in [*mat_videos.values(), *day_videos.values()] for v in ids]
+    unread = [v for v in every if not (work / f"{v}.jsonl").exists()]
+    if unread:
+        print(f"Error: not read yet: {', '.join(unread)}; run judoreplay read {t.slug}", file=sys.stderr)
+        return 1
+    for v in every:
+        if not (work / f"{v}.done").exists():
+            print(f"Warning: video {v} was not read to the end; run judoreplay read {t.slug}", file=sys.stderr)
+    results = match_tournament(t.contests, mat_videos, day_videos, lambda v: ReadingsFile(work / f"{v}.jsonl").all())
+    no_board = [v for r in results for v in r.no_scoreboard]
+    if no_board:
+        print(f"Error: no broadcast scoreboard found in {', '.join(no_board)}: nothing written", file=sys.stderr)
+        return 1
+    starts.write(folder / "starts.json", results, {**mat_videos, **{(d, 0): ids for d, ids in day_videos.items()}})
+    for r in results:
+        if r.timed:
+            how = Counter(x.how for x in r.timed)
+            print(f"day {r.day} mat {r.mat}: {len(r.timed)} contests: "
+                  + ", ".join(f"{n} {k}" for k, n in how.most_common()) + f"; {len(r.strays)} left out")
+    print(f"Saved: {(folder / 'starts.json').resolve()}")
+    return 0
 
 
 def _resolve_streams(videos: list[Video], saved: Path, refresh: bool) -> None:

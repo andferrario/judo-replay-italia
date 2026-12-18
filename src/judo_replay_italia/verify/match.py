@@ -14,7 +14,7 @@ Pure: no network, no OCR.
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from statistics import median
 
@@ -28,6 +28,9 @@ LEAD_SECONDS = 10  # the link opens this long before hajime
 RUN_GAP = 30.0  # seconds without a sighting that still keep a run going (a banner, a replay)
 MARGIN = 0.03  # around a learnt place, as a fraction of the picture
 MIN_CONTESTS = 5  # different contests that make a place, fewer on a video with few contests
+ON_TIME = 3.0  # seconds a clock may seem to have started before its scoreboard was first seen
+READ_LATE = 20  # seconds of contest gone when its clock is first read running: too late to time it
+CLOCK_REACH = 0.15  # how far from the names a scoreboard's clock may be, as a fraction of the picture
 
 
 @dataclass(frozen=True)
@@ -173,40 +176,65 @@ def find_runs(contests: Sequence[Contest], videos: Sequence[tuple[str, Sequence[
 
 
 def learn_places(frames: Sequence[Reading], names: Sequence[tuple[str, str]], recognise: _Recogniser) -> list[Place]:
-    """Where this video draws its scoreboards: regions where both surnames of many different
-    contests appear with a clock."""
-    candidates: list[tuple[Box, tuple[float, float], int]] = []
+    """Where this video draws its scoreboards.
+
+    First where both surnames of the same contest appear together, for many different contests;
+    then, around each such place, the spot where a clock is most often read: the scoreboard's own,
+    not the screens of other mats in the background.
+    """
+    candidates: list[tuple[Box, int, Reading]] = []
     for r in frames:
         for i, (white, blue) in enumerate(names):
-            w = [x for x in r.lines if recognise(x, white)]
-            b = [x for x in r.lines if recognise(x, blue)]
-            if not w or not b:
-                continue
-            region = Box.of(w[0]).union(Box.of(b[0]))
-            clocks = [x for x in r.lines if clock(x.text) is not None]
-            if not clocks:
-                continue
-            cx, cy = region.center()
-            nearest = min(clocks, key=lambda x: (x.left + x.width / 2 - cx) ** 2 + (x.top + x.height / 2 - cy) ** 2)
-            candidates.append((region.union(Box.of(nearest)), Box.of(nearest).center(), i))
-    clusters: list[list[tuple[Box, tuple[float, float], int]]] = []
+            w = next((x for x in r.lines if recognise(x, white)), None)
+            b = next((x for x in r.lines if recognise(x, blue)), None)
+            if w is not None and b is not None and w is not b:
+                candidates.append((Box.of(w).union(Box.of(b)), i, r))
+    clusters: list[list[tuple[Box, int, Reading]]] = []
     for cand in candidates:
-        home = next((c for c in clusters if c[0][0].overlap(cand[0]) >= 0.5), None)
+        home = next((c for c in clusters if c[0][0].overlap(cand[0]) >= 0.3), None)
         if home is None:
             clusters.append([cand])
         else:
             home.append(cand)
-    seen = len({i for _, _, i in candidates})
+    seen = len({i for _, i, _ in candidates})
     enough = min(MIN_CONTESTS, max(2, seen // 3))
     places = []
     for cluster in clusters:
-        if len({i for _, _, i in cluster}) < enough:
+        if len({i for _, i, _ in cluster}) < enough:
             continue
-        box = Box(median(b.left for b, _, _ in cluster), median(b.top for b, _, _ in cluster),
-                  median(b.right for b, _, _ in cluster), median(b.bottom for b, _, _ in cluster))
-        places.append(Place(box.grown(MARGIN), (median(c[0] for _, c, _ in cluster),
-                                                median(c[1] for _, c, _ in cluster))))
+        names_box = Box(median(b.left for b, _, _ in cluster), median(b.top for b, _, _ in cluster),
+                        median(b.right for b, _, _ in cluster), median(b.bottom for b, _, _ in cluster))
+        spot = _clock_spot(names_box, [r for _, _, r in cluster])
+        if spot is None:
+            continue
+        box = names_box.union(spot).grown(MARGIN)
+        places.append(Place(box, spot.center()))
     return places
+
+
+def _clock_spot(names: Box, frames: Sequence[Reading]) -> Box | None:
+    """Where a clock is most often read near ``names``, in the frames that show a contest there."""
+    near = names.grown(CLOCK_REACH)
+    spots: list[list[Box]] = []
+    for r in frames:
+        for x in r.lines:
+            if clock(x.text) is None or not near.holds(x):
+                continue
+            box = Box.of(x)
+            home = next((s for s in spots if _close(s[0].center(), box.center())), None)
+            if home is None:
+                spots.append([box])
+            else:
+                home.append(box)
+    if not spots:
+        return None
+    best = max(spots, key=len)
+    return Box(median(b.left for b in best), median(b.top for b in best),
+               median(b.right for b in best), median(b.bottom for b in best))
+
+
+def _close(a: tuple[float, float], b: tuple[float, float], by: float = 0.02) -> bool:
+    return abs(a[0] - b[0]) <= by and abs(a[1] - b[1]) <= by
 
 
 def place_runs(contests: Sequence[Contest], runs: Sequence[Run]) -> tuple[list[Run | None], list[Run]]:
@@ -231,18 +259,28 @@ def place_runs(contests: Sequence[Contest], runs: Sequence[Run]) -> tuple[list[R
     return chosen, [r for k, r in enumerate(ordered) if k not in kept]
 
 
-def full_lengths(runs: Sequence[tuple[Contest, Run]]) -> dict[tuple[str, str], int]:
-    """The clock each category starts from: what most of its contests show when first seen."""
-    firsts: dict[tuple[str, str], Counter] = {}
+def full_lengths(runs: Sequence[tuple[Contest, Run]]) -> dict[str, int]:
+    """The clock each age group's contests start from: the value scoreboards wait at, still, before
+    their contest starts (the first clock of a run, read again unchanged on the next sighting)."""
+    waiting: dict[str, Counter] = {}
+    every: Counter = Counter()
     for c, run in runs:
-        first = next((s.clock for s in run.sightings if s.clock is not None), None)
-        if first is not None:
-            firsts.setdefault((c.age, c.category), Counter())[first] += 1
-    return {k: v.most_common(1)[0][0] for k, v in firsts.items()}
+        clocks = [s.clock for s in run.sightings if s.clock is not None]
+        if len(clocks) >= 2 and clocks[0] == clocks[1]:
+            waiting.setdefault(c.age, Counter())[clocks[0]] += 1
+            every[clocks[0]] += 1
+    lengths = {age: n.most_common(1)[0][0] for age, n in waiting.items()}
+    if every:
+        lengths[""] = every.most_common(1)[0][0]  # for an age group no board was seen waiting
+    return lengths
 
 
 def time_contest(c: Contest, run: Run | None, length: int | None) -> Timed:
-    """Where ``c``'s link opens, from its run of sightings and its category's full length."""
+    """Where ``c``'s link opens, from its run of sightings and its category's full length.
+
+    The clock ticks with the time, so the first clock read below full length says when it started:
+    ``length − value`` seconds before. A clock read at full length bounds it from below.
+    """
     if run is None:
         return Timed(c, NOT_SEEN)
     clocks = [(s.second, s.clock) for s in run.sightings if s.clock is not None]
@@ -252,20 +290,21 @@ def time_contest(c: Contest, run: Run | None, length: int | None) -> Timed:
     if any(value > length for _, value in clocks[:3]):
         timed.how = UNUSUAL
         return timed
-    at_full = next((k for k, (_, value) in enumerate(clocks) if value == length), None)
-    if at_full is None:
-        timed.how = STARTED
-        return timed
-    running = next((k for k in range(at_full + 1, len(clocks)) if clocks[k][1] < length), None)
+    running = next((k for k, (_, value) in enumerate(clocks) if value < length), None)
     if running is None:
         timed.how = STOPPED
         return timed
-    last_full, (first_running, value) = clocks[running - 1][0], clocks[running]
-    # The clock ticks with the time: it shows ``length − k`` k seconds after hajime.
-    timed.hajime = max(last_full, first_running - (length - value))
-    timed.how = HAJIME
-    timed.second = max(0.0, timed.hajime - LEAD_SECONDS)
+    at, value = clocks[running]
+    hajime = at - (length - value)
+    full = [t for t, v in clocks[:running] if v == length]
+    if full:
+        hajime = max(hajime, full[-1])
     timed.clocks = clocks[max(0, running - 2):running + 3]
+    if not full and (hajime < run.first - ON_TIME or length - value > READ_LATE):
+        timed.how = STARTED  # running before its scoreboard was seen, or first read too late to tell
+        return timed
+    timed.how, timed.hajime = HAJIME, hajime
+    timed.second = max(0.0, hajime - LEAD_SECONDS)
     return timed
 
 
@@ -276,7 +315,7 @@ def match_mat(day: int, mat: int, contests: Sequence[Contest],
     runs, places, empty = find_runs(ordered, videos)
     chosen, left = place_runs(ordered, runs)
     lengths = full_lengths([(c, r) for c, r in zip(ordered, chosen) if r is not None])
-    timed = [time_contest(c, r, lengths.get((c.age, c.category))) for c, r in zip(ordered, chosen)]
+    timed = [time_contest(c, r, lengths.get(c.age, lengths.get(""))) for c, r in zip(ordered, chosen)]
     strays = [Stray(ordered[r.contest], r.video, r.first, r.last) for r in left if len(r.sightings) >= 2]
     return MatResult(day, mat, timed, strays, places, empty)
 
@@ -297,19 +336,20 @@ class _Recogniser:
 
 def _shown(lines: Sequence[TextLine], names: Sequence[tuple[str, str]], recognise: _Recogniser,
            places: Sequence[Place]) -> list[tuple[int, int | None]]:
-    """The contests this frame shows inside a scoreboard place, each with the clock read there."""
-    out = []
+    """The contests this frame shows inside a scoreboard place, each with the clock read at the
+    place's clock spot (None when no clock is read there)."""
+    out: dict[int, int | None] = {}
     for place in places:
         inside = [x for x in lines if place.box.holds(x)]
         if not inside:
             continue
-        clocks = [x for x in inside if clock(x.text) is not None]
-        nearest = min(clocks, default=None, key=lambda x: (x.left + x.width / 2 - place.clock[0]) ** 2
-                      + (x.top + x.height / 2 - place.clock[1]) ** 2)
+        at_spot = [x for x in inside if clock(x.text) is not None
+                   and _close((x.left + x.width / 2, x.top + x.height / 2), place.clock)]
+        read = clock(at_spot[0].text) if at_spot else None
         for i, (white, blue) in enumerate(names):
-            if any(recognise(x, white) for x in inside) and any(recognise(x, blue) for x in inside):
-                out.append((i, clock(nearest.text) if nearest else None))
-    return out
+            if i not in out and any(recognise(x, white) for x in inside) and any(recognise(x, blue) for x in inside):
+                out[i] = read
+    return list(out.items())
 
 
 def _runs(sightings: Sequence[tuple[int, Sighting]]) -> list[Run]:
@@ -331,3 +371,28 @@ def _runs(sightings: Sequence[tuple[int, Sighting]]) -> list[Run]:
 def _before(a: Run, b: Run) -> bool:
     """Whether run ``a`` ends before run ``b`` starts: in an earlier video, or earlier in the same."""
     return a.part < b.part or (a.part == b.part and a.last < b.first)
+
+
+def match_tournament(contests: Sequence[Contest], mat_videos: dict[tuple[int, int], list[str]],
+                     day_videos: dict[int, list[str]], readings: Callable[[str], Sequence[Reading]]
+                     ) -> list[MatResult]:
+    """Every day and mat of a tournament, then each day's extra videos (finals uploaded apart).
+
+    A contest not seen in its mat's videos is looked for in its day's extra videos, in
+    JudoManager's order with the others not seen; found there, it takes that link.
+    """
+    results = []
+    for (day, mat), ids in sorted(mat_videos.items()):
+        on_mat = [c for c in contests if (c.day, c.mat) == (day, mat)]
+        results.append(match_mat(day, mat, on_mat, [(v, readings(v)) for v in ids]))
+    for day, ids in sorted(day_videos.items()):
+        unseen = [t for r in results if r.day == day for t in r.timed if t.how == NOT_SEEN]
+        if not unseen:
+            continue
+        extra = match_mat(day, 0, [t.contest for t in unseen], [(v, readings(v)) for v in ids])
+        found = {id(t.contest): t for t in extra.timed if t.how != NOT_SEEN}
+        for r in results:
+            if r.day == day:
+                r.timed = [found.get(id(t.contest), t) for t in r.timed]
+        results.append(MatResult(day, 0, [], extra.strays, extra.places, extra.no_scoreboard))
+    return results

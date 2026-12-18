@@ -20,6 +20,7 @@ from .athletes import records
 from .categories import views
 from .clubs import regions
 from .tournament import Tournament
+from .verify import starts as video_starts
 
 VERSION = 2
 
@@ -78,7 +79,8 @@ def export(folders: list[Path], corrections_dir: Path, out: Path) -> list[dict]:
     data = []
     for folder in folders:
         t = Tournament.load(folder / "tournament.json")
-        corrections.apply(t, corrections_dir / f"{t.slug}.json")
+        corrections.apply(t, corrections_dir / f"{t.slug}.json",
+                          measured=lambda t, starts=folder / "starts.json": video_starts.apply(t, starts))
         data.append(tournament_data(t))
     (out / "tournaments").mkdir(parents=True, exist_ok=True)
     for d in data:

@@ -67,22 +67,23 @@ Written by hand in `corrections/<slug>.json` before reading, as today:
 
 * **another video of a mat** (the broadcast stopped and restarted in a new video):
   `{"day": 1, "mat": 1, "video": "<id>"}`. A mat's videos are read in order, as one timeline;
-* **a finals video** uploaded apart (A1: `zjeeEX0Il74`). See open question 1.
+* **a finals video** uploaded apart (A1: `zjeeEX0Il74`): `{"day": 1, "video": "<id>"}`, with no
+  mat. See "Finals video" in section 10.
 
 ## 4. Reading the video (`judoreplay read <slug>`)
 
 For each video, independently of JudoManager:
 
-* **One frame per HLS segment**: one every ~6 s, the whole video, at 720p (or the best below it
-  the video has: the Master Piemonte is 480p, and reads well).
+* **One frame every 5–7 s**: the first of each HLS segment, skipping segments that start less
+  than 5 s after the last one read (some videos come in 3-second segments), the whole video, at
+  720p (or the best below it the video has: the Master Piemonte is 480p, and reads well).
 * **OCR on the whole frame**, Apple Vision accurate mode: every text line with its box (where on
   the picture). No scoreboard area is assumed at this step.
 * **Saved as read**, one line per frame, in `.verify/<slug>/<video>.jsonl` (ignored by git, a
   few MB per video). Downloads are deleted when a video is done; readings stay, so matching can
   be changed and re-run in seconds, without the video.
 
-Later, when matching needs the exact second of a hajime, single seconds are read the same way and
-added to the same file.
+A video read to the end gets a `<video>.done` file; `match` warns about videos without one.
 
 ### Running
 
@@ -108,10 +109,13 @@ A frame **shows contest X** when, **inside a scoreboard place** (below), there a
 * **a clock** (`m:ss`).
 
 **Scoreboard places.** The broadcast's scoreboard is a graphic drawn at a fixed place of the
-picture. For each video, the places are learnt from the readings: where the two surnames of some
-JudoManager contest of that mat and a clock keep appearing together, for many different contests.
-A video may have more than one (A2's finals use a smaller board). Text outside every place is
-ignored: screens of other mats in the background, banners, sponsors.
+picture. For each video, the places are learnt from the readings: first where the two surnames of
+the same JudoManager contest of that mat appear together, for at least 5 different contests (fewer
+on a video with few contests); then, near each, the spot where a clock is read most often: the
+scoreboard's clock, not a screen's in the background. A video may have more than one place (A1
+has a different board in the morning and in the afternoon; the arena's own screens of the same
+mat show the same contest). Text outside every place is ignored, and only the clock at the
+place's clock spot is read: screens of other mats in the background, banners, sponsors.
 
 **A video with no scoreboard place stops** with an error: "no broadcast scoreboard found". Nothing
 is written for it; a solution is found when such a tournament comes.
@@ -125,15 +129,18 @@ review page; nothing is guessed from them.
 
 ### Timing a contest
 
-The contest's **full length** is the clock its category starts from in this tournament (the value
-most of its contests show when first seen: 4:00, 3:00, 2:00).
+The contest's **full length** is the clock its age group starts from in this tournament (4:00,
+3:00, 2:00): the value boards most often wait at, still, before their contest starts (the first
+clock of a run, read again unchanged on the next sighting).
 
-1. **Hajime seen**: the run starts at the full length and the clock then counts down. Hajime is
-   the first second it shows less (found second by second between the last frame at full length
-   and the first below it). **Link: hajime − 10 s.**
-2. **Hajime not seen**: the run starts with the clock already below full length (the broadcast
-   came back mid-contest). **Link: the first frame of the run.** It goes in the review page as
-   "started before the video".
+1. **Hajime seen**: the clock is first read below full length a few seconds after the board
+   appeared. The clock ticks with the time, so hajime is `length − value` seconds before that
+   frame (and not before the last frame still at full length): exact to about a second, with no
+   more frames to read. **Link: hajime − 10 s.**
+2. **Hajime not seen**: by the clock, the contest started before its board was first seen (the
+   broadcast came back mid-contest), or the clock was first read with more than 20 s gone, too
+   late to tell. **Link: the first frame of the run.** It goes in the review page as "started
+   before the video".
 3. **Not seen at all**: no run. **No link.** It goes in the review page with links to the previous
    and the next contest of the mat, where to start looking.
 
@@ -161,7 +168,9 @@ A local page for checking links quickly, many at a time:
 * **Uncertain contests first**, each with its problem: not found, started before the video,
   clock not read, sighting out of order, video not read. Then every other contest, for checks.
 * The decisions are saved to `corrections/<slug>.json` as hand corrections, which win over
-  `starts.json`. A ✅ is saved too: it is what the tests are checked against (section 7).
+  `starts.json`: "the start is here" as `"start"`, ✅ as `"ok": true` (nothing changes, but it is
+  what the tests are checked against, section 7), ❌ without a start as `"wrong": true` (no link
+  rather than a wrong one).
 
 Served by a small local server started by the command, so the page can write the file. Missing
 winners and other JudoManager gaps can be listed here later.

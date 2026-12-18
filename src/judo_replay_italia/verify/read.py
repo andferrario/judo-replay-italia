@@ -90,6 +90,7 @@ def read_tournament(t: Tournament, video_ids: list[str], open_pictures: Callable
         try:
             out.read = read_video(opened[v.video_id], reader, ReadingsFile(folder / f"{v.video_id}.jsonl"),
                                   lambda done, total: _progress(say, name, done, total))
+            (folder / f"{v.video_id}.done").write_text(f"{out.read.pictures} pictures, {out.read.lost} lost\n")
             say(f"{name}: done, {out.read.read} pictures read, {out.read.lost} lost")
         except Exception as e:  # noqa: BLE001 - one video's trouble must not stop the others
             out.failed = repr(e)

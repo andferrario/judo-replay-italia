@@ -11,7 +11,14 @@ when the contest is in another video than the one JudoManager links (or in none 
 ``"winner": "<athlete>"`` names who won a contest JudoManager left without a result, with or
 without a ``"start"``. The corrections are applied each time the page is built, so they survive a new fetch from JudoManager.
 
+From the review page (``judoreplay review``) come ``"ok": true`` (the link was checked and is
+right: nothing changes) and ``"wrong": true`` (checked and wrong, with no better start: no link).
+
 An entry ``{"title": "..."}`` replaces the tournament's title, when JudoManager's is untidy.
+
+An entry with only a ``"day"`` and a ``"video"`` is a video of the whole day beyond its mats', such
+as the finals uploaded apart: ``judoreplay read`` reads it too, and ``match`` looks there for the
+contests of that day not seen in their mat's videos.
 
 An entry with a ``"day"`` and ``"mat"`` instead of two athletes is about a whole mat:
 
@@ -27,6 +34,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from pathlib import Path
 
 from .tournament import Tournament, Video
@@ -69,47 +77,74 @@ def extra_videos(path: Path) -> list[Video]:
     return out
 
 
-def apply(t: Tournament, path: Path) -> int:
-    """Move the corrected contests of ``t`` to their real start; returns how many were corrected."""
+def day_videos(path: Path) -> list[Video]:
+    """Videos of a whole day, beyond its mats' (finals uploaded apart): mat 0."""
+    out = []
+    for e in _entries(path):
+        if "day" in e and "video" in e and "mat" not in e:
+            _check_id(path, f"day {e['day']}", e["video"])
+            out.append(Video(video_id=e["video"], day=int(e["day"]), mat=0))
+    return out
+
+
+def apply(t: Tournament, path: Path, measured: Callable[[Tournament], None] | None = None) -> int:
+    """Apply the corrections in ``path`` to ``t``; returns how many entries there are.
+
+    Whole mats first (shifts, wrong times), then ``measured`` (the starts read on the video, which
+    replace JudoManager's), then single contests, which win over both.
+    """
     entries = _entries(path)
     for e in entries:
         if "title" in e:
             t.title = e["title"]
-            continue
-        if "mat" in e:
-            if e.get("times") == "wrong":
-                for c in t.contests:
-                    if c.day == int(e["day"]) and c.mat == int(e["mat"]):
-                        c.offset = None
-            elif "shift" in e:
-                start, shift = seconds(e["from"]), int(e["shift"])
-                for c in t.contests:
-                    if (c.day == int(e["day"]) and c.mat == int(e["mat"]) and c.offset is not None
-                            and c.offset >= start and e.get("video", c.video_id) == c.video_id):
-                        c.offset = max(c.offset + shift, 0)
-            elif "video" not in e:
-                raise CorrectionError(f"{path}: day {e['day']} mat {e['mat']}: say \"video\", \"shift\" or \"times\"")
-            continue
-        pair = {e["white"].casefold(), e["blue"].casefold()}
-        found = [c for c in t.contests
-                 if {c.white.name.casefold(), c.blue.name.casefold()} == pair
-                 and ("round" not in e or c.round == e["round"])]
-        who = f"{e['white']} vs {e['blue']}"
-        if not found:
-            raise CorrectionError(f"{path}: no contest {who}")
-        if len(found) > 1:
-            raise CorrectionError(f"{path}: {who} met more than once, add its \"round\"")
-        c = found[0]
-        if "winner" in e:
-            side = {c.white.name.casefold(): "white", c.blue.name.casefold(): "blue"}.get(e["winner"].casefold())
-            if not side:
-                raise CorrectionError(f"{path}: {who}: the winner must be one of the two")
-            c.winner = side
-        elif "start" not in e:
-            raise CorrectionError(f"{path}: {who}: say \"start\" or \"winner\"")
-        if "video" in e:
-            _check_id(path, who, e["video"])
-            c.video_id = e["video"]
-        if "start" in e:
-            c.offset = seconds(e["start"])
+        elif "mat" in e:
+            _apply_to_mat(t, path, e)
+        elif "white" not in e and not ("day" in e and "video" in e):
+            raise CorrectionError(f"{path}: not a correction: {e}")
+    if measured is not None:
+        measured(t)
+    for e in entries:
+        if "white" in e:
+            _apply_to_contest(t, path, e)
     return len(entries)
+
+
+def _apply_to_mat(t: Tournament, path: Path, e: dict) -> None:
+    on_mat = [c for c in t.contests if c.day == int(e["day"]) and c.mat == int(e["mat"])]
+    if e.get("times") == "wrong":
+        for c in on_mat:
+            c.offset = None
+    elif "shift" in e:
+        start, shift = seconds(e["from"]), int(e["shift"])
+        for c in on_mat:
+            if c.offset is not None and c.offset >= start and e.get("video", c.video_id) == c.video_id:
+                c.offset = max(c.offset + shift, 0)
+    elif "video" not in e:
+        raise CorrectionError(f"{path}: day {e['day']} mat {e['mat']}: say \"video\", \"shift\" or \"times\"")
+
+
+def _apply_to_contest(t: Tournament, path: Path, e: dict) -> None:
+    pair = {e["white"].casefold(), e["blue"].casefold()}
+    found = [c for c in t.contests
+             if {c.white.name.casefold(), c.blue.name.casefold()} == pair
+             and ("round" not in e or c.round == e["round"])]
+    who = f"{e['white']} vs {e['blue']}"
+    if not found:
+        raise CorrectionError(f"{path}: no contest {who}")
+    if len(found) > 1:
+        raise CorrectionError(f"{path}: {who} met more than once, add its \"round\"")
+    c = found[0]
+    if "winner" in e:
+        side = {c.white.name.casefold(): "white", c.blue.name.casefold(): "blue"}.get(e["winner"].casefold())
+        if not side:
+            raise CorrectionError(f"{path}: {who}: the winner must be one of the two")
+        c.winner = side
+    elif not ({"start", "ok", "wrong"} & e.keys()):
+        raise CorrectionError(f"{path}: {who}: say \"start\", \"winner\", \"ok\" or \"wrong\"")
+    if "video" in e:
+        _check_id(path, who, e["video"])
+        c.video_id = e["video"]
+    if "start" in e:
+        c.offset = seconds(e["start"])
+    elif e.get("wrong"):
+        c.offset = None  # checked by hand and wrong, with no better start: no link rather than a wrong one

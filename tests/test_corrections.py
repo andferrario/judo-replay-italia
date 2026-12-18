@@ -97,3 +97,39 @@ def test_a_correction_can_tidy_the_title(tmp_path):
     t = tournament(contest())
     apply(t, write(tmp_path, [{"title": "Trofeo Italia Judo Master - Piemonte"}]))
     assert t.title == "Trofeo Italia Judo Master - Piemonte"
+
+
+def test_a_review_marks_a_link_right_or_wrong(tmp_path):
+    from judo_replay_italia.corrections import apply
+    from judo_replay_italia.tournament import Athlete, Contest, Tournament
+
+    def c(white, blue):
+        return Contest(day=1, mat=1, video_id="v", time_utc=None, offset=100, age="", category="", round="",
+                       white=Athlete(white), blue=Athlete(blue), winner=None)
+
+    right, wrong = c("Ada ROSSI", "Eva BIANCHI"), c("Ida VERDI", "Uma NERI")
+    path = tmp_path / "fix.json"
+    path.write_text(json.dumps([{"white": "Ada ROSSI", "blue": "Eva BIANCHI", "ok": True},
+                                {"white": "Ida VERDI", "blue": "Uma NERI", "wrong": True},
+                                {"day": 1, "video": "finals12345"}]))
+    apply(Tournament("t", "T", "", "", "", "", contests=[right, wrong]), path)
+    assert (right.offset, wrong.offset) == (100, None)
+
+
+def test_measured_starts_come_between_mats_and_single_contests(tmp_path):
+    from judo_replay_italia.corrections import apply
+    from judo_replay_italia.tournament import Athlete, Contest, Tournament
+
+    one = Contest(day=1, mat=1, video_id="v", time_utc=None, offset=100, age="", category="", round="",
+                  white=Athlete("Ada ROSSI"), blue=Athlete("Eva BIANCHI"), winner=None)
+    path = tmp_path / "fix.json"
+    path.write_text(json.dumps([{"white": "Ada ROSSI", "blue": "Eva BIANCHI", "start": "1:00"},
+                                {"day": 1, "mat": 1, "from": "0:00", "shift": -10}]))
+    order = []
+
+    def measured(t):
+        order.append(one.offset)  # shifted already, not yet the contest's own start
+        one.offset = 500
+
+    apply(Tournament("t", "T", "", "", "", "", contests=[one]), path, measured)
+    assert order == [90] and one.offset == 60
