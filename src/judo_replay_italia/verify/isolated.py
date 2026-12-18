@@ -2,8 +2,7 @@
 
 Apple Vision aborts the whole process on some ordinary frames (a memory error inside its text
 detector, the same frame every time). Behind this wrapper a fresh process reads that picture again,
-retouched so as not to hit the same fault; if that fails too, the picture is simply unread, like
-one where the text is not seen.
+retouched so as not to hit the same fault; if that fails too, the picture is Unreadable.
 """
 from __future__ import annotations
 
@@ -11,7 +10,7 @@ import multiprocessing
 from collections.abc import Callable
 from multiprocessing.connection import Connection
 
-from .ports import TextLine, TextReader
+from .ports import TextLine, TextReader, Unreadable
 
 
 class IsolatedReader:
@@ -34,7 +33,8 @@ class IsolatedReader:
             self.retouched += lines is not None
         if lines is None:
             self.unread += 1
-        return lines or []
+            raise Unreadable("the text reader crashed on this picture, retouched or not")
+        return lines
 
     def _try(self, image: bytes) -> list[TextLine] | None:
         """The lines read, or None if the worker died on the picture."""
@@ -58,6 +58,11 @@ class IsolatedReader:
         self._worker = self._context.Process(target=_serve, args=(self._make_reader, theirs), daemon=True)
         self._worker.start()
         theirs.close()
+        try:
+            self._pipe.recv()  # ready: the reader is built
+        except EOFError:
+            self._stop()
+            raise RuntimeError("the text reader's process could not start") from None
 
     def _stop(self) -> None:
         if self._worker is not None:
@@ -69,6 +74,7 @@ class IsolatedReader:
 
 def _serve(make_reader: Callable[[], TextReader], pipe: Connection) -> None:
     reader = make_reader()
+    pipe.send("ready")
     while True:
         try:
             image = pipe.recv_bytes()

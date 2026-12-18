@@ -11,6 +11,11 @@ class Reading:
 
     second: float
     lines: tuple[str, ...]
+    lost: bool = False  # the reader failed on the picture: nothing is known, unlike a picture without text
+
+
+class Unreadable(Exception):
+    """A text reader failed on a picture, and no retry helped."""
 
 
 @dataclass(frozen=True)
@@ -25,7 +30,7 @@ class TextLine:
 
 class TextReader(Protocol):
     def read(self, image: bytes) -> list[TextLine]:
-        """The lines of text in an encoded image (PNG, JPEG)."""
+        """The lines of text in an encoded image (PNG, JPEG); raises Unreadable if it cannot tell."""
 
 
 class Viewer(Protocol):

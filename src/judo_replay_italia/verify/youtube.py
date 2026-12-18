@@ -17,7 +17,7 @@ import imageio_ffmpeg
 import requests
 import yt_dlp
 
-from .ports import Reading, TextReader
+from .ports import Reading, TextReader, Unreadable
 
 HEIGHT = 720  # reads every frame of small scoreboards, where 360p misses one in five
 PARALLEL = 4  # downloads at a time: more is not faster
@@ -56,7 +56,10 @@ class YouTubeViewer:
             capture_output=True, check=True).stdout
         if not png:  # past the last picture of the segment: nothing to read
             return Reading(second, ())
-        return Reading(second, tuple(line.text for line in self._reader.read(png)))
+        try:
+            return Reading(second, tuple(line.text for line in self._reader.read(png)))
+        except Unreadable:
+            return Reading(second, (), lost=True)
 
     def clean_up(self) -> None:
         """Delete what was downloaded: hundreds of MB for a long video."""
@@ -70,7 +73,11 @@ class YouTubeViewer:
         first = round(sum(f["duration"] for f in sb["fragments"][:i]) / every)
         count = min(rows * cols, math.ceil(sb["fragments"][i]["duration"] / every))
         lines: list[list[str]] = [[] for _ in range(rows * cols)]
-        for line in self._reader.read(sheet):
+        try:
+            read = self._reader.read(sheet)
+        except Unreadable:
+            return [Reading((first + k) * every, (), lost=True) for k in range(count)]
+        for line in read:
             col = min(cols - 1, int((line.left + line.width / 2) * cols))
             row = min(rows - 1, int((line.top + line.height / 2) * rows))
             lines[row * cols + col].append(line.text)

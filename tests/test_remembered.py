@@ -42,3 +42,19 @@ def test_a_line_cut_short_by_a_stop_is_read_again(tmp_path):
     third = CountingViewer()
     RememberingViewer(third, tmp_path).frame(8)
     assert third.asked == []
+
+
+class FailingOnce(CountingViewer):
+    def frame(self, second):
+        if not self.asked:
+            self.asked.append(second)
+            return Reading(second, (), lost=True)
+        return super().frame(second)
+
+
+def test_a_picture_the_reader_failed_on_is_read_again_next_time(tmp_path):
+    viewer = FailingOnce()
+    seen = RememberingViewer(viewer, tmp_path)
+    assert seen.frame(5).lost
+    assert seen.frame(5).lines == ("5", "POTOČNIK")
+    assert viewer.asked == [5, 5]

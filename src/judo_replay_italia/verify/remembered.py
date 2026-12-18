@@ -2,6 +2,7 @@
 
 Readings go to the video's working folder as they are made: thumbnails in one file, frames one
 line each, appended. A new run reads them back and asks the real viewer only for what is missing.
+A picture the reader failed on is not written down: the next run tries it again.
 """
 from __future__ import annotations
 
@@ -26,6 +27,8 @@ class RememberingViewer:
         if self._thumbnails.exists():
             return [_reading(d) for d in json.loads(self._thumbnails.read_text(encoding="utf-8"))]
         readings = self._viewer.thumbnails()
+        if any(r.lost for r in readings):
+            return readings
         part = self._thumbnails.with_suffix(".part")
         part.write_text(json.dumps([_record(r) for r in readings], ensure_ascii=False), encoding="utf-8")
         part.rename(self._thumbnails)
@@ -34,6 +37,8 @@ class RememberingViewer:
     def frame(self, second: int) -> Reading:
         if second not in self._frames:
             reading = self._viewer.frame(second)
+            if reading.lost:
+                return reading
             with self._frames_file.open("a", encoding="utf-8") as f:
                 f.write(_line(reading))
             self._frames[second] = reading

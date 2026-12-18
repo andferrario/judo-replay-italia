@@ -3,7 +3,7 @@ import os
 import pytest
 
 from judo_replay_italia.verify.isolated import IsolatedReader
-from judo_replay_italia.verify.ports import TextLine
+from judo_replay_italia.verify.ports import TextLine, Unreadable
 
 
 class EchoReader:
@@ -41,7 +41,8 @@ def test_a_crash_is_retried_on_the_retouched_picture(reader):
 def test_a_picture_that_always_crashes_is_unread_and_the_next_is_read():
     r = IsolatedReader(EchoReader, retouch=lambda image: image)
     try:
-        assert r.read(b"crash") == []
+        with pytest.raises(Unreadable):
+            r.read(b"crash")
         assert texts(r.read(b"3:58")) == ["3:58"]
         assert (r.retouched, r.unread) == (0, 1)
     finally:
@@ -52,3 +53,14 @@ def test_an_ordinary_error_reaches_the_caller(reader):
     with pytest.raises(ValueError):
         reader.read(b"fail")
     assert texts(reader.read(b"3:57")) == ["3:57"]
+
+
+class BrokenReader:
+    def __init__(self):
+        raise ImportError("no Vision here")
+
+
+def test_a_reader_that_cannot_start_stops_the_run():
+    r = IsolatedReader(BrokenReader)
+    with pytest.raises(RuntimeError):
+        r.read(b"4:00")
