@@ -28,7 +28,7 @@ LEAD_SECONDS = 10  # the link opens this long before hajime
 RUN_GAP = 600.0  # seconds without a sighting that still keep a run going: a board hidden by replays, a long golden score
 MARGIN = 0.03  # around a learnt place, as a fraction of the picture
 MIN_CONTESTS = 5  # different contests that make a place, fewer on a video with few contests
-READ_LATE = 8  # seconds gone at the first clock read: past it the board was missing, too late to trust
+READ_LATE = 5  # seconds gone at the first clock read: past it the board was missing, too late to trust
 CLOCK_REACH = 0.3  # how far from the names a scoreboard's clock may be, as a fraction of the picture
 
 

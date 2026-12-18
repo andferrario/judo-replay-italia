@@ -141,8 +141,9 @@ clock of a run, read again unchanged on the next sighting).
    more frames to read. **Link: hajime − 10 s.** This holds too when the board appears only once
    the clock runs (often, on real broadcasts): the clock still says when it started.
 2. **Hajime not seen**: the video began mid-contest (by the clock, hajime is before the video), or
-   the clock is first read with more than 8 s of the contest gone: frames are 5–7 s apart, so a
-   board shown all along is read sooner, and a matte may already have stopped the clock. **Link: where the board first
+   the clock is first read with more than 5 s of the contest gone: the board is almost always seen
+   waiting at full length before hajime (203 contests of 209 on A1 mats 1–3), so a board first read
+   later was missing, and a matte may already have stopped the clock. **Link: where the board first
    appears.** It goes in the review page as "hajime not seen".
 3. **Not seen at all**: no run. **No link.** It goes in the review page with links to the previous
    and the next contest of the mat, where to start looking.

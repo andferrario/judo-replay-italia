@@ -135,10 +135,10 @@ def test_a_board_shown_only_once_the_clock_runs_is_timed_by_its_clock():
     w, b = (s.split()[1] for s in surnames(6))
     contests.append(contest(6, *surnames(6)))
     at = video.at
-    video.fought(w, b, waiting=0, start_at=240 - 7 + int(STEP))
+    video.fought(w, b, waiting=0, start_at=240 - 4 + int(STEP))
     result = match_mat(1, 1, contests, [("v", video.readings)])
     late = result.timed[-1]
-    assert (late.how, late.hajime, late.second) == (HAJIME, at - 7, at - 7 - 10)
+    assert (late.how, late.hajime, late.second) == (HAJIME, at - 4, at - 4 - 10)
 
 
 def test_a_name_read_with_its_club_beyond_the_board_still_counts():
