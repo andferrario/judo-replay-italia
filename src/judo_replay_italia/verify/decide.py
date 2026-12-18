@@ -44,12 +44,12 @@ def decide(video: Video, sightings: list[Sighting], missing_seconds: int | None)
         if len(run) >= MIN_RUN:
             new_level = _most_of(run)
             along = [s for s in run if _fine(s.delta - new_level)]
-            shifts.append(_shift(video, along, new_level - level))
-            starts += [_start(s) for s in run if s not in along]
+            shifts.append(_shift(video, along, level, new_level))
+            starts += [_start(video, s) for s in run if s not in along]
             level = new_level
             i += len(run)
         else:
-            starts.append(_start(found[i]))
+            starts.append(_start(video, found[i]))
             i += 1
     d.corrections = shifts + starts
     if missing_seconds is not None and abs(-level - missing_seconds) > CUT_NOISE_SECONDS:
@@ -79,21 +79,23 @@ def _run(found: list[Sighting], i: int, level: int) -> list[Sighting]:
     return run
 
 
-def _shift(video: Video, run: list[Sighting], shift: int) -> dict:
-    first = run[0].target
+def _shift(video: Video, run: list[Sighting], level: int, new_level: int) -> dict:
+    """``level``: how much earlier contests already are when the run begins, by the shifts before
+    it. Those apply first, so this shift starts from where they moved its first contest."""
+    first, shift = run[0].target, new_level - level
     return {
         "day": video.day, "mat": video.mat, "video": video.video_id,
-        "from": moment(max(0, first.expected - LEAD_SECONDS)), "shift": shift,
+        "from": moment(max(0, first.expected + level - LEAD_SECONDS)), "shift": shift,
         "why": f"verify: {len(run)} contests in a row start {abs(shift)} s "
                f"{'before' if shift < 0 else 'after'} their time",
         "seen": [_seen(s) for s in run[:EXAMPLES]],
     }
 
 
-def _start(s: Sighting) -> dict:
+def _start(video: Video, s: Sighting) -> dict:
     c = s.target.contest
     return {
-        "white": c.white.name, "blue": c.blue.name, "round": c.round,
+        "white": c.white.name, "blue": c.blue.name, "round": c.round, "video": video.video_id,
         "start": moment(max(0, s.start - LEAD_SECONDS)),
         "why": f"verify: found {s.delta:+d} s from its time",
         "seen": [_seen(s)],

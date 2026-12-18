@@ -160,7 +160,7 @@ def test_clocks_of_other_mats_are_not_taken_for_this_one():
 def sightings(deltas):
     """Contests expected every 300 s, found ``delta`` seconds from there (None: not found)."""
     names = [("Anna ROSSI", "Lucia BIANCHI"), ("Carla VERDI", "Sara NERI"), ("Paola BRUNI", "Elena NERO"),
-             ("Ida GIALLI", "Eva BLU"), ("Rita ROSA", "Lia VIOLA"), ("Ada GRIGI", "Noemi AZZURRI")]
+             ("Ida GIALLI", "Eva BLU"), ("Rita ROSA", "Lia VIOLA"), ("Ada GRIGI", "Noemi AZZURRI"), ("Gaia MORI", "Bianca FERRI")]
     targets = [Target(contest(*names[i]), 300 * (i + 1)) for i in range(len(deltas))]
     return [Sighting(t, None if d is None else t.expected + d, Reading(0, ("x",)))
             for t, d in zip(targets, deltas)]
@@ -197,3 +197,22 @@ def test_a_contest_off_on_its_own_gets_its_own_start():
 def test_shifts_that_do_not_match_the_missing_seconds_are_an_anomaly():
     d = decide(VIDEO, sightings([-26, -25, None]), missing_seconds=90)
     assert len(d.anomalies) == 1 and len(d.missing) == 1
+
+
+def test_applied_corrections_open_every_contest_just_before_its_clock(tmp_path):
+    import json
+    from types import SimpleNamespace
+
+    from judo_replay_italia.corrections import apply
+    from judo_replay_italia.tournament import LEAD_SECONDS
+
+    video = Video("PjpfQn4-e3w", 1, 1)
+    found = sightings([0, -7, -6, -29, -57, -30, -29])  # two cuts, contests off on their own
+    for s in found:
+        s.target.contest.video_id = video.video_id
+        s.target.contest.offset = s.target.expected - LEAD_SECONDS  # JudoManager's link
+    (tmp_path / "t.auto.json").write_text(json.dumps(decide(video, found, missing_seconds=29).corrections))
+    apply(SimpleNamespace(title="", contests=[s.target.contest for s in found]), tmp_path / "t.json")
+    for s in found:
+        assert -2 <= s.target.contest.offset - (s.start - LEAD_SECONDS) <= 15
+    assert found[4].target.contest.offset == found[4].start - LEAD_SECONDS

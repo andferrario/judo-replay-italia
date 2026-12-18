@@ -14,7 +14,8 @@ def targets_of(t: Tournament, video: Video) -> list[Target]:
         return []
     timed = sorted((c for c in t.contests if c.video_id == video.video_id and c.time_utc and not c.walkover),
                    key=lambda c: c.time_utc)
-    return [Target(c, round(parse_utc(c.time_utc).timestamp() - video.stream_start)) for c in timed]
+    # Truncated as the links are (``offset_in_video``), so a shift "from" a contest includes it.
+    return [Target(c, int(parse_utc(c.time_utc).timestamp() - video.stream_start)) for c in timed]
 
 
 def verify_video(t: Tournament, video: Video, viewer: Viewer,
