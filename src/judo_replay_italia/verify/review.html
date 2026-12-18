@@ -47,7 +47,7 @@
 <header>
   <h1 id="title">Revisione link</h1>
   <div class="tabs" id="tabs"></div>
-  <div class="keys">↑ ↓ incontro · <b>O</b> giusto · <b>X</b> sbagliato · <b>H</b> hajime qui · <b>Spazio</b> play/pausa</div>
+  <div class="keys">↑ ↓ incontro · <b>O</b> giusto · <b>X</b> sbagliato · <b>L</b> link qui · <b>Spazio</b> play/pausa</div>
 </header>
 <main>
   <div id="list"></div>
@@ -130,7 +130,7 @@ function row(c, i) {
     <div class="who"><b>${c.white}</b> – <b>${c.blue}</b>${why}<div class="sub">${c.category} · ${c.round}</div>${near}</div>
     <div class="acts"><button data-v="ok" title="giusto (O)" class="${c.decision === "ok" ? "on" : ""}">✅</button>
       <button data-v="wrong" title="sbagliato (X)" class="${c.decision === "wrong" ? "on" : ""}">❌</button>
-      <button data-v="start" title="hajime qui (H): metti in pausa quando parte il cronometro" class="${c.decision === "start" ? "on" : ""}">⏱</button></div>`;
+      <button data-v="start" title="link qui (L): metti in pausa dove vuoi che parta il video" class="${c.decision === "start" ? "on" : ""}">⏱</button></div>`;
   r.onclick = e => {
     const v = e.target.dataset.v, n = e.target.dataset.near;
     select(i, !v);
@@ -176,7 +176,7 @@ async function decide(i, verdict) {
   }
   await fetch("/decision", { method: "POST", body: JSON.stringify(body) });
   c.decision = verdict;
-  if (verdict === "start") { c.video = body.video; c.start = Math.max(0, body.second - 10); }
+  if (verdict === "start") { c.video = body.video; c.start = body.second; }
   render();
 }
 
@@ -188,8 +188,8 @@ document.addEventListener("keydown", e => {
     e.preventDefault();
     const next = order[Math.max(0, Math.min(order.length - 1, at + (e.key === "ArrowDown" ? 1 : -1)))];
     if (next != null) select(next);
-  } else if (current != null && "oxh".includes(e.key.toLowerCase())) {
-    decide(current, { o: "ok", x: "wrong", h: "start" }[e.key.toLowerCase()]);
+  } else if (current != null && "oxl".includes(e.key.toLowerCase())) {
+    decide(current, { o: "ok", x: "wrong", l: "start" }[e.key.toLowerCase()]);
   } else if (e.key === " " && player) {
     e.preventDefault();
     player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();

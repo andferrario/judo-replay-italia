@@ -168,14 +168,14 @@ A local page for checking links quickly, many at a time:
 * The contests of a day and mat in a list; a **player that stays open**, as on the site. Clicking
   a contest moves the player to its link, without opening YouTube.
 * For each contest: **✅ right** (the link opens before hajime, the athletes stepping on or bowing),
-  **❌ wrong**, and **"hajime here"**: pause the player when the clock starts and press it; the
-  second is taken from the player and the link opens 10 s before it, as for the starts read on the
-  video. Hajime is marked rather than the link itself because it is one exact moment, the same the
-  tool measures, so the reference compares like with like.
+  **❌ wrong**, and **"link here"**: pause the player where the link should open and press it; the
+  second is taken from the player and is the link as is. The link is marked rather than hajime
+  because where hajime is missing (a stream starting or coming back mid-contest) the user chooses
+  what the viewer sees first, such as the broadcast's opening screen.
 * **Uncertain contests first**, each with its problem: not found, hajime not seen,
   clock not read, sighting out of order, video not read. Then every other contest, for checks.
 * The decisions are saved to `corrections/<slug>.json` as hand corrections, which win over
-  `starts.json`: "hajime here" as `"start"` (10 s before it), ✅ as `"ok": true` (nothing changes, but it is
+  `starts.json`: "link here" as `"start"`, ✅ as `"ok": true` (nothing changes, but it is
   what the tests are checked against, section 7), ❌ without a start as `"wrong": true` (no link
   rather than a wrong one).
 
