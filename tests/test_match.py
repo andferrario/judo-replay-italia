@@ -141,6 +141,20 @@ def test_a_board_shown_only_once_the_clock_runs_is_timed_by_its_clock():
     assert (late.how, late.hajime, late.second) == (HAJIME, at - 7, at - 7 - 10)
 
 
+def test_a_name_read_with_its_club_beyond_the_board_still_counts():
+    contests, video = contests_and_video()
+    w, b = (s.split()[1] for s in surnames(6))
+    contests.append(contest(6, *surnames(6)))
+    for _ in range(2):  # a big board in the middle: OCR joins the blue name with its club
+        video.frame([TextLine(w, 0.10, 0.90, 0.15, 0.03), TextLine(mm(240), 0.45, 0.90, 0.05, 0.03),
+                     TextLine(f"{b} 05VR1810-VALPOLICELLA", 0.60, 0.90, 0.38, 0.03)])
+    waited = video.at - STEP
+    video.at += 6
+    video.fought(w, b, waiting=0, start_at=240 - 12 + int(STEP))
+    late = match_mat(1, 1, contests, [("v", video.readings)]).timed[-1]
+    assert (late.how, late.hajime) == (HAJIME, max(waited, video.at - 6 * STEP - 12))
+
+
 def test_a_contest_never_seen_has_no_link():
     contests, video = contests_and_video()
     contests.insert(3, contest(2, "Carla NEVERSEEN", "Dora ABSENT"))

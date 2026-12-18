@@ -115,7 +115,9 @@ on a video with few contests); then, near each, the spot where a clock is read m
 scoreboard's clock, not a screen's in the background. A video may have more than one place (A1
 has a different board in the morning and in the afternoon; the arena's own screens of the same
 mat show the same contest). Text outside every place is ignored, and only the clock at the
-place's clock spot is read: screens of other mats in the background, banners, sponsors.
+place's clock spot is read: screens of other mats in the background, banners, sponsors. A line
+counts for a place when it touches it: OCR often joins a name with the club beside it, a line that
+runs out of the board.
 
 **A video with no scoreboard place stops** with an error: "no broadcast scoreboard found". Nothing
 is written for it; a solution is found when such a tournament comes.
@@ -139,7 +141,8 @@ clock of a run, read again unchanged on the next sighting).
    more frames to read. **Link: hajime − 10 s.** This holds too when the board appears only once
    the clock runs (often, on real broadcasts): the clock still says when it started.
 2. **Hajime not seen**: the video began mid-contest (by the clock, hajime is before the video), or
-   the board is first seen with more than 20 s of the contest gone. **Link: where the board first
+   the clock is first read with more than 8 s of the contest gone: frames are 5–7 s apart, so a
+   board shown all along is read sooner, and a matte may already have stopped the clock. **Link: where the board first
    appears.** It goes in the review page as "hajime not seen".
 3. **Not seen at all**: no run. **No link.** It goes in the review page with links to the previous
    and the next contest of the mat, where to start looking.
