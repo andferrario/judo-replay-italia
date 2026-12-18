@@ -85,13 +85,9 @@ To keep the Python interpreter inside the project too, run the first install as 
 uv run judoreplay fetch "https://portal.judomanager.com/competition/<competition>/watch"
 ```
 
-The fetched data goes to `tournaments/<competition>/tournament.json`. Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream times already saved; `--refresh-videos` asks YouTube again. Besides what the site shows, the saved data keeps each stream's end time (end − start − length is what a cut broadcast lacks) and each athlete's JudoManager id, the same in every tournament.
+The fetched data goes to `tournaments/<competition>/tournament.json`. Running `fetch` again refreshes the contests (useful during a tournament) but reuses the stream times already saved; `--refresh-videos` asks YouTube again. Besides what the site shows, the saved data keeps each stream's end time and each athlete's JudoManager id, the same in every tournament (for finding an athlete across tournaments later).
 
 `judoreplay export` writes the website's data, with the corrections applied, into `data/`: `index.json` and one `tournaments/<competition>.json` each. That is the contract between this package and the website, described in [CONTRACT.md](CONTRACT.md).
-
-`judoreplay check [<competition>…]` lists what the saved data alone says is wrong with the links, without looking at any video: broadcasts the video lacks seconds of, mats whose start times are too close to be true, contests whose time falls outside their video, mats without a video. It reads JudoManager's data as fetched, so problems already fixed by hand corrections still show. It is the first step of checking start times against the video, see [design/video-check.md](design/video-check.md).
-
-`judoreplay verify <competition> [--video <YouTube id>]` then looks at the videos themselves (on a Mac: `uv sync --extra video` first). For each contest it finds the second its clock starts, and writes the corrections it finds to `corrections/<competition>.auto.json`, in the format of the hand ones, with what it read on screen as evidence; `export` applies them, and a hand correction for the same contest or mat wins. A report of the run, with links to every correction and to what is left to check by hand, goes to `.verify/<competition>.md`. Its working folder is `.verify/`, which git ignores: downloads are deleted after each video, while what was read on screen stays, so a stopped run resumes and a changed rule is tried again without the video (delete a video's folder to read it again). Videos are checked four at a time (`--at-once` to change it).
 
 ### Correcting a start time
 

@@ -1,17 +1,8 @@
-"""What the check needs from the outside world: pictures of a video, and text read from them."""
+"""What the video check needs from a text reader: the lines of text in a picture, with where they are."""
 from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Protocol
-
-
-@dataclass(frozen=True)
-class Reading:
-    """The text read from one picture of the video, at ``second`` into it."""
-
-    second: float
-    lines: tuple[str, ...]
-    lost: bool = False  # the reader failed on the picture: nothing is known, unlike a picture without text
 
 
 class Unreadable(Exception):
@@ -31,13 +22,3 @@ class TextLine:
 class TextReader(Protocol):
     def read(self, image: bytes) -> list[TextLine]:
         """The lines of text in an encoded image (PNG, JPEG); raises Unreadable if it cannot tell."""
-
-
-class Viewer(Protocol):
-    duration: int  # seconds
-
-    def thumbnails(self) -> list[Reading]:
-        """A rough reading of the whole video: one small picture every few seconds."""
-
-    def frame(self, second: int) -> Reading:
-        """A sharp reading of the video at this second."""

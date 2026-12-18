@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Checking start times against the video (`judoreplay verify`): runs on a Mac.
+# Timing contests from the video (design/video-check.md): runs on a Mac.
 video = [
     "imageio-ffmpeg>=0.5",
     "pyobjc-framework-Vision>=10; sys_platform == 'darwin'",
