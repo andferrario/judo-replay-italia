@@ -22,7 +22,8 @@ def write(path: Path, results: list[MatResult], videos: dict[tuple[int, int], li
         "videos": videos.get((r.day, r.mat), []),
         "no_scoreboard": r.no_scoreboard,
         "contests": [_timed(t) for t in r.timed],
-        "strays": [{**_who(s.contest), "video": s.video, "first": s.first, "last": s.last} for s in r.strays],
+        "strays": [{**_who(s.contest), "video": s.video, "first": s.first, "last": s.last, "winner": s.winner}
+                   for s in r.strays],
     } for r in results]}
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -60,5 +61,5 @@ def _who(c: Contest) -> dict:
 def _timed(t: Timed) -> dict:
     return {**_who(t.contest), "how": t.how, "video": t.video or None,
             "start": None if t.second is None else int(t.second),
-            "hajime": t.hajime, "seen": list(t.seen) if t.seen else None,
+            "hajime": t.hajime, "seen": list(t.seen) if t.seen else None, "winner": t.winner,
             "clocks": [[s, f"{v // 60}:{v % 60:02d}"] for s, v in t.clocks]}

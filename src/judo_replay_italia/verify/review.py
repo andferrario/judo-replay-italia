@@ -28,6 +28,7 @@ def page_data(title: str, starts_data: dict, entries: list[dict], jm_videos: dic
         for e in mat["contests"]:
             row = {k: e[k] for k in ("white", "blue", "round", "time", "category", "how", "video", "start")}
             row["doubt"] = e["how"] != HAJIME
+            row["seen"], row["seen_video"], row["seen_winner"] = e.get("seen"), e["video"], _side(e, e.get("winner"))
             d = decided.get(_key(e)) or decided.get(_key({**e, "round": ""}))
             if d is not None:
                 row["decision"] = "ok" if d.get("ok") else "wrong" if d.get("wrong") else "start" if "start" in d else ""
@@ -42,7 +43,7 @@ def page_data(title: str, starts_data: dict, entries: list[dict], jm_videos: dic
                     if row[near]:
                         row[near] = {k: row[near][k] for k in ("white", "blue", "video", "start")}
         mats.append({"day": mat["day"], "mat": mat["mat"], "videos": mat["videos"],
-                     "contests": rows, "strays": mat["strays"]})
+                     "contests": rows, "strays": [_stray(s, rows) for s in mat["strays"]]})
     first_video = next((v for ids in jm_videos.values() for v in ids), "")
     return {"title": title, "mats": mats, "video": first_video}
 
@@ -108,6 +109,29 @@ def serve(title: str, starts_path: Path, corrections_path: Path, jm_videos: dict
             pass
 
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+
+def _stray(s: dict, rows: list[dict]) -> dict:
+    """A run left out, told plainly: its contest (``i``, flagged on its own row with this other
+    passage) and, when the contest has no run of its own, the contests it falls between."""
+    out = {**s, "winner": _side(s, s.get("winner"))}
+    i = next((k for k, r in enumerate(rows) if (r["white"], r["blue"], r["round"]) == (s["white"], s["blue"], s["round"])),
+             None)
+    out["i"] = i
+    if i is not None:
+        rows[i]["doubt"] = True
+        rows[i].setdefault("others", []).append({k: out[k] for k in ("video", "first", "last", "winner")})
+    if i is None or not rows[i]["seen"]:
+        same = [r for r in rows if r["video"] == s["video"] and r["seen"]]
+        before = max((r for r in same if r["seen"][0] < s["first"]), key=lambda r: r["seen"][0], default=None)
+        after = min((r for r in same if r["seen"][0] > s["first"]), key=lambda r: r["seen"][0], default=None)
+        out["between"] = [{k: r[k] for k in ("white", "blue", "start")} if r else None for r in (before, after)]
+    return out
+
+
+def _side(e: dict, side: str | None) -> str | None:
+    """The athlete on ``side`` ("white" or "blue") of contest ``e``."""
+    return e[side] if side in ("white", "blue") else None
 
 
 def _key(e: dict) -> tuple[str, str, str]:

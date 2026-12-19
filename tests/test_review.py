@@ -31,3 +31,21 @@ def test_a_decision_replaces_the_earlier_review_of_the_same_contest():
     assert decide(two, {"white": "Ada ROSSI", "blue": "Eva BIANCHI", "round": "1/32", "verdict": ""}) == entries
     rows = page_data("T", starts_data(), two, {})["mats"][0]["contests"]
     assert (rows[0]["decision"], rows[0]["start"]) == ("start", 3725)
+
+
+def test_a_passage_left_out_says_where_the_contest_was_seen_and_who_won_each_time():
+    data = starts_data()
+    rows = data["mats"][0]["contests"]
+    rows[0].update(seen=[90, 400], winner="blue")
+    rows[2].update(seen=[690, 900])
+    data["mats"][0]["strays"] = [
+        {"white": "Ada ROSSI", "blue": "Eva BIANCHI", "round": "1/32", "video": "v", "first": 500, "last": 600,
+         "winner": "white"},
+        {"white": "Ida VERDI", "blue": "Uma NERI", "round": "1/32", "video": "v", "first": 450, "last": 480,
+         "winner": None}]
+    mat = page_data("T", data, [], {})["mats"][0]
+    kept, between = mat["strays"]
+    assert kept["i"] == 0 and kept["winner"] == "Ada ROSSI" and "between" not in kept
+    assert mat["contests"][0]["doubt"] and mat["contests"][0]["seen_winner"] == "Eva BIANCHI"
+    assert mat["contests"][0]["others"] == [{"video": "v", "first": 500, "last": 600, "winner": "Ada ROSSI"}]
+    assert [n["white"] for n in between["between"]] == ["Ada ROSSI", "Ola GIALLI"]

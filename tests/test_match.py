@@ -174,6 +174,17 @@ def test_a_contest_seen_out_of_order_is_left_out_and_reported():
     assert [s.contest.white.name for s in result.strays] == [surnames(1)[0]]
 
 
+def test_the_winner_screen_after_each_passage_is_kept():
+    contests, video = contests_and_video(6)
+    w, b = (s.split()[1] for s in surnames(1))
+    video.frame([TextLine(w, 0.1, 0.9, 0.15, 0.03), TextLine("WINNER", 0.3, 0.9, 0.1, 0.03)])
+    video.fought(w, b)  # the contest resumed after a decision was overturned
+    video.frame([TextLine(b, 0.1, 0.9, 0.15, 0.03), TextLine("WINNER", 0.3, 0.9, 0.1, 0.03)])
+    result = match_mat(1, 1, contests, [("v", video.readings)])
+    assert [(s.contest.white.name, s.winner) for s in result.strays] == [(surnames(1)[0], "blue")]
+    assert result.timed[0].winner is None
+
+
 def test_a_mats_videos_are_one_timeline():
     contests, first = contests_and_video(6)
     second = Video()

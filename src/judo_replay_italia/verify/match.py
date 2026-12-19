@@ -30,6 +30,7 @@ MARGIN = 0.03  # around a learnt place, as a fraction of the picture
 MIN_CONTESTS = 5  # different contests that make a place, fewer on a video with few contests
 READ_LATE = 5  # seconds gone at the first clock read: past it the board was missing, too late to trust
 CLOCK_REACH = 0.3  # how far from the names a scoreboard's clock may be, as a fraction of the picture
+WINNER_WAIT = 15.0  # seconds after a run's last sighting its "WINNER" screen may still come
 
 
 @dataclass(frozen=True)
@@ -100,6 +101,7 @@ class Run:
 
     contest: int  # its place in JudoManager's order
     sightings: list[Sighting]
+    winner: str | None = None  # "white" or "blue", as the broadcast's "WINNER" screen shows at its end
 
     @property
     def video(self) -> str:
@@ -135,6 +137,7 @@ class Timed:
     second: float | None = None  # where the link opens, into ``video``
     hajime: float | None = None
     seen: tuple[float, float] | None = None  # first and last sighting
+    winner: str | None = None  # "white" or "blue", as shown on the video at the end of the sightings
     clocks: list[tuple[float, int]] = field(default_factory=list)  # the first clocks read, as evidence
 
 
@@ -146,6 +149,7 @@ class Stray:
     video: str
     first: float
     last: float
+    winner: str | None = None
 
 
 @dataclass
@@ -178,8 +182,22 @@ def find_runs(contests: Sequence[Contest], videos: Sequence[tuple[str, Sequence[
             continue
         sightings = [(i, Sighting(video_id, part, r.second, clk))
                      for r in frames for i, clk in _shown(r.lines, names, recognise, found)]
-        runs += _runs(sightings)
+        found_runs = _runs(sightings)
+        for run in found_runs:
+            run.winner = _winner(frames, run.last, names[run.contest], recognise)
+        runs += found_runs
     return runs, places, empty
+
+
+def _winner(frames: Sequence[Reading], last: float, names: tuple[str, str], recognise: _Recogniser) -> str | None:
+    """Who the broadcast names winner just after a run: a frame with "WINNER" and only one of the two."""
+    for r in frames:
+        if not last - 5 <= r.second <= last + WINNER_WAIT or not any("WINNER" in words(x.text) for x in r.lines):
+            continue
+        white, blue = (any(recognise(x, n) for x in r.lines) for n in names)
+        if white != blue:
+            return "white" if white else "blue"
+    return None
 
 
 def learn_places(frames: Sequence[Reading], names: Sequence[tuple[str, str]], recognise: _Recogniser) -> list[Place]:
@@ -299,7 +317,8 @@ def time_contest(c: Contest, run: Run | None, length: int | None) -> Timed:
     if run is None:
         return Timed(c, NOT_SEEN)
     clocks = [(s.second, s.clock) for s in run.sightings if s.clock is not None]
-    timed = Timed(c, NO_CLOCK, run.video, run.first, seen=(run.first, run.last), clocks=clocks[:6])
+    timed = Timed(c, NO_CLOCK, run.video, run.first, seen=(run.first, run.last), winner=run.winner,
+                  clocks=clocks[:6])
     if not clocks or length is None:
         return timed
     if any(value > length for _, value in clocks[:3]):
@@ -333,7 +352,7 @@ def match_mat(day: int, mat: int, contests: Sequence[Contest],
     chosen, left = place_runs(ordered, runs)
     lengths = full_lengths([(c, r) for c, r in zip(ordered, chosen) if r is not None])
     timed = [time_contest(c, r, lengths.get(c.age, lengths.get(""))) for c, r in zip(ordered, chosen)]
-    strays = [Stray(ordered[r.contest], r.video, r.first, r.last) for r in left if len(r.sightings) >= 2]
+    strays = [Stray(ordered[r.contest], r.video, r.first, r.last, r.winner) for r in left if len(r.sightings) >= 2]
     return MatResult(day, mat, timed, strays, places, empty)
 
 

@@ -97,17 +97,46 @@ function render() {
     const h = document.createElement("h2");
     h.innerHTML = `Avvistamenti scartati <span class="count">${m.strays.length}</span>`;
     list.appendChild(h);
-    m.strays.forEach(s => {
-      const r = document.createElement("div");
-      r.className = "row";
-      r.innerHTML = `<span class="at">${mmss(s.first)}</span><div class="who"><b>${s.white}</b> – <b>${s.blue}</b>
-        <div class="sub">visto fuori ordine o due volte, fino a ${mmss(s.last)} · ${s.video}</div></div><span></span>`;
-      r.onclick = () => play(s.video, s.first);
-      list.appendChild(r);
-    });
+    m.strays.forEach(s => list.appendChild(strayRow(s, m)));
   }
   section(list, `Tutti gli incontri <span class="count">${m.contests.length}</span>`, m.contests.map((c, i) => [c, i]));
   if (current != null) mark(current);
+}
+
+const won = w => w ? ` (vince <b>${w}</b>)` : "";
+const pair = c => c ? `${c.white} – ${c.blue}` : "";
+
+// A run of sightings left out, told plainly: where the board was seen, and why it was not used.
+function strayRow(s, m) {
+  const c = s.i != null ? m.contests[s.i] : null;
+  let story = `Tabellone visto da <a data-video="${s.video}" data-go="${s.first}">${mmss(s.first)}</a> a ${mmss(s.last)}${won(s.winner)}.`;
+  if (c && c.seen) {
+    story += ` Non usato: l'incontro è già abbinato al passaggio da
+      <a data-video="${c.seen_video}" data-go="${c.seen[0]}">${mmss(c.seen[0])}</a> a ${mmss(c.seen[1])}${won(c.seen_winner)},
+      link ${mmss(c.start)}. Scegli tu: i tasti qui sotto valgono per l'incontro.`;
+  } else if (s.between) {
+    const [a, b] = s.between;
+    story += ` Cade tra ${a ? pair(a) : "l'inizio del video"} e ${b ? pair(b) : "la fine del video"}:
+      fuori dall'ordine di JudoManager.`;
+  }
+  const r = document.createElement("div");
+  r.className = "row" + (c && c.decision ? " done-" + c.decision : "");
+  r.innerHTML = `<span class="at">${mmss(s.first)}</span>
+    <div class="who"><b>${s.white}</b> – <b>${s.blue}</b><div class="sub">${s.round}</div><div class="near">${story}</div></div>
+    ${c ? acts(c) : "<span></span>"}`;
+  r.onclick = e => {
+    const v = e.target.dataset.v, go = e.target.dataset.go;
+    if (s.i != null) select(s.i, false);
+    if (v) decide(s.i, v);
+    else play(go != null ? e.target.dataset.video : s.video, go != null ? +go : s.first);
+  };
+  return r;
+}
+
+function acts(c) {
+  return `<div class="acts"><button data-v="ok" title="giusto (O)" class="${c.decision === "ok" ? "on" : ""}">✅</button>
+      <button data-v="wrong" title="sbagliato (X)" class="${c.decision === "wrong" ? "on" : ""}">❌</button>
+      <button data-v="start" title="link qui (L): metti in pausa dove vuoi che parta il video" class="${c.decision === "start" ? "on" : ""}">⏱</button></div>`;
 }
 
 function section(list, title, items) {
@@ -121,20 +150,26 @@ function row(c, i) {
   const r = document.createElement("div");
   r.className = "row" + (c.decision ? " done-" + c.decision : "");
   r.dataset.i = i;
-  const why = HOW[c.how] ? `<span class="badge ${c.how === "not_seen" ? "none" : ""}">${HOW[c.how]}</span>` : "";
+  let why = HOW[c.how] ? `<span class="badge ${c.how === "not_seen" ? "none" : ""}">${HOW[c.how]}</span>` : "";
+  if (c.others) why += `<span class="badge">visto ${c.others.length + 1} volte</span>`;
   let near = "";
   if (c.how === "not_seen") {
     near = `<div class="near">${c.previous ? `<a data-near="previous">◀ precedente ${mmss(c.previous.start)}</a>` : ""}${c.next ? `<a data-near="next">successivo ${mmss(c.next.start)} ▶</a>` : ""}</div>`;
   }
+  if (c.others) {
+    const passage = (video, first, last, winner) =>
+      `<a data-video="${video}" data-go="${first}">${mmss(first)}</a> – ${mmss(last)}${won(winner)}`;
+    near += `<div class="near">Tabellone visto: ${[c.seen ? passage(c.seen_video, c.seen[0], c.seen[1], c.seen_winner) + " ← usato" : ""]
+      .concat(c.others.map(o => passage(o.video, o.first, o.last, o.winner))).filter(Boolean).join(" · ")}</div>`;
+  }
   r.innerHTML = `<span class="at">${mmss(c.start)}</span>
     <div class="who"><b>${c.white}</b> – <b>${c.blue}</b>${why}<div class="sub">${c.category} · ${c.round}</div>${near}</div>
-    <div class="acts"><button data-v="ok" title="giusto (O)" class="${c.decision === "ok" ? "on" : ""}">✅</button>
-      <button data-v="wrong" title="sbagliato (X)" class="${c.decision === "wrong" ? "on" : ""}">❌</button>
-      <button data-v="start" title="link qui (L): metti in pausa dove vuoi che parta il video" class="${c.decision === "start" ? "on" : ""}">⏱</button></div>`;
+    ${acts(c)}`;
   r.onclick = e => {
-    const v = e.target.dataset.v, n = e.target.dataset.near;
-    select(i, !v);
+    const v = e.target.dataset.v, n = e.target.dataset.near, go = e.target.dataset.go;
+    select(i, !v && !n && go == null);
     if (n) play(c[n].video, c[n].start);
+    if (go != null) play(e.target.dataset.video, +go);
     if (v) decide(i, v);
   };
   return r;

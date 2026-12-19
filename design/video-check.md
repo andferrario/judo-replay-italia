@@ -128,7 +128,11 @@ is written for it; a solution is found when such a tournament comes.
 The contests of a mat appear in JudoManager's order. Each contest is placed at its **run**: its
 consecutive sightings, chosen so that runs follow the order and do not overlap, keeping as many
 sightings as possible. Sightings left out (a contest seen out of order, or seen twice) go in the
-review page; nothing is guessed from them.
+review page; nothing is guessed from them. The page tells each one plainly: where the board was
+seen, and either the passage the contest kept instead (the contest goes to "to check", showing
+both) or the two contests it falls between. For every passage it also says who the broadcast named
+winner just after it (a frame with "WINNER" and only one of the two surnames): a contest stopped,
+decided, and resumed later shows two passages with two different winners.
 
 ### Timing a contest
 
