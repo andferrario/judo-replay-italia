@@ -1,8 +1,8 @@
 # Design: timing every contest from the video
 
-Status: **approved** (2026-12-18). Replaces the first design, whose search and
-correction rules grew patch on patch; that version is in git history and on the local branch
-`archive/verify-v1`. Nothing here is code yet.
+Status: **implemented** (approved 2026-12-18, merged 2026-12-19 after A1 and Alpe Adria were
+reviewed). Replaces the first design, whose search and correction rules grew patch on patch; that
+version is in git history.
 
 ## 1. Goal
 

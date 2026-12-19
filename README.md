@@ -2,7 +2,7 @@
 
 **Timestamped YouTube links for every contest of a tournament run on [JudoManager](https://portal.judomanager.com).**
 
-Many judo tournaments are managed with JudoManager and streamed on YouTube, one long video per mat and per day. JudoManager knows which contest ran on which mat and when; YouTube knows when each live stream started. Put the two together and every contest gets a link that opens the video at the right moment. No video is downloaded or analysed.
+Many judo tournaments are managed with JudoManager and streamed on YouTube, one long video per mat and per day. JudoManager knows which contest ran on which mat and when; YouTube knows when each live stream started. Put the two together and every contest gets a link near the right moment; then the scoreboard is read on the video itself, and every link opens a few seconds before hajime.
 
 ```
 $ judoreplay fetch https://portal.judomanager.com/competition/campionato_italiano_assoluto_a2_2026/watch
@@ -34,18 +34,19 @@ A category's address uses its name (`#category/57-kg-seniores-femminile`), so a 
 
 The pages are published as **Judo Replay Italia** at https://andferrario.github.io/judo-replay-italia/. The project has two halves that meet in a data contract ([CONTRACT.md](CONTRACT.md)):
 
-- **The Python package** (`src/`) fetches each tournament from JudoManager and YouTube into `tournaments/<slug>/tournament.json` and, with `judoreplay export`, writes the website's data into `data/`, with the hand corrections applied.
+- **The Python package** (`src/`) fetches each tournament from JudoManager and YouTube into `tournaments/<slug>/tournament.json`, times every contest on the video into `tournaments/<slug>/starts.json` and, with `judoreplay export`, writes the website's data into `data/`, with the hand corrections applied.
 - **The website** (`frontend/`, built with [Astro](https://astro.build)) reads `data/` and builds static pages: the home (`src/pages/index.astro`) and one page per tournament (`src/pages/[slug]/index.astro`). A tournament page holds only its title, link preview and data; the code and styles every page shares are in `frontend/public/assets/` (`app.js`, `site.css`), so a change to the site's look or behaviour changes those files, not every page. The same folder holds the icon: `favicon.svg` for browser tabs and `apple-touch-icon.png` (180 px, square: iOS rounds the corners itself) for a phone's home screen.
 
 The site's name, address, feedback form and statistics tag are in `frontend/src/site.ts`. Every page links to a feedback form on Tally, passing the page's name in the hidden field `gara`. Shared links show a preview card (Open Graph tags and `og.png`, drawn by `scripts/og_image.py`).
 
 Visits are counted with [Umami Cloud](https://umami.is), without cookies; [ANALYTICS.md](ANALYTICS.md) lists the events the pages send and when.
 
-Publishing is automatic: at every push to `main`, GitHub Actions (`.github/workflows/deploy.yml`) runs the tests, exports the data, builds the site with Astro, checks it and puts it on GitHub Pages. Adding a tournament is therefore a fetch, a commit and a push:
+Publishing is automatic: at every push to `main`, GitHub Actions (`.github/workflows/deploy.yml`) runs the tests, exports the data, builds the site with Astro, checks it and puts it on GitHub Pages. Adding a tournament is therefore a fetch, the video check (below), a commit and a push:
 
 ```bash
 .tools/uv run judoreplay fetch <JudoManager link>
-git add tournaments && git commit -m "Add <tournament>" && git push
+.tools/uv run judoreplay read <slug> && .tools/uv run judoreplay match <slug> && .tools/uv run judoreplay review <slug>
+git add tournaments corrections && git commit -m "Add <tournament>" && git push
 ```
 
 The fetched data in `tournaments/` is kept in git, so every page can be rebuilt even if JudoManager drops an old competition, and YouTube is not asked again for the stream start times. Neither `data/` nor the built site is kept: the workflow writes them again from `tournaments/` and `corrections/`.
@@ -54,18 +55,24 @@ The fetched data in `tournaments/` is kept in git, so every page can be rebuilt 
 
 1. **JudoManager** ([`judomanager.py`](src/judo_replay_italia/judomanager.py)) gives the days and mats with the YouTube video of each, every contest with athletes, clubs, category, round, winner and the UTC time it started, and the official final ranking.
 2. **YouTube** ([`youtube.py`](src/judo_replay_italia/youtube.py)), through `yt-dlp`, gives the time each live stream actually started.
-3. **The link** ([`tournament.py`](src/judo_replay_italia/tournament.py)) starts at `contest start − stream start − 10 s`.
+3. **The first guess** ([`tournament.py`](src/judo_replay_italia/tournament.py)) is `contest start − stream start − 10 s`. JudoManager's times are often late or early, so for a tournament checked on the video this guess is only where to look.
+4. **The video** ([`verify/`](src/judo_replay_italia/verify)) gives every link: the broadcast's scoreboard is read on screen, each contest is found by its two surnames in JudoManager's order, and its clock says when hajime was. The rules are in [design/video-check.md](design/video-check.md).
 
 Byes are skipped. Walkovers (contests with no start time and no duration) are listed but have no link.
 
-## Accuracy
+## Timing from the video
 
-Checked on the Campionato Italiano Assoluto A2 2026:
+On a Mac, with the video extra (`uv sync --extra video`):
 
-- **Day 2, mat 3:** all 40 contests that were fought match the ones found independently by reading the on-screen scoreboard ([judo-matchmat](https://github.com/andferrario/judo-matchmat)); the two start times differ by a median of 5 seconds. The 41st contest in JudoManager is a walkover.
-- **Random contests on other mats and days:** in 8 out of 8, the scoreboard on screen a few seconds after the link shows the expected athletes.
+```bash
+uv run judoreplay read <slug>     # reads the scoreboard every 5 s of every video, 6 videos at a time; resumable
+uv run judoreplay match <slug>    # finds each contest and its hajime, writes tournaments/<slug>/starts.json
+uv run judoreplay review <slug>   # a page on http://localhost:8765/ to check what is doubtful
+```
 
-The method assumes one uninterrupted stream per mat and day. If a stream was stopped and restarted, or the recording was trimmed, links after the break will be off.
+What was read stays in `.verify/` (not in git: it can always be read again). The review page lists the contests the video could not time for sure (hajime not seen, never seen, a contest seen twice) with a player beside them; each decision (✅ right, ❌ no link, ⏱ link here) is saved in `corrections/<slug>.json`.
+
+Tournaments not read yet keep the links from JudoManager's times. Checked so far: Campionato Italiano Assoluto A1 2026 and Alpe Adria U21 2026.
 
 ## Install
 
@@ -91,7 +98,7 @@ The fetched data goes to `tournaments/<competition>/tournament.json`. Running `f
 
 ### Correcting a start time
 
-Now and then JudoManager records a contest's start late, and its link opens near the end of the contest. Write the real start in `corrections/<competition>.json` then export and build the site again:
+The review page writes these entries itself; for a tournament not read yet, or a case the page cannot handle, write the real start in `corrections/<competition>.json` then export and build the site again:
 
 ```json
 [
