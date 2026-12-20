@@ -1,6 +1,6 @@
 # Design: three ways to time a tournament's links
 
-Status: **approved** (2026-12-20); being implemented on the branch `timing-methods`. Builds on [video-check.md](video-check.md), which
+Status: **implemented** (2026-12-20). The procedure that follows from it is [docs/import.md](../docs/import.md). Builds on [video-check.md](video-check.md), which
 stays the reference for reading, OCR and matching; this document says what changes and why.
 
 ## 1. Why
@@ -199,14 +199,15 @@ A tag `archive/full-video-reading` on a commit with the code as it is today (who
 readings under `archive/video-readings/<slug>/`. The next commit removes that folder. The tag is
 pushed to GitHub.
 
-### Order of work, on a branch
+### Order of work, on a branch (done)
 
 1. Tag and archive.
 2. Tune A and B on the saved readings (bench), record the result here.
 3. Plans in `read`, the pace; tests.
 4. `check`; tests.
 5. Review page; `docs/import.md`.
-6. One tournament end to end with A when YouTube allows (Cadetti A1), then merge on the user's word.
+6. Merged on the user's word; the first run end to end is a tournament not imported yet, with the
+   method chosen for it.
 
 ## 9. Open
 
