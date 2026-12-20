@@ -7,7 +7,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import __version__, corrections, export
+from . import __version__, checks, corrections, export
 from .judomanager import JudoManagerError, fetch
 from .tournament import Tournament, Video, build, videos_of
 from .youtube import stream_info
@@ -32,6 +32,11 @@ def main(argv: list[str] | None = None) -> int:
     p_export.add_argument("-o", "--out", type=Path, default=Path("data"), help="output folder (default: data)")
     p_export.add_argument("--corrections", type=Path, default=Path("corrections"),
                           help="folder of hand corrections, <slug>.json (default: corrections)")
+
+    p_check = sub.add_parser("check", help="what the saved data alone say about the links, and the plan for each mat")
+    p_check.add_argument("slugs", nargs="*", help="tournaments to check (default: all)")
+    p_check.add_argument("--tournaments", type=Path, default=Path("tournaments"),
+                         help="folder of saved tournaments (default: tournaments)")
 
     p_read = sub.add_parser("read", help="read a tournament's videos as a plan asks (on a Mac, needs --extra video)")
     p_read.add_argument("slug", help="tournament to read")
@@ -66,6 +71,8 @@ def main(argv: list[str] | None = None) -> int:
     p_review.add_argument("--port", type=int, default=8765, help="local port (default: 8765)")
 
     args = parser.parse_args(argv)
+    if args.command == "check":
+        return _check(args.tournaments, args.slugs)
     if args.command == "review":
         return _review(args.tournaments / args.slug, args.corrections / f"{args.slug}.json", args.port)
     if args.command == "match":
@@ -111,6 +118,23 @@ def main(argv: list[str] | None = None) -> int:
     walkovers = sum(c.walkover for c in t.contests)
     print(f"  {len(t.contests)} contests, {placed} placed in a video, {walkovers} walkovers")
     print(f"Saved: {(folder / 'tournament.json').resolve()}\nRun `judoreplay export` and build the site to see it.")
+    return 0
+
+
+def _check(folder: Path, slugs: list[str]) -> int:
+    paths = [folder / s / "tournament.json" for s in slugs] or sorted(folder.glob("*/tournament.json"))
+    for path in paths:
+        if not path.exists():
+            print(f"Error: no saved tournament at {path}", file=sys.stderr)
+            return 1
+        t = Tournament.load(path)
+        findings = checks.check(t)
+        print(f"{t.slug}: {len(findings) or 'no'} finding{'s' * (len(findings) != 1)}")
+        for f in findings:
+            print(f"  {f}")
+        mats = sorted({(c.day, c.mat) for c in t.contests if not c.walkover})
+        wide = [f"{d}:{m}" for d, m in mats if checks.suggested_plan(findings, d, m) == "wide"]
+        print("  plan: guided" + (f"; wide for {', '.join(wide)}" if wide else ""))
     return 0
 
 
