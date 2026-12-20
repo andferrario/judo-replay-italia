@@ -47,6 +47,9 @@ class ReadingsFile:
             f.write(_line(reading))
         self._by_second[reading.second] = reading
 
+    def get(self, second: float) -> Reading | None:
+        return self._by_second.get(second)
+
     def all(self) -> list[Reading]:
         return sorted(self._by_second.values(), key=lambda r: r.second)
 
