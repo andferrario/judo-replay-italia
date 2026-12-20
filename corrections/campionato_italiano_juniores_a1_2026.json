@@ -1,0 +1,35 @@
+[
+  {"day": 1, "mat": 1, "from": "6:06:49", "shift": -378,
+   "why": "the broadcast stopped from about 12:52 to 13:04: from 13:04 on the video is 378 s earlier than JudoManager says (checked on 6 contests up to 15:35)"},
+  {"day": 1, "mat": 1, "from": "8:45:00", "shift": -258,
+   "why": "the broadcast stopped again at about 15:41, during a -52 kg repechage: from 15:49 on the video is 636 s earlier (checked on 3 contests up to 16:23)"},
+  {"white": "Elisa CIONFI", "blue": "Angelica TAIT", "start": "8:37:00",
+   "why": "its first minutes fell in the second gap of mat 1: the link opens just before it reappears"},
+  {"white": "Matteo SCHIAVON", "blue": "Pietro LO PICCOLO", "start": "9:34:46",
+   "why": "last contest of mat 1: JudoManager's time falls past the end of the video, which lacks 636 s; found on the video"},
+
+  {"day": 1, "mat": 2, "from": "6:06:51", "shift": -385,
+   "why": "the broadcast stopped from about 12:52 to 13:04, as on every mat: from 13:04 on the video is 385 s earlier (checked on 3 contests up to 15:35)"},
+  {"day": 1, "mat": 2, "from": "8:40:00", "shift": -251,
+   "why": "the broadcast stopped again at about 15:41: from 15:47 on the video is 636 s earlier (checked on 3 contests up to 16:42)"},
+  {"white": "Alex CARTA", "blue": "Antonio CAPEZZUTO", "start": "9:37:40",
+   "why": "last contest of mat 2: JudoManager's time falls past the end of the video, which lacks 636 s; found on the video"},
+
+  {"day": 1, "mat": 3, "from": "6:03:33", "shift": -362,
+   "why": "the broadcast stopped from about 12:52 to 13:01, as on every mat: from 13:01 on the video is 362 s earlier (checked on 2 contests up to 15:27)"},
+  {"day": 1, "mat": 3, "from": "8:41:00", "shift": -238,
+   "why": "the broadcast stopped again at about 15:41: from 15:44 on the video is 600 s earlier (checked on 2 contests up to 17:10)"},
+  {"white": "Caterina DAMIANI", "blue": "Nicole DI MICHELE", "wrong": true,
+   "why": "fought during the second gap of mat 3: the video goes from the golden score of the contest before straight to the one after"},
+  {"white": "Elena STORIONE", "blue": "India SERAFINI", "start": "10:10:46",
+   "why": "last contest of mat 3: JudoManager's time falls past the end of the video, which lacks 599 s; found on the video"},
+
+  {"day": 1, "mat": 4, "from": "6:03:51", "shift": -392,
+   "why": "the broadcast stopped from about 12:52 to 13:01, as on every mat: from 13:01 on the video is 392 s earlier (checked on 2 contests up to 15:38)"},
+  {"day": 1, "mat": 4, "from": "8:43:00", "shift": -240,
+   "why": "the broadcast stopped again at about 15:41: from 15:48 on the video is 632 s earlier (checked on 3 contests up to 16:22)"},
+  {"white": "Sara SALVADORI", "blue": "Ludovica STORIONE", "wrong": true,
+   "why": "fought during the second gap of mat 4: no scoreboard between the contest before and the one after"},
+  {"white": "Martina CAPEZZUTO", "blue": "Giulia SORELLI", "start": "10:10:31",
+   "why": "last contest of mat 4: JudoManager's time falls past the end of the video, which lacks 628 s; found on the video"}
+]
