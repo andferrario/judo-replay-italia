@@ -63,27 +63,36 @@ For each contest of a mat, in JudoManager's order:
    (0 at the first).
 2. Read densely (every segment) from 15 s before to 30 s after it.
 3. If both names are not on screen there, widen: one picture every 30 s within ±10 min, then
-   ±30 min, then the whole video.
-4. Where the names appear: read densely back to where the board appeared and on to 45 s after, so
-   the matcher sees the clock start.
-5. The shift becomes where the board appeared minus JudoManager's time.
+   ±30 min, then every video of the mat.
+4. Where the names appear: read back picture by picture to where the board appeared, past pictures
+   without it (boards are hidden now and then), until 40 s show none.
+5. Read on picture by picture until three pictures show the clock below the first one read: the
+   contest has started and one misread clock is outvoted (at most 3 min).
+6. If the clock never runs there, that passage was the board shown before the contest: look for
+   the next passage within 10 min after it (at most three passages).
+7. The shift becomes where the board appeared minus JudoManager's time.
 
 A gap in the broadcast is found by step 3: the contests after it are not where expected, the plan
 widens once, and the new shift carries on.
 
 ### B, wide + fine
 
-1. One picture every 30 s of the whole video.
-2. Match those readings; for every contest found, read densely from 35 s before its first sighting
-   to 10 s after.
+1. One picture every 30 s of every video of the mat.
+2. Match those readings; for every contest found, steps 4 and 5 of A from its first sighting, on
+   as far as it was seen if its clock has not run by then.
 3. Match again on everything read.
 
 For mats whose JudoManager times are unreliable (section 5), where A has nothing to go by.
 
+Finals uploaded apart (a day's extra videos) are read with B, for the day's contests.
+
 ### Measured on the saved readings (2026-12-20)
 
-Simulated on the whole readings of three tournaments: keep only the pictures each plan would have
-downloaded, run the unchanged matcher, compare with the whole reading's starts.
+`scripts/bench_plans.py`: on the whole readings of three tournaments, the plan picks among the
+saved pictures, the unchanged matcher runs on those only, and the starts are compared with the
+whole reading's.
+
+First guesses, before tuning:
 
 | Tournament | Plan | Video read | Same start | Within 10 s | Over 10 s | Lost |
 |---|---|---|---|---|---|---|
@@ -94,7 +103,21 @@ downloaded, run the unchanged matcher, compare with the whole reading's starts.
 | Master Piemonte | A | 41% | 184/204 | 4 | 14 | 2 |
 | | B | 32% | 183/204 | 15 | 6 | 0 |
 
-The windows were first guesses. Before coding they are tuned on these readings (section 7).
+Tuned, as written above:
+
+| Tournament | Plan | Video read | Same start | Different |
+|---|---|---|---|---|
+| Alpe Adria U21 | A | 42% | 470/470 | — |
+| | B | 38% | 469/470 | 1 (+7 s) |
+| Assoluti A1 | A | 29% | 368/368 | — |
+| | B | 38% | 367/368 | 1 (+5 s) |
+| Master Piemonte | A | 57% | 201/204 | 3 |
+| | B | 49% | 201/204 | 3 |
+
+The three of the Master Piemonte are the same pair met again in a Veterans pool (rounds 1, 2, 3):
+names alone cannot tell which round a board is, and the whole reading itself is in doubt there.
+They go to the review page, as every pair met more than once. Reading takes about a third to a
+half of the video: dense mats (the Veterans, contests a few minutes apart) cost the most.
 
 ### Pace
 
