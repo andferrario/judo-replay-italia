@@ -33,14 +33,19 @@ def main(argv: list[str] | None = None) -> int:
     p_export.add_argument("--corrections", type=Path, default=Path("corrections"),
                           help="folder of hand corrections, <slug>.json (default: corrections)")
 
-    p_read = sub.add_parser("read", help="read every video of a tournament (on a Mac, needs --extra video)")
+    p_read = sub.add_parser("read", help="read a tournament's videos as a plan asks (on a Mac, needs --extra video)")
     p_read.add_argument("slug", help="tournament to read")
-    p_read.add_argument("--video", action="append", default=[], help="only this video (repeatable)")
+    p_read.add_argument("--plan", choices=["guided", "wide"], required=True,
+                        help="guided: around JudoManager's times; wide: every 30 s, then fine where contests start")
+    p_read.add_argument("--mat", action="append", default=[], metavar="DAY:MAT",
+                        help="only this day and mat (repeatable); the days' extra videos are read only without it")
+    p_read.add_argument("--per-hour", type=float, default=3.0,
+                        help="hours of video downloaded per hour at most, all mats together (default: 3)")
     p_read.add_argument("--tournaments", type=Path, default=Path("tournaments"),
                         help="folder of saved tournaments (default: tournaments)")
     p_read.add_argument("--work", type=Path, default=Path(".verify"),
                         help="where what is read goes, <work>/<slug>/<video>.jsonl (default: .verify)")
-    p_read.add_argument("--at-once", type=int, default=6, help="videos read at the same time (default: 6, a day's mats)")
+    p_read.add_argument("--at-once", type=int, default=6, help="mats read at the same time (default: 6)")
     p_read.add_argument("--corrections", type=Path, default=Path("corrections"),
                         help="folder of hand corrections, read for the days' extra videos")
 
@@ -66,8 +71,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "match":
         return _match(args.tournaments / args.slug, args.work / args.slug, args.corrections / f"{args.slug}.json")
     if args.command == "read":
-        return _read(args.tournaments / args.slug / "tournament.json", args.video, args.work, args.at_once,
-                     args.corrections)
+        try:
+            mats = [(int(d), int(m)) for d, m in (x.split(":") for x in args.mat)]
+        except ValueError:
+            print("Error: --mat is DAY:MAT, as 1:3", file=sys.stderr)
+            return 1
+        return _read(args.tournaments / args.slug / "tournament.json", args.plan, mats, args.per_hour, args.work,
+                     args.at_once, args.corrections)
     if args.command == "export":
         folders = sorted(p.parent for p in args.tournaments.glob("*/tournament.json"))
         try:
@@ -104,9 +114,11 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
-def _read(path: Path, video_ids: list[str], work: Path, at_once: int, corrections_dir: Path) -> int:
+def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, work: Path, at_once: int,
+          corrections_dir: Path) -> int:
+    from .verify import plans
     from .verify.isolated import IsolatedReader
-    from .verify.read import CannotRead, mats_without_video, read_tournament
+    from .verify.read import CannotRead, Pace, mats_without_video, read_tournament
     from .verify.vision import VisionReader, shrink
     from .verify.youtube import YouTubePictures
 
@@ -121,14 +133,16 @@ def _read(path: Path, video_ids: list[str], work: Path, at_once: int, correction
             print(f"Error: day {day} mat {mat} has contests but no video", file=sys.stderr)
         return 1
     try:
-        done = read_tournament(t, video_ids, YouTubePictures, lambda: IsolatedReader(VisionReader, retouch=shrink),
-                               work / t.slug, at_once, say=lambda line: print(line, flush=True))
+        done = read_tournament(t, plans.guided if plan == "guided" else plans.wide_fine, mats, YouTubePictures,
+                               lambda: IsolatedReader(VisionReader, retouch=shrink), work / t.slug, at_once,
+                               Pace(per_hour * 3600), extra_plan=plans.wide_fine,
+                               say=lambda line: print(line, flush=True))
     except CannotRead as e:
         for problem in e.problems:
             print(f"Error: {problem}", file=sys.stderr)
         return 1
     failed = [d for d in done if d.failed]
-    print(f"{len(done) - len(failed)} of {len(done)} videos read into {(work / t.slug).resolve()}")
+    print(f"{len(done) - len(failed)} of {len(done)} mats read into {(work / t.slug).resolve()}")
     return 1 if failed else 0
 
 
@@ -137,6 +151,7 @@ def _match(folder: Path, work: Path, corrections_path: Path) -> int:
 
     from .verify import starts
     from .verify.match import match_tournament
+    from .verify.read import done_marker
     from .verify.readings import ReadingsFile
 
     if not (folder / "tournament.json").exists():
@@ -154,9 +169,10 @@ def _match(folder: Path, work: Path, corrections_path: Path) -> int:
     if unread:
         print(f"Error: not read yet: {', '.join(unread)}; run judoreplay read {t.slug}", file=sys.stderr)
         return 1
-    for v in every:
-        if not (work / f"{v}.done").exists():
-            print(f"Warning: video {v} was not read to the end; run judoreplay read {t.slug}", file=sys.stderr)
+    for day, mat in [*mat_videos, *((d, 0) for d in day_videos)]:
+        if not done_marker(work, day, mat).exists():
+            print(f"Warning: day {day} " + (f"mat {mat}" if mat else "extra videos")
+                  + f" was not read to the end; run judoreplay read {t.slug}", file=sys.stderr)
     results = match_tournament(t.contests, mat_videos, day_videos, lambda v: ReadingsFile(work / f"{v}.jsonl").all())
     no_board = [v for r in results for v in r.no_scoreboard]
     if no_board:

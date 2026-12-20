@@ -9,6 +9,11 @@ class Unreadable(Exception):
     """A text reader failed on a picture, and no retry helped."""
 
 
+class Refused(Exception):
+    """YouTube refused to serve a video ("confirm you're not a bot", "too many requests"): reading
+    stops at once rather than insisting."""
+
+
 @dataclass(frozen=True)
 class TextLine:
     text: str

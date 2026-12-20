@@ -1,40 +1,85 @@
-"""Reading a whole video: one picture per segment, every line of text with where it is.
+"""Reading a tournament's videos as a plan asks (``plans``): each picture asked for is downloaded,
+its text read with where it is, and kept; one already read is not read again.
 
-Nothing here knows about contests: what was read is matched to them later (``match``).
+Nothing here knows about contests' starts: what was read is matched to them later (``match``).
+Reading goes at a steady pace (``Pace``) and stops at YouTube's first refusal (``Refused``).
 """
 from __future__ import annotations
 
-from collections.abc import Callable
+import threading
+import time
+from bisect import bisect_right
+from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
-from ..tournament import Tournament, Video
-from .ports import Pictures, TextReader, Unreadable
+from ..tournament import Contest, Tournament
+from .plans import Look, MatVideo
+from .ports import Pictures, Refused, TextReader, Unreadable
 from .readings import Reading, ReadingsFile
 
+Plan = Callable[[Sequence[Contest], Sequence[MatVideo], Look], None]
 
-@dataclass
-class Read:
-    """How reading one video went."""
-
-    pictures: int = 0  # in the video
-    read: int = 0  # this run
-    lost: int = 0  # the text reader failed on them: the next run tries them again
+LONGEST_SEGMENT = 10.0  # seconds of video a picture costs at most, when the next one is far
 
 
-def read_video(pictures: Pictures, reader: TextReader, readings: ReadingsFile,
-               progress: Callable[[int, int], None] = lambda done, total: None) -> Read:
-    """Read every picture of ``pictures`` not read yet into ``readings``."""
-    starts = pictures.starts
-    out = Read(pictures=len(starts))
-    for done, second in enumerate(starts, 1):
-        if not readings.has(second):
-            readings.add(_read(pictures, reader, second))
-            out.read += 1
-        progress(done, len(starts))
-    out.lost = sum(1 for s in starts if not readings.has(s))
-    return out
+class Pace:
+    """At most ``per_hour`` seconds of video downloaded per hour of clock, shared by every reading
+    at once; up to a minute's worth may go in one burst."""
+
+    def __init__(self, per_hour: float, clock: Callable[[], float] = time.monotonic,
+                 sleep: Callable[[float], None] = time.sleep):
+        self._rate = per_hour / 3600
+        self._burst = per_hour / 60
+        self._clock, self._sleep = clock, sleep
+        self._lock = threading.Lock()
+        self._level, self._at = self._burst, clock()
+
+    def take(self, seconds: float) -> None:
+        with self._lock:
+            now = self._clock()
+            self._level = min(self._burst, self._level + (now - self._at) * self._rate) - seconds
+            self._at = now
+            wait = -self._level / self._rate if self._level < 0 else 0.0
+        if wait:
+            self._sleep(wait)
+
+
+class Stopped(Exception):
+    """Reading stopped because YouTube refused another video."""
+
+
+class _Looker:
+    """A plan's ``look`` over one mat's opened videos."""
+
+    def __init__(self, opened: dict[str, Pictures], reader: TextReader, folder: Path, pace: Pace,
+                 refused: threading.Event):
+        self._opened, self._reader, self._pace, self._refused = opened, reader, pace, refused
+        self._files = {v: ReadingsFile(folder / f"{v}.jsonl") for v in opened}
+        self.read = 0
+
+    def __call__(self, video_id: str, seconds: Sequence[float]) -> list[Reading]:
+        pictures, file = self._opened[video_id], self._files[video_id]
+        for second in seconds:
+            if file.has(second):
+                continue
+            if self._refused.is_set():
+                raise Stopped()
+            self._pace.take(_costs(pictures.starts, second))
+            try:
+                file.add(_read(pictures, self._reader, second))
+            except Refused:
+                self._refused.set()
+                raise
+            self.read += 1
+        return [r for r in (file.get(s) for s in seconds) if r is not None]
+
+
+def _costs(starts: list[float], second: float) -> float:
+    """Seconds of video downloaded for the picture at ``second``: its segment, up to the next picture."""
+    i = bisect_right(starts, second)
+    return min(starts[i] - second, LONGEST_SEGMENT) if i < len(starts) else LONGEST_SEGMENT
 
 
 def _read(pictures: Pictures, reader: TextReader, second: float) -> Reading:
@@ -55,54 +100,78 @@ def mats_without_video(t: Tournament) -> list[tuple[int, int]]:
 
 
 @dataclass
-class VideoRead:
-    """One video of a tournament, read or failed."""
+class MatRead:
+    """How reading one day and mat went (mat 0: the day's extra videos)."""
 
     day: int
     mat: int
-    video_id: str
-    read: Read | None = None
+    videos: list[str] = field(default_factory=list)
+    read: int = 0  # pictures read this run
     failed: str = ""  # what went wrong, when it stopped
 
 
-def read_tournament(t: Tournament, video_ids: list[str], open_pictures: Callable[[str], Pictures],
-                    make_reader: Callable[[], TextReader], folder: Path, at_once: int,
-                    say: Callable[[str], None] = print) -> list[VideoRead]:
-    """Read the videos ``video_ids`` of ``t`` (all when empty) into ``folder``/<video>.jsonl.
+def done_marker(folder: Path, day: int, mat: int) -> Path:
+    """Written when a plan has finished a mat: what ``match`` checks."""
+    return folder / (f"day-{day}-extra.done" if mat == 0 else f"mat-{day}-{mat}.done")
+
+
+def read_tournament(t: Tournament, plan: Plan, mats: list[tuple[int, int]], open_pictures: Callable[[str], Pictures],
+                    make_reader: Callable[[], TextReader], folder: Path, at_once: int, pace: Pace,
+                    extra_plan: Plan | None = None, say: Callable[[str], None] = print) -> list[MatRead]:
+    """Read ``mats`` of ``t`` (every mat when empty) with ``plan``, up to ``at_once`` mats at a time,
+    into ``folder``/<video>.jsonl. Then, when every mat is read, each day's extra videos (videos with
+    mat 0) with ``extra_plan``, for the day's contests.
 
     Every video is opened first: one that does not open stops everything before anything is read.
-    Then up to ``at_once`` videos are read at a time; one that fails is reported, the others go on.
+    A mat that fails is reported, the others go on; YouTube refusing stops them all.
     """
-    videos = [v for v in t.videos if not video_ids or v.video_id in video_ids]
-    opened, refused = {}, []
-    for v in videos:
-        try:
-            opened[v.video_id] = open_pictures(v.video_id)
-        except Exception as e:  # noqa: BLE001 - any refusal is reported with the others
-            refused.append(f"day {v.day} mat {v.mat}: video {v.video_id} does not open: {e}")
-    if refused:
-        raise CannotRead(refused)
+    slots = sorted({(v.day, v.mat) for v in t.videos if v.mat and (not mats or (v.day, v.mat) in mats)})
+    if not mats and extra_plan is not None:
+        slots += sorted({(v.day, 0) for v in t.videos if not v.mat})
+    videos = {s: [v.video_id for v in sorted(t.videos, key=lambda v: v.stream_start or float("inf"))
+                  if (v.day, v.mat) == s] for s in slots}
+    opened, problems = {}, []
+    for (day, mat), ids in videos.items():
+        for v in ids:
+            try:
+                opened[v] = open_pictures(v)
+            except Exception as e:  # noqa: BLE001 - any refusal is reported with the others
+                problems.append(f"day {day} mat {mat}: video {v} does not open: {e}")
+    if problems:
+        raise CannotRead(problems)
+    folder.mkdir(parents=True, exist_ok=True)
+    refused = threading.Event()
 
-    def one(v: Video) -> VideoRead:
-        out = VideoRead(v.day, v.mat, v.video_id)
-        name = f"day {v.day} mat {v.mat} ({v.video_id})"
+    def one(slot: tuple[int, int]) -> MatRead:
+        day, mat = slot
+        out = MatRead(day, mat, videos[slot])
+        name = f"day {day} " + (f"mat {mat}" if mat else "extra videos")
+        contests = [c for c in t.contests if c.day == day and (c.mat == mat or not mat)]
         reader = make_reader()
+        look = _Looker({v: opened[v] for v in videos[slot]}, reader, folder, pace, refused)
         try:
-            out.read = read_video(opened[v.video_id], reader, ReadingsFile(folder / f"{v.video_id}.jsonl"),
-                                  lambda done, total: _progress(say, name, done, total))
-            (folder / f"{v.video_id}.done").write_text(f"{out.read.pictures} pictures, {out.read.lost} lost\n")
-            say(f"{name}: done, {out.read.read} pictures read, {out.read.lost} lost")
-        except Exception as e:  # noqa: BLE001 - one video's trouble must not stop the others
-            out.failed = repr(e)
-            say(f"{name}: stopped: {e!r}; what was read is kept, run again to resume")
+            (plan if mat else extra_plan)(contests, [MatVideo(v, opened[v].starts) for v in videos[slot]], look)
+            done_marker(folder, day, mat).write_text(f"{look.read} pictures read\n")
+            say(f"{name}: done, {look.read} pictures read")
+        except Stopped:
+            out.failed = "stopped: YouTube refused another video"
+            say(f"{name}: {out.failed}; what was read is kept, run again to resume")
+        except Exception as e:  # noqa: BLE001 - one mat's trouble must not stop the others
+            out.failed = f"YouTube refused: {e}" if isinstance(e, Refused) else repr(e)
+            say(f"{name}: stopped: {out.failed}; what was read is kept, run again to resume")
         finally:
+            out.read = look.read
             close = getattr(reader, "close", None)
             if close:
                 close()
         return out
 
+    on_mats = [s for s in slots if s[1]]
     with ThreadPoolExecutor(max(1, at_once)) as pool:
-        return list(pool.map(one, videos))
+        done = list(pool.map(one, on_mats))
+    if not any(d.failed for d in done):
+        done += [one(s) for s in slots if not s[1]]
+    return done
 
 
 class CannotRead(Exception):
@@ -111,10 +180,3 @@ class CannotRead(Exception):
     def __init__(self, problems: list[str]):
         super().__init__("\n".join(problems))
         self.problems = problems
-
-
-def _progress(say: Callable[[str], None], name: str, done: int, total: int) -> None:
-    """A line every tenth of the video, so a run of hours shows where it is."""
-    step = max(1, total // 10)
-    if done % step == 0 and done < total:
-        say(f"{name}: {100 * done // total}%")

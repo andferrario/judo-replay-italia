@@ -1,11 +1,14 @@
 import json
+import threading
+import time
 
 import pytest
 import requests
 
 from judo_replay_italia.tournament import Athlete, Contest, Tournament, Video
-from judo_replay_italia.verify.ports import TextLine, Unreadable
-from judo_replay_italia.verify.read import CannotRead, mats_without_video, read_tournament, read_video
+from judo_replay_italia.verify.ports import Refused, TextLine, Unreadable
+from judo_replay_italia.verify.read import (CannotRead, Pace, _costs, done_marker, mats_without_video,
+                                            read_tournament)
 from judo_replay_italia.verify.readings import Reading, ReadingsFile
 from judo_replay_italia.verify.youtube import Expired, choose_format, parse_playlist, polite_get, spaced
 
@@ -36,23 +39,48 @@ def texts(readings: ReadingsFile):
     return {r.second: [x.text for x in r.lines] for r in readings.all() if not r.lost}
 
 
-def test_every_picture_is_read_with_where_its_text_is(tmp_path):
-    readings = ReadingsFile(tmp_path / "v.jsonl")
-    done = read_video(FakePictures({0.0: b"ROSSI", 6.0: b"BIANCHI", 12.0: None}), FakeReader(), readings)
-    assert (done.pictures, done.read, done.lost) == (3, 3, 0)
+def tournament(videos, contests=()):
+    return Tournament(slug="t", title="T", place="", date_from="", date_to="", source="",
+                      videos=list(videos), contests=list(contests))
+
+
+def contest(day, mat, walkover=False):
+    return Contest(day=day, mat=mat, video_id="", time_utc=None, offset=None, age="", category="", round="",
+                   white=Athlete("A"), blue=Athlete("B"), winner=None, walkover=walkover)
+
+
+def reads(seconds):
+    """A plan that asks for these seconds of each video, and records what it was given."""
+    def plan(contests, videos, look):
+        plan.given = {v.video_id: [r.second for r in look(v.video_id, seconds)] for v in videos}
+        plan.contests = list(contests)
+    return plan
+
+
+def run(t, plan, pictures, folder, mats=(), extra_plan=None, pace=None):
+    return read_tournament(t, plan, list(mats), pictures.__getitem__, FakeReader, folder, 2,
+                           pace or Pace(1e9), extra_plan=extra_plan, say=lambda line: None)
+
+
+def test_the_pictures_a_plan_asks_for_are_read_with_where_their_text_is(tmp_path):
+    pictures = FakePictures({0.0: b"ROSSI", 6.0: b"BIANCHI", 12.0: None, 18.0: b"VERDI"})
+    plan = reads([0.0, 6.0, 12.0])
+    done = run(tournament([Video("v", 1, 1)]), plan, {"v": pictures}, tmp_path)
+    assert (done[0].read, done[0].failed) == (3, "")
+    assert plan.given == {"v": [0.0, 6.0, 12.0]}
     assert texts(ReadingsFile(tmp_path / "v.jsonl")) == {0.0: ["ROSSI"], 6.0: ["BIANCHI"], 12.0: []}
     assert ReadingsFile(tmp_path / "v.jsonl").all()[0].lines[0] == TextLine("ROSSI", 0.1, 0.9, 0.5, 0.05)
+    assert done_marker(tmp_path, 1, 1).exists()
 
 
 def test_a_run_resumes_and_tries_lost_pictures_again(tmp_path):
-    path = tmp_path / "v.jsonl"
-    first = read_video(FakePictures({0.0: b"ROSSI", 6.0: b"bad"}), FakeReader(), ReadingsFile(path))
-    assert first.lost == 1
+    t = tournament([Video("v", 1, 1)])
+    run(t, reads([0.0, 6.0]), {"v": FakePictures({0.0: b"ROSSI", 6.0: b"bad"})}, tmp_path)
     again = FakePictures({0.0: b"ROSSI", 6.0: b"BIANCHI"})
-    second = read_video(again, FakeReader(), ReadingsFile(path))
+    done = run(t, reads([0.0, 6.0]), {"v": again}, tmp_path)
     assert again.asked == [6.0]
-    assert (second.read, second.lost) == (1, 0)
-    assert texts(ReadingsFile(path)) == {0.0: ["ROSSI"], 6.0: ["BIANCHI"]}
+    assert done[0].read == 1
+    assert texts(ReadingsFile(tmp_path / "v.jsonl")) == {0.0: ["ROSSI"], 6.0: ["BIANCHI"]}
 
 
 def test_a_line_cut_short_by_a_crash_is_ignored(tmp_path):
@@ -64,16 +92,6 @@ def test_a_line_cut_short_by_a_crash_is_ignored(tmp_path):
     assert readings.has(0.0) and not readings.has(6.0)
     readings.add(Reading(6.0))
     assert [json.loads(line)["s"] for line in path.read_text().splitlines()] == [0.0, 6.0]
-
-
-def tournament(videos, contests=()):
-    return Tournament(slug="t", title="T", place="", date_from="", date_to="", source="",
-                      videos=list(videos), contests=list(contests))
-
-
-def contest(day, mat, walkover=False):
-    return Contest(day=day, mat=mat, video_id="", time_utc=None, offset=None, age="", category="", round="",
-                   white=Athlete("A"), blue=Athlete("B"), winner=None, walkover=walkover)
 
 
 def test_a_mat_with_contests_but_no_video_is_found():
@@ -88,22 +106,82 @@ def test_a_video_that_does_not_open_stops_everything_before_reading(tmp_path):
         return FakePictures({0.0: b"X"})
 
     with pytest.raises(CannotRead) as e:
-        read_tournament(tournament([Video("v1", 1, 1), Video("v2", 1, 2)]), [], open_pictures, FakeReader,
-                        tmp_path, 2, say=lambda line: None)
+        read_tournament(tournament([Video("v1", 1, 1), Video("v2", 1, 2)]), reads([0.0]), [], open_pictures,
+                        FakeReader, tmp_path, 2, Pace(1e9), say=lambda line: None)
     assert e.value.problems == ["day 1 mat 2: video v2 does not open: This video is not available"]
     assert not list(tmp_path.iterdir())
 
 
-def test_one_video_failing_does_not_stop_the_others(tmp_path):
-    class Broken(FakePictures):
-        def picture(self, second):
-            raise RuntimeError("network down")
+class Broken(FakePictures):
+    def __init__(self, error):
+        super().__init__({0.0: b"X"})
+        self.error = error
 
-    pictures = {"v1": Broken({0.0: b"X"}), "v2": FakePictures({0.0: b"ROSSI"})}
-    done = read_tournament(tournament([Video("v1", 1, 1), Video("v2", 1, 2)]), [], pictures.__getitem__,
-                           FakeReader, tmp_path, 2, say=lambda line: None)
+    def picture(self, second):
+        raise self.error
+
+
+def test_one_mat_failing_does_not_stop_the_others(tmp_path):
+    pictures = {"v1": Broken(RuntimeError("network down")), "v2": FakePictures({0.0: b"ROSSI"})}
+    done = run(tournament([Video("v1", 1, 1), Video("v2", 1, 2)]), reads([0.0]), pictures, tmp_path)
     assert ["network down" in d.failed for d in done] == [True, False]
     assert texts(ReadingsFile(tmp_path / "v2.jsonl")) == {0.0: ["ROSSI"]}
+    assert not done_marker(tmp_path, 1, 1).exists() and done_marker(tmp_path, 1, 2).exists()
+
+
+def test_youtube_refusing_stops_every_mat_and_keeps_what_was_read(tmp_path):
+    started, refused = threading.Event(), threading.Event()
+
+    class Slow(FakePictures):
+        def picture(self, second):
+            started.set()
+            refused.wait(5)
+            time.sleep(0.1)  # the refusal is recorded meanwhile
+            return super().picture(second)
+
+    class Refusing(Broken):
+        def picture(self, second):
+            started.wait(5)  # while the other mat reads its first picture
+            refused.set()
+            raise Refused("Sign in to confirm you're not a bot")
+
+    pictures = {"v1": Refusing(None), "v2": Slow({0.0: b"ROSSI", 6.0: b"BIANCHI", 12.0: b"VERDI"})}
+    done = run(tournament([Video("v1", 1, 1), Video("v2", 1, 2)]), reads([0.0, 6.0, 12.0]), pictures, tmp_path)
+    assert "not a bot" in done[0].failed
+    assert done[1].failed == "stopped: YouTube refused another video"
+    assert texts(ReadingsFile(tmp_path / "v2.jsonl")) == {0.0: ["ROSSI"]}
+    assert pictures["v2"].asked == [0.0]
+
+
+def test_the_days_extra_videos_are_read_after_the_mats_for_the_days_contests(tmp_path):
+    t = tournament([Video("v1", 1, 1), Video("f", 1, 0)], [contest(1, 1), contest(1, 2), contest(2, 1)])
+    extra = reads([0.0])
+    run(t, reads([0.0]), {"v1": FakePictures({0.0: b"A"}), "f": FakePictures({0.0: b"FINAL"})}, tmp_path,
+        extra_plan=extra)
+    assert extra.given == {"f": [0.0]}
+    assert [(c.day, c.mat) for c in extra.contests] == [(1, 1), (1, 2)]
+    assert done_marker(tmp_path, 1, 0).exists()
+
+
+def test_reading_waits_to_keep_to_the_hours_of_video_allowed_per_hour():
+    now, slept = [0.0], []
+
+    def sleep(s):
+        slept.append(s)
+        now[0] += s
+
+    pace = Pace(3600.0, clock=lambda: now[0], sleep=sleep)  # an hour of video per hour: 1 s per s
+    for _ in range(12):
+        pace.take(5.0)  # the first minute's worth goes at once
+    assert slept == []
+    pace.take(5.0)
+    assert slept == [5.0]
+
+
+def test_the_video_a_picture_costs_is_its_segment():
+    assert _costs([0.0, 6.0, 12.0], 0.0) == 6.0
+    assert _costs([0.0, 6.0, 60.0], 6.0) == 10.0
+    assert _costs([0.0, 6.0], 6.0) == 10.0
 
 
 def test_the_playlist_gives_each_segment_its_start():
@@ -133,8 +211,8 @@ class Answer:
         raise requests.HTTPError(str(self.status_code))
 
 
-def test_youtube_refusing_is_waited_out_with_longer_and_longer_pauses():
-    answers = iter([Answer(429), Answer(503), requests.ConnectionError(), Answer(200, b"data")])
+def test_youtube_failing_is_waited_out_with_longer_and_longer_pauses():
+    answers = iter([Answer(503), Answer(502), requests.ConnectionError(), Answer(200, b"data")])
 
     def get(url, timeout):
         a = next(answers)
@@ -147,11 +225,18 @@ def test_youtube_refusing_is_waited_out_with_longer_and_longer_pauses():
     assert paused == [2, 4, 8]
 
 
-def test_youtube_refusing_for_too_long_stops_the_video():
+def test_youtube_failing_for_too_long_stops_the_video():
     paused = []
     with pytest.raises(RuntimeError, match="kept refusing"):
-        polite_get("u", paused.append, lambda url, timeout: Answer(429))
+        polite_get("u", paused.append, lambda url, timeout: Answer(503))
     assert len(paused) == 8
+
+
+def test_too_many_requests_is_not_insisted_on():
+    paused = []
+    with pytest.raises(Refused):
+        polite_get("u", paused.append, lambda url, timeout: Answer(429))
+    assert paused == []
 
 
 def test_an_expired_address_is_told_apart():

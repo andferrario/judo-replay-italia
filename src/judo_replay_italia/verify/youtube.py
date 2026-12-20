@@ -16,6 +16,8 @@ import yt_dlp
 
 from judo_replay_italia.youtube import ytdl_options
 
+from .ports import Refused
+
 HEIGHT = 720  # reads every frame of small scoreboards, where 360p misses one in five
 SPACING = 5.0  # seconds at least between two pictures of a whole reading: segments may be 3 s or 7 s
 PAUSES = (2, 4, 8, 16, 32, 64, 128, 256)  # seconds between tries: about 8 minutes in all
@@ -60,7 +62,13 @@ class YouTubePictures:
             return polite_get(self._urls[i], self._sleep)
 
     def _open(self) -> None:
-        info = yt_dlp.YoutubeDL(ytdl_options()).extract_info(f"https://www.youtube.com/watch?v={self.video_id}", download=False)
+        try:
+            info = yt_dlp.YoutubeDL(ytdl_options()).extract_info(f"https://www.youtube.com/watch?v={self.video_id}",
+                                                                 download=False)
+        except yt_dlp.utils.DownloadError as e:
+            if "not a bot" in str(e) or "Too Many Requests" in str(e):
+                raise Refused(str(e)) from e
+            raise
         chosen = choose_format(info["formats"])
         self.height = chosen["height"]
         segments = parse_playlist(polite_get(chosen["url"], self._sleep).decode())
@@ -102,7 +110,8 @@ def parse_playlist(text: str) -> list[tuple[float, float, str]]:
 
 def polite_get(url: str, sleep: Callable[[float], None] = time.sleep,
                get: Callable[..., requests.Response] = requests.get) -> bytes:
-    """Download ``url``, waiting longer and longer while YouTube refuses or the network fails."""
+    """Download ``url``, waiting longer and longer while the network or YouTube's servers fail;
+    YouTube saying "too many requests" is not insisted on: ``Refused``."""
     for pause in (*PAUSES, None):
         try:
             r = get(url, timeout=30)
@@ -111,9 +120,11 @@ def polite_get(url: str, sleep: Callable[[float], None] = time.sleep,
         if r is not None:
             if r.status_code == 403:
                 raise Expired(url)
+            if r.status_code == 429:
+                raise Refused(f"too many requests: {url}")
             if r.ok:
                 return r.content
-            if r.status_code not in (429,) and r.status_code < 500:
+            if r.status_code < 500:
                 r.raise_for_status()
         if pause is None:
             raise RuntimeError(f"YouTube kept refusing or failing for {sum(PAUSES) // 60} minutes")
