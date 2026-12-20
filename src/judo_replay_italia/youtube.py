@@ -3,11 +3,35 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 
 import requests
 import yt_dlp
+
+
+COOKIES = Path(os.environ.get("JUDOREPLAY_YOUTUBE_COOKIES", "~/.config/judoreplay/youtube-cookies.txt")).expanduser()
+
+
+def ytdl_options(**extra) -> dict:
+    """yt-dlp's options, signed in when a cookies file is there.
+
+    YouTube may ask to sign in ("confirm you're not a bot") after many hours read from one place.
+    The cookies of an account kept for this, exported once from its browser profile, answer it:
+    ``yt-dlp --cookies-from-browser "chrome:<profile>" --cookies <file> --skip-download <url>``.
+    They are never in the repository. Signed in, yt-dlp asks YouTube's TV player, which gives no
+    HLS stream, and whose challenges need Node: the Safari web player is asked too, for HLS.
+    """
+    opts = {"quiet": True, "no_warnings": True, **extra}
+    if COOKIES.is_file():
+        opts["cookiefile"] = str(COOKIES)
+        opts["extractor_args"] = {"youtube": {"player_client": ["default", "web_safari"]}}
+        if shutil.which("node"):
+            opts["js_runtimes"] = {"node": {}}
+    return opts
 
 
 @dataclass
@@ -42,8 +66,7 @@ def stream_info(video_id: str) -> StreamInfo:
 
 
 def _from_yt_dlp(video_id: str) -> StreamInfo:
-    opts = {"quiet": True, "no_warnings": True, "skip_download": True}
-    with yt_dlp.YoutubeDL(opts) as ydl:
+    with yt_dlp.YoutubeDL(ytdl_options(skip_download=True)) as ydl:
         info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=False)
     # For a past live stream, release_timestamp is the actual stream start.
     start = info.get("release_timestamp") if info.get("was_live") or info.get("is_live") else None

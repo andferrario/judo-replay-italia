@@ -14,6 +14,8 @@ from collections.abc import Callable
 import requests
 import yt_dlp
 
+from judo_replay_italia.youtube import ytdl_options
+
 HEIGHT = 720  # reads every frame of small scoreboards, where 360p misses one in five
 SPACING = 5.0  # seconds at least between two pictures of a whole reading: segments may be 3 s or 7 s
 PAUSES = (2, 4, 8, 16, 32, 64, 128, 256)  # seconds between tries: about 8 minutes in all
@@ -41,10 +43,14 @@ class YouTubePictures:
         import imageio_ffmpeg  # only where videos are read: it is in the optional "video" extra
 
         # Seek after opening: a segment's timestamps continue the broadcast's, they do not start at 0.
-        return subprocess.run(
+        done = subprocess.run(
             [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", "pipe:0", "-ss", f"{second - self._starts[i]:.2f}",
              "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"],
-            input=segment, capture_output=True, check=True).stdout or None
+            input=segment, capture_output=True)
+        # A stream's last segment may last a fraction of a second and hold no picture: the video is over.
+        if done.returncode and i < len(self._starts) - 1:
+            done.check_returncode()
+        return done.stdout or None
 
     def _segment(self, i: int) -> bytes:
         try:
@@ -54,8 +60,7 @@ class YouTubePictures:
             return polite_get(self._urls[i], self._sleep)
 
     def _open(self) -> None:
-        opts = {"quiet": True, "no_warnings": True}
-        info = yt_dlp.YoutubeDL(opts).extract_info(f"https://www.youtube.com/watch?v={self.video_id}", download=False)
+        info = yt_dlp.YoutubeDL(ytdl_options()).extract_info(f"https://www.youtube.com/watch?v={self.video_id}", download=False)
         chosen = choose_format(info["formats"])
         self.height = chosen["height"]
         segments = parse_playlist(polite_get(chosen["url"], self._sleep).decode())
