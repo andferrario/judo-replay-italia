@@ -1,40 +1,80 @@
-"""The review page: every contest of a tournament with its link, a player that stays open, and
-buttons to say a link is right, wrong, or where it should open. Served on this computer only.
+"""The review page: every tournament, and for each every contest with the link the site will have
+and where it comes from, a player that stays open, and buttons to say a link is right, wrong, or
+where it should open. Served on this computer only.
 
-What the page shows comes from ``starts.json`` (written by ``match``) and the hand corrections;
-what the user decides is written to the hand corrections, as entries marked ``"why": "review"``.
+Links are computed as ``export`` computes them: JudoManager's times, shifted by the hand
+corrections of a mat, replaced by the starts read on the video (``starts.json``), replaced by the
+hand corrections of a contest. What a reading found (how a start was found, passages left out) is
+shown where ``starts.json`` has it. ``check``'s findings come first. What the user decides is
+written to the tournament's hand corrections, as entries marked ``"why": "review"``.
 """
 from __future__ import annotations
 
+import copy
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
+from .. import checks, corrections
 from ..corrections import seconds
+from ..tournament import Contest, Tournament
+from . import starts
 from .match import HAJIME, NOT_SEEN
 
 PAGE = Path(__file__).with_name("review.html")
 REVIEW = "review"  # the "why" of the entries this page writes
+JM, SHIFTED, VIDEO, HAND = "jm", "shifted", "video", "hand"  # where a link comes from
 
 
-def page_data(title: str, starts_data: dict, entries: list[dict], jm_videos: dict[tuple[int, int], list[str]]
-              ) -> dict:
-    """What the page shows: per mat, its contests in order (doubtful ones flagged) and its strays,
-    each with the link read on the video and the user's decision so far."""
+def links(t: Tournament, corrections_path: Path, starts_path: Path) -> dict[tuple, tuple[str, int | None, str]]:
+    """Each contest's link as export makes it (video, second), with where it comes from."""
+    jm = {starts.key(c): (c.video_id, c.offset) for c in t.contests}
+    done = copy.deepcopy(t)
+    stages: dict[str, dict] = {}
+
+    def measured(x: Tournament) -> None:
+        stages[SHIFTED] = {starts.key(c): (c.video_id, c.offset) for c in x.contests}
+        starts.apply(x, starts_path)
+        stages[VIDEO] = {starts.key(c): (c.video_id, c.offset) for c in x.contests}
+
+    corrections.apply(done, corrections_path, measured=measured)
+    read = _read_keys(starts_path)
+    out = {}
+    for c in done.contests:
+        k = starts.key(c)
+        final = (c.video_id, c.offset)
+        source = HAND if final != stages[VIDEO][k] else VIDEO if k in read else \
+            SHIFTED if stages[SHIFTED][k] != jm[k] else JM
+        out[k] = (*final, source)
+    return out
+
+
+def _read_keys(starts_path: Path) -> set[tuple]:
+    if not starts_path.exists():
+        return set()
+    return {(e["white"], e["blue"], e["round"], e["time"]) for m in starts.load(starts_path)["mats"]
+            for e in m["contests"]}
+
+
+def page_data(t: Tournament, starts_data: dict | None, entries: list[dict],
+              linked: dict[tuple, tuple[str, int | None, str]], findings: list[checks.Finding]) -> dict:
+    """What the page shows of a tournament: per mat, its contests in order with their links and
+    sources (doubtful ones flagged when a reading found them doubtful), the passages a reading
+    left out, and ``check``'s findings."""
     decided = {_key(e): e for e in entries if "white" in e}
+    read = {(e["white"], e["blue"], e["round"], e["time"]): e
+            for m in (starts_data or {"mats": []})["mats"] for e in m["contests"]}
+    strays = {(m["day"], m["mat"]): m["strays"] for m in (starts_data or {"mats": []})["mats"]}
+    by_mat: dict[tuple[int, int], list[Contest]] = {}
+    for c in sorted((c for c in t.contests if not c.walkover), key=lambda c: (c.day, c.mat, c.time_utc or "")):
+        by_mat.setdefault((c.day, c.mat), []).append(c)
+    for slot, s in strays.items():
+        if s and slot not in by_mat:
+            by_mat[slot] = []
     mats = []
-    for mat in starts_data["mats"]:
-        rows = []
-        for e in mat["contests"]:
-            row = {k: e[k] for k in ("white", "blue", "round", "time", "category", "how", "video", "start")}
-            row["doubt"] = e["how"] != HAJIME
-            row["seen"], row["seen_video"], row["seen_winner"] = e.get("seen"), e["video"], _side(e, e.get("winner"))
-            d = decided.get(_key(e)) or decided.get(_key({**e, "round": ""}))
-            if d is not None:
-                row["decision"] = "ok" if d.get("ok") else "wrong" if d.get("wrong") else "start" if "start" in d else ""
-                if "start" in d:
-                    row["video"], row["start"] = d.get("video", row["video"]), seconds(d["start"])
-            rows.append(row)
+    for (day, mat), contests in sorted(by_mat.items()):
+        rows = [_row(c, read.get(starts.key(c)), linked[starts.key(c)], decided) for c in contests]
         for i, row in enumerate(rows):
             if row["how"] == NOT_SEEN:
                 row["previous"] = next((r for r in reversed(rows[:i]) if r["start"] is not None), None)
@@ -42,10 +82,32 @@ def page_data(title: str, starts_data: dict, entries: list[dict], jm_videos: dic
                 for near in ("previous", "next"):
                     if row[near]:
                         row[near] = {k: row[near][k] for k in ("white", "blue", "video", "start")}
-        mats.append({"day": mat["day"], "mat": mat["mat"], "videos": mat["videos"],
-                     "contests": rows, "strays": [_stray(s, rows) for s in mat["strays"]]})
-    first_video = next((v for ids in jm_videos.values() for v in ids), "")
-    return {"title": title, "mats": mats, "video": first_video}
+        mats.append({"day": day, "mat": mat, "contests": rows,
+                     "strays": [_stray(s, rows) for s in strays.get((day, mat), [])],
+                     "findings": [str(f) for f in findings if (f.day, f.mat) == (day, mat)]})
+    first_video = next((r["video"] for m in mats for r in m["contests"] if r["video"]), "")
+    return {"title": _title(t, entries), "slug": t.slug, "mats": mats, "video": first_video}
+
+
+def _row(c: Contest, e: dict | None, link: tuple[str, int | None, str], decided: dict) -> dict:
+    video, start, source = link
+    row = {"white": c.white.name, "blue": c.blue.name, "round": c.round, "time": c.time_utc,
+           "category": f"{c.category} {c.age}".strip(), "video": video or None, "start": start, "source": source,
+           "how": e["how"] if e else None, "doubt": bool(e) and e["how"] != HAJIME}
+    row["seen"], row["seen_video"] = (e.get("seen"), e["video"]) if e else (None, None)
+    row["seen_winner"] = _side(e, e.get("winner")) if e else None
+    d = decided.get(_key(row)) or decided.get(_key({**row, "round": ""}))
+    if d is not None and d.get("why") == REVIEW:
+        row["decision"] = "ok" if d.get("ok") else "wrong" if d.get("wrong") else "start" if "start" in d else ""
+    return row
+
+
+def summary(t: Tournament, entries: list[dict], findings: list[checks.Finding]) -> dict:
+    """A tournament in the list of the page: how far its review has gone."""
+    fought = sum(not c.walkover for c in t.contests)
+    marked = sum(1 for e in entries if "white" in e and e.get("why") == REVIEW)
+    return {"slug": t.slug, "title": _title(t, entries), "date": t.date_from, "contests": fought, "marked": marked,
+            "findings": len(findings)}
 
 
 def decide(entries: list[dict], decision: dict) -> list[dict]:
@@ -70,33 +132,57 @@ def decide(entries: list[dict], decision: dict) -> list[dict]:
     return kept + [entry]
 
 
-def serve(title: str, starts_path: Path, corrections_path: Path, jm_videos: dict[tuple[int, int], list[str]],
-          port: int) -> ThreadingHTTPServer:
-    """A server for the page on localhost; call ``serve_forever`` on it."""
+def serve(tournaments: Path, corrections_dir: Path, port: int) -> ThreadingHTTPServer:
+    """A server for the page on localhost; call ``serve_forever`` on it. Every tournament saved
+    in ``tournaments``; decisions go to ``corrections_dir``/<slug>.json."""
 
-    def entries() -> list[dict]:
-        if not corrections_path.exists():
-            return []
-        return json.loads(corrections_path.read_text(encoding="utf-8"))
+    def entries(slug: str) -> list[dict]:
+        path = corrections_dir / f"{slug}.json"
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+    def load(slug: str) -> Tournament:
+        return Tournament.load(tournaments / slug / "tournament.json")
+
+    def listing() -> list[dict]:
+        out = []
+        for path in sorted(tournaments.glob("*/tournament.json")):
+            t = Tournament.load(path)
+            out.append(summary(t, entries(t.slug), checks.check(t)))
+        return sorted(out, key=lambda x: (x["marked"] >= x["contests"], -_day(x["date"]), x["slug"]))
+
+    def tournament_data(slug: str) -> dict:
+        t, folder = load(slug), tournaments / slug
+        path = folder / "starts.json"
+        return page_data(t, starts.load(path) if path.exists() else None, entries(slug),
+                         links(t, corrections_dir / f"{slug}.json", path), checks.check(t))
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):  # noqa: N802 - the name http.server calls
-            if self.path == "/":
+            url = urlparse(self.path)
+            slug = parse_qs(url.query).get("t", [""])[0]
+            if url.path == "/":
                 self._send(PAGE.read_bytes(), "text/html; charset=utf-8")
-            elif self.path == "/data":
-                data = page_data(title, json.loads(starts_path.read_text(encoding="utf-8")), entries(), jm_videos)
-                self._send(json.dumps(data, ensure_ascii=False).encode(), "application/json")
+            elif url.path == "/tournaments":
+                self._json(listing())
+            elif url.path == "/data" and (tournaments / slug / "tournament.json").exists():
+                self._json(tournament_data(slug))
             else:
                 self.send_error(404)
 
         def do_POST(self):  # noqa: N802
-            if self.path != "/decision":
+            url = urlparse(self.path)
+            slug = parse_qs(url.query).get("t", [""])[0]
+            if url.path != "/decision" or not (tournaments / slug / "tournament.json").exists():
                 self.send_error(404)
                 return
             decision = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            out = decide(entries(), decision)
-            corrections_path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            self._send(b"{}", "application/json")
+            out = decide(entries(slug), decision)
+            (corrections_dir / f"{slug}.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
+                                                         encoding="utf-8")
+            self._json({})
+
+        def _json(self, data) -> None:
+            self._send(json.dumps(data, ensure_ascii=False).encode(), "application/json")
 
         def _send(self, body: bytes, kind: str) -> None:
             self.send_response(200)
@@ -109,6 +195,16 @@ def serve(title: str, starts_path: Path, corrections_path: Path, jm_videos: dict
             pass
 
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+
+def _title(t: Tournament, entries: list[dict]) -> str:
+    """The tournament's title as the site shows it: a hand correction may tidy JudoManager's."""
+    return next((e["title"] for e in entries if "title" in e), t.title)
+
+
+def _day(date: str) -> int:
+    """A date as a number, newest largest; 0 when unknown."""
+    return int(date.replace("-", "")[:8]) if date[:4].isdigit() else 0
 
 
 def _stray(s: dict, rows: list[dict]) -> dict:

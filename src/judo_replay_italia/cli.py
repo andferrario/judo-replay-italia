@@ -62,8 +62,7 @@ def main(argv: list[str] | None = None) -> int:
     p_match.add_argument("--corrections", type=Path, default=Path("corrections"),
                          help="folder of hand corrections, read for the days' extra videos")
 
-    p_review = sub.add_parser("review", help="open the review page of a matched tournament")
-    p_review.add_argument("slug", help="tournament to review")
+    p_review = sub.add_parser("review", help="open the review page of every tournament")
     p_review.add_argument("--tournaments", type=Path, default=Path("tournaments"),
                           help="folder of saved tournaments (default: tournaments)")
     p_review.add_argument("--corrections", type=Path, default=Path("corrections"),
@@ -74,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "check":
         return _check(args.tournaments, args.slugs)
     if args.command == "review":
-        return _review(args.tournaments / args.slug, args.corrections / f"{args.slug}.json", args.port)
+        return _review(args.tournaments, args.corrections, args.port)
     if args.command == "match":
         return _match(args.tournaments / args.slug, args.work / args.slug, args.corrections / f"{args.slug}.json")
     if args.command == "read":
@@ -212,19 +211,13 @@ def _match(folder: Path, work: Path, corrections_path: Path) -> int:
     return 0
 
 
-def _review(folder: Path, corrections_path: Path, port: int) -> int:
+def _review(tournaments: Path, corrections_dir: Path, port: int) -> int:
     from .verify.review import serve
 
-    if not (folder / "starts.json").exists():
-        print(f"Error: no {folder / 'starts.json'}; run judoreplay match first", file=sys.stderr)
-        return 1
-    t = Tournament.load(folder / "tournament.json")
-    jm_videos: dict[tuple[int, int], list[str]] = {}
-    for v in t.videos:
-        jm_videos.setdefault((v.day, v.mat), []).append(v.video_id)
-    server = serve(t.title, folder / "starts.json", corrections_path, jm_videos, port)
+    server = serve(tournaments, corrections_dir, port)
     # "localhost", not 127.0.0.1: YouTube refuses to embed some videos in a page served from a bare IP.
-    print(f"Review page: http://localhost:{port}/  (decisions go to {corrections_path}; Ctrl-C to stop)", flush=True)
+    print(f"Review page: http://localhost:{port}/  (decisions go to {corrections_dir}/<slug>.json; Ctrl-C to stop)",
+          flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

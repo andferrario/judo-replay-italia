@@ -41,15 +41,24 @@
   .near { font-size: 12px; margin-top: 4px; }
   .near a { color: var(--blue); cursor: pointer; margin-right: 10px; }
   .count { color: var(--muted); font-weight: normal; }
+  .badge.src { background: #eef2f8; color: var(--muted); }
+  .findings { background: #fdf3e1; border: 1px solid #f1dcb2; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; font-size: 13px; }
+  .findings div + div { margin-top: 4px; }
+  #back { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  #index { max-width: 760px; margin: 16px auto; padding: 0 16px; }
+  #index .row { grid-template-columns: 1fr auto; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <header>
+  <button id="back" hidden>← Gare</button>
   <h1 id="title">Revisione link</h1>
   <div class="tabs" id="tabs"></div>
   <div class="keys">↑ ↓ incontro · <b>O</b> giusto · <b>X</b> sbagliato · <b>L</b> link qui · <b>Spazio</b> play/pausa</div>
 </header>
-<main>
+<div id="index" hidden></div>
+<main id="work" hidden>
   <div id="list"></div>
   <div id="side">
     <div id="player-box"><div id="player"></div></div>
@@ -65,7 +74,8 @@ const HOW = {
   unusual_length: "durata insolita",
   not_seen: "mai visto",
 };
-let data, mat = 0, current = null, player, playerVideo = "";
+const SOURCE = { jm: "JudoManager", shifted: "JudoManager spostato", video: "dal video", hand: "a mano" };
+let data, slug = "", mat = 0, current = null, player, playerVideo = "";
 
 function mmss(s) {
   if (s == null) return "—";
@@ -91,6 +101,12 @@ function render() {
   });
   const list = document.getElementById("list");
   list.innerHTML = "";
+  if (m.findings.length) {
+    const f = document.createElement("div");
+    f.className = "findings";
+    f.innerHTML = m.findings.map(x => `<div>⚠ ${x}</div>`).join("");
+    list.appendChild(f);
+  }
   const doubtful = m.contests.map((c, i) => [c, i]).filter(([c]) => c.doubt);
   section(list, `Da controllare <span class="count">${doubtful.length}</span>`, doubtful);
   if (m.strays.length) {
@@ -150,7 +166,8 @@ function row(c, i) {
   const r = document.createElement("div");
   r.className = "row" + (c.decision ? " done-" + c.decision : "");
   r.dataset.i = i;
-  let why = HOW[c.how] ? `<span class="badge ${c.how === "not_seen" ? "none" : ""}">${HOW[c.how]}</span>` : "";
+  let why = `<span class="badge src">${SOURCE[c.source]}</span>`;
+  if (HOW[c.how]) why += `<span class="badge ${c.how === "not_seen" ? "none" : ""}">${HOW[c.how]}</span>`;
   if (c.others) why += `<span class="badge">visto ${c.others.length + 1} volte</span>`;
   let near = "";
   if (c.how === "not_seen") {
@@ -209,7 +226,7 @@ async function decide(i, verdict) {
     body.video = playerVideo;
     body.second = player.getCurrentTime();
   }
-  await fetch("/decision", { method: "POST", body: JSON.stringify(body) });
+  await fetch(`/decision?t=${slug}`, { method: "POST", body: JSON.stringify(body) });
   c.decision = verdict;
   if (verdict === "start") { c.video = body.video; c.start = body.second; }
   render();
@@ -232,19 +249,52 @@ document.addEventListener("keydown", e => {
 });
 
 function onYouTubeIframeAPIReady() {
-  playerVideo = data.video;
-  player = new YT.Player("player", { videoId: data.video, playerVars: { rel: 0, playsinline: 1 } });
+  player = new YT.Player("player", { videoId: playerVideo, playerVars: { rel: 0, playsinline: 1 } });
 }
 
-fetch("/data").then(r => r.json()).then(d => {
-  data = d;
+// The list of tournaments, those still to review first.
+async function showIndex() {
+  slug = "";
+  document.getElementById("work").hidden = true;
+  document.getElementById("tabs").innerHTML = "";
+  document.getElementById("back").hidden = true;
+  document.getElementById("title").textContent = "Revisione link";
+  const box = document.getElementById("index");
+  box.hidden = false;
+  const list = await fetch("/tournaments").then(r => r.json());
+  box.innerHTML = "<h2>Gare</h2>";
+  list.forEach(t => {
+    const r = document.createElement("div");
+    r.className = "row" + (t.marked >= t.contests ? " done-ok" : "");
+    r.innerHTML = `<div class="who"><b>${t.title}</b><div class="sub">${t.date}</div></div>
+      <div class="sub">${t.marked}/${t.contests} segnati${t.findings ? ` · <span class="badge">${t.findings} avvisi</span>` : ""}</div>`;
+    r.onclick = () => { location.hash = t.slug; };
+    box.appendChild(r);
+  });
+}
+
+async function showTournament(which) {
+  const d = await fetch(`/data?t=${encodeURIComponent(which)}`).then(r => r.ok ? r.json() : null);
+  if (!d) { location.hash = ""; return; }
+  data = d; slug = which; current = null;
+  document.getElementById("index").hidden = true;
+  document.getElementById("work").hidden = false;
+  document.getElementById("back").hidden = false;
   document.getElementById("title").textContent = d.title;
   mat = Math.max(0, d.mats.findIndex(m => m.contests.length));
   render();
-  const s = document.createElement("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(s);
-});
+  if (!player) {
+    playerVideo = d.video;
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  }
+}
+
+function route() { location.hash.length > 1 ? showTournament(location.hash.slice(1)) : showIndex(); }
+document.getElementById("back").onclick = () => { location.hash = ""; };
+window.addEventListener("hashchange", route);
+route();
 </script>
 </body>
 </html>
