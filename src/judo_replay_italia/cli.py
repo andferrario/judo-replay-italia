@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import shlex
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -82,8 +83,9 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError:
             print("Error: --mat is DAY:MAT, as 1:3", file=sys.stderr)
             return 1
+        again = "judoreplay " + shlex.join(sys.argv[1:] if argv is None else argv)
         return _read(args.tournaments / args.slug / "tournament.json", args.plan, mats, args.per_hour, args.work,
-                     args.at_once, args.corrections)
+                     args.at_once, args.corrections, again)
     if args.command == "export":
         folders = sorted(p.parent for p in args.tournaments.glob("*/tournament.json"))
         try:
@@ -137,11 +139,20 @@ def _check(folder: Path, slugs: list[str]) -> int:
     return 0
 
 
+PAUSED = 2  # exit code of `read` when YouTube refused: nothing to fix, resume later with the same command
+
+
 def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, work: Path, at_once: int,
-          corrections_dir: Path) -> int:
+          corrections_dir: Path, again: str) -> int:
     from .verify import plans
     from .verify.isolated import IsolatedReader
-    from .verify.read import CannotRead, Pace, mats_without_video, read_tournament
+    from .verify.read import (
+        CannotRead,
+        Pace,
+        Paused,
+        mats_without_video,
+        read_tournament,
+    )
     from .verify.vision import VisionReader, shrink
     from .verify.youtube import YouTubePictures
 
@@ -164,8 +175,15 @@ def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, w
         for problem in e.problems:
             print(f"Error: {problem}", file=sys.stderr)
         return 1
+    except Paused as e:
+        print(f"Paused: YouTube refused while opening the videos ({e}); nothing more was asked of it.\n"
+              f"Resume later with: {again}")
+        return PAUSED
     failed = [d for d in done if d.failed]
     print(f"{len(done) - len(failed)} of {len(done)} mats read into {(work / t.slug).resolve()}")
+    if any(d.paused for d in done):
+        print(f"Paused: YouTube refused; what was read is kept. Resume later with: {again}")
+        return PAUSED
     return 1 if failed else 0
 
 

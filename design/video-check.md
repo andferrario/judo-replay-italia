@@ -94,7 +94,8 @@ A video read to the end gets a `<video>.done` file; `match` warns about videos w
 * **YouTube says "too many requests"** (or a download fails): wait and retry, with growing
   pauses. If it goes on, that video stops, is reported as not read, and keeps what it read.
 * **A picture Vision crashes on** costs that picture only (it runs in its own process, and is
-  retried 2 px smaller). It is recorded as lost, not as empty.
+  retried 2 px smaller, then half a second away in the same segment: timing-methods.md, section 4).
+  It is recorded as lost, not as empty, and not tried again.
 * **A run stopped** (crash, network, the Mac asleep) resumes at the next frame not read.
 
 ## 5. Matching (`judoreplay match <slug>`)

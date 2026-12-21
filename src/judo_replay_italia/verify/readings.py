@@ -1,7 +1,8 @@
 """What was read on screen in one video, kept in a file one line per picture.
 
 Lines are appended as pictures are read, so a run stopped halfway resumes where it stopped: a
-second already read is not read again, except a lost one (the text reader failed on it). When the
+second already read is not read again, nor a lost one (the text reader crashes on the same picture
+every time: trying again would only download it again). When the
 same second is written twice, the last line wins. A last line cut short by a crash is ignored.
 """
 from __future__ import annotations
@@ -38,9 +39,8 @@ class ReadingsFile:
         path.write_text("".join(_line(r) for r in self._by_second.values()), encoding="utf-8")
 
     def has(self, second: float) -> bool:
-        """Whether the picture at ``second`` was read (a lost one was not)."""
-        r = self._by_second.get(second)
-        return r is not None and not r.lost
+        """Whether the picture at ``second`` was read, or lost."""
+        return second in self._by_second
 
     def add(self, reading: Reading) -> None:
         with self._path.open("a", encoding="utf-8") as f:

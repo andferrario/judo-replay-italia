@@ -45,8 +45,12 @@ On a Mac, with the video extra (`uv sync --extra video`):
 
 * One tournament at a time. `--per-hour` (default 3 hours of video per hour) is the pace for all
   mats together; do not raise it without agreeing first.
-* YouTube refusing ("not a bot", "too many requests") stops the reading at once, keeping what was
-  read. Wait (hours), then run the same command again: it resumes. Or finish with C.
+* Claude runs `read` in the background and tells the user (a notification, then a line here) when
+  it ends: which mats are done, which are paused, and the command to resume.
+* YouTube refusing ("not a bot", "too many requests"), even while opening the videos, is a
+  **pause**: reading stops at once, keeps what was read, and `read` ends with "paused" (exit code
+  2). Claude does not resume on its own. When the user says so (hours later), run the same command
+  again: finished mats are not opened, and nothing already read is downloaded again. Or finish with C.
 * An account kept for this can be used: its cookies, exported once with
   `yt-dlp --cookies-from-browser "chrome:<profile>" --cookies ~/.config/judoreplay/youtube-cookies.txt --skip-download <url>`,
   are used whenever that file exists. Close that browser profile afterwards and never sign out of

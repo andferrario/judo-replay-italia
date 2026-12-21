@@ -1,7 +1,7 @@
 """Pictures of a YouTube video, from its HLS segments (about 6 s each) at 720p at most.
 
 A segment is downloaded when a picture in it is wanted and decoded with ffmpeg; nothing is kept on
-disk. YouTube is asked politely: a refused or failed download is retried after a growing pause, and
+disk, and only the last segment in memory, for a picture beside the one just taken (``beside``). YouTube is asked politely: a refused or failed download is retried after a growing pause, and
 an address that expired (they last a few hours) is renewed by opening the video again.
 """
 from __future__ import annotations
@@ -20,6 +20,7 @@ from .ports import Refused
 
 HEIGHT = 720  # reads every frame of small scoreboards, where 360p misses one in five
 SPACING = 5.0  # seconds at least between two pictures of a whole reading: segments may be 3 s or 7 s
+BESIDE = 0.5  # seconds from a picture the text reader crashed on, to the one tried instead
 PAUSES = (2, 4, 8, 16, 32, 64, 128, 256)  # seconds between tries: about 8 minutes in all
 
 
@@ -35,12 +36,28 @@ class YouTubePictures:
         self.starts: list[float] = []  # one picture every SPACING seconds or so, each at a segment's start
         self._starts: list[float] = []  # every segment's
         self._urls: list[str] = []
+        self._held: tuple[int, bytes] | None = None  # the last segment downloaded, by its index
         self._open()
 
     def picture(self, second: float) -> bytes | None:
         if not self._starts or second >= self._end:
             return None
-        i = max(0, bisect_right(self._starts, second) - 1)
+        return self._frame(self._index(second), second)
+
+    def beside(self, second: float) -> bytes | None:
+        """A picture BESIDE seconds after ``second`` (before, when its segment ends first), from the
+        segment of ``second``, held since ``picture``: nothing is downloaded. None if there is none."""
+        if not self._starts or second >= self._end:
+            return None
+        i = self._index(second)
+        end = self._starts[i + 1] if i + 1 < len(self._starts) else self._end
+        other = second + BESIDE if second + BESIDE < end else second - BESIDE
+        return self._frame(i, other) if other >= self._starts[i] else None
+
+    def _index(self, second: float) -> int:
+        return max(0, bisect_right(self._starts, second) - 1)
+
+    def _frame(self, i: int, second: float) -> bytes | None:
         segment = self._segment(i)
         import imageio_ffmpeg  # only where videos are read: it is in the optional "video" extra
 
@@ -55,11 +72,15 @@ class YouTubePictures:
         return done.stdout or None
 
     def _segment(self, i: int) -> bytes:
+        if self._held is not None and self._held[0] == i:
+            return self._held[1]
         try:
-            return polite_get(self._urls[i], self._sleep)
+            segment = polite_get(self._urls[i], self._sleep)
         except Expired:
             self._open()
-            return polite_get(self._urls[i], self._sleep)
+            segment = polite_get(self._urls[i], self._sleep)
+        self._held = (i, segment)
+        return segment
 
     def _open(self) -> None:
         try:

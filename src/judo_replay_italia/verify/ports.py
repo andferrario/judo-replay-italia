@@ -34,3 +34,7 @@ class Pictures(Protocol):
 
     def picture(self, second: float) -> bytes | None:
         """The picture at this second, PNG-encoded; None past the end of the video."""
+
+    def beside(self, second: float) -> bytes | None:
+        """A picture half a second from ``second``, just after ``picture(second)``, at no further
+        download: for when the text reader crashes on that one. None if there is none."""

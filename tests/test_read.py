@@ -7,23 +7,28 @@ import requests
 
 from judo_replay_italia.tournament import Athlete, Contest, Tournament, Video
 from judo_replay_italia.verify.ports import Refused, TextLine, Unreadable
-from judo_replay_italia.verify.read import (CannotRead, Pace, _costs, done_marker, mats_without_video,
+from judo_replay_italia.verify.read import (CannotRead, Pace, Paused, _costs, done_marker, mats_without_video,
                                             read_tournament)
 from judo_replay_italia.verify.readings import Reading, ReadingsFile
-from judo_replay_italia.verify.youtube import Expired, choose_format, parse_playlist, polite_get, spaced
+from judo_replay_italia.verify.youtube import (Expired, YouTubePictures, choose_format, parse_playlist, polite_get,
+                                               spaced)
 
 
 class FakePictures:
     """A video whose pictures are their text: ``{second: b"TEXT"}``."""
 
     def __init__(self, pictures: dict[float, bytes | None]):
-        self.starts = sorted(pictures)
+        self.starts = sorted(s for s in pictures if not isinstance(s, tuple))
         self._pictures = pictures
         self.asked: list[float] = []
 
     def picture(self, second):
         self.asked.append(second)
         return self._pictures[second]
+
+    def beside(self, second):
+        self.asked.append(("beside", second))
+        return self._pictures.get(("beside", second))
 
 
 class FakeReader:
@@ -73,14 +78,23 @@ def test_the_pictures_a_plan_asks_for_are_read_with_where_their_text_is(tmp_path
     assert done_marker(tmp_path, 1, 1).exists()
 
 
-def test_a_run_resumes_and_tries_lost_pictures_again(tmp_path):
+def test_a_picture_the_reader_crashes_on_is_read_beside_and_kept_at_its_second(tmp_path):
+    pictures = FakePictures({0.0: b"bad", ("beside", 0.0): b"ROSSI", 6.0: b"bad", ("beside", 6.0): b"bad"})
+    run(tournament([Video("v", 1, 1)]), reads([0.0, 6.0]), {"v": pictures}, tmp_path)
+    readings = ReadingsFile(tmp_path / "v.jsonl")
+    assert texts(readings) == {0.0: ["ROSSI"]}
+    assert readings.get(6.0).lost
+
+
+def test_a_run_resumes_without_reading_again_what_was_read_or_lost(tmp_path):
     t = tournament([Video("v", 1, 1)])
-    run(t, reads([0.0, 6.0]), {"v": FakePictures({0.0: b"ROSSI", 6.0: b"bad"})}, tmp_path)
-    again = FakePictures({0.0: b"ROSSI", 6.0: b"BIANCHI"})
-    done = run(t, reads([0.0, 6.0]), {"v": again}, tmp_path)
-    assert again.asked == [6.0]
+    run(t, reads([0.0, 6.0]), {"v": FakePictures({0.0: b"ROSSI", 6.0: b"bad"})}, tmp_path, mats=[(1, 1)])
+    done_marker(tmp_path, 1, 1).unlink()  # as if stopped before the plan's end
+    again = FakePictures({0.0: b"ROSSI", 6.0: b"BIANCHI", 12.0: b"VERDI"})
+    done = run(t, reads([0.0, 6.0, 12.0]), {"v": again}, tmp_path)
+    assert again.asked == [12.0]
     assert done[0].read == 1
-    assert texts(ReadingsFile(tmp_path / "v.jsonl")) == {0.0: ["ROSSI"], 6.0: ["BIANCHI"]}
+    assert texts(ReadingsFile(tmp_path / "v.jsonl")) == {0.0: ["ROSSI"], 12.0: ["VERDI"]}
 
 
 def test_a_line_cut_short_by_a_crash_is_ignored(tmp_path):
@@ -110,6 +124,38 @@ def test_a_video_that_does_not_open_stops_everything_before_reading(tmp_path):
                         FakeReader, tmp_path, 2, Pace(1e9), say=lambda line: None)
     assert e.value.problems == ["day 1 mat 2: video v2 does not open: This video is not available"]
     assert not list(tmp_path.iterdir())
+
+
+def test_youtube_refusing_while_opening_pauses_before_asking_anything_more(tmp_path):
+    asked = []
+
+    def open_pictures(video_id):
+        asked.append(video_id)
+        if video_id == "v1":
+            raise Refused("Sign in to confirm you're not a bot")
+        return FakePictures({0.0: b"X"})
+
+    t = tournament([Video("v1", 1, 1), Video("v2", 1, 2)])
+    with pytest.raises(Paused):
+        read_tournament(t, reads([0.0]), [], open_pictures, FakeReader, tmp_path, 2, Pace(1e9), say=lambda line: None)
+    assert asked == ["v1"]
+
+
+def test_a_mat_finished_by_an_earlier_run_is_not_opened_again(tmp_path):
+    t = tournament([Video("v1", 1, 1), Video("v2", 1, 2)])
+    run(t, reads([0.0]), {"v1": FakePictures({0.0: b"A"})}, tmp_path, mats=[(1, 1)])
+    assert done_marker(tmp_path, 1, 1).exists() and not done_marker(tmp_path, 1, 2).exists()
+    opened = []
+
+    def open_pictures(video_id):
+        opened.append(video_id)
+        return FakePictures({0.0: b"B"})
+
+    done = read_tournament(t, reads([0.0]), [], open_pictures, FakeReader, tmp_path, 2, Pace(1e9),
+                           say=lambda line: None)
+    assert opened == ["v2"]
+    assert [(d.mat, d.already, d.failed) for d in done] == [(1, True, ""), (2, False, "")]
+    assert texts(ReadingsFile(tmp_path / "v2.jsonl")) == {0.0: ["B"]}
 
 
 class Broken(FakePictures):
@@ -148,7 +194,8 @@ def test_youtube_refusing_stops_every_mat_and_keeps_what_was_read(tmp_path):
     pictures = {"v1": Refusing(None), "v2": Slow({0.0: b"ROSSI", 6.0: b"BIANCHI", 12.0: b"VERDI"})}
     done = run(tournament([Video("v1", 1, 1), Video("v2", 1, 2)]), reads([0.0, 6.0, 12.0]), pictures, tmp_path)
     assert "not a bot" in done[0].failed
-    assert done[1].failed == "stopped: YouTube refused another video"
+    assert done[1].failed == "paused: YouTube refused another video"
+    assert [d.paused for d in done] == [True, True]
     assert texts(ReadingsFile(tmp_path / "v2.jsonl")) == {0.0: ["ROSSI"]}
     assert pictures["v2"].asked == [0.0]
 
@@ -247,3 +294,26 @@ def test_an_expired_address_is_told_apart():
 def test_short_segments_are_read_one_every_few_seconds():
     assert spaced([0.0, 3.2, 6.4, 9.6, 12.8, 16.0], 5.0) == [0.0, 6.4, 12.8]
     assert spaced([0.0, 7.0, 14.0], 5.0) == [0.0, 7.0, 14.0]
+
+
+class HeldSegments(YouTubePictures):
+    """YouTubePictures over three made-up segments, 0–6, 6–12 and 12–15 s; a frame is '<segment>@<second>'."""
+
+    def __init__(self, downloads):
+        self._starts, self._end, self._urls, self._held = [0.0, 6.0, 12.0], 15.0, ["a", "b", "c"], None
+        self._sleep, self._downloads = None, downloads
+
+    def _frame(self, i, second):
+        return f"{self._segment(i).decode()}@{second}".encode()
+
+
+def test_the_picture_beside_comes_from_the_segment_held_with_no_download(monkeypatch):
+    downloads = []
+    monkeypatch.setattr("judo_replay_italia.verify.youtube.polite_get",
+                        lambda url, sleep: downloads.append(url) or url.encode())
+    pictures = HeldSegments(downloads)
+    assert pictures.picture(3.0) == b"a@3.0"
+    assert pictures.beside(3.0) == b"a@3.5"
+    assert pictures.picture(11.8) == b"b@11.8"
+    assert pictures.beside(11.8) == b"b@11.3"  # its segment ends first: half a second before
+    assert downloads == ["a", "b"]

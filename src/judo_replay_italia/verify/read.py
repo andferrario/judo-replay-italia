@@ -2,7 +2,9 @@
 its text read with where it is, and kept; one already read is not read again.
 
 Nothing here knows about contests' starts: what was read is matched to them later (``match``).
-Reading goes at a steady pace (``Pace``) and stops at YouTube's first refusal (``Refused``).
+Reading goes at a steady pace (``Pace``). YouTube's first refusal (``Refused``) pauses it: no
+further request is made, what was read is kept, and the same reading run again resumes where it
+stopped, without opening the mats already finished or downloading again what was read.
 """
 from __future__ import annotations
 
@@ -83,11 +85,20 @@ def _costs(starts: list[float], second: float) -> float:
 
 
 def _read(pictures: Pictures, reader: TextReader, second: float) -> Reading:
+    """The text at ``second``; if the reader crashes on that picture, the one beside it, kept at
+    ``second`` (half a second is nothing to a link); if on that one too, the picture is lost."""
     image = pictures.picture(second)
     if image is None:  # past the last picture of the video
         return Reading(second)
     try:
         return Reading(second, tuple(reader.read(image)))
+    except Unreadable:
+        pass
+    other = pictures.beside(second)
+    if other is None:
+        return Reading(second, lost=True)
+    try:
+        return Reading(second, tuple(reader.read(other)))
     except Unreadable:
         return Reading(second, lost=True)
 
@@ -108,6 +119,8 @@ class MatRead:
     videos: list[str] = field(default_factory=list)
     read: int = 0  # pictures read this run
     failed: str = ""  # what went wrong, when it stopped
+    paused: bool = False  # stopped by YouTube refusing: nothing to fix, run again later to resume
+    already: bool = False  # finished by an earlier run: not opened
 
 
 def done_marker(folder: Path, day: int, mat: int) -> Path:
@@ -122,20 +135,29 @@ def read_tournament(t: Tournament, plan: Plan, mats: list[tuple[int, int]], open
     into ``folder``/<video>.jsonl. Then, when every mat is read, each day's extra videos (videos with
     mat 0) with ``extra_plan``, for the day's contests.
 
-    Every video is opened first: one that does not open stops everything before anything is read.
-    A mat that fails is reported, the others go on; YouTube refusing stops them all.
+    Mats finished by an earlier run (``done_marker``) are not opened again. Every other video is
+    opened first: one that does not open stops everything before anything is read (``CannotRead``),
+    and YouTube refusing while opening stops at once (``Paused``). A mat that fails is reported, the
+    others go on; YouTube refusing while reading pauses them all.
     """
     slots = sorted({(v.day, v.mat) for v in t.videos if v.mat and (not mats or (v.day, v.mat) in mats)})
     if not mats and extra_plan is not None:
         slots += sorted({(v.day, 0) for v in t.videos if not v.mat})
     videos = {s: [v.video_id for v in sorted(t.videos, key=lambda v: v.stream_start or float("inf"))
                   if (v.day, v.mat) == s] for s in slots}
+    finished = [s for s in slots if done_marker(folder, *s).exists()]
+    for day, mat in finished:
+        say(f"day {day} " + (f"mat {mat}" if mat else "extra videos") + ": already read")
     opened, problems = {}, []
     for (day, mat), ids in videos.items():
+        if (day, mat) in finished:
+            continue
         for v in ids:
             try:
                 opened[v] = open_pictures(v)
-            except Exception as e:  # noqa: BLE001 - any refusal is reported with the others
+            except Refused as e:
+                raise Paused(str(e)) from e
+            except Exception as e:  # noqa: BLE001 - every video that does not open is reported together
                 problems.append(f"day {day} mat {mat}: video {v} does not open: {e}")
     if problems:
         raise CannotRead(problems)
@@ -154,10 +176,13 @@ def read_tournament(t: Tournament, plan: Plan, mats: list[tuple[int, int]], open
             done_marker(folder, day, mat).write_text(f"{look.read} pictures read\n")
             say(f"{name}: done, {look.read} pictures read")
         except Stopped:
-            out.failed = "stopped: YouTube refused another video"
-            say(f"{name}: {out.failed}; what was read is kept, run again to resume")
+            out.failed, out.paused = "paused: YouTube refused another video", True
+            say(f"{name}: {out.failed}; what was read is kept")
+        except Refused as e:
+            out.failed, out.paused = f"paused: YouTube refused: {e}", True
+            say(f"{name}: {out.failed}; what was read is kept")
         except Exception as e:  # noqa: BLE001 - one mat's trouble must not stop the others
-            out.failed = f"YouTube refused: {e}" if isinstance(e, Refused) else repr(e)
+            out.failed = repr(e)
             say(f"{name}: stopped: {out.failed}; what was read is kept, run again to resume")
         finally:
             out.read = look.read
@@ -166,12 +191,19 @@ def read_tournament(t: Tournament, plan: Plan, mats: list[tuple[int, int]], open
                 close()
         return out
 
+    def run(slot: tuple[int, int]) -> MatRead:
+        return MatRead(*slot, videos[slot], already=True) if slot in finished else one(slot)
+
     on_mats = [s for s in slots if s[1]]
     with ThreadPoolExecutor(max(1, at_once)) as pool:
-        done = list(pool.map(one, on_mats))
+        done = list(pool.map(run, on_mats))
     if not any(d.failed for d in done):
-        done += [one(s) for s in slots if not s[1]]
+        done += [run(s) for s in slots if not s[1]]
     return done
+
+
+class Paused(Exception):
+    """YouTube refused while the videos were being opened: nothing more was asked of it."""
 
 
 class CannotRead(Exception):

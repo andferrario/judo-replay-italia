@@ -30,8 +30,9 @@ month, so the answer is to read less, at a steady pace, and to have a way that n
    review page use only which video and which second, whatever method wrote it. Hand corrections
    win over `starts.json`, which wins over JudoManager, as today.
 5. **A steady pace**: one tournament at a time, at most a set amount of video per hour (one
-   number, starting at 3 hours of video per hour). When YouTube refuses, reading stops and waits;
-   the user decides whether to retry or to finish with C.
+   number, starting at 3 hours of video per hour). When YouTube refuses, reading **pauses**
+   (section 4, Pause): it stops, keeps what was read, and the user is told; the user decides when
+   to resume, or to finish with C.
 6. **An account kept for this** can be used by yt-dlp (cookies file outside the repository, already
    in the code). It is an option, not a fix: it helped for one tournament, then was refused too.
 7. **No patch on patch.** Anything not in this document is discussed and added here first.
@@ -123,8 +124,38 @@ half of the video: dense mats (the Veterans, contests a few minutes apart) cost 
 
 A token bucket over all videos being read: at most `VIDEO_PER_HOUR` seconds of video downloaded
 per hour of clock, one tournament at a time, up to one video per mat in parallel within it. A
-refusal ("not a bot", "too many requests") stops the tournament's reading at once, keeping what was
-read; `read` run again resumes.
+refusal ("not a bot", "too many requests") pauses the tournament's reading (below).
+
+### Pause (2026-12-21)
+
+A refusal from YouTube is a pause, not an error: it is expected, and nothing done is lost.
+
+1. **Stop at once.** At the first refusal, whether opening a video or downloading a picture, no
+   further request goes to YouTube: videos not opened yet are not opened, mats being read stop.
+2. **Keep everything.** Every picture is written to `<video>.jsonl` as soon as it is read; a mat
+   whose plan has finished has its `.done` marker.
+3. **Say it is a pause.** `read` ends with "paused" and exit code **2** (0: done, 1: an error to
+   fix, such as a video that does not exist). A refusal while opening is a pause too, never
+   reported as a video that does not open.
+4. **The user is told.** Claude runs `read` in the background; when it ends, Claude sends the user
+   a notification and says which mats are done, which are paused, and the command to resume.
+   Claude never resumes on its own: the user says when.
+5. **Resume without downloading again.** The same command resumes: mats with their `.done` marker
+   are not opened at all, and in the others every second already read (or lost, below) is not
+   downloaded again.
+
+### A picture the text reader crashes on (2026-12-21)
+
+Vision crashes on some ordinary frames, the same frame every time: trying that frame again later
+is no use, and would cost a download. So, while its segment is still in memory:
+
+1. the frame asked for;
+2. the same frame retouched (2 px smaller), as before;
+3. a frame half a second later in the same segment, or earlier when the segment ends first: no
+   request to YouTube. Its text is kept at the second asked for: half a second is far below what
+   a link needs, and the plan reads one picture every few seconds anyway;
+4. if that fails too, the picture is **lost** for good: recorded as lost, never tried again, and
+   no reason to open a finished mat again.
 
 ## 5. `check`: what the saved data say
 
