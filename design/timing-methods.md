@@ -35,7 +35,13 @@ month, so the answer is to read less, at a steady pace, and to have a way that n
    to resume, or to finish with C.
 6. **An account kept for this** can be used by yt-dlp (cookies file outside the repository, already
    in the code). It is an option, not a fix: it helped for one tournament, then was refused too.
-7. **No patch on patch.** Anything not in this document is discussed and added here first.
+   On 2026-12-21 the user had the cookies file deleted: reading is done without an account.
+7. **yt-dlp always has a JavaScript runtime, and its warnings are shown** (2026-12-22). yt-dlp
+   finds only Deno by itself; Node, when installed, is given to it with or without an account.
+   Without a runtime it asks YouTube with one fallback client only (`visionos`), and after a night
+   of reading every opening was refused, from every IP. Its warnings were hidden; they are shown,
+   so that what yt-dlp says about such a choice is seen.
+8. **No patch on patch.** Anything not in this document is discussed and added here first.
 
 ## 3. The flow
 

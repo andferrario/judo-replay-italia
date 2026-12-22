@@ -17,7 +17,11 @@ COOKIES = Path(os.environ.get("JUDOREPLAY_YOUTUBE_COOKIES", "~/.config/judorepla
 
 
 def ytdl_options(**extra) -> dict:
-    """yt-dlp's options, signed in when a cookies file is there.
+    """yt-dlp's options: with Node as JavaScript runtime when it is installed, signed in when a
+    cookies file is there. Warnings are shown.
+
+    yt-dlp finds only Deno by itself; with no runtime it asks YouTube with a single fallback client,
+    which is refused for good once YouTube stops trusting it.
 
     YouTube may ask to sign in ("confirm you're not a bot") after many hours read from one place.
     The cookies of an account kept for this, exported once from its browser profile, answer it:
@@ -25,12 +29,12 @@ def ytdl_options(**extra) -> dict:
     They are never in the repository. Signed in, yt-dlp asks YouTube's TV player, which gives no
     HLS stream, and whose challenges need Node: the Safari web player is asked too, for HLS.
     """
-    opts = {"quiet": True, "no_warnings": True, **extra}
+    opts = {"quiet": True, **extra}
+    if shutil.which("node"):
+        opts["js_runtimes"] = {"node": {}}
     if COOKIES.is_file():
         opts["cookiefile"] = str(COOKIES)
         opts["extractor_args"] = {"youtube": {"player_client": ["default", "web_safari"]}}
-        if shutil.which("node"):
-            opts["js_runtimes"] = {"node": {}}
     return opts
 
 
