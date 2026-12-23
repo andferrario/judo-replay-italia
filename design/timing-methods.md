@@ -271,6 +271,22 @@ with the parameter that changes the result. A tournament has as many as were use
 * What a reading found (clock seen, passages left out, winner read) is shown when `starts.json`
   has it, as today; C's tournaments simply have none.
 
+### Notes (2026-12-23)
+
+The user writes notes in the review page, for Claude to read: above all reading errors ("clock never
+started", but on the video it starts), so they are collected and the program improved; also any
+case worth explaining (a pair JudoManager has fight twice).
+
+* **A note on each contest, and one on the tournament.** A field under the contest, opened with a
+  button; saved when left; emptied, it is deleted.
+* **Local, not in git, not on the site**: `.verify/notes/<slug>.json`. They change no link; a
+  decision still goes through the buttons.
+* **Each note keeps what the page showed when written**: the contest, its link and video, how the
+  reading found it. The data may change after a new `match`; the note still says what was wrong.
+* **The list of tournaments shows how many notes each has.**
+* **`judoreplay notes [slug]`** prints them, for Claude: what the user wrote, with what was shown.
+  Claude reads them when asked, answers or fixes, and empties a note only when the user agrees.
+
 ### Tuning and tests
 
 * The windows of A and B are tuned on the saved readings of the three tournaments until they find

@@ -133,7 +133,7 @@ def test_a_tournament_checked_is_to_check_again_once_matched_again(tmp_path):
     assert (data["checked"], data["read_again"]) == (None, "2026-12-22T08:00")
     assert mark_checked(entries, None) == [{"title": "Tidy"}]
     assert summary(t, data) == {"slug": "t", "title": "Tidy", "date": "2026-12-12", "labels": ["JUDOMANAGER"],
-                                "checked": None, "read_again": "2026-12-22T08:00", "open": 0}
+                                "checked": None, "read_again": "2026-12-22T08:00", "open": 0, "notes": 0}
 
 
 def test_the_page_writes_one_correction_a_line():

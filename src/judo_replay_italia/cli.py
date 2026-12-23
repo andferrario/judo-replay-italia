@@ -73,12 +73,19 @@ def main(argv: list[str] | None = None) -> int:
     p_review.add_argument("--corrections", type=Path, default=Path("corrections"),
                           help="folder of hand corrections, where the decisions go (default: corrections)")
     p_review.add_argument("--port", type=int, default=8765, help="local port (default: 8765)")
+    p_review.add_argument("--notes", type=Path, default=NOTES, help=f"where the notes go (default: {NOTES})")
+
+    p_notes = sub.add_parser("notes", help="print the notes written in the review page")
+    p_notes.add_argument("slugs", nargs="*", help="tournaments (default: every one with notes)")
+    p_notes.add_argument("--notes", type=Path, default=NOTES, help=f"where the notes are (default: {NOTES})")
 
     args = parser.parse_args(argv)
     if args.command == "check":
         return _check(args.tournaments, args.slugs)
     if args.command == "review":
-        return _review(args.tournaments, args.corrections, args.port)
+        return _review(args.tournaments, args.corrections, args.port, args.notes)
+    if args.command == "notes":
+        return _notes(args.notes, args.slugs)
     if args.command == "match":
         return _match(args.tournaments / args.slug, args.work / args.slug, args.corrections / f"{args.slug}.json")
     if args.command == "read":
@@ -143,6 +150,7 @@ def _check(folder: Path, slugs: list[str]) -> int:
     return 0
 
 
+NOTES = Path(".verify/notes")  # the review page's notes: on this computer only
 PAUSED = 2  # exit code of `read` when YouTube refused: nothing to fix, resume later with the same command
 
 
@@ -245,10 +253,23 @@ def _match(folder: Path, work: Path, corrections_path: Path) -> int:
     return 0
 
 
-def _review(tournaments: Path, corrections_dir: Path, port: int) -> int:
+def _notes(folder: Path, slugs: list[str]) -> int:
+    from .verify import notes
+
+    paths = [folder / f"{s}.json" for s in slugs] if slugs else sorted(folder.glob("*.json"))
+    written = [(p.stem, notes.load(p)) for p in paths]
+    for slug, ns in written:
+        if ns:
+            print(notes.told(slug, ns))
+    if not any(ns for _, ns in written):
+        print("No notes.")
+    return 0
+
+
+def _review(tournaments: Path, corrections_dir: Path, port: int, notes_dir: Path) -> int:
     from .verify.review import serve
 
-    server = serve(tournaments, corrections_dir, port)
+    server = serve(tournaments, corrections_dir, port, notes_dir)
     # "localhost", not 127.0.0.1: YouTube refuses to embed some videos in a page served from a bare IP.
     print(f"Review page: http://localhost:{port}/  (decisions go to {corrections_dir}/<slug>.json; Ctrl-C to stop)",
           flush=True)

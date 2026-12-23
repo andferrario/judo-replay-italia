@@ -57,6 +57,10 @@
   .state { text-align: right; white-space: nowrap; }
   .state .open { color: var(--warn); font-weight: 600; }
   .state .again { color: var(--muted); font-size: 12px; }
+  .note textarea, #tnote textarea { width: 100%; min-height: 44px; margin-top: 6px; font: inherit; font-size: 13px;
+           border: 1px solid #f1dcb2; background: #fffaf0; border-radius: 6px; padding: 4px 6px; resize: vertical; }
+  #tnote { margin-bottom: 8px; font-size: 13px; color: var(--muted); }
+  #tnote summary { cursor: pointer; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -112,6 +116,13 @@ function render() {
   });
   const list = document.getElementById("list");
   list.innerHTML = "";
+  const tn = document.createElement("details");
+  tn.id = "tnote";
+  tn.open = !!data.note;
+  tn.innerHTML = `<summary>📝 Nota sulla gara${data.note ? "" : " (vuota)"}</summary>
+    <textarea placeholder="Nota per Claude sulla gara intera">${esc(data.note)}</textarea>`;
+  tn.querySelector("textarea").onblur = e => saveNote(null, e.target.value);
+  list.appendChild(tn);
   if (m.findings.length) {
     const f = document.createElement("div");
     f.className = "findings";
@@ -137,6 +148,26 @@ function render() {
   if (current != null) mark(current);
 }
 
+const esc = t => (t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+// A note for Claude on a contest (``c``) or, with ``c`` null, on the tournament; empty deletes it.
+async function saveNote(c, text) {
+  if ((c ? c.note : data.note) === text) return;
+  const m = data.mats[mat];
+  const body = c ? { white: c.white, blue: c.blue, round: c.round, text,
+                     shown: { mat: m.mat ? `day ${m.day} mat ${m.mat}` : `day ${m.day} extra`, link: mmss(c.start),
+                              video: c.video, how: c.how, category: c.category } }
+                 : { text };
+  await fetch(`/note?t=${slug}`, { method: "POST", body: JSON.stringify(body) });
+  if (c) {
+    c.note = text;
+    document.querySelectorAll("#list .row").forEach(r => {
+      const b = r.querySelector("button[data-n]");
+      if (b && b.dataset.who === `${c.white}|${c.blue}|${c.round}`) b.classList.toggle("on", !!text.trim());
+    });
+  } else data.note = text;
+}
+
 const won = w => w ? ` (vince <b>${w}</b>)` : "";
 const pair = c => c ? `${c.white} – ${c.blue}` : "";
 
@@ -160,6 +191,11 @@ function strayRow(s, m) {
     ${c ? acts(c) : `<button class="close" data-close="1">${s.closed ? "riapri" : "sistemato"}</button>`}`;
   r.onclick = e => {
     const v = e.target.dataset.v, go = e.target.dataset.go;
+    if (e.target.dataset.n && s.i != null) {  // the note of a contest is written on its own row
+      const own = rows().find(x => +x.dataset.i === s.i);
+      if (own) { own.querySelector(".note").hidden = false; own.scrollIntoView({ block: "center" }); own.querySelector("textarea").focus(); }
+      return;
+    }
     if (e.target.dataset.close) {
       closeCase(s, { day: m.day, mat: m.mat, video: s.video, first: s.first });
       return;
@@ -174,7 +210,8 @@ function strayRow(s, m) {
 function acts(c) {
   return `<div class="acts"><button data-v="ok" title="giusto (O)" class="${c.decision === "ok" ? "on" : ""}">✅</button>
       <button data-v="wrong" title="non trovato (X): nessun link" class="${c.decision === "wrong" ? "on" : ""}">❌</button>
-      <button data-v="start" title="link qui (L): metti in pausa dove vuoi che parta il video" class="${c.decision === "start" ? "on" : ""}">⏱</button></div>`;
+      <button data-v="start" title="link qui (L): metti in pausa dove vuoi che parta il video" class="${c.decision === "start" ? "on" : ""}">⏱</button>
+      <button data-n="1" data-who="${esc(c.white)}|${esc(c.blue)}|${esc(c.round)}" title="nota per Claude: un errore di lettura, un caso strano" class="${c.note ? "on" : ""}">📝</button></div>`;
 }
 
 function section(list, title, items) {
@@ -201,10 +238,19 @@ function row(c, i) {
     near += `<div class="near">Tabellone visto: ${[c.seen ? passage(c.seen_video, c.seen[0], c.seen[1], c.seen_winner) + " ← usato" : ""]
       .concat(c.others.map(o => passage(o.video, o.first, o.last, o.winner))).filter(Boolean).join(" · ")}</div>`;
   }
+  near += `<div class="note" ${c.note ? "" : "hidden"}><textarea placeholder="Nota per Claude: cosa non va in questo incontro?">${esc(c.note)}</textarea></div>`;
   r.innerHTML = `<span class="at">${mmss(c.start)}</span>
     <div class="who"><b>${c.white}</b> – <b>${c.blue}</b>${why}<div class="sub">${c.category} · ${c.round}</div>${near}</div>
     ${acts(c)}`;
+  r.querySelector(".note textarea").onblur = e => saveNote(c, e.target.value);
   r.onclick = e => {
+    if (e.target.tagName === "TEXTAREA") return;
+    if (e.target.dataset.n) {
+      const box = r.querySelector(".note");
+      box.hidden = false;
+      box.querySelector("textarea").focus();
+      return;
+    }
     const v = e.target.dataset.v, n = e.target.dataset.near, go = e.target.dataset.go;
     select(i, !v && !n && go == null);
     if (n) play(c[n].video, c[n].start);
@@ -277,7 +323,7 @@ async function decide(i, verdict) {
 }
 
 document.addEventListener("keydown", e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || ["TEXTAREA", "INPUT"].includes(e.target.tagName)) return;
   const order = [...new Set(rows().map(r => +r.dataset.i))];
   const at = order.indexOf(current);
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -321,8 +367,9 @@ async function showIndex() {
       const state = t.checked ? `controllata il ${day(t.checked)}`
         : (t.open ? `<span class="open">${t.open} aperti</span>` : "nessun caso aperto")
           + (t.read_again ? `<div class="again">riletta il ${day(t.read_again)}</div>` : "");
+      const notes = t.notes ? `<div class="again">📝 ${t.notes} ${t.notes === 1 ? "nota" : "note"}</div>` : "";
       r.innerHTML = `<div class="who"><b>${t.title}</b><div class="sub">${day(t.date)}</div><div>${labelsOf(t.labels)}</div></div>
-        <div class="state sub">${state}</div>`;
+        <div class="state sub">${state}${notes}</div>`;
       r.onclick = () => { location.hash = t.slug; };
       box.appendChild(r);
     });

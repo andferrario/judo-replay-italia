@@ -23,7 +23,7 @@ from urllib.parse import parse_qs, urlparse
 from .. import checks, corrections
 from ..corrections import seconds
 from ..tournament import Contest, Tournament
-from . import starts
+from . import notes, starts
 from .match import HAJIME, NOT_SEEN
 
 PAGE = Path(__file__).with_name("review.html")
@@ -145,10 +145,20 @@ def _row(c: Contest, e: dict | None, link: tuple[str, int | None, str], decided:
     return row
 
 
+def with_notes(data: dict, written: list[dict]) -> dict:
+    """``page_data`` with the user's notes: on each contest (``note``), on the tournament, and how many."""
+    by_key = {notes.key(n): n["text"] for n in written}
+    for m in data["mats"]:
+        for row in m["contests"]:
+            row["note"] = by_key.get((row["white"], row["blue"], row["round"]), "")
+    return {**data, "note": by_key.get(("", "", ""), ""), "notes": len(written)}
+
+
 def summary(t: Tournament, data: dict) -> dict:
-    """A tournament in the list of the page, from its ``page_data``: its labels and state."""
+    """A tournament in the list of the page, from its ``page_data``: its labels, state and notes."""
     return {"slug": t.slug, "title": data["title"], "date": t.date_from, "labels": data["labels"],
-            "checked": data["checked"], "read_again": data["read_again"], "open": data["open"]}
+            "checked": data["checked"], "read_again": data["read_again"], "open": data["open"],
+            "notes": data.get("notes", 0)}
 
 
 def mark_checked(entries: list[dict], when: str | None) -> list[dict]:
@@ -183,9 +193,10 @@ def decide(entries: list[dict], decision: dict) -> list[dict]:
     return kept + [entry]
 
 
-def serve(tournaments: Path, corrections_dir: Path, port: int) -> ThreadingHTTPServer:
+def serve(tournaments: Path, corrections_dir: Path, port: int, notes_dir: Path) -> ThreadingHTTPServer:
     """A server for the page on localhost; call ``serve_forever`` on it. Every tournament saved
-    in ``tournaments``; decisions go to ``corrections_dir``/<slug>.json."""
+    in ``tournaments``; decisions go to ``corrections_dir``/<slug>.json, notes to
+    ``notes_dir``/<slug>.json."""
 
     def entries(slug: str) -> list[dict]:
         path = corrections_dir / f"{slug}.json"
@@ -202,8 +213,9 @@ def serve(tournaments: Path, corrections_dir: Path, port: int) -> ThreadingHTTPS
     def tournament_data(slug: str) -> dict:
         t, folder = load(slug), tournaments / slug
         path = folder / "starts.json"
-        return page_data(t, starts.load(path) if path.exists() else None, entries(slug),
+        data = page_data(t, starts.load(path) if path.exists() else None, entries(slug),
                          links(t, corrections_dir / f"{slug}.json", path), checks.check(t))
+        return with_notes(data, notes.load(notes_dir / f"{slug}.json"))
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):  # noqa: N802 - the name http.server calls
@@ -221,11 +233,16 @@ def serve(tournaments: Path, corrections_dir: Path, port: int) -> ThreadingHTTPS
         def do_POST(self):  # noqa: N802
             url = urlparse(self.path)
             slug = parse_qs(url.query).get("t", [""])[0]
-            if url.path not in ("/decision", "/checked", "/close") \
+            if url.path not in ("/decision", "/checked", "/close", "/note") \
                     or not (tournaments / slug / "tournament.json").exists():
                 self.send_error(404)
                 return
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if url.path == "/note":
+                path = notes_dir / f"{slug}.json"
+                notes.save(path, notes.put(notes.load(path), {**body, "written": datetime.now().isoformat(timespec="minutes")}))
+                self._json({})
+                return
             if url.path == "/decision":
                 out = decide(entries(slug), body)
             elif url.path == "/checked":

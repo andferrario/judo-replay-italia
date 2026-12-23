@@ -1,4 +1,7 @@
 [
   {"method": "SCAN_FULL_5"},
-  {"title": "Trofeo Italia Judo Master - Piemonte", "why": "JudoManager writes \"MAster\""}
+  {"title": "Trofeo Italia Judo Master - Piemonte", "why": "JudoManager writes \"MAster\""},
+  {"white": "Daniel LOMBARDO", "blue": "Marco DI CUGNO", "round": "round 1", "ok": true, "why": "review"},
+  {"white": "Denis BORODIN", "blue": "Michael AMATO", "round": "round 1", "ok": true, "why": "review"},
+  {"white": "Denis BORODIN", "blue": "Michael AMATO", "round": "round 2", "video": "8d0Xf0BEy-g", "start": "0:20:27", "why": "review"}
 ]
