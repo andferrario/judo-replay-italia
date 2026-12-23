@@ -1,5 +1,5 @@
 """Notes the user writes in the review page for Claude to read: reading errors to collect, cases
-worth explaining (design/timing-methods.md, section 7, "Notes").
+worth explaining (docs/video-timing.md, "The review page").
 
 One file per tournament, ``<notes>/<slug>.json``, kept on this computer only. A note is about a
 contest (its two athletes and round) or, without them, the whole tournament. Each keeps what the

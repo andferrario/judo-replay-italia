@@ -1,7 +1,7 @@
 """Matching what was read on screen to JudoManager's contests, and timing each contest.
 
 For one day and mat: its contests in JudoManager's order, and what was read in its videos, in
-order. Every rule is in design/video-check.md, section 5:
+order. Every rule is in docs/video-timing.md, "Matching":
 
 * a frame shows a contest when both surnames and a clock are inside a scoreboard place;
 * scoreboard places are learnt per video: where both surnames of many different contests of the

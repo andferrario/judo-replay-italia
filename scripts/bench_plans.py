@@ -13,10 +13,10 @@ from pathlib import Path
 
 from judo_replay_italia import corrections
 from judo_replay_italia.tournament import Tournament
-from judo_replay_italia.verify import plans
-from judo_replay_italia.verify.match import match_tournament
-from judo_replay_italia.verify.readings import ReadingsFile
-from judo_replay_italia.verify.starts import key
+from judo_replay_italia.timing import plans
+from judo_replay_italia.timing.match import match_tournament
+from judo_replay_italia.timing.readings import ReadingsFile
+from judo_replay_italia.timing.starts import key
 
 ROOT = Path(__file__).resolve().parent.parent
 

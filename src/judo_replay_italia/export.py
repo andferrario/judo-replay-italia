@@ -5,7 +5,7 @@
     <out>/index.json            the list of tournaments and the site's totals
     <out>/tournaments/<slug>.json   everything one tournament page shows
 
-The fields are described in CONTRACT.md. The JSON holds data only, in English and ISO dates;
+The fields are described in docs/contract.md. The JSON holds data only, in English and ISO dates;
 wording, Italian names and layout are the frontend's business.
 """
 
@@ -19,8 +19,8 @@ from . import corrections
 from .athletes import records
 from .categories import views
 from .clubs import regions
+from .timing import starts as video_starts
 from .tournament import Tournament
-from .verify import starts as video_starts
 
 VERSION = 2
 

@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     p_fetch.add_argument("--corrections", type=Path, default=Path("corrections"),
                          help="folder of hand corrections, read for a mat's extra streams (default: corrections)")
 
-    p_export = sub.add_parser("export", help="write the website's data (see CONTRACT.md)")
+    p_export = sub.add_parser("export", help="write the website's data (see docs/contract.md)")
     p_export.add_argument("--tournaments", type=Path, default=Path("tournaments"),
                           help="folder of saved tournaments (default: tournaments)")
     p_export.add_argument("-o", "--out", type=Path, default=Path("data"), help="output folder (default: data)")
@@ -160,17 +160,17 @@ PAUSED = 2  # exit code of `read` when YouTube refused: nothing to fix, resume l
 
 def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, work: Path, at_once: int,
           corrections_dir: Path, again: str, open_through: str | None = None) -> int:
-    from .verify import plans
-    from .verify.isolated import IsolatedReader
-    from .verify.read import (
+    from .timing import plans
+    from .timing.isolated import IsolatedReader
+    from .timing.read import (
         CannotRead,
         Pace,
         Paused,
         mats_without_video,
         read_tournament,
     )
-    from .verify.vision import VisionReader, shrink
-    from .verify.youtube import YouTubePictures, address_of
+    from .timing.vision import VisionReader, shrink
+    from .timing.youtube import YouTubePictures, address_of
 
     open_pictures = YouTubePictures
     if open_through:
@@ -216,10 +216,10 @@ def _match(folder: Path, work: Path, corrections_path: Path) -> int:
     from collections import Counter
     from datetime import datetime
 
-    from .verify import starts
-    from .verify.match import match_tournament
-    from .verify.read import done_marker, done_method
-    from .verify.readings import ReadingsFile
+    from .timing import starts
+    from .timing.match import match_tournament
+    from .timing.read import done_marker, done_method
+    from .timing.readings import ReadingsFile
 
     if not (folder / "tournament.json").exists():
         print(f"Error: no saved tournament at {folder}", file=sys.stderr)
@@ -258,7 +258,7 @@ def _match(folder: Path, work: Path, corrections_path: Path) -> int:
 
 
 def _notes(folder: Path, slugs: list[str]) -> int:
-    from .verify import notes
+    from .backoffice import notes
 
     paths = [folder / f"{s}.json" for s in slugs] if slugs else sorted(folder.glob("*.json"))
     written = [(p.stem, notes.load(p)) for p in paths]
@@ -271,7 +271,7 @@ def _notes(folder: Path, slugs: list[str]) -> int:
 
 
 def _review(tournaments: Path, corrections_dir: Path, port: int, notes_dir: Path) -> int:
-    from .verify.review import serve
+    from .backoffice.review import serve
 
     server = serve(tournaments, corrections_dir, port, notes_dir)
     # "localhost", not 127.0.0.1: YouTube refuses to embed some videos in a page served from a bare IP.

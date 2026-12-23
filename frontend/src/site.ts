@@ -1,5 +1,5 @@
 // What the whole site shares: its name and address, the feedback form, the visit statistics,
-// and how dates and link previews are written. The data comes from ../data (see CONTRACT.md).
+// and how dates and link previews are written. The data comes from ../data (see docs/contract.md).
 import fs from "node:fs";
 import path from "node:path";
 

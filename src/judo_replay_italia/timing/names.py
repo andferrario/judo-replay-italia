@@ -1,8 +1,8 @@
 """Recognising a known surname in text read on screen, despite the reader's errors.
 
 We never need to read an unknown name: only to tell whether a line shows one we expect. A surname
-is recognised by its longest word, as a whole word of the line: "LOI" is not in "ALOISI". Long
-words may differ by a letter or two ("SCARS0" is SCARSO), short ones must be read exactly.
+is recognised by its longest word, as a whole word of the line: "TAL" is not in "ITALO". Long
+words may differ by a letter or two ("ESEMPI0" is ESEMPIO), short ones must be read exactly.
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def words(text: str) -> list[str]:
 
 def surname(name: str) -> str:
     """The word that recognises an athlete: the longest word of the surname, which JudoManager
-    writes in capitals ("Alex Faustin NTIPADEM NOUNI" → "NTIPADEM")."""
+    writes in capitals ("Ugo Pio LUNGHISSIMO CORTO" → "LUNGHISSIMO")."""
     capitals = [w for w in name.split() if w.isupper() and len(w) > 1] or name.split()[-1:]
     return max((w for part in capitals for w in words(part)), key=len, default="")
 

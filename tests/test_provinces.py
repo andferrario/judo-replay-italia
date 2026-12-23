@@ -13,11 +13,11 @@ def test_province_from_club_code():
 
 def test_athlete_carries_province_and_region():
     a = athlete({
-        "givenName": "MATILDE", "familyName": "Rocca",
+        "givenName": "ADA", "familyName": "Esempio",
         "club": {"name": "03CO2853-CIRCOLO GDF", "intName": "CIRCOLO GDF CO"},
         "region": {"name": "LOM", "nameOfficial": "Lombardia"},
     })
-    assert (a.name, a.club, a.province, a.region) == ("Matilde ROCCA", "CIRCOLO GDF CO", "Como", "Lombardia")
+    assert (a.name, a.club, a.province, a.region) == ("Ada ESEMPIO", "CIRCOLO GDF CO", "Como", "Lombardia")
 
 
 def test_every_province_has_a_region():

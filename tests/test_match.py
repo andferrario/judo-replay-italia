@@ -1,28 +1,28 @@
 from judo_replay_italia.tournament import Athlete, Contest
-from judo_replay_italia.verify.clock import clock
-from judo_replay_italia.verify.match import (HAJIME, NO_CLOCK, NOT_SEEN, STARTED, STOPPED, UNUSUAL, match_mat)
-from judo_replay_italia.verify.names import shows, surname, words
-from judo_replay_italia.verify.ports import TextLine
-from judo_replay_italia.verify.readings import Reading
+from judo_replay_italia.timing.clock import clock
+from judo_replay_italia.timing.match import (HAJIME, NO_CLOCK, NOT_SEEN, STARTED, STOPPED, UNUSUAL, match_mat)
+from judo_replay_italia.timing.names import shows, surname, words
+from judo_replay_italia.timing.ports import TextLine
+from judo_replay_italia.timing.readings import Reading
 
 STEP = 6.0
 
 
 def test_a_surname_is_its_longest_capitalised_word():
-    assert surname("Vittorio LE GRAZIE") == "GRAZIE"
-    assert surname("Alex Faustin NTIPADEM NOUNI") == "NTIPADEM"
-    assert surname("Nicolle D'ISANTO") == "ISANTO"
+    assert surname("Ugo LE FRASCHE") == "FRASCHE"
+    assert surname("Ugo Pio LUNGHISSIMO CORTO") == "LUNGHISSIMO"
+    assert surname("Ada D'ESEMPIO") == "ESEMPIO"
     assert surname("Mario Rossi") == "ROSSI"
 
 
 def test_a_surname_is_recognised_as_a_whole_word_despite_reading_errors():
-    assert shows(words("T.SASSI"), "SASSI")
-    assert shows(words("SCARS0"), "SCARSO")
-    assert shows(words("D. MANCIOPPl"), "MANCIOPPI")
-    assert not shows(words("ALOISI"), "LOI")
-    assert shows(words("LOI"), "LOI")
-    assert not shows(words("LOT"), "LOI")  # a short name must be read exactly
-    assert shows(words("Bàcci"), "BACCI")
+    assert shows(words("T.PROVA"), "PROVA")
+    assert shows(words("ESEMPI0"), "ESEMPIO")
+    assert shows(words("D. INVENTATl"), "INVENTATI")
+    assert not shows(words("ITALO"), "TAL")
+    assert shows(words("TAL"), "TAL")
+    assert not shows(words("TAI"), "TAL")  # a short name must be read exactly
+    assert shows(words("Pròva"), "PROVA")
 
 
 def test_a_clock_is_a_line_that_is_a_clock():
@@ -250,7 +250,7 @@ def test_each_age_group_has_its_own_length():
 
 
 def test_a_contest_not_in_its_mats_videos_is_found_in_the_days_extra_video():
-    from judo_replay_italia.verify.match import match_tournament
+    from judo_replay_italia.timing.match import match_tournament
 
     contests, video = contests_and_video()
     finals = [contest(60 + i, f"Gea FINAL{chr(65 + i)}{chr(65 + i)}", f"Rea GOLD{chr(65 + i)}{chr(65 + i)}")

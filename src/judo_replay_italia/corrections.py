@@ -3,7 +3,7 @@
 Each tournament may have ``corrections/<slug>.json``: a list of contests, named by their two
 athletes, with the moment of the video where they really start::
 
-    [{"white": "Francesco LAPI", "blue": "Matteo GUALANDI", "start": "4:29",
+    [{"white": "Ada ROSSI", "blue": "Eva BIANCHI", "start": "4:29",
       "why": "JudoManager logged the start 7 minutes late"}]
 
 Add ``"round": "1/32"`` when the same two athletes meet twice, and ``"video": "<YouTube id>"``
@@ -16,7 +16,7 @@ right: nothing changes) and ``"wrong": true`` (checked and wrong, with no better
 
 An entry ``{"title": "..."}`` replaces the tournament's title, when JudoManager's is untidy.
 
-Entries that change no link, for the review page (design/timing-methods.md, section 7):
+Entries that change no link, for the review page (docs/video-timing.md, "The review page"):
 ``{"method": "AI_CHECK"}`` a method label no reading recorded; ``{"day": 1, "mat": 2, "info": "..."}``
 something about a mat the review page shows in grey; ``{"checked": "2026-12-23T01:50"}``
 the tournament checked; ``{"hidden": true}`` the tournament left out of the site (a new import,

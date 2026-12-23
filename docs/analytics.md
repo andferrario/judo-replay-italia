@@ -16,11 +16,11 @@ because Umami bills every detail as one more event.
 |---|---|---|---|---|
 | *(visit)* | a page opens: the home or a tournament | — | — | — |
 | `open_tournament` | on the **home**, someone clicks a tournament in the list | the tournament's title | `Campionato Italiano Assoluto A1` | `Apri gara` |
-| `open_section` | on a **tournament page**, a section is shown: the category list, one category, or the Cerca tab. Also when the page opens, for the section it opens on, and when going back | the section | `categories`, `search`, `-60 kg Seniores Maschile` | `Vista` |
-| `search` | in Cerca, someone types at least 3 letters or picks a region or province, and stops for 1.5 s; the same search is counted once | the search | `"givanni"`, `Lombardia · Como` | `Cerca` |
-| `play_video` | someone clicks a contest's video link: the video opens in the site's own player at the contest | the two athletes and the round, as the page shows them | `Natan GIVANNI vs Ismael MEHABRA · 1/16`, `… · Ripescaggio 1` | `Guarda` |
-| `open_youtube` | in the site's player, someone clicks "Apri su YouTube" to watch on YouTube instead | the two athletes | `Natan GIVANNI vs Ismael MEHABRA` | `Apri su YouTube` |
-| `share` | someone presses a share button (phone: share menu; computer: copy) | what was shared | `all categories`, `category -60 kg Seniores Maschile`, `athlete Natan GIVANNI`, `contest Natan GIVANNI vs Ismael MEHABRA · -60 kg Seniores Maschile`, `search "givanni" · 1 athletes` | `Condividi` |
+| `open_section` | on a **tournament page**, a section is shown: the category list, one category, or the Cerca tab. Also when the page opens, for the section it opens on, and when going back | the section | `categories`, `search`, `-57 kg Seniores Femminile` | `Vista` |
+| `search` | in Cerca, someone types at least 3 letters or picks a region or province, and stops for 1.5 s; the same search is counted once | the search | `"rossi"`, `Lombardia · Como` | `Cerca` |
+| `play_video` | someone clicks a contest's video link: the video opens in the site's own player at the contest | the two athletes and the round, as the page shows them | `Ada ROSSI vs Eva BIANCHI · 1/16`, `… · Ripescaggio 1` | `Guarda` |
+| `open_youtube` | in the site's player, someone clicks "Apri su YouTube" to watch on YouTube instead | the two athletes | `Ada ROSSI vs Eva BIANCHI` | `Apri su YouTube` |
+| `share` | someone presses a share button (phone: share menu; computer: copy) | what was shared | `all categories`, `category -57 kg Seniores Femminile`, `athlete Ada ROSSI`, `contest Ada ROSSI vs Eva BIANCHI · -57 kg Seniores Femminile`, `search "rossi" · 1 athletes` | `Condividi` |
 | `feedback` | someone clicks the link to the feedback form (any page) | — | — | `Feedback` |
 
 How they relate: a visit to the home followed by `open_tournament` is someone choosing a

@@ -1,4 +1,4 @@
-"""Which pictures of a mat's videos to read: less than all of them (design/timing-methods.md).
+"""Which pictures of a mat's videos to read: less than all of them (docs/video-timing.md).
 
 A plan reads through ``look``: given a video and the seconds of some of its pictures, it reads
 them (or finds them already read) and returns them. It sees what was read and decides what next.
@@ -38,7 +38,7 @@ class MatVideo:
 
 
 def label(plan: Callable) -> str | None:
-    """The method label of a plan, with the parameter that changes what it finds (design/timing-methods.md,
+    """The method label of a plan, with the parameter that changes what it finds (docs/video-timing.md,
     "Method labels"); None for a plan that has none."""
     return {guided: "SCAN_GUIDED_JM", wide_fine: f"SCAN_WIDE_{WIDE:g}"}.get(plan)
 

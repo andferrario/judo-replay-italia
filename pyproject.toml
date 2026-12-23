@@ -1,7 +1,7 @@
 [project]
 name = "judo-replay-italia"
 version = "0.1.0"
-description = "Timestamped YouTube links for every contest of a JudoManager tournament."
+description = "Every contest of Italian judo tournaments, on video from the right moment."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Timing contests from the video (design/video-check.md): runs on a Mac.
+# Timing contests from the video (docs/video-timing.md): runs on a Mac.
 video = [
     "imageio-ffmpeg>=0.5",
     "pyobjc-framework-Vision>=10; sys_platform == 'darwin'",

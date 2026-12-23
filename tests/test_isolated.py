@@ -2,8 +2,8 @@ import os
 
 import pytest
 
-from judo_replay_italia.verify.isolated import IsolatedReader
-from judo_replay_italia.verify.ports import TextLine, Unreadable
+from judo_replay_italia.timing.isolated import IsolatedReader
+from judo_replay_italia.timing.ports import TextLine, Unreadable
 
 
 class EchoReader:

@@ -1,5 +1,5 @@
-from judo_replay_italia.verify import notes
-from judo_replay_italia.verify.review import with_notes
+from judo_replay_italia.backoffice import notes
+from judo_replay_italia.backoffice.review import with_notes
 
 
 def test_a_note_replaces_the_earlier_one_on_its_contest_and_empty_deletes_it(tmp_path):

@@ -1,8 +1,8 @@
+from judo_replay_italia.timing import plans
+from judo_replay_italia.timing.match import match_mat
+from judo_replay_italia.timing.ports import TextLine
+from judo_replay_italia.timing.readings import Reading
 from judo_replay_italia.tournament import Athlete, Contest
-from judo_replay_italia.verify import plans
-from judo_replay_italia.verify.match import match_mat
-from judo_replay_italia.verify.ports import TextLine
-from judo_replay_italia.verify.readings import Reading
 
 STEP = 6.0
 LENGTH = 6000.0

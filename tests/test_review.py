@@ -1,9 +1,7 @@
 import json
 
 from judo_replay_italia import corrections
-from judo_replay_italia.checks import Finding, Kind
-from judo_replay_italia.tournament import Athlete, Contest, Tournament, Video
-from judo_replay_italia.verify.review import (
+from judo_replay_italia.backoffice.review import (
     HAND,
     JM,
     SHIFTED,
@@ -15,7 +13,9 @@ from judo_replay_italia.verify.review import (
     page_data,
     summary,
 )
-from judo_replay_italia.verify.starts import key
+from judo_replay_italia.checks import Finding, Kind
+from judo_replay_italia.timing.starts import key
+from judo_replay_italia.tournament import Athlete, Contest, Tournament, Video
 
 
 def contest(white, blue, minute, offset, walkover=False):

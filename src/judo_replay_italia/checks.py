@@ -1,6 +1,6 @@
 """What a tournament's saved data alone say about its links, without opening any video.
 
-Run before reading or checking a tournament (design/timing-methods.md): the findings tell which
+Run before reading or checking a tournament (docs/import.md): the findings tell which
 mats need care and which method suits each, and the review page shows them first.
 """
 from __future__ import annotations

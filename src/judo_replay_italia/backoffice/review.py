@@ -9,7 +9,7 @@ shown where ``starts.json`` has it. ``check``'s findings come first. What the us
 written to the tournament's hand corrections, as entries marked ``"why": "review"``.
 
 Each tournament shows its method labels and a state: checked, or to check with its open cases, the
-ones the user has to decide; and whether the site shows it (design/timing-methods.md, section 7).
+ones the user has to decide; and whether the site shows it (docs/video-timing.md, "The review page").
 """
 from __future__ import annotations
 
@@ -23,9 +23,10 @@ from urllib.parse import parse_qs, urlparse
 from .. import checks, corrections
 from ..corrections import seconds
 from ..judomanager import competition_page
+from ..timing import starts
+from ..timing.match import HAJIME, NOT_SEEN
 from ..tournament import Contest, Tournament
-from . import notes, starts
-from .match import HAJIME, NOT_SEEN
+from . import notes
 
 PAGE = Path(__file__).with_name("review.html")
 REVIEW = "review"  # the "why" of the entries this page writes

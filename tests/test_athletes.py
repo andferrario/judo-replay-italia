@@ -51,4 +51,4 @@ def test_records_sorted_by_family_name():
 
 def test_family_name():
     assert family_name("Anna Vittoria DE LUCA") == "DE LUCA"
-    assert family_name("Angelica DEMATTÈ") == "DEMATTÈ"
+    assert family_name("Ada ESEMPIÒ") == "ESEMPIÒ"

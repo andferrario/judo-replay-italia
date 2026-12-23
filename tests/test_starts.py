@@ -1,6 +1,6 @@
+from judo_replay_italia.timing import starts
+from judo_replay_italia.timing.match import HAJIME, NOT_SEEN, MatResult, Timed
 from judo_replay_italia.tournament import Athlete, Contest, Tournament
-from judo_replay_italia.verify import starts
-from judo_replay_italia.verify.match import HAJIME, NOT_SEEN, MatResult, Timed
 
 
 def contest(white, blue, offset):

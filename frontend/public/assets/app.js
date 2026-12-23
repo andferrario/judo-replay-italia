@@ -113,7 +113,7 @@ function showOverview() {
 }
 
 const isFamily = (w) => w === w.toUpperCase() && /\p{L}/u.test(w);
-function shortName(name) {           // "Aaron Isaac Serse FRAZZINI" → "A. FRAZZINI"
+function shortName(name) {           // "Anna Maria Pia ESEMPIO" → "A. ESEMPIO"
   const words = name.split(" ");
   const given = words.filter((w) => !isFamily(w)), family = words.filter(isFamily);
   if (!family.length) return name;
