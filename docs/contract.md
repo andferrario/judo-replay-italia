@@ -15,8 +15,8 @@ Rules:
 - **Data, not wording.** Keys and values are in English, as JudoManager names them
   (`"U21 - Male"`, `"quarter-final"`), dates are ISO (`2026-11-07`). Translating, formatting
   dates and choosing what to show are the frontend's job.
-- **Corrections already applied.** Links and winners include the hand corrections in
-  `corrections/`; the frontend never needs to know about them.
+- **Corrections already applied.** Links and winners include the hand corrections
+  (`corrections.json`); the frontend never needs to know about them.
 - **`version`** is at the top of every file. It goes up when a field is renamed or removed,
   or changes meaning; adding a field does not change it.
 - Keys are `snake_case`. A missing value is `null` (or `""` for text that JudoManager leaves

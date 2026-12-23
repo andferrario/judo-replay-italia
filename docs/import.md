@@ -1,76 +1,171 @@
 # Adding a tournament
 
-How a tournament goes from JudoManager to the site. How the reading works, and why it is done this way:
-[video-timing.md](video-timing.md). Every step is the same each time: what is not written here is
-discussed and added here first.
+The steps that take a tournament from its online results to the site. How the reading works and why is in
+[video-timing.md](video-timing.md).
 
-## 1. Fetch and check
+In short, where `<slug>` is the name of the tournament's folder, for example
+`campionato_italiano_assoluto_a1_2026`:
+
+```bash
+.tools/uv run judoreplay fetch <JudoManager link>      # 1. import the results and the videos' addresses
+.tools/uv run judoreplay check <slug>                  # 2. choose the method
+.tools/uv run judoreplay read <slug> --plan guided     # 3. read the videos: hours
+.tools/uv run judoreplay match <slug>                  #    find where each contest starts: seconds
+.tools/uv run judoreplay review                        # 4. check the links
+```
+
+Then a commit and a push publish it (step 5). Any step can be run again: nothing decided by hand is lost.
+
+Everything about a tournament is in its folder, `tournaments/<slug>/`:
+
+| File | What it holds | Written by |
+|---|---|---|
+| `tournament.json` | athletes, contests, results, videos, JudoManager's times | `fetch` |
+| `starts.json` | where each contest starts, as read on the video | `match` |
+| `corrections.json` | what was decided by hand; it wins over the other two | the review page, or by hand |
+
+## 1. Import
 
 ```bash
 .tools/uv run judoreplay fetch <JudoManager link>
-.tools/uv run judoreplay check <slug>
 ```
 
-JudoManager is the only source today; everything that depends on it is in `judomanager.py`. Its data come
-from the address its public portal uses, which is not documented and may change without notice. A contest
-gets a link only if the organiser linked the videos there (the competition's "Watch" tab) or they are
-added by hand, below. Running `fetch` again updates the contests and keeps the stream times already
-known; `--refresh-videos` asks YouTube again.
+The tournament starts **hidden**: it is not on the site until you show it (step 4).
 
-A tournament fetched for the first time is **hidden** from the site (`{"hidden": true}` in its
-corrections) until the user shows it.
+JudoManager gives a video for each day and mat, if the organiser linked them (the competition's "Watch"
+tab). Add the missing ones to `corrections.json` before reading:
 
-`check` opens no video. Per day and mat it says:
+* **a mat's second video**, when the broadcast stopped and restarted: `{"day": 1, "mat": 1, "video": "<id>"}`,
+  then run `fetch` again;
+* **a video of the whole day**, such as the finals uploaded apart: `{"day": 1, "video": "<id>"}`.
 
-* **gap**: the video lacks so many seconds of its broadcast; every contest after the gap is that much
-  earlier in the video than JudoManager says;
-* **unreliable times**: JudoManager's times cannot guide anything on that mat;
-* **outside the video**: contests whose time falls before or after their video (often the finals,
-  uploaded apart: add their video to the corrections, `{"day": 1, "video": "<id>"}`);
-* **no video**, **no stream start**.
-
-A mat's video that JudoManager does not know (the broadcast restarted in a new one) goes in the
-corrections before reading, `{"day": 1, "mat": 1, "video": "<id>"}`, then `fetch` again.
-
-The last line is the plan it suggests for each mat.
+Running `fetch` again updates the contests and keeps what is known of the videos; `--refresh-videos` asks
+YouTube again. JudoManager is the only source today, and all that depends on it is in `judomanager.py`: its
+data address is not documented and may change without notice.
 
 ## 2. Choose the method
 
-The user chooses, for the tournament or for each mat; Claude proposes from `check`.
-
-| Method | When | What it gives |
-|---|---|---|
-| **`guided`** | the usual one | every contest timed on the video |
-| **`wide`** | mats with unreliable times | every contest timed on the video, whatever JudoManager's times say |
-| **checks in the browser** | YouTube refuses the reading, or the user prefers it | JudoManager's times, corrected where samples show they are off |
-
-## 3a. Reading the video
-
-On a Mac, with the video extra (`uv sync --extra video`):
-
 ```bash
-.tools/uv run judoreplay read <slug> --plan guided                 # every mat
-.tools/uv run judoreplay read <slug> --plan wide --mat 1:5         # one mat, wide
-.tools/uv run judoreplay match <slug>                              # writes tournaments/<slug>/starts.json
+.tools/uv run judoreplay check <slug>
 ```
 
-* One tournament at a time. `--per-hour` (3 hours of video per hour by default) is the pace of all mats
-  together; it is not raised without agreeing first.
-* Mats to read `wide` are read first, with `--mat`: then the command for every mat skips them.
-* Claude runs `read` in the background and tells the user when it ends: which mats are done, which are
-  paused, and the command to resume.
+`check` opens no video. For each mat it says what may go wrong, and suggests a method:
 
-**When YouTube refuses** ("not a bot", "too many requests"), reading pauses by itself and keeps what it
-read. Claude does not resume on its own: when the user says so, the same command goes on from there. If
-it is refused again while opening the videos, open them through the phone:
+| It says | It means |
+|---|---|
+| **gap** | the video lacks some seconds of its broadcast: every contest after that point is earlier than JudoManager says |
+| **unreliable times** | contests that start too close to each other: JudoManager's times on that mat are no guide |
+| **outside the video** | contests whose time falls before or after their video, often finals uploaded apart |
+| **no video**, **no stream start** | a mat without a video, or a video whose start time YouTube does not say |
 
-1. The user connects the phone by USB, turns on Personal Hotspot, and turns the VPN off. The first time,
-   in System Settings → Network → iPhone USB, "Disable unless needed" must be unticked.
-2. Find the phone's interface, "iPhone USB" in `networksetup -listallhardwareports` (for example `en7`).
-3. Run the same command with `--open-through <interface>`. The phone stays connected until the reading
-   ends.
+Every method ends the same way: a link for each contest. What changes is **how the start of each contest
+is looked for**, and so how much video is downloaded: the more, the longer it takes and the sooner YouTube
+refuses.
 
-## 3b. Checks in the browser
+| Method | How it looks for the start | When to use it | Video read | Label |
+|---|---|---|---|---|
+| **`--plan guided`** | It trusts JudoManager's time as a first guess: it goes to that point of the video, looks for the scoreboard with the two names, and reads on until the clock starts. Not there? It looks further and further around. | The usual choice: JudoManager's times are about right | 30–60% | `SCAN_GUIDED_JM` |
+| **`--plan wide`** | It ignores JudoManager's times: it looks at one picture every 30 seconds of the whole video to see which contest is on, then reads closely around each one found. | `check` says "unreliable times" | 40–50% | `SCAN_WIDE_30` |
+| **checks in the browser** | It reads nothing: it keeps JudoManager's times, Claude looks at a few contests on the video, and moves the links where they are off. Only those few are checked. | YouTube refuses the reading, or a quick result is enough | almost none | `JUDOMANAGER` |
+
+For example, for a contest JudoManager puts at 1:20:00, `guided` starts reading at 1:19:45. `wide` finds
+it because the picture at 1:21:30 shows its two names.
+
+The label `SCAN_FULL_5` on the first tournaments is a method no longer used: the whole video, one picture
+every 5 seconds or so. It downloaded everything, YouTube started refusing, and `guided` and `wide` found
+the same starts in all but a few cases ([video-timing.md](video-timing.md#measured)).
+
+The user decides the method, for the whole tournament or for a single mat.
+
+## 3. Read the videos
+
+It needs a Mac, and the video extra installed once (`uv sync --extra video`).
+
+```bash
+.tools/uv run judoreplay read <slug> --plan guided       # every mat
+.tools/uv run judoreplay match <slug>
+```
+
+If `check` suggests `wide` for some mats, read those first, one `--mat DAY:MAT` each. The command for every
+mat then skips them:
+
+```bash
+.tools/uv run judoreplay read <slug> --plan wide --mat 1:5
+```
+
+* **It takes hours**: at most 3 hours of video per hour, all mats together, so that YouTube does not refuse
+  (`--per-hour`; not raised without agreeing first). One tournament at a time.
+* **It can be stopped.** The same command goes on from where it was: nothing read is downloaded again.
+* **It ends with** the mats done and, if YouTube refused, "Paused" and the command to resume.
+
+Claude usually runs it in the background and tells the user when it ends. After a pause, Claude resumes only
+when the user says so.
+
+### When YouTube refuses
+
+YouTube sometimes answers "Sign in to confirm you're not a bot" or "too many requests". Reading pauses by
+itself and keeps everything. In order:
+
+1. wait some hours and run the same command again;
+2. if it is refused again at once, open the videos through the phone (below);
+3. if that fails too, use the [checks in the browser](#checks-in-the-browser).
+
+### Opening the videos through the phone
+
+YouTube refuses to *open* videos from a connection it distrusts. So the videos are opened with the phone's
+mobile connection (a few KB), which YouTube accepts, and downloaded over the home Wi-Fi. It can also be
+used from the start.
+
+1. On the iPhone, turn on Personal Hotspot and connect it to the Mac by USB. Keep the Mac on the home Wi-Fi
+   and turn the VPN off.
+2. The first time only: System Settings → Network → iPhone USB, untick "Disable unless needed". Otherwise
+   macOS turns the phone's connection off while the Wi-Fi is on.
+3. Find the name of the phone's connection: the "Device" under "iPhone USB", for example `en7`.
+
+   ```bash
+   networksetup -listallhardwareports
+   ```
+
+4. Run the reading with `--open-through` and that name. On a paused reading, it goes on from where it
+   stopped.
+
+   ```bash
+   .tools/uv run judoreplay read <slug> --plan guided --open-through en7
+   ```
+
+It prints "Opening the videos through en7". Leave the phone connected until the reading ends: the videos
+are opened again about every 6 hours.
+
+Or ask Claude: connect the phone (steps 1 and 2) and say to read the tournament through the phone.
+
+## 4. Review
+
+```bash
+.tools/uv run judoreplay review        # http://localhost:8765/
+```
+
+1. Open the tournament and decide the cases under "Da controllare", mat by mat: ✅ the link is right, ❌ not
+   found (the contest gets no link), ⏱ the link should open where the player is now.
+2. Check a few of the other contests too.
+3. Where the reading got something wrong, write a note 📝. Notes stay on this computer; Claude reads them
+   with `judoreplay notes <slug>`.
+4. Press "Gara controllata".
+5. Turn the switch from "hidden" to "sul sito".
+
+Every click is saved at once in the tournament's `corrections.json`. A title to tidy is corrected there by
+hand: `{"title": "..."}`.
+
+## 5. Publish
+
+Commit the tournament's folder and push to `main`: the site is online in a couple of minutes. A hidden
+tournament is committed too, and stays off the site.
+
+When Claude does it, only on the user's word, with no person's name in the commit message, and checking
+afterwards that "Publish the site" succeeded on GitHub.
+
+## Checks in the browser
+
+The method that reads nothing: JudoManager's times are kept, and moved where they are off.
 
 Claude does this in the built-in browser, where the user has signed in to YouTube. Claude only watches
 videos; it never signs in, out, or changes anything on the account.
@@ -97,24 +192,3 @@ On a mat with unreliable times no shift can help: leave it without links
 (`{"day": D, "mat": M, "times": "wrong"}`) unless the user asks for its contests by hand.
 
 Links Claude found by looking at the video are recorded once: `{"method": "AI_CHECK"}`.
-
-## 4. Review
-
-```bash
-.tools/uv run judoreplay review        # http://localhost:8765/: every tournament
-```
-
-1. Decide the open cases of each mat, and check some of the other contests: ✅ right, ❌ not found (no
-   link), ⏱ link here.
-2. Write a note 📝 where the reading got something wrong. Claude reads them with `judoreplay notes <slug>`.
-3. Press "Gara controllata" when done.
-4. Turn the switch from "hidden" to "sul sito" when the site should show it.
-
-Every click is saved at once in `corrections/<slug>.json`. An untidy title is corrected there by hand:
-`{"title": "..."}`.
-
-## 5. Publish
-
-On the user's word: commit `tournaments/<slug>/` (with `starts.json` when read) and
-`corrections/<slug>.json`, and push to `main`. A hidden tournament is pushed too, and stays off the site.
-Then check the "Publish the site" run through the GitHub API. No person's name in commit messages.

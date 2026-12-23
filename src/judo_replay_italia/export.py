@@ -74,14 +74,14 @@ def index_data(tournaments: list[dict]) -> dict:
     }
 
 
-def export(folders: list[Path], corrections_dir: Path, out: Path) -> list[dict]:
+def export(folders: list[Path], out: Path) -> list[dict]:
     """Write the data of the tournaments saved in ``folders`` into ``out``; returns them."""
     data = []
     for folder in folders:
         t = Tournament.load(folder / "tournament.json")
-        if corrections.hidden(corrections_dir / f"{t.slug}.json"):
+        if corrections.hidden(folder / corrections.FILE):
             continue
-        corrections.apply(t, corrections_dir / f"{t.slug}.json",
+        corrections.apply(t, folder / corrections.FILE,
                           measured=lambda t, starts=folder / "starts.json": video_starts.apply(t, starts))
         data.append(tournament_data(t))
     (out / "tournaments").mkdir(parents=True, exist_ok=True)

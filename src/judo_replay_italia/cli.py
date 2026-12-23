@@ -25,15 +25,11 @@ def main(argv: list[str] | None = None) -> int:
     p_fetch.add_argument("-o", "--out", type=Path, default=Path("tournaments"), help="output folder")
     p_fetch.add_argument("--refresh-videos", action="store_true",
                          help="ask YouTube again for stream times already saved")
-    p_fetch.add_argument("--corrections", type=Path, default=Path("corrections"),
-                         help="folder of hand corrections, read for a mat's extra streams (default: corrections)")
 
     p_export = sub.add_parser("export", help="write the website's data (see docs/contract.md)")
     p_export.add_argument("--tournaments", type=Path, default=Path("tournaments"),
                           help="folder of saved tournaments (default: tournaments)")
     p_export.add_argument("-o", "--out", type=Path, default=Path("data"), help="output folder (default: data)")
-    p_export.add_argument("--corrections", type=Path, default=Path("corrections"),
-                          help="folder of hand corrections, <slug>.json (default: corrections)")
 
     p_check = sub.add_parser("check", help="what the saved data alone say about the links, and the plan for each mat")
     p_check.add_argument("slugs", nargs="*", help="tournaments to check (default: all)")
@@ -53,8 +49,6 @@ def main(argv: list[str] | None = None) -> int:
     p_read.add_argument("--work", type=Path, default=Path(".verify"),
                         help="where what is read goes, <work>/<slug>/<video>.jsonl (default: .verify)")
     p_read.add_argument("--at-once", type=int, default=6, help="mats read at the same time (default: 6)")
-    p_read.add_argument("--corrections", type=Path, default=Path("corrections"),
-                        help="folder of hand corrections, read for the days' extra videos")
     p_read.add_argument("--open-through", metavar="INTERFACE",
                         help="open the videos through this network interface, as the phone's en7; "
                              "segments are still downloaded by the default route")
@@ -64,14 +58,10 @@ def main(argv: list[str] | None = None) -> int:
     p_match.add_argument("--tournaments", type=Path, default=Path("tournaments"),
                          help="folder of saved tournaments; starts.json goes next to tournament.json")
     p_match.add_argument("--work", type=Path, default=Path(".verify"), help="where `read` put what it read")
-    p_match.add_argument("--corrections", type=Path, default=Path("corrections"),
-                         help="folder of hand corrections, read for the days' extra videos")
 
     p_review = sub.add_parser("review", help="open the review page of every tournament")
     p_review.add_argument("--tournaments", type=Path, default=Path("tournaments"),
                           help="folder of saved tournaments (default: tournaments)")
-    p_review.add_argument("--corrections", type=Path, default=Path("corrections"),
-                          help="folder of hand corrections, where the decisions go (default: corrections)")
     p_review.add_argument("--port", type=int, default=8765, help="local port (default: 8765)")
     p_review.add_argument("--notes", type=Path, default=NOTES, help=f"where the notes go (default: {NOTES})")
 
@@ -83,11 +73,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "check":
         return _check(args.tournaments, args.slugs)
     if args.command == "review":
-        return _review(args.tournaments, args.corrections, args.port, args.notes)
+        return _review(args.tournaments, args.port, args.notes)
     if args.command == "notes":
         return _notes(args.notes, args.slugs)
     if args.command == "match":
-        return _match(args.tournaments / args.slug, args.work / args.slug, args.corrections / f"{args.slug}.json")
+        return _match(args.tournaments / args.slug, args.work / args.slug)
     if args.command == "read":
         try:
             mats = [(int(d), int(m)) for d, m in (x.split(":") for x in args.mat)]
@@ -96,11 +86,11 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         again = "judoreplay " + shlex.join(sys.argv[1:] if argv is None else argv)
         return _read(args.tournaments / args.slug / "tournament.json", args.plan, mats, args.per_hour, args.work,
-                     args.at_once, args.corrections, again, args.open_through)
+                     args.at_once, again, args.open_through)
     if args.command == "export":
         folders = sorted(p.parent for p in args.tournaments.glob("*/tournament.json"))
         try:
-            data = export.export(folders, args.corrections, args.out)
+            data = export.export(folders, args.out)
         except corrections.CorrectionError as e:
             print(f"Error: {e}", file=sys.stderr)
             return 1
@@ -117,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
 
     videos = videos_of(comp)
     try:
-        extra = corrections.extra_videos(args.corrections / f"{comp.slug}.json")
+        extra = corrections.extra_videos(folder / corrections.FILE)
     except corrections.CorrectionError as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1
@@ -128,7 +118,7 @@ def main(argv: list[str] | None = None) -> int:
     new = not (folder / "tournament.json").exists()
     t.save(folder / "tournament.json")
     if new:  # a new import stays off the site until the user shows it from the review page
-        corrections.hide(args.corrections / f"{comp.slug}.json")
+        corrections.hide(folder / corrections.FILE)
     placed = sum(c.offset is not None for c in t.contests)
     walkovers = sum(c.walkover for c in t.contests)
     print(f"  {len(t.contests)} contests, {placed} placed in a video, {walkovers} walkovers")
@@ -159,7 +149,7 @@ PAUSED = 2  # exit code of `read` when YouTube refused: nothing to fix, resume l
 
 
 def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, work: Path, at_once: int,
-          corrections_dir: Path, again: str, open_through: str | None = None) -> int:
+          again: str, open_through: str | None = None) -> int:
     from .timing import plans
     from .timing.isolated import IsolatedReader
     from .timing.read import (
@@ -185,7 +175,7 @@ def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, w
         print(f"Error: no saved tournament at {path}", file=sys.stderr)
         return 1
     t = Tournament.load(path)
-    t.videos += corrections.day_videos(corrections_dir / f"{t.slug}.json")
+    t.videos += corrections.day_videos(path.with_name(corrections.FILE))
     missing = mats_without_video(t)
     if missing:
         for day, mat in missing:
@@ -212,7 +202,7 @@ def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, w
     return 1 if failed else 0
 
 
-def _match(folder: Path, work: Path, corrections_path: Path) -> int:
+def _match(folder: Path, work: Path) -> int:
     from collections import Counter
     from datetime import datetime
 
@@ -229,7 +219,7 @@ def _match(folder: Path, work: Path, corrections_path: Path) -> int:
     for v in sorted(t.videos, key=lambda v: (v.day, v.mat, v.stream_start or float("inf"))):
         mat_videos.setdefault((v.day, v.mat), []).append(v.video_id)
     day_videos: dict[int, list[str]] = {}
-    for v in corrections.day_videos(corrections_path):
+    for v in corrections.day_videos(folder / corrections.FILE):
         day_videos.setdefault(v.day, []).append(v.video_id)
     every = [v for ids in [*mat_videos.values(), *day_videos.values()] for v in ids]
     unread = [v for v in every if not (work / f"{v}.jsonl").exists()]
@@ -270,12 +260,12 @@ def _notes(folder: Path, slugs: list[str]) -> int:
     return 0
 
 
-def _review(tournaments: Path, corrections_dir: Path, port: int, notes_dir: Path) -> int:
+def _review(tournaments: Path, port: int, notes_dir: Path) -> int:
     from .backoffice.review import serve
 
-    server = serve(tournaments, corrections_dir, port, notes_dir)
+    server = serve(tournaments, port, notes_dir)
     # "localhost", not 127.0.0.1: YouTube refuses to embed some videos in a page served from a bare IP.
-    print(f"Review page: http://localhost:{port}/  (decisions go to {corrections_dir}/<slug>.json; Ctrl-C to stop)",
+    print(f"Review page: http://localhost:{port}/  (decisions go to {tournaments}/<slug>/{corrections.FILE}; Ctrl-C to stop)",
           flush=True)
     try:
         server.serve_forever()

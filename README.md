@@ -38,7 +38,11 @@ flowchart LR
 
 ## Getting started
 
-You need [uv](https://docs.astral.sh/uv/) and, for the website, [Node](https://nodejs.org). Reading the videos needs a Mac, because it uses the text recognition built into macOS.
+You need:
+
+- [uv](https://docs.astral.sh/uv/), which installs Python and the libraries and runs the program;
+- [Node](https://nodejs.org), which builds the website and helps open YouTube's videos;
+- a Mac, only to read the videos: it uses the text recognition built into macOS.
 
 ```bash
 git clone https://github.com/andferrario/judo-replay-italia.git
@@ -53,7 +57,7 @@ uv run judoreplay fetch <tournament link>          # 1. import
 uv run judoreplay read <tournament> --plan guided  # 2. read the videos (takes hours, can be resumed)
 uv run judoreplay match <tournament>               #    and find where each contest starts
 uv run judoreplay review                           # 3. open the review page
-git add tournaments corrections                    # 4. publish
+git add tournaments                                # 4. publish
 git commit -m "Add a tournament" && git push
 ```
 
@@ -72,8 +76,7 @@ The tests run with `uv run pytest`, and in `frontend/` with `npm run build && np
 |---|---|
 | `src/` | the Python program: import, reading of the videos, review page |
 | `frontend/` | the website |
-| `tournaments/` | the imported tournaments, with the starts found on the videos |
-| `corrections/` | what was decided by hand; it always wins |
+| `tournaments/` | one folder per tournament: its results, the starts found on the videos, and what was corrected by hand |
 | `docs/` | the details |
 
 ## Documentation

@@ -7,6 +7,15 @@ a tournament are in [import.md](import.md); what does not work yet is in
 **No patch on patch.** Anything not written here is discussed and added here first; when an
 approach changes, the whole flow is thought through again, then rebuilt.
 
+## Words used here
+
+* **Hajime**: the referee's call that starts a contest.
+* **Board**: the scoreboard drawn on the video, with the two names and the clock.
+* **Segment**: a piece of a YouTube video, a few seconds long; what is downloaded to get one picture.
+* **Sighting**: a picture where a contest's board is seen. **Run** or **passage**: its sightings in a row.
+* **Shift**: how far the video is from JudoManager's time.
+* **Slug**: a tournament's name in addresses and folders, `campionato_italiano_assoluto_a1_2026`.
+
 ## Goal
 
 Every contest gets a link that opens a few seconds before its hajime, with the athletes stepping on
@@ -45,7 +54,7 @@ fetch    JudoManager + YouTube stream times     tournaments/<slug>/tournament.js
 check    the saved data alone                   findings and the plan, per mat        (seconds)
 read     only the pictures the plan asks for    .verify/<slug>/<video>.jsonl          (hours, resumable)
 match    what was read + JudoManager's order    tournaments/<slug>/starts.json        (seconds)
-review   the user                               corrections/<slug>.json
+review   the user                               tournaments/<slug>/corrections.json
 export   data for the site                      data/
 ```
 
@@ -84,8 +93,8 @@ look at). Today:
 | **yt-dlp**: segments downloaded from YouTube, a frame taken with ffmpeg, read by Vision, the Mac's text recognition | `guided`, `wide` |
 | **browser AI**: Claude looks at the video in the built-in browser; fit for tens of pictures, not thousands | samples: the first and last contest, then halving where the shift changes ([import.md](import.md)) |
 
-Reading the whole video is no longer offered: about 4 GB for 6 hours, and YouTube refused after a few
-tournaments. Its code and readings are under the git tag `archive/full-video-reading`.
+Reading the whole video was dropped: about 4 GB for 6 hours, YouTube refused after a few tournaments, and
+the plans above find the same starts ([Measured](#measured)).
 
 ### `guided`: around JudoManager's times
 
@@ -128,8 +137,8 @@ starts found (2026-12-20):
 | | wide | 49% | 201/204 | 3 |
 
 The three of the Master Piemonte are pairs met more than once in a pool: the whole reading itself is
-in doubt there ([open-problems.md](open-problems.md)). The bench runs by hand, not in CI: the
-readings are 44 MB and not in the main branch.
+in doubt there ([open-problems.md](open-problems.md)). The bench runs by hand, not in CI: it
+needs the whole readings of the first three tournaments, kept in `.verify/` on the Mac that made them.
 
 ### Method labels
 
@@ -141,12 +150,12 @@ tool, with the parameter that changes the result. A tournament has as many label
 | `JUDOMANAGER` | JudoManager's times, shifted by a mat's correction or not; nothing read |
 | `SCAN_GUIDED_JM` | pictures read around JudoManager's times (`guided`) |
 | `SCAN_WIDE_30` | one picture every 30 s, then densely where a contest is found (`wide`) |
-| `SCAN_FULL_5` | the whole video, one picture every ~5 s |
+| `SCAN_FULL_5` | the whole video, one picture every ~5 s (no longer used) |
 | `AI_CHECK` | found by the AI looking at the video |
 
 A new parameter makes a new label (`SCAN_WIDE_60`). `plans.label` builds it, `read` writes it in the
 mat's `.done` marker, and `match` copies it into `starts.json`. `JUDOMANAGER` is computed. What no
-reading recorded is written once in the corrections file: `{"method": "AI_CHECK"}`.
+reading recorded is written once in `corrections.json`: `{"method": "AI_CHECK"}`.
 
 ## Reading (`judoreplay read`)
 
@@ -182,9 +191,9 @@ The user decides when to resume.
 ### Opening through the phone
 
 YouTube refuses to *open* videos from an address it distrusts; the segments then come from anywhere.
-A phone's mobile address is still accepted (tested on 2026-12-22, then used for the whole Alpe Adria
-U18). So `read --open-through <interface>` opens the videos through the phone, a few KB, and downloads
-the segments, about 2 GB an hour, over the home connection.
+A phone's mobile address is still accepted (tested on 2026-12-22, then used to finish the Alpe
+Adria U18). So `read --open-through <interface>` opens the videos through the phone, a few KB, and downloads
+the segments, about 2 GB an hour, over the home connection. The steps are in [import.md](import.md#opening-the-videos-through-the-phone).
 
 * Opening happens at the start and again when the segments' addresses expire, about every 6 hours: the
   phone must stay connected.
@@ -254,7 +263,7 @@ that link comes from, and a player that stays open.
   missing, the user chooses what the viewer sees first.
 * **On the site or hidden.** A switch for each tournament, in the list and in its page. Hidden ones are
   in the repository but `export` leaves them out. A tournament fetched for the first time is hidden.
-* **Everything decided is saved at once** in `corrections/<slug>.json`, and survives a new `match`. It
+* **Everything decided is saved at once** in the tournament's `corrections.json`, and survives a new `match`. It
   reaches the site with the user's push.
 * **Notes** 📝 on a contest or on the tournament, for Claude: reading errors above all, so the program
   can be improved. They stay on this computer (`.verify/notes/<slug>.json`), never in git, and keep what

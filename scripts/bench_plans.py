@@ -2,9 +2,9 @@
 
     .tools/uv run python scripts/bench_plans.py <slug>... [--plan guided|wide_fine] [--show N]
 
-For each tournament whose whole readings are in .verify/<slug>/ (see the tag
-archive/full-video-reading): match on every picture (the reference), then let the plan choose
-pictures among the saved ones, match on those only, and compare the starts.
+For each tournament whose whole readings are in .verify/<slug>/ (the first three, read before the
+plans): match on every picture (the reference), then let the plan choose pictures among the saved
+ones, match on those only, and compare the starts.
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def bench(slug: str, plan, show: int) -> None:
     for v in sorted(t.videos, key=lambda v: (v.day, v.mat, v.stream_start or float("inf"))):
         mat_videos.setdefault((v.day, v.mat), []).append(v.video_id)
     day_videos: dict[int, list[str]] = {}
-    for v in corrections.day_videos(ROOT / "corrections" / f"{slug}.json"):
+    for v in corrections.day_videos(ROOT / "tournaments" / slug / corrections.FILE):
         day_videos.setdefault(v.day, []).append(v.video_id)
     every = [v for ids in [*mat_videos.values(), *day_videos.values()] for v in ids]
     saved = {v: {r.second: r for r in ReadingsFile(ROOT / ".verify" / slug / f"{v}.jsonl").all()} for v in every}

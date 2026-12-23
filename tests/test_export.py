@@ -40,11 +40,9 @@ def test_index_counts_people_once_and_lists_newest_first():
 def test_export_writes_the_files_with_corrections(tmp_path):
     t = tournament(contest())
     t.save(tmp_path / "tournaments" / t.slug / "tournament.json")
-    (tmp_path / "fix").mkdir()
-    (tmp_path / "fix" / f"{t.slug}.json").write_text(json.dumps(
+    (tmp_path / "tournaments" / t.slug / "corrections.json").write_text(json.dumps(
         [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "4:29"}]))
-    assert main(["export", "--tournaments", str(tmp_path / "tournaments"), "-o", str(tmp_path / "data"),
-                 "--corrections", str(tmp_path / "fix")]) == 0
+    assert main(["export", "--tournaments", str(tmp_path / "tournaments"), "-o", str(tmp_path / "data")]) == 0
     index = json.loads((tmp_path / "data" / "index.json").read_text())
     page = json.loads((tmp_path / "data" / "tournaments" / f"{t.slug}.json").read_text())
     assert index["tournaments"][0]["slug"] == t.slug
@@ -56,9 +54,8 @@ def test_export_leaves_hidden_tournaments_out(tmp_path):
     hidden.slug = "hidden_one"
     for t in (shown, hidden):
         t.save(tmp_path / "tournaments" / t.slug / "tournament.json")
-    corrections.hide(tmp_path / "fix" / "hidden_one.json")
-    assert main(["export", "--tournaments", str(tmp_path / "tournaments"), "-o", str(tmp_path / "data"),
-                 "--corrections", str(tmp_path / "fix")]) == 0
+    corrections.hide(tmp_path / "tournaments" / "hidden_one" / "corrections.json")
+    assert main(["export", "--tournaments", str(tmp_path / "tournaments"), "-o", str(tmp_path / "data")]) == 0
     index = json.loads((tmp_path / "data" / "index.json").read_text())
     assert [x["slug"] for x in index["tournaments"]] == [shown.slug]
     assert not (tmp_path / "data" / "tournaments" / "hidden_one.json").exists()

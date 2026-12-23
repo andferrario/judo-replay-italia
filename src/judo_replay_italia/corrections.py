@@ -1,6 +1,6 @@
 """Hand corrections for contests whose JudoManager start time is wrong.
 
-Each tournament may have ``corrections/<slug>.json``: a list of contests, named by their two
+Each tournament may have ``corrections.json`` beside its ``tournament.json``: a list of contests, named by their two
 athletes, with the moment of the video where they really start::
 
     [{"white": "Ada ROSSI", "blue": "Eva BIANCHI", "start": "4:29",
@@ -46,6 +46,7 @@ from pathlib import Path
 
 from .tournament import Tournament, Video
 
+FILE = "corrections.json"  # in the tournament's folder
 REVIEW_ONLY = {"method", "checked", "closed", "info", "hidden"}  # keys of entries that change no link
 
 
@@ -61,7 +62,6 @@ def with_hidden(entries: list[dict], hide: bool) -> list[dict]:
 
 def hide(path: Path) -> None:
     """Leave the tournament of the corrections file ``path`` out of the site."""
-    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text(with_hidden(_entries(path), True)), encoding="utf-8")
 
 

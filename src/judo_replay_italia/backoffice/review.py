@@ -212,13 +212,13 @@ def decide(entries: list[dict], decision: dict) -> list[dict]:
     return kept + [entry]
 
 
-def serve(tournaments: Path, corrections_dir: Path, port: int, notes_dir: Path) -> ThreadingHTTPServer:
+def serve(tournaments: Path, port: int, notes_dir: Path) -> ThreadingHTTPServer:
     """A server for the page on localhost; call ``serve_forever`` on it. Every tournament saved
-    in ``tournaments``; decisions go to ``corrections_dir``/<slug>.json, notes to
+    in ``tournaments``; decisions go to its ``corrections.json``, notes to
     ``notes_dir``/<slug>.json."""
 
     def entries(slug: str) -> list[dict]:
-        path = corrections_dir / f"{slug}.json"
+        path = tournaments / slug / corrections.FILE
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
     def load(slug: str) -> Tournament:
@@ -233,7 +233,7 @@ def serve(tournaments: Path, corrections_dir: Path, port: int, notes_dir: Path) 
         t, folder = load(slug), tournaments / slug
         path = folder / "starts.json"
         data = page_data(t, starts.load(path) if path.exists() else None, entries(slug),
-                         links(t, corrections_dir / f"{slug}.json", path), checks.check(t))
+                         links(t, folder / corrections.FILE, path), checks.check(t))
         return with_notes(data, notes.load(notes_dir / f"{slug}.json"))
 
     class Handler(BaseHTTPRequestHandler):
@@ -270,7 +270,7 @@ def serve(tournaments: Path, corrections_dir: Path, port: int, notes_dir: Path) 
                 out = corrections.with_hidden(entries(slug), body["hidden"])
             else:
                 out = close(entries(slug), body["case"], body["closed"])
-            (corrections_dir / f"{slug}.json").write_text(corrections.text(out), encoding="utf-8")
+            (tournaments / slug / corrections.FILE).write_text(corrections.text(out), encoding="utf-8")
             self._json({})
 
         def _json(self, data) -> None:

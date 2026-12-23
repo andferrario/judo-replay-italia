@@ -37,5 +37,5 @@ to date: the share menu on a phone, copied text on a computer.
 
 At every push to `main`, GitHub Actions (`.github/workflows/deploy.yml`) runs the tests, exports the data,
 builds the site, checks it and puts it on GitHub Pages. Neither the exported data nor the built site is
-kept in git: both are written again from `tournaments/` and `corrections/`, so every page can be rebuilt
+kept in git: both are written again from `tournaments/`, so every page can be rebuilt
 even if the source drops an old tournament.
