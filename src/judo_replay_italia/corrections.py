@@ -17,7 +17,8 @@ right: nothing changes) and ``"wrong": true`` (checked and wrong, with no better
 An entry ``{"title": "..."}`` replaces the tournament's title, when JudoManager's is untidy.
 
 Entries that change no link, for the review page (design/timing-methods.md, section 7):
-``{"method": "AI_CHECK"}`` a method label no reading recorded; ``{"checked": "2026-12-23T01:50"}``
+``{"method": "AI_CHECK"}`` a method label no reading recorded; ``{"day": 1, "mat": 2, "info": "..."}``
+something about a mat the review page shows in grey; ``{"checked": "2026-12-23T01:50"}``
 the tournament checked; ``{"closed": {"day": 1, "mat": 2, "video": "<id>", "first": 1234}}`` a passage
 left out, dealt with.
 
@@ -44,7 +45,7 @@ from pathlib import Path
 
 from .tournament import Tournament, Video
 
-REVIEW_ONLY = {"method", "checked", "closed"}  # keys of entries that change no link
+REVIEW_ONLY = {"method", "checked", "closed", "info"}  # keys of entries that change no link
 
 
 class CorrectionError(ValueError):

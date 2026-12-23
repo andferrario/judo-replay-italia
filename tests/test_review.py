@@ -161,3 +161,12 @@ def test_the_page_links_the_tournaments_judomanager_page(tmp_path):
     t = tournament()
     t.source = "https://portal.judomanager.com/competition/some_trophy_2026/watch"
     assert page(t, read(t), [], tmp_path)["judomanager"] == "https://portal.judomanager.com/competition/some_trophy_2026"
+
+
+def test_a_mat_says_in_grey_what_its_corrections_tell_and_its_links_stay(tmp_path):
+    t = tournament()
+    s = read(t, ("hajime", 95))
+    info = {"day": 1, "mat": 2, "info": "The video is frozen for its first 59 minutes."}
+    data = page(t, s, [info], tmp_path)
+    assert data["mats"][0]["findings"] == ["The video is frozen for its first 59 minutes."]
+    assert data["mats"][0]["contests"][0]["start"] == 95

@@ -93,7 +93,8 @@ def page_data(t: Tournament, starts_data: dict | None, entries: list[dict],
         left_out = [_stray(s, rows) for s in strays.get((day, mat), [])]
         for s in left_out:
             s["closed"] = {"day": day, "mat": mat, "video": s["video"], "first": s["first"]} in closed
-        said = [told(f) for f in findings if (f.day, f.mat) == (day, mat)]
+        said = [told(f) for f in findings if (f.day, f.mat) == (day, mat)] \
+            + [e["info"] for e in entries if "info" in e and (int(e["day"]), int(e["mat"])) == (day, mat)]
         m = {"day": day, "mat": mat, "contests": rows, "strays": left_out, "findings": said}
         m["open"] = _open(m)
         mats.append(m)

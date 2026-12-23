@@ -340,6 +340,43 @@ pushed to GitHub.
 * The branch `video-check-all-tournaments` (the three tournaments held back): kept until they are
   imported with this flow.
 
+### Known problems of `match`, from the review (2026-12-23, to design, not to patch)
+
+Collected from the user's notes on Master Piemonte and Alpe Adria U18 (`.verify/notes`). Not to be
+fixed one by one: the way a contest is told apart on the video is to be redesigned as a whole,
+with these cases as its tests, then rebuilt (rule "No patch on patch").
+
+1. **The same pair fights more than once on a mat** (round robins of few athletes; Piemonte mat 1,
+   three pairs with 2–3 contests each). The board shows names, not the round: every frame counts
+   for all the pair's contests at once, runs are cut into single frames, the first contest is
+   "seen several times" and the next ones "clock never started" / "hajime not seen". Every later
+   contest had to be set by hand.
+2. **One contest seen as two or more passages**: the board leaves and comes back while the clock
+   goes on (a replay, a graphic; Piemonte mat 2 at 3:14:40 the clock is at 0:29); golden score
+   (U18 mats 5 and 6, once almost 9 minutes); a penalty annulled and the contest resumed (U18
+   mat 2); part of a contest fought again (Piemonte mat 2, bronze). The link is right, but the
+   contest is flagged "seen twice" for nothing.
+3. **A passage given to the wrong contest when one athlete is in both** (U18 mat 4 at 1:10:20, a
+   repechage of the same athlete; U18 mat 2, the next contest of the same athlete marked "clock
+   not read" though it is fine). The other name was matched on something else on screen.
+4. **The clock is read as still when it runs** (Piemonte mat 1, U18 mat 1 at 1:46:53).
+5. **The board stays on screen after the contest** (U18 mat 6, ends at 41:58), or **is shown long
+   before it** (U18 mat 4, the board up and then a 10-minute pause): the passage is longer than
+   the contest.
+6. **No board on the broadcast** for a while (U18 mat 4 around 4:17–4:23): nothing to read, the
+   contest is not seen. Only a hand link can fix it.
+7. **A frozen video**: Piemonte mat 2, the picture is still for the first 59 minutes while the
+   board runs. Links there lead to nothing worth watching. Not something reading can know: a hand
+   correction of the mat ("frozen from 0:00 to 59:00", no links inside), a new kind to design.
+   Meanwhile the mat says it in grey in the review page (`{"day": 1, "mat": 2, "info": "..."}`, an
+   entry that changes no link), and the user marked the doubtful contests in that stretch "not found" (X); the others
+   there keep their link. When the correction exists, those X inside it go: an X then means only
+   "start not found".
+
+Problems 1–3 point to the same root: a passage is a run of frames with both names, cut by time
+gaps and by other names; the round, the clock's continuity and who else is on screen are not used
+to tell contests apart.
+
 ### When YouTube refuses every opening (2026-12-22)
 
 Since about 2026-12-20, yt-dlp without an account is refused ("Sign in to confirm you're not a

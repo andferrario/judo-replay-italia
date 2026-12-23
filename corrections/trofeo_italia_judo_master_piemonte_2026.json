@@ -1,6 +1,7 @@
 [
   {"method": "SCAN_FULL_5"},
   {"title": "Trofeo Italia Judo Master - Piemonte", "why": "JudoManager writes \"MAster\""},
+  {"day": 1, "mat": 2, "info": "The video is frozen for its first 59 minutes: only the scoreboard runs. Links there lead to a still picture."},
   {"white": "Daniel LOMBARDO", "blue": "Marco DI CUGNO", "round": "round 1", "ok": true, "why": "review"},
   {"white": "Denis BORODIN", "blue": "Michael AMATO", "round": "round 1", "ok": true, "why": "review"},
   {"white": "Denis BORODIN", "blue": "Michael AMATO", "round": "round 2", "video": "8d0Xf0BEy-g", "start": "0:20:27", "why": "review"},
@@ -15,7 +16,6 @@
   {"white": "Rosanna DELL'ACCIO", "blue": "Francesca GARDINI", "round": "round 2", "video": "8d0Xf0BEy-g", "start": "3:59:58", "why": "review"},
   {"white": "Rosanna DELL'ACCIO", "blue": "Francesca GARDINI", "round": "round 3", "video": "8d0Xf0BEy-g", "start": "4:16:25", "why": "review"},
   {"white": "Melissa CICUTO", "blue": "Giorgia NOVERO", "round": "round 2", "ok": true, "why": "review"},
-  {"white": "Francesco PORCELLONI", "blue": "Vincenzo BARRETTA", "round": "round 1", "wrong": true, "why": "review"},
   {"white": "Francesco PORCELLONI", "blue": "Vincenzo BARRETTA", "round": "round 2", "ok": true, "why": "review"},
   {"white": "Angelo STIVILLA", "blue": "Guelfo CARBONE", "round": "round 1", "wrong": true, "why": "review"},
   {"white": "Angelo STIVILLA", "blue": "Guelfo CARBONE", "round": "round 2", "video": "_epTMJ1Z1SU", "start": "1:00:39", "why": "review"},
@@ -35,5 +35,6 @@
   {"white": "Diana ARRIGONI", "blue": "Giada FALLANI", "round": "round 2", "video": "K5N9_QA7Evs", "start": "4:31:51", "why": "review"},
   {"white": "Alessandra BURATTINI", "blue": "Enrica CATTAI", "round": "round 2", "video": "K5N9_QA7Evs", "start": "4:35:42", "why": "review"},
   {"white": "Alessandra BURATTINI", "blue": "Enrica CATTAI", "round": "round 1", "video": "K5N9_QA7Evs", "start": "4:24:28", "why": "review"},
-  {"checked": "2026-12-23T12:18"}
+  {"checked": "2026-12-23T12:18"},
+  {"white": "Francesco PORCELLONI", "blue": "Vincenzo BARRETTA", "round": "round 1", "wrong": true, "why": "review"}
 ]

@@ -1,90 +1,19 @@
 [
   {"method": "SCAN_FULL_5"},
-  {
-    "title": "31° Alpe Adria International Judo Trophy (U21)",
-    "why": "JudoManager writes \"Trofeo Italia_31 Alpe Adria…\"; 31st edition, as on the broadcast"
-  },
-  {
-    "white": "Natan GIVANNI",
-    "blue": "Ismael MEHABRA",
-    "winner": "Ismael MEHABRA",
-    "why": "JudoManager never closed the contest; the hansoku-make was overturned and the contest resumed later, won by the blue side"
-  },
-  {
-    "white": "Matteo SCHIAVON",
-    "blue": "Mircea CASCAVAL",
-    "round": "1/16",
-    "video": "AD40kzRe16g",
-    "start": "3:32:25",
-    "why": "review"
-  },
-  {
-    "white": "Enrico Ilie MIROGLIO",
-    "blue": "Pietro ANTONINI",
-    "round": "1/16",
-    "video": "AD40kzRe16g",
-    "start": "3:33:22",
-    "why": "review"
-  },
-  {
-    "white": "Théo MATT",
-    "blue": "Alessio CUCCU",
-    "round": "1/64",
-    "video": "jxf3aAe-ma8",
-    "start": "1:20:16",
-    "why": "review"
-  },
-  {
-    "white": "Iulia AIROLA GRANACI",
-    "blue": "Matilda MARIELLO",
-    "round": "semi-final",
-    "video": "jxf3aAe-ma8",
-    "start": "7:01:52",
-    "why": "review"
-  },
-  {
-    "white": "Natan GIVANNI",
-    "blue": "Ismael MEHABRA",
-    "round": "1/16",
-    "video": "rdDLLLWqWoQ",
-    "start": "1:34:16",
-    "why": "review"
-  },
-  {
-    "white": "Edoardo VALLINO",
-    "blue": "Alessandro VALLINO",
-    "round": "bronze",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Aaron Isaac Serse FRAZZINI",
-    "blue": "Kimy POTOČNIK",
-    "round": "rep-final",
-    "ok": true,
-    "why": "review"
-  },
-  {
-    "white": "Luca D'ANDREIS",
-    "blue": "Lorenzo BENDONI",
-    "round": "1/32",
-    "video": "SOzEM1nFwOg",
-    "start": "1:44:42",
-    "why": "review"
-  },
-  {
-    "white": "Eloisa DAPPIANO",
-    "blue": "Emma FORATTINI",
-    "round": "1/32",
-    "video": "FRmp2xeKKd8",
-    "start": "5:35:44",
-    "why": "review"
-  },
-  {
-    "white": "Lana KOPITAR",
-    "blue": "Ilaria TSURKAN",
-    "round": "1/32",
-    "wrong": true,
-    "why": "review"
-  }
+  {"title": "31° Alpe Adria International Judo Trophy (U21)", "why": "JudoManager writes \"Trofeo Italia_31 Alpe Adria…\"; 31st edition, as on the broadcast"},
+  {"white": "Natan GIVANNI", "blue": "Ismael MEHABRA", "winner": "Ismael MEHABRA", "why": "JudoManager never closed the contest; the hansoku-make was overturned and the contest resumed later, won by the blue side"},
+  {"white": "Matteo SCHIAVON", "blue": "Mircea CASCAVAL", "round": "1/16", "video": "AD40kzRe16g", "start": "3:32:25", "why": "review"},
+  {"white": "Enrico Ilie MIROGLIO", "blue": "Pietro ANTONINI", "round": "1/16", "video": "AD40kzRe16g", "start": "3:33:22", "why": "review"},
+  {"white": "Théo MATT", "blue": "Alessio CUCCU", "round": "1/64", "video": "jxf3aAe-ma8", "start": "1:20:16", "why": "review"},
+  {"white": "Iulia AIROLA GRANACI", "blue": "Matilda MARIELLO", "round": "semi-final", "video": "jxf3aAe-ma8", "start": "7:01:52", "why": "review"},
+  {"white": "Natan GIVANNI", "blue": "Ismael MEHABRA", "round": "1/16", "video": "rdDLLLWqWoQ", "start": "1:34:16", "why": "review"},
+  {"white": "Edoardo VALLINO", "blue": "Alessandro VALLINO", "round": "bronze", "ok": true, "why": "review"},
+  {"white": "Aaron Isaac Serse FRAZZINI", "blue": "Kimy POTOČNIK", "round": "rep-final", "ok": true, "why": "review"},
+  {"white": "Luca D'ANDREIS", "blue": "Lorenzo BENDONI", "round": "1/32", "video": "SOzEM1nFwOg", "start": "1:44:42", "why": "review"},
+  {"white": "Eloisa DAPPIANO", "blue": "Emma FORATTINI", "round": "1/32", "video": "FRmp2xeKKd8", "start": "5:35:44", "why": "review"},
+  {"white": "Lana KOPITAR", "blue": "Ilaria TSURKAN", "round": "1/32", "wrong": true, "why": "review"},
+  {"white": "Samuele CATALANO", "blue": "Jacopo SCARPA", "round": "bronze", "ok": true, "why": "review"},
+  {"white": "Andrea LASPINA", "blue": "Leonardo ANDREAZZOLI", "round": "1/32", "ok": true, "why": "review"},
+  {"white": "Davide NIOLA", "blue": "Leonardo PIO", "round": "1/16", "ok": true, "why": "review"},
+  {"checked": "2026-12-23T12:26"}
 ]

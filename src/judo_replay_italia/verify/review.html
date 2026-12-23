@@ -325,6 +325,7 @@ function onYouTubeIframeAPIReady() {
 // The list of tournaments, those still to review first.
 async function showIndex() {
   slug = "";
+  if (player && player.pauseVideo) player.pauseVideo();  // the list has no player to see: no sound from a hidden one
   document.getElementById("work").hidden = true;
   document.getElementById("tabs").innerHTML = "";
   document.getElementById("back").hidden = true;
