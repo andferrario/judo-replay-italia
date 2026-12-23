@@ -26,9 +26,9 @@ month, so the answer is to read less, at a steady pace, and to have a way that n
    overturns that decision for the tournaments where the user chooses it, knowingly.
 3. **Reading the whole video is no longer offered.** Its code and the readings it made (A1, Alpe
    Adria U21, Master Piemonte) are kept in git under a tag (section 8).
-4. **The data do not say how they were found.** `starts.json` keeps its format; export and the
-   review page use only which video and which second, whatever method wrote it. Hand corrections
-   win over `starts.json`, which wins over JudoManager, as today.
+4. **Export uses only which video and which second**, whatever method found them. Hand
+   corrections win over `starts.json`, which wins over JudoManager, as today. Since 2026-12-23 the
+   data also say which method found them, for the review page only (section 7, "Method labels").
 5. **A steady pace**: one tournament at a time, at most a set amount of video per hour (one
    number, starting at 3 hours of video per hour). When YouTube refuses, reading **pauses**
    (section 4, Pause): it stops, keeps what was read, and the user is told; the user decides when
@@ -41,7 +41,9 @@ month, so the answer is to read less, at a steady pace, and to have a way that n
    Without a runtime it asks YouTube with one fallback client only (`visionos`), and after a night
    of reading every opening was refused, from every IP. Its warnings were hidden; they are shown,
    so that what yt-dlp says about such a choice is seen.
-8. **No patch on patch.** Anything not in this document is discussed and added here first.
+8. **Videos can be opened through the phone** (2026-12-22): `read --open-through <interface>`
+   opens them from the phone's mobile IP and downloads at home. See "Opening through the phone".
+9. **No patch on patch.** Anything not in this document is discussed and added here first.
 
 ## 3. The flow
 
@@ -163,6 +165,25 @@ is no use, and would cost a download. So, while its segment is still in memory:
 4. if that fails too, the picture is **lost** for good: recorded as lost, never tried again, and
    no reason to open a finished mat again.
 
+### Opening through the phone (2026-12-22)
+
+When YouTube refuses to open videos from home and from the VPN, the phone's mobile IP is still
+accepted. Opening is a few KB; the segments, about 2 GB an hour, are better on the home Wi-Fi.
+Tested on 2026-12-22: a video opened from the phone (USB, 4G), its playlist and a segment
+downloaded over the home Wi-Fi. YouTube redirects the segment a few times (its address carries
+the IP that opened it) and then serves it whole, the same bytes as through the phone.
+
+1. **One option, of the yt-dlp source only:** `read --open-through <interface>`, the Mac's network
+   interface of the phone (the phone on USB with Personal Hotspot on is `en7` here; `networksetup
+   -listallhardwareports` names it "iPhone USB"). Without it, nothing changes.
+2. **Only the opening goes through it**, at the start and again when the segments' addresses
+   expire: yt-dlp's `source_address` is the interface's IPv4 address, read when `read` starts
+   (`ipconfig getifaddr`). Playlists and segments go by the Mac's default route, the Wi-Fi.
+3. **The interface must be up**, or `read` stops before opening anything: an error, not a pause.
+4. **The VPN must be off**: it takes the default route, and the segments would go through it.
+5. On macOS the phone's interface keeps "Disable unless needed" unticked in System Settings →
+   Network → iPhone USB, or it is off while the Wi-Fi is on.
+
 ## 5. `check`: what the saved data say
 
 Rebuilt for this flow (the first `check`, removed on 2026-12-18, is the starting point for the
@@ -195,9 +216,55 @@ Followed from `docs/import.md`, so every import is done the same way. In short:
 
 ### Review page
 
-* **One page for every tournament**: `judoreplay review` lists them, with how many contests are
-  marked and how many findings `check` has; tournaments not fully reviewed come first. Each opens
-  as today and writes to its own corrections file.
+* **One page for every tournament**: `judoreplay review` lists them. Each opens as today and writes
+  to its own corrections file.
+* **What the list shows (2026-12-23).** The user checks samples, not every contest: how many
+  contests are marked says nothing, and `check`'s findings are facts of the data that stay after
+  they are dealt with. So each tournament shows its method labels and one of two states:
+  * **to check**: never marked as checked, or matched again after the mark (`starts.json` says
+    when `match` wrote it: then "read again on <date>"); with the number of open cases;
+  * **checked**: with the date it was marked.
+  Tournaments to check come first, newest first; checked ones last.
+* **Open cases** are the ones the user has to decide, each until it has a decision:
+  * a contest a reading found doubtful (clock never started, hajime not seen, not seen at all...);
+  * a passage a reading left out;
+  * a finding of `check`.
+* **Every open case can be closed from the page**:
+  * a contest: right (O), link here (L), or **not found (X)**: checked, no start found, **no link**
+    rather than a wrong one (`"wrong": true`, as today);
+  * a passage left out: dealt with (whatever was done about its contest);
+  * a finding: dealt with (corrected, or nothing to do).
+  A closed case leaves the count; it stays shown in its mat, marked as closed.
+* **"Tournament checked"**, a button in the tournament, when the user's samples are done:
+  `{"checked": "<date>"}` in its corrections file. Open cases left then are left on purpose.
+* Closing a passage or a finding is also written in the corrections file, so the state survives
+  a new `match`: `{"closed": {"day": 1, "mat": 2, "finding": "<its text>"}}` or `{"closed": {"day": 1,
+  "mat": 2, "video": "<id>", "first": 1234}}` for a passage. A passage whose contest is decided is
+  closed with it.
+
+### Method labels (2026-12-23)
+
+Each tournament shows how its links were found, as labels: what was done, not with which tool,
+with the parameter that changes the result. A tournament has as many as were used.
+
+| Label | How the links were found |
+|---|---|
+| `JUDOMANAGER` | JudoManager's times (shifted by a mat's correction or not), nothing read |
+| `SCAN_GUIDED_JM` | pictures read around JudoManager's times |
+| `SCAN_WIDE_30` | one picture every 30 s, then densely where a contest is found |
+| `SCAN_FULL_5` | the whole video, one picture every ~5 s |
+| `SCAN_FULL_1` | the whole video, one picture a second (the browser at 2×, to come) |
+| `AI_CHECK` | found by the AI looking at the video |
+
+* A new parameter makes a new label (`SCAN_WIDE_60`, a guided scan around other times than
+  JudoManager's): results found differently are told apart. The label is built from the plan and
+  its parameter in the code (`plans.label`), never written by hand in the code twice.
+* `read` writes the label of each mat's plan in its `.done` marker; `match` copies it into each
+  mat of `starts.json`, with the time it wrote the file (`"matched"`).
+* `JUDOMANAGER` is computed: some contest's link comes from JudoManager.
+* What no reading recorded (tournaments read before 2026-12-23, links the AI found) is written
+  once in the corrections file: `{"method": "SCAN_FULL_5"}`, `{"method": "AI_CHECK"}`.
+* `{"checked": "<date and time>"}` in the corrections file marks the tournament checked.
 * Each tournament shows **the links the site will have**, computed as export computes them, with
   their source: JudoManager, JudoManager shifted by a correction, read on the video, set by hand.
 * `check`'s findings for the tournament come first, each with a link to where to look.
@@ -251,3 +318,58 @@ pushed to GitHub.
 * `VIDEO_PER_HOUR`: 3 hours of video per hour is a cautious start, to be revised with experience.
 * The branch `video-check-all-tournaments` (the three tournaments held back): kept until they are
   imported with this flow.
+
+### When YouTube refuses every opening (2026-12-22)
+
+Since about 2026-12-20, yt-dlp without an account is refused ("Sign in to confirm you're not a
+bot") when it opens a video, from four VPN servers and from a home connection. yt-dlp issues #10128,
+#15865, #18219 and #18294 treat it as the reputation of the IP and of the session, not something a
+yt-dlp release fixes. Opening a video is needed once at the start and again about every 6 hours,
+when the segments' addresses expire. The Alpe Adria U18 was read for 6 hours (474 of 686 contests
+timed) before such a reopening was refused.
+
+Three ways kept for later, not designed yet:
+
+1. **Reading in the browser.** A program plays the six mats' recordings at once in a browser,
+   visible (always after the tournament, never during the live broadcast), and
+   takes a picture of the scoreboard where needed: no yt-dlp, so no opening to refuse. About the
+   length of the broadcast at 1× (some 10 hours), half at 2×, less if it jumps where method A
+   expects contests. To decide: which browser and session, and how the pictures are taken.
+2. **Opening through the phone, downloading at home.** The Mac on the home Wi-Fi and the phone
+   (USB) at once; yt-dlp opens the video through the phone (`source_address`), segments are
+   downloaded at home. Opening costs a few KB of mobile data. Tested on 2026-12-22: it works;
+   chosen, see "Opening through the phone" in section 4.
+3. **Everything through the phone's hotspot.** A mobile IP, shared by many, is rarely refused;
+   about 2 GB of mobile data per hour of reading at 3 hours of video per hour.
+
+### Methods, clear and chosen in the code (2026-12-22, to design later)
+
+The user wants the ways of finding where each contest starts to be plain in the code and chosen by
+the user. The letters A, B, C, D go: a way is two choices, each with its own name in the code.
+
+**1. Source: where the video is seen, how a picture is taken, and who reads it** (one choice)
+* **yt-dlp**: segments downloaded from YouTube, a frame taken with ffmpeg, read by Vision (the
+  Mac's text recognition). Today: `YouTubePictures` and `VisionReader`.
+* **browser**: the video played in a browser, a screenshot of the player taken by a program, read
+  by Vision. To design: way 1 above.
+* **browser AI**: the video in the built-in browser, looked at by Claude. Fit for tens of
+  pictures, not thousands.
+
+**2. Plan: which pictures, and where to jump**
+* **guided**: around JudoManager's times (today `plans.guided`, was A).
+* **wide**: one every 30 s, then densely where a contest is found (today `plans.wide_fine`, was B).
+* **whole**: every picture of the whole video (one every ~5 s with yt-dlp; the code is under the
+  tag `archive/full-video-reading`). With the browser: the whole video played at 2×.
+* **samples**: first and last contest, then halving where the shift changes (was C).
+* **by the AI**: the AI looks and decides where to jump next (browser AI only).
+
+What was called A is yt-dlp + guided; B is yt-dlp + wide; C is browser AI + samples; the whole
+reading was yt-dlp + whole. New ones follow, as browser + guided, or browser + whole at 2×.
+
+The code already keeps the source apart from the plan (`read_tournament` is given both). What is
+missing: the choices named on the command line, the browser source, browser AI and its plans
+(today a procedure in `docs/import.md`), and the whole plan back from the archive.
+
+**The connection** (VPN, home, phone) is not one of the choices: the program needs to know it
+only for way 2 above (open through the phone, download at home), where it is an option of the
+yt-dlp source: `--open-through` (section 4, "Opening through the phone").

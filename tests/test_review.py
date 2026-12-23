@@ -2,7 +2,8 @@ import json
 
 from judo_replay_italia.checks import Finding, Kind
 from judo_replay_italia.tournament import Athlete, Contest, Tournament, Video
-from judo_replay_italia.verify.review import HAND, JM, SHIFTED, VIDEO, decide, links, page_data, summary
+from judo_replay_italia.verify.review import (HAND, JM, SHIFTED, VIDEO, close, decide, entries_text, links, mark_checked,
+                                              page_data, summary)
 from judo_replay_italia.verify.starts import key
 
 
@@ -56,8 +57,9 @@ def test_the_page_flags_what_a_reading_doubts_and_shows_the_findings_of_each_mat
     rows = m["contests"]
     assert [(r["source"], r["doubt"]) for r in rows] == [(VIDEO, False), (VIDEO, True), (VIDEO, True), (JM, False)]
     assert rows[1]["previous"]["start"] == 95 and rows[1]["next"]["start"] == 1290
-    assert m["findings"] == ["day 1 mat 2 (v): the video lacks 36 s of its broadcast"]
+    assert m["findings"] == [{"text": "day 1 mat 2 (v): the video lacks 36 s of its broadcast", "closed": False}]
     assert data["video"] == "v"
+    assert (m["open"], data["open"]) == (3, 3)  # two doubtful contests and a finding
 
 
 def test_a_decision_replaces_the_earlier_review_of_the_same_contest(tmp_path):
@@ -93,10 +95,50 @@ def test_a_passage_left_out_says_where_the_contest_was_seen_and_who_won_each_tim
     assert [n["white"] for n in between["between"]] == ["Ada ROSSI", "Ola GIALLI"]
 
 
-def test_the_list_tells_how_far_each_tournament_is_reviewed():
+def page(t, s, entries, tmp_path, findings=()):
+    return page_data(t, s, entries, links(t, write(tmp_path / "c.json", entries), write(tmp_path / "s.json", s)),
+                     list(findings))
+
+
+def test_a_case_closes_with_a_decision_and_a_finding_when_dealt_with(tmp_path):
     t = tournament()
-    t.contests.append(contest("Zoe MARE", "Ivy LAGO", 40, None, walkover=True))
-    entries = [{"white": "Ada ROSSI", "blue": "Eva BIANCHI", "ok": True, "why": "review"},
-               {"white": "Ida VERDI", "blue": "Uma NERI", "winner": "Ida VERDI"}]
-    assert summary(t, entries, [Finding(Kind.GAP, 1, 2, "v", 36)]) == {
-        "slug": "t", "title": "T", "date": "2026-12-12", "contests": 4, "marked": 1, "findings": 1}
+    s = read(t, ("hajime", 95), ("not_seen", None))
+    gap = Finding(Kind.GAP, 1, 2, "v", 36)
+    assert page(t, s, [], tmp_path, [gap])["open"] == 2
+    entries = decide([], {"white": "Ida VERDI", "blue": "Uma NERI", "round": "1/32", "verdict": "wrong"})
+    entries = close(entries, {"day": 1, "mat": 2, "finding": str(gap)}, True)
+    data = page(t, s, entries, tmp_path, [gap])
+    assert data["open"] == 0 and data["mats"][0]["findings"][0]["closed"]
+    assert data["mats"][0]["contests"][1]["decision"] == "wrong"  # not found: no link
+    assert close(entries, {"day": 1, "mat": 2, "finding": str(gap)}, False) == entries[:1]
+
+
+def test_the_labels_say_how_the_links_were_found(tmp_path):
+    t = tournament()
+    s = read(t, ("hajime", 95))
+    s["mats"][0]["method"] = "SCAN_GUIDED_JM"
+    assert page(t, s, [{"method": "AI_CHECK"}], tmp_path)["labels"] == ["JUDOMANAGER", "SCAN_GUIDED_JM", "AI_CHECK"]
+    s = read(t, ("hajime", 95), ("hajime", 700), ("hajime", 1300), ("hajime", 1900))
+    assert page(t, s, [], tmp_path)["labels"] == []  # every link read, by a reading that did not say how
+
+
+def test_a_tournament_checked_is_to_check_again_once_matched_again(tmp_path):
+    t = tournament()
+    s = {**read(t, ("hajime", 95)), "matched": "2026-12-20T10:00"}
+    entries = mark_checked([{"title": "Tidy"}], "2026-12-21T09:30")
+    data = page(t, s, entries, tmp_path)
+    assert (data["checked"], data["read_again"]) == ("2026-12-21T09:30", None)
+    s["matched"] = "2026-12-22T08:00"
+    data = page(t, s, entries, tmp_path)
+    assert (data["checked"], data["read_again"]) == (None, "2026-12-22T08:00")
+    assert mark_checked(entries, None) == [{"title": "Tidy"}]
+    assert summary(t, data) == {"slug": "t", "title": "Tidy", "date": "2026-12-12", "labels": ["JUDOMANAGER"],
+                                "checked": None, "read_again": "2026-12-22T08:00", "open": 0}
+
+
+def test_the_page_writes_one_correction_a_line():
+    entries = [{"method": "AI_CHECK"}, {"white": "Àda ROSSI", "blue": "Eva BIANCHI", "ok": True, "why": "review"}]
+    text = entries_text(entries)
+    assert text.splitlines()[1:3] == ['  {"method": "AI_CHECK"},',
+                                      '  {"white": "Àda ROSSI", "blue": "Eva BIANCHI", "ok": true, "why": "review"}']
+    assert json.loads(text) == entries

@@ -8,6 +8,7 @@ stopped, without opening the mats already finished or downloading again what was
 """
 from __future__ import annotations
 
+import json
 import threading
 import time
 from bisect import bisect_right
@@ -17,7 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..tournament import Contest, Tournament
-from .plans import Look, MatVideo
+from .plans import Look, MatVideo, label
 from .ports import Pictures, Refused, TextReader, Unreadable
 from .readings import Reading, ReadingsFile
 
@@ -124,8 +125,17 @@ class MatRead:
 
 
 def done_marker(folder: Path, day: int, mat: int) -> Path:
-    """Written when a plan has finished a mat: what ``match`` checks."""
+    """Written when a plan has finished a mat: what ``match`` checks, with the plan's method label."""
     return folder / (f"day-{day}-extra.done" if mat == 0 else f"mat-{day}-{mat}.done")
+
+
+def done_method(folder: Path, day: int, mat: int) -> str | None:
+    """The method label a finished mat was read with; None when not finished, or finished before
+    markers said it."""
+    try:
+        return json.loads(done_marker(folder, day, mat).read_text()).get("method")
+    except (OSError, ValueError, AttributeError):
+        return None
 
 
 def read_tournament(t: Tournament, plan: Plan, mats: list[tuple[int, int]], open_pictures: Callable[[str], Pictures],
@@ -171,9 +181,10 @@ def read_tournament(t: Tournament, plan: Plan, mats: list[tuple[int, int]], open
         contests = [c for c in t.contests if c.day == day and (c.mat == mat or not mat)]
         reader = make_reader()
         look = _Looker({v: opened[v] for v in videos[slot]}, reader, folder, pace, refused)
+        used = plan if mat else extra_plan
         try:
-            (plan if mat else extra_plan)(contests, [MatVideo(v, opened[v].starts) for v in videos[slot]], look)
-            done_marker(folder, day, mat).write_text(f"{look.read} pictures read\n")
+            used(contests, [MatVideo(v, opened[v].starts) for v in videos[slot]], look)
+            done_marker(folder, day, mat).write_text(json.dumps({"pictures": look.read, "method": label(used)}) + "\n")
             say(f"{name}: done, {look.read} pictures read")
         except Stopped:
             out.failed, out.paused = "paused: YouTube refused another video", True

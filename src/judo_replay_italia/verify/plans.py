@@ -37,6 +37,12 @@ class MatVideo:
     seconds: list[float]  # the second of each of its pictures, in order: one per segment
 
 
+def label(plan: Callable) -> str | None:
+    """The method label of a plan, with the parameter that changes what it finds (design/timing-methods.md,
+    "Method labels"); None for a plan that has none."""
+    return {guided: "SCAN_GUIDED_JM", wide_fine: f"SCAN_WIDE_{WIDE:g}"}.get(plan)
+
+
 def guided(contests: Sequence[Contest], videos: Sequence[MatVideo], look: Look) -> None:
     """For each contest in JudoManager's order: read around where JudoManager and the shift
     measured on the contest before put it; widen until both names are on screen; read back to

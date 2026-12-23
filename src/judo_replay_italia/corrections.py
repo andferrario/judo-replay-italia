@@ -16,6 +16,11 @@ right: nothing changes) and ``"wrong": true`` (checked and wrong, with no better
 
 An entry ``{"title": "..."}`` replaces the tournament's title, when JudoManager's is untidy.
 
+Entries that change no link, for the review page (design/timing-methods.md, section 7):
+``{"method": "AI_CHECK"}`` a method label no reading recorded; ``{"checked": "2026-12-23T01:50"}``
+the tournament checked; ``{"closed": {"day": 1, "mat": 2, "finding": "..."}}`` a finding of ``check``
+dealt with, or ``{"closed": {"day": 1, "mat": 2, "video": "<id>", "first": 1234}}`` a passage left out.
+
 An entry with only a ``"day"`` and a ``"video"`` is a video of the whole day beyond its mats', such
 as the finals uploaded apart: ``judoreplay read`` reads it too, and ``match`` looks there for the
 contests of that day not seen in their mat's videos.
@@ -38,6 +43,8 @@ from collections.abc import Callable
 from pathlib import Path
 
 from .tournament import Tournament, Video
+
+REVIEW_ONLY = {"method", "checked", "closed"}  # keys of entries that change no link
 
 
 class CorrectionError(ValueError):
@@ -97,6 +104,8 @@ def apply(t: Tournament, path: Path, measured: Callable[[Tournament], None] | No
     for e in entries:
         if "title" in e:
             t.title = e["title"]
+        elif REVIEW_ONLY & e.keys():
+            continue
         elif "mat" in e:
             _apply_to_mat(t, path, e)
         elif "white" not in e and not ("day" in e and "video" in e):

@@ -7,8 +7,9 @@ import requests
 
 from judo_replay_italia.tournament import Athlete, Contest, Tournament, Video
 from judo_replay_italia.verify.ports import Refused, TextLine, Unreadable
-from judo_replay_italia.verify.read import (CannotRead, Pace, Paused, _costs, done_marker, mats_without_video,
-                                            read_tournament)
+from judo_replay_italia.verify import plans
+from judo_replay_italia.verify.read import (CannotRead, Pace, Paused, _costs, done_marker, done_method,
+                                            mats_without_video, read_tournament)
 from judo_replay_italia.verify.readings import Reading, ReadingsFile
 from judo_replay_italia.verify.youtube import (Expired, YouTubePictures, choose_format, parse_playlist, polite_get,
                                                spaced)
@@ -317,3 +318,39 @@ def test_the_picture_beside_comes_from_the_segment_held_with_no_download(monkeyp
     assert pictures.picture(11.8) == b"b@11.8"
     assert pictures.beside(11.8) == b"b@11.3"  # its segment ends first: half a second before
     assert downloads == ["a", "b"]
+
+
+class OpeningYtDlp:
+    """yt-dlp opening a video with one 720p HLS format; keeps the options it was given in ``given``."""
+
+    def __init__(self, opts, given):
+        given.append(opts)
+
+    def extract_info(self, url, download):
+        return {"formats": [{"protocol": "m3u8_native", "vcodec": "avc1", "height": 720, "url": "playlist"}]}
+
+
+@pytest.mark.parametrize("open_from, source_address", [("192.0.2.7", "192.0.2.7"), (None, None)])
+def test_a_video_is_opened_from_the_address_asked_and_its_segments_by_the_default_route(
+        monkeypatch, open_from, source_address):
+    given, asked = [], []
+    monkeypatch.setattr("judo_replay_italia.verify.youtube.yt_dlp.YoutubeDL", lambda opts: OpeningYtDlp(opts, given))
+    monkeypatch.setattr("judo_replay_italia.verify.youtube.polite_get",
+                        lambda url, sleep: asked.append(url) or b"#EXTM3U\n#EXTINF:6.0,\nsegment\n")
+    YouTubePictures("vid", open_from=open_from)
+    assert given[0].get("source_address") == source_address
+    assert asked == ["playlist"]  # the playlist is not fetched through yt-dlp, so not from that address
+
+
+def test_a_finished_mat_says_the_method_label_of_the_plan_it_was_read_with(tmp_path, monkeypatch):
+    plan = reads([0.0])
+    monkeypatch.setattr("judo_replay_italia.verify.read.label", lambda p: "SCAN_TEST_1" if p is plan else None)
+    run(tournament([Video("v", 1, 1)]), plan, {"v": FakePictures({0.0: b"A"})}, tmp_path)
+    assert done_method(tmp_path, 1, 1) == "SCAN_TEST_1"
+    done_marker(tmp_path, 1, 2).write_text("40 pictures read\n")  # a marker from before labels
+    assert done_method(tmp_path, 1, 2) is None
+    assert done_method(tmp_path, 1, 3) is None  # not finished
+
+
+def test_the_method_labels_carry_the_parameter_that_changes_what_is_found():
+    assert (plans.label(plans.guided), plans.label(plans.wide_fine)) == ("SCAN_GUIDED_JM", "SCAN_WIDE_30")

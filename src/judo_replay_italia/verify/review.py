@@ -7,11 +7,15 @@ corrections of a mat, replaced by the starts read on the video (``starts.json``)
 hand corrections of a contest. What a reading found (how a start was found, passages left out) is
 shown where ``starts.json`` has it. ``check``'s findings come first. What the user decides is
 written to the tournament's hand corrections, as entries marked ``"why": "review"``.
+
+Each tournament shows its method labels and a state: checked, or to check with its open cases, the
+ones the user has to decide (design/timing-methods.md, section 7).
 """
 from __future__ import annotations
 
 import copy
 import json
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -25,6 +29,7 @@ from .match import HAJIME, NOT_SEEN
 PAGE = Path(__file__).with_name("review.html")
 REVIEW = "review"  # the "why" of the entries this page writes
 JM, SHIFTED, VIDEO, HAND = "jm", "shifted", "video", "hand"  # where a link comes from
+JUDOMANAGER = "JUDOMANAGER"  # the method label of links taken from JudoManager's times
 
 
 def links(t: Tournament, corrections_path: Path, starts_path: Path) -> dict[tuple, tuple[str, int | None, str]]:
@@ -61,7 +66,9 @@ def page_data(t: Tournament, starts_data: dict | None, entries: list[dict],
               linked: dict[tuple, tuple[str, int | None, str]], findings: list[checks.Finding]) -> dict:
     """What the page shows of a tournament: per mat, its contests in order with their links and
     sources (doubtful ones flagged when a reading found them doubtful), the passages a reading
-    left out, and ``check``'s findings."""
+    left out, ``check``'s findings, and how many cases are still open; the tournament's method
+    labels and its state."""
+    closed = [e["closed"] for e in entries if "closed" in e]
     decided = {_key(e): e for e in entries if "white" in e}
     read = {(e["white"], e["blue"], e["round"], e["time"]): e
             for m in (starts_data or {"mats": []})["mats"] for e in m["contests"]}
@@ -82,11 +89,47 @@ def page_data(t: Tournament, starts_data: dict | None, entries: list[dict],
                 for near in ("previous", "next"):
                     if row[near]:
                         row[near] = {k: row[near][k] for k in ("white", "blue", "video", "start")}
-        mats.append({"day": day, "mat": mat, "contests": rows,
-                     "strays": [_stray(s, rows) for s in strays.get((day, mat), [])],
-                     "findings": [str(f) for f in findings if (f.day, f.mat) == (day, mat)]})
+        left_out = [_stray(s, rows) for s in strays.get((day, mat), [])]
+        for s in left_out:
+            s["closed"] = {"day": day, "mat": mat, "video": s["video"], "first": s["first"]} in closed
+        said = [{"text": str(f), "closed": {"day": day, "mat": mat, "finding": str(f)} in closed}
+                for f in findings if (f.day, f.mat) == (day, mat)]
+        m = {"day": day, "mat": mat, "contests": rows, "strays": left_out, "findings": said}
+        m["open"] = _open(m)
+        mats.append(m)
     first_video = next((r["video"] for m in mats for r in m["contests"] if r["video"]), "")
-    return {"title": _title(t, entries), "slug": t.slug, "mats": mats, "video": first_video}
+    return {"title": _title(t, entries), "slug": t.slug, "mats": mats, "video": first_video,
+            "labels": labels(t, starts_data, entries, linked), **state(starts_data, entries),
+            "open": sum(m["open"] for m in mats)}
+
+
+def _open(m: dict) -> int:
+    """A mat's cases still to decide: doubtful contests, passages left out that name no contest of
+    the mat (the others close with their contest), findings."""
+    return (sum(r["doubt"] and not r.get("decision") for r in m["contests"])
+            + sum(s["i"] is None and not s["closed"] for s in m["strays"])
+            + sum(not f["closed"] for f in m["findings"]))
+
+
+def labels(t: Tournament, starts_data: dict | None, entries: list[dict],
+           linked: dict[tuple, tuple[str, int | None, str]]) -> list[str]:
+    """How the tournament's links were found: JudoManager's times when some link comes from them,
+    the method each mat was read with, and those written by hand in its corrections."""
+    out = [JUDOMANAGER] if any(linked[starts.key(c)][2] in (JM, SHIFTED) for c in t.contests if not c.walkover) \
+        else []
+    for method in [m.get("method") for m in (starts_data or {"mats": []})["mats"]] + [e.get("method") for e in entries]:
+        if method and method not in out:
+            out.append(method)
+    return out
+
+
+def state(starts_data: dict | None, entries: list[dict]) -> dict:
+    """``checked``: when the user marked the tournament checked, unless ``match`` wrote its starts
+    again since; then ``read_again`` says when."""
+    checked = next((e["checked"] for e in reversed(entries) if "checked" in e), None)
+    matched = (starts_data or {}).get("matched")
+    again = bool(checked and matched and matched > checked)
+    return {"checked": None if again else checked, "read_again": matched if again else None}
 
 
 def _row(c: Contest, e: dict | None, link: tuple[str, int | None, str], decided: dict) -> dict:
@@ -102,12 +145,20 @@ def _row(c: Contest, e: dict | None, link: tuple[str, int | None, str], decided:
     return row
 
 
-def summary(t: Tournament, entries: list[dict], findings: list[checks.Finding]) -> dict:
-    """A tournament in the list of the page: how far its review has gone."""
-    fought = sum(not c.walkover for c in t.contests)
-    marked = sum(1 for e in entries if "white" in e and e.get("why") == REVIEW)
-    return {"slug": t.slug, "title": _title(t, entries), "date": t.date_from, "contests": fought, "marked": marked,
-            "findings": len(findings)}
+def summary(t: Tournament, data: dict) -> dict:
+    """A tournament in the list of the page, from its ``page_data``: its labels and state."""
+    return {"slug": t.slug, "title": data["title"], "date": t.date_from, "labels": data["labels"],
+            "checked": data["checked"], "read_again": data["read_again"], "open": data["open"]}
+
+
+def mark_checked(entries: list[dict], when: str | None) -> list[dict]:
+    """The hand corrections with the tournament checked ``when``, or no longer checked (None)."""
+    return [e for e in entries if "checked" not in e] + ([{"checked": when}] if when else [])
+
+
+def close(entries: list[dict], case: dict, closed: bool) -> list[dict]:
+    """The hand corrections with ``case`` (a finding or a passage left out) closed, or open again."""
+    return [e for e in entries if e.get("closed") != case] + ([{"closed": case}] if closed else [])
 
 
 def decide(entries: list[dict], decision: dict) -> list[dict]:
@@ -144,11 +195,9 @@ def serve(tournaments: Path, corrections_dir: Path, port: int) -> ThreadingHTTPS
         return Tournament.load(tournaments / slug / "tournament.json")
 
     def listing() -> list[dict]:
-        out = []
-        for path in sorted(tournaments.glob("*/tournament.json")):
-            t = Tournament.load(path)
-            out.append(summary(t, entries(t.slug), checks.check(t)))
-        return sorted(out, key=lambda x: (x["marked"] >= x["contests"], -_day(x["date"]), x["slug"]))
+        out = [summary(load(path.parent.name), tournament_data(path.parent.name))
+               for path in sorted(tournaments.glob("*/tournament.json"))]
+        return sorted(out, key=lambda x: (x["checked"] is not None, -_day(x["date"]), x["slug"]))
 
     def tournament_data(slug: str) -> dict:
         t, folder = load(slug), tournaments / slug
@@ -172,13 +221,18 @@ def serve(tournaments: Path, corrections_dir: Path, port: int) -> ThreadingHTTPS
         def do_POST(self):  # noqa: N802
             url = urlparse(self.path)
             slug = parse_qs(url.query).get("t", [""])[0]
-            if url.path != "/decision" or not (tournaments / slug / "tournament.json").exists():
+            if url.path not in ("/decision", "/checked", "/close") \
+                    or not (tournaments / slug / "tournament.json").exists():
                 self.send_error(404)
                 return
-            decision = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            out = decide(entries(slug), decision)
-            (corrections_dir / f"{slug}.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
-                                                         encoding="utf-8")
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if url.path == "/decision":
+                out = decide(entries(slug), body)
+            elif url.path == "/checked":
+                out = mark_checked(entries(slug), datetime.now().isoformat(timespec="minutes") if body["checked"] else None)
+            else:
+                out = close(entries(slug), body["case"], body["closed"])
+            (corrections_dir / f"{slug}.json").write_text(entries_text(out), encoding="utf-8")
             self._json({})
 
         def _json(self, data) -> None:
@@ -195,6 +249,11 @@ def serve(tournaments: Path, corrections_dir: Path, port: int) -> ThreadingHTTPS
             pass
 
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+
+def entries_text(entries: list[dict]) -> str:
+    """A corrections file as the repository keeps it: one entry a line, so a decision is a one-line diff."""
+    return "[\n" + ",\n".join("  " + json.dumps(e, ensure_ascii=False) for e in entries) + "\n]\n"
 
 
 def _title(t: Tournament, entries: list[dict]) -> str:

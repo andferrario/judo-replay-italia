@@ -6,6 +6,7 @@ import argparse
 import shlex
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 from . import __version__, checks, corrections, export
@@ -54,6 +55,9 @@ def main(argv: list[str] | None = None) -> int:
     p_read.add_argument("--at-once", type=int, default=6, help="mats read at the same time (default: 6)")
     p_read.add_argument("--corrections", type=Path, default=Path("corrections"),
                         help="folder of hand corrections, read for the days' extra videos")
+    p_read.add_argument("--open-through", metavar="INTERFACE",
+                        help="open the videos through this network interface, as the phone's en7; "
+                             "segments are still downloaded by the default route")
 
     p_match = sub.add_parser("match", help="match what was read to the contests and time them")
     p_match.add_argument("slug", help="tournament to match")
@@ -85,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         again = "judoreplay " + shlex.join(sys.argv[1:] if argv is None else argv)
         return _read(args.tournaments / args.slug / "tournament.json", args.plan, mats, args.per_hour, args.work,
-                     args.at_once, args.corrections, again)
+                     args.at_once, args.corrections, again, args.open_through)
     if args.command == "export":
         folders = sorted(p.parent for p in args.tournaments.glob("*/tournament.json"))
         try:
@@ -143,7 +147,7 @@ PAUSED = 2  # exit code of `read` when YouTube refused: nothing to fix, resume l
 
 
 def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, work: Path, at_once: int,
-          corrections_dir: Path, again: str) -> int:
+          corrections_dir: Path, again: str, open_through: str | None = None) -> int:
     from .verify import plans
     from .verify.isolated import IsolatedReader
     from .verify.read import (
@@ -154,8 +158,17 @@ def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, w
         read_tournament,
     )
     from .verify.vision import VisionReader, shrink
-    from .verify.youtube import YouTubePictures
+    from .verify.youtube import YouTubePictures, address_of
 
+    open_pictures = YouTubePictures
+    if open_through:
+        address = address_of(open_through)
+        if address is None:
+            print(f"Error: {open_through} has no address: is the phone connected, with its hotspot on?",
+                  file=sys.stderr)
+            return 1
+        open_pictures = partial(YouTubePictures, open_from=address)
+        print(f"Opening the videos through {open_through} ({address})", flush=True)
     if not path.exists():
         print(f"Error: no saved tournament at {path}", file=sys.stderr)
         return 1
@@ -167,7 +180,7 @@ def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, w
             print(f"Error: day {day} mat {mat} has contests but no video", file=sys.stderr)
         return 1
     try:
-        done = read_tournament(t, plans.guided if plan == "guided" else plans.wide_fine, mats, YouTubePictures,
+        done = read_tournament(t, plans.guided if plan == "guided" else plans.wide_fine, mats, open_pictures,
                                lambda: IsolatedReader(VisionReader, retouch=shrink), work / t.slug, at_once,
                                Pace(per_hour * 3600), extra_plan=plans.wide_fine,
                                say=lambda line: print(line, flush=True))
@@ -189,10 +202,11 @@ def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, w
 
 def _match(folder: Path, work: Path, corrections_path: Path) -> int:
     from collections import Counter
+    from datetime import datetime
 
     from .verify import starts
     from .verify.match import match_tournament
-    from .verify.read import done_marker
+    from .verify.read import done_marker, done_method
     from .verify.readings import ReadingsFile
 
     if not (folder / "tournament.json").exists():
@@ -219,7 +233,9 @@ def _match(folder: Path, work: Path, corrections_path: Path) -> int:
     if no_board:
         print(f"Error: no broadcast scoreboard found in {', '.join(no_board)}: nothing written", file=sys.stderr)
         return 1
-    starts.write(folder / "starts.json", results, {**mat_videos, **{(d, 0): ids for d, ids in day_videos.items()}})
+    slots = {**mat_videos, **{(d, 0): ids for d, ids in day_videos.items()}}
+    starts.write(folder / "starts.json", results, slots, {s: done_method(work, *s) for s in slots},
+                 datetime.now().isoformat(timespec="minutes"))
     for r in results:
         if r.timed:
             how = Counter(x.how for x in r.timed)

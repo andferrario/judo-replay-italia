@@ -16,9 +16,11 @@ def test_the_starts_read_replace_judomanagers(tmp_path):
     result = MatResult(1, 2, [Timed(seen, HAJIME, "v2", 333.4, hajime=343.4, seen=(330.0, 600.0)),
                               Timed(unseen, NOT_SEEN)], [], {}, [])
     path = tmp_path / "starts.json"
-    starts.write(path, [result], {(1, 2): ["v2"]})
+    starts.write(path, [result], {(1, 2): ["v2"]}, {(1, 2): "SCAN_GUIDED_JM"}, "2026-12-23T01:50")
     starts.apply(t, path)
     assert (seen.video_id, seen.offset) == ("v2", 333)
     assert unseen.offset is None  # no link rather than JudoManager's
     assert (other.video_id, other.offset) == ("jm", 1200)  # not looked for: untouched
-    assert starts.load(path)["mats"][0]["videos"] == ["v2"]
+    saved = starts.load(path)
+    assert saved["mats"][0]["videos"] == ["v2"]
+    assert (saved["matched"], saved["mats"][0]["method"]) == ("2026-12-23T01:50", "SCAN_GUIDED_JM")

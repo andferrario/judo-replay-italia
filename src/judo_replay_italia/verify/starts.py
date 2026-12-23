@@ -2,7 +2,8 @@
 ``export`` and by the review page.
 
 For every contest looked for: where its link opens (or no link), how that was found, and the
-evidence. For every mat: its videos, the runs left out and the videos without a scoreboard.
+evidence. For every mat: its videos, the method label it was read with, the runs left out and the
+videos without a scoreboard. And when ``match`` wrote the file (``matched``).
 """
 from __future__ import annotations
 
@@ -15,11 +16,13 @@ from .match import MatResult, Timed
 VERSION = 1
 
 
-def write(path: Path, results: list[MatResult], videos: dict[tuple[int, int], list[str]]) -> None:
-    data = {"version": VERSION, "mats": [{
+def write(path: Path, results: list[MatResult], videos: dict[tuple[int, int], list[str]],
+          methods: dict[tuple[int, int], str | None], matched: str) -> None:
+    data = {"version": VERSION, "matched": matched, "mats": [{
         "day": r.day,
         "mat": r.mat,
         "videos": videos.get((r.day, r.mat), []),
+        "method": methods.get((r.day, r.mat)),
         "no_scoreboard": r.no_scoreboard,
         "contests": [_timed(t) for t in r.timed],
         "strays": [{**_who(s.contest), "video": s.video, "first": s.first, "last": s.last, "winner": s.winner}

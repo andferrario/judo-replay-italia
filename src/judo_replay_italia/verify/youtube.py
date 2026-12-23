@@ -1,8 +1,13 @@
 """Pictures of a YouTube video, from its HLS segments (about 6 s each) at 720p at most.
 
 A segment is downloaded when a picture in it is wanted and decoded with ffmpeg; nothing is kept on
-disk, and only the last segment in memory, for a picture beside the one just taken (``beside``). YouTube is asked politely: a refused or failed download is retried after a growing pause, and
+disk, and only the last segment in memory, for a picture beside the one just taken (``beside``).
+YouTube is asked politely: a refused or failed download is retried after a growing pause, and
 an address that expired (they last a few hours) is renewed by opening the video again.
+
+A video may be opened from another local address than the one segments are downloaded from
+(``open_from``): from the phone's mobile IP, when YouTube refuses to open videos from home, while
+segments still come over the home connection.
 """
 from __future__ import annotations
 
@@ -29,9 +34,10 @@ class Expired(Exception):
 
 
 class YouTubePictures:
-    def __init__(self, video_id: str, sleep: Callable[[float], None] = time.sleep):
+    def __init__(self, video_id: str, sleep: Callable[[float], None] = time.sleep, open_from: str | None = None):
         self.video_id = video_id
         self._sleep = sleep
+        self._open_from = open_from  # local IPv4 address yt-dlp opens the video from; None: the default route
         self.height = 0
         self.starts: list[float] = []  # one picture every SPACING seconds or so, each at a segment's start
         self._starts: list[float] = []  # every segment's
@@ -84,8 +90,9 @@ class YouTubePictures:
 
     def _open(self) -> None:
         try:
-            info = yt_dlp.YoutubeDL(ytdl_options()).extract_info(f"https://www.youtube.com/watch?v={self.video_id}",
-                                                                 download=False)
+            through = {"source_address": self._open_from} if self._open_from else {}
+            info = yt_dlp.YoutubeDL(ytdl_options(**through)).extract_info(
+                f"https://www.youtube.com/watch?v={self.video_id}", download=False)
         except yt_dlp.utils.DownloadError as e:
             if "not a bot" in str(e) or "Too Many Requests" in str(e):
                 raise Refused(str(e)) from e
@@ -97,6 +104,12 @@ class YouTubePictures:
         self.starts = spaced(self._starts, SPACING)
         self._urls = [url for _, _, url in segments]
         self._end = segments[-1][0] + segments[-1][1] if segments else 0.0
+
+
+def address_of(interface: str) -> str | None:
+    """The IPv4 address of a network interface of this Mac, as ``en7``; None when it has none (it is down)."""
+    done = subprocess.run(["ipconfig", "getifaddr", interface], capture_output=True, text=True, check=False)
+    return done.stdout.strip() or None
 
 
 def spaced(starts: list[float], spacing: float) -> list[float]:

@@ -47,6 +47,16 @@
   #back { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
   #index { max-width: 760px; margin: 16px auto; padding: 0 16px; }
   #index .row { grid-template-columns: 1fr auto; }
+  .label { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; padding: 2px 6px; border-radius: 4px;
+           background: #eef2f8; color: #34465e; margin: 2px 4px 0 0; letter-spacing: .02em; }
+  .findings .closed, .row.closed { opacity: .5; }
+  .findings button, #checked, .close { border: 1px solid var(--line); background: var(--card); border-radius: 6px;
+           padding: 2px 8px; cursor: pointer; font-size: 12px; margin-left: 6px; }
+  #checked.on { background: var(--ok); color: #fff; border-color: var(--ok); }
+  #labels { display: flex; flex-wrap: wrap; }
+  .state { text-align: right; white-space: nowrap; }
+  .state .open { color: var(--warn); font-weight: 600; }
+  .state .again { color: var(--muted); font-size: 12px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -54,8 +64,10 @@
 <header>
   <button id="back" hidden>← Gare</button>
   <h1 id="title">Revisione link</h1>
+  <div id="labels"></div>
+  <button id="checked" hidden></button>
   <div class="tabs" id="tabs"></div>
-  <div class="keys">↑ ↓ incontro · <b>O</b> giusto · <b>X</b> sbagliato · <b>L</b> link qui · <b>Spazio</b> play/pausa</div>
+  <div class="keys">↑ ↓ incontro · <b>O</b> giusto · <b>X</b> non trovato · <b>L</b> link qui · <b>Spazio</b> play/pausa</div>
 </header>
 <div id="index" hidden></div>
 <main id="work" hidden>
@@ -93,8 +105,7 @@ function render() {
   data.mats.forEach((x, i) => {
     if (!x.contests.length && !x.strays.length) return;
     const b = document.createElement("button");
-    const doubts = x.contests.filter(c => c.doubt && !c.decision).length;
-    b.textContent = (x.mat ? `G${x.day} T${x.mat}` : `G${x.day} extra`) + (doubts ? ` (${doubts})` : "");
+    b.textContent = (x.mat ? `G${x.day} T${x.mat}` : `G${x.day} extra`) + (x.open ? ` (${x.open})` : "");
     b.className = i === mat ? "on" : "";
     b.onclick = () => { mat = i; current = null; render(); };
     tabs.appendChild(b);
@@ -104,7 +115,14 @@ function render() {
   if (m.findings.length) {
     const f = document.createElement("div");
     f.className = "findings";
-    f.innerHTML = m.findings.map(x => `<div>⚠ ${x}</div>`).join("");
+    m.findings.forEach(x => {
+      const d = document.createElement("div");
+      d.className = x.closed ? "closed" : "";
+      d.innerHTML = `⚠ ${x.text}<button>${x.closed ? "riapri" : "sistemato"}</button>`;
+      d.querySelector("button").onclick = () =>
+        closeCase(x, { day: m.day, mat: m.mat, finding: x.text });
+      f.appendChild(d);
+    });
     list.appendChild(f);
   }
   const doubtful = m.contests.map((c, i) => [c, i]).filter(([c]) => c.doubt);
@@ -136,12 +154,16 @@ function strayRow(s, m) {
       fuori dall'ordine di JudoManager.`;
   }
   const r = document.createElement("div");
-  r.className = "row" + (c && c.decision ? " done-" + c.decision : "");
+  r.className = "row" + (c && c.decision ? " done-" + c.decision : "") + (!c && s.closed ? " closed" : "");
   r.innerHTML = `<span class="at">${mmss(s.first)}</span>
     <div class="who"><b>${s.white}</b> – <b>${s.blue}</b><div class="sub">${s.round}</div><div class="near">${story}</div></div>
-    ${c ? acts(c) : "<span></span>"}`;
+    ${c ? acts(c) : `<button class="close" data-close="1">${s.closed ? "riapri" : "sistemato"}</button>`}`;
   r.onclick = e => {
     const v = e.target.dataset.v, go = e.target.dataset.go;
+    if (e.target.dataset.close) {
+      closeCase(s, { day: m.day, mat: m.mat, video: s.video, first: s.first });
+      return;
+    }
     if (s.i != null) select(s.i, false);
     if (v) decide(s.i, v);
     else play(go != null ? e.target.dataset.video : s.video, go != null ? +go : s.first);
@@ -151,7 +173,7 @@ function strayRow(s, m) {
 
 function acts(c) {
   return `<div class="acts"><button data-v="ok" title="giusto (O)" class="${c.decision === "ok" ? "on" : ""}">✅</button>
-      <button data-v="wrong" title="sbagliato (X)" class="${c.decision === "wrong" ? "on" : ""}">❌</button>
+      <button data-v="wrong" title="non trovato (X): nessun link" class="${c.decision === "wrong" ? "on" : ""}">❌</button>
       <button data-v="start" title="link qui (L): metti in pausa dove vuoi che parta il video" class="${c.decision === "start" ? "on" : ""}">⏱</button></div>`;
 }
 
@@ -217,6 +239,28 @@ function play(video, second) {
   }
 }
 
+// Close a finding or a passage left out (it leaves the open count), or open it again.
+async function closeCase(item, c) {
+  item.closed = !item.closed;
+  await fetch(`/close?t=${slug}`, { method: "POST", body: JSON.stringify({ case: c, closed: item.closed }) });
+  showTournament(slug, true);
+}
+
+const day = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "";
+const labelsOf = ls => ls.map(l => `<span class="label">${l}</span>`).join("");
+
+function header(d) {
+  document.getElementById("labels").innerHTML = labelsOf(d.labels);
+  const b = document.getElementById("checked");
+  b.hidden = false;
+  b.className = d.checked ? "on" : "";
+  b.textContent = d.checked ? `Controllata il ${day(d.checked)} (annulla)` : "Gara controllata";
+  b.onclick = async () => {
+    await fetch(`/checked?t=${slug}`, { method: "POST", body: JSON.stringify({ checked: !d.checked }) });
+    showTournament(slug, true);
+  };
+}
+
 async function decide(i, verdict) {
   const c = data.mats[mat].contests[i];
   if (c.decision === verdict && verdict !== "start") verdict = "";  // a second click takes it back
@@ -229,7 +273,7 @@ async function decide(i, verdict) {
   await fetch(`/decision?t=${slug}`, { method: "POST", body: JSON.stringify(body) });
   c.decision = verdict;
   if (verdict === "start") { c.video = body.video; c.start = body.second; }
-  render();
+  showTournament(slug, true);
 }
 
 document.addEventListener("keydown", e => {
@@ -258,30 +302,45 @@ async function showIndex() {
   document.getElementById("work").hidden = true;
   document.getElementById("tabs").innerHTML = "";
   document.getElementById("back").hidden = true;
+  document.getElementById("labels").innerHTML = "";
+  document.getElementById("checked").hidden = true;
   document.getElementById("title").textContent = "Revisione link";
   const box = document.getElementById("index");
   box.hidden = false;
+  box.innerHTML = "<h2>Caricamento…</h2>";
   const list = await fetch("/tournaments").then(r => r.json());
-  box.innerHTML = "<h2>Gare</h2>";
-  list.forEach(t => {
-    const r = document.createElement("div");
-    r.className = "row" + (t.marked >= t.contests ? " done-ok" : "");
-    r.innerHTML = `<div class="who"><b>${t.title}</b><div class="sub">${t.date}</div></div>
-      <div class="sub">${t.marked}/${t.contests} segnati${t.findings ? ` · <span class="badge">${t.findings} avvisi</span>` : ""}</div>`;
-    r.onclick = () => { location.hash = t.slug; };
-    box.appendChild(r);
+  box.innerHTML = "";
+  [["Da controllare", list.filter(t => !t.checked)], ["Controllate", list.filter(t => t.checked)]].forEach(([title, ts]) => {
+    if (!ts.length) return;
+    const h = document.createElement("h2");
+    h.innerHTML = `${title} <span class="count">${ts.length}</span>`;
+    box.appendChild(h);
+    ts.forEach(t => {
+      const r = document.createElement("div");
+      r.className = "row" + (t.checked ? " done-ok" : "");
+      const state = t.checked ? `controllata il ${day(t.checked)}`
+        : (t.open ? `<span class="open">${t.open} aperti</span>` : "nessun caso aperto")
+          + (t.read_again ? `<div class="again">riletta il ${day(t.read_again)}</div>` : "");
+      r.innerHTML = `<div class="who"><b>${t.title}</b><div class="sub">${day(t.date)}</div><div>${labelsOf(t.labels)}</div></div>
+        <div class="state sub">${state}</div>`;
+      r.onclick = () => { location.hash = t.slug; };
+      box.appendChild(r);
+    });
   });
 }
 
-async function showTournament(which) {
+// A tournament; ``again``: the same one after a change, kept on its mat and contest.
+async function showTournament(which, again = false) {
   const d = await fetch(`/data?t=${encodeURIComponent(which)}`).then(r => r.ok ? r.json() : null);
   if (!d) { location.hash = ""; return; }
-  data = d; slug = which; current = null;
+  data = d; slug = which;
+  if (!again) current = null;
   document.getElementById("index").hidden = true;
   document.getElementById("work").hidden = false;
   document.getElementById("back").hidden = false;
   document.getElementById("title").textContent = d.title;
-  mat = Math.max(0, d.mats.findIndex(m => m.contests.length));
+  header(d);
+  if (!again) mat = Math.max(0, d.mats.findIndex(m => m.contests.length));
   render();
   if (!player) {
     playerVideo = d.video;
