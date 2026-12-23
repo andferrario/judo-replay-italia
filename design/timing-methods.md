@@ -344,8 +344,6 @@ pushed to GitHub.
 ## 9. Open
 
 * `VIDEO_PER_HOUR`: 3 hours of video per hour is a cautious start, to be revised with experience.
-* The branch `video-check-all-tournaments` (the three tournaments held back): kept until they are
-  imported with this flow.
 
 ### Known problems of `match`, from the review (2026-12-23, to design, not to patch)
 
