@@ -69,10 +69,10 @@ function route() {
   if (path.startsWith("category/")) {
     const key = path.slice("category/".length);
     const c = /^\d+$/.test(key) ? CATS[Number(key)] : CATS.find((x) => catSlug(x) === key);
-    if (c) stat("Vista", catTitle(c));
+    if (c) stat("open_section", catTitle(c));
     return showCategory(c, Number(params.get("incontro")));
   }
-  stat("Vista", search ? "Cerca" : "Categorie");
+  stat("open_section", search ? "search" : "categories");
   if (search) {
     const p = (k) => params.get(k) || "";
     return showSearch(p("q"), p("region"), p("province"), p("club"));
@@ -109,7 +109,7 @@ function showOverview() {
   }
   $("#view").innerHTML = out + (age === null ? "" : "</div>");
   $("#share").addEventListener("click", () =>
-    share(`${DATA.header}\nPodi, tabelloni e video di ogni incontro: ${shareLink()}`, "tutte le categorie"));
+    share(`${DATA.header}\nPodi, tabelloni e video di ogni incontro: ${shareLink()}`, "all categories"));
 }
 
 const isFamily = (w) => w === w.toUpperCase() && /\p{L}/u.test(w);
@@ -278,7 +278,7 @@ function showCategory(c, fight) {
   $("#view").innerHTML = out;
   $("#share").addEventListener("click", () => share(
     `${catTitle(c)} · ${DATA.header}\n${podiumText(c)}`
-    + `Tabellone e video degli incontri: ${shareLink(catHash(c))}`, `categoria ${catTitle(c)}`));
+    + `Tabellone e video degli incontri: ${shareLink(catHash(c))}`, `category ${catTitle(c)}`));
   const shared = fight && $(`#view .m[data-fight="${fight}"]`);
   if (shared) {
     shared.classList.add("shared");
@@ -331,7 +331,7 @@ function showSearch(query, region, province, club) {
     clearTimeout(statTimer);
     statTimer = setTimeout(() => {
       const s = state(), label = searchLabel(s);
-      if (label !== counted && (s.q.length >= 3 || s.region || s.province)) stat("Cerca", counted = label);
+      if (label !== counted && (s.q.length >= 3 || s.region || s.province)) stat("search", counted = label);
     }, 1500);
   };
   q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 150); changed(); });
@@ -359,14 +359,14 @@ function renderSearch(s, clearClub) {
   $("#results").innerHTML = toolbar("") + `<div id="list"></div>`;
   $("#share").addEventListener("click", () => share(
     `Ricerca ${searchLabel(s)} · ${$("#summary").textContent} · ${DATA.header}\n`
-    + `Gli incontri con i video: ${shareLink(searchHash(s))}`, `ricerca ${searchLabel(s)} · ${visible.length} atleti`));
+    + `Gli incontri con i video: ${shareLink(searchHash(s))}`, `search ${searchLabel(s)} · ${visible.length} athletes`));
   // Each athlete card has its own share button.
   $("#list").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-share]");
     if (!b) return;
     const a = ATH[Number(b.dataset.share)];
     share(`${a.name}${a.category ? ` · ${athCat(a)}` : ""}${a.medal ? ` ${MEDAL[a.medal]}` : ""} · ${DATA.header}\n`
-          + `Tutti i suoi incontri con i video: ${shareLink(searchHash({ q: a.name }))}`, `atleta ${a.name}`);
+          + `Tutti i suoi incontri con i video: ${shareLink(searchHash({ q: a.name }))}`, `athlete ${a.name}`);
   });
   renderAthletes(s);
 }
@@ -448,7 +448,7 @@ function toast(msg) {
 
 // On a phone, open the phone's share menu (WhatsApp, Telegram, …); elsewhere copy the text.
 async function share(text, what) {
-  stat("Condividi", what);
+  stat("share", what);
   if (CAN_SHARE) {
     try { await navigator.share({ text }); return; }
     catch (e) { if (e.name === "AbortError") return; }
@@ -567,7 +567,7 @@ function openBout(a, play) {
   const [round, names] = boutLabel(a);
   PLAYER.querySelector(".pl-r").textContent = round;
   PLAYER.querySelector(".pl-n").textContent = names;
-  if (play) stat("Guarda", [names, round].filter(Boolean).join(" · "));
+  if (play) stat("play_video", [names, round].filter(Boolean).join(" · "));
   PLAYER.querySelector(".pl-yt").href = a.href;
   PLAYER.hidden = false;
   PLAYER.classList.remove("idle");
@@ -581,7 +581,7 @@ function openBout(a, play) {
 // "Apri su YouTube" carries on from where the player is now. While an ad plays, or before the
 // video has started, the player reports a time near 0:00: then it opens at the bout instead.
 PLAYER.querySelector(".pl-yt").addEventListener("click", (e) => {
-  stat("Apri su YouTube", PLAYER.querySelector(".pl-n").textContent);
+  stat("open_youtube", PLAYER.querySelector(".pl-n").textContent);
   if (!ytReady) return;
   const now = Math.floor(yt.getCurrentTime());
   const t = ytCheck || now < 5 ? ytWanted.t : now;
@@ -602,7 +602,7 @@ PLAYER.querySelector(".pl-sh").addEventListener("click", () => {
   const { c, e } = playing;
   const names = `${shortName(e.white.name)} vs ${shortName(e.blue.name)}`;
   share(`🥋 ${names} · ${roundIt(e.round)}\n${catTitle(c)} · ${DATA.header}\n`
-    + `Guarda l'incontro: ${shareLink(`${catHash(c)}?incontro=${e.fight}`)}`, `incontro ${names} · ${catTitle(c)}`);
+    + `Guarda l'incontro: ${shareLink(`${catHash(c)}?incontro=${e.fight}`)}`, `contest ${names} · ${catTitle(c)}`);
 });
 PLAYER.querySelector(".pl-x").addEventListener("click", () => {
   clearTimeout(ytTimer);
