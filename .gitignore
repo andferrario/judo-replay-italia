@@ -14,8 +14,9 @@ build/
 # IDE
 .idea/
 
-# Local Claude Code settings (dev server)
+# Local Claude Code settings (dev server) and instructions
 .claude/
+/CLAUDE.md
 
 # Working folder of the video check: downloads and what was read on screen
 /.verify/
