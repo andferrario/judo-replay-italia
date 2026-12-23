@@ -6,7 +6,9 @@
 ![JavaScript](https://img.shields.io/badge/javascript-F7DF1E?logo=javascript&logoColor=black)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-**Every contest of Italian judo tournaments, on video from the right moment.** Pick an athlete or a category, tap a contest, and the video starts a few seconds before hajime.
+**Every contest of Italian judo tournaments, on video from the right moment.**
+
+Pick an athlete or a category, tap a contest, and the video starts a few seconds before hajime.
 
 ➡️ **[andferrario.github.io/judo-replay-italia](https://andferrario.github.io/judo-replay-italia/)** (in Italian)
 
@@ -14,7 +16,7 @@
 
 Judo tournaments are streamed on YouTube as one long video per mat, often eight hours or longer. A contest lasts a few minutes. Finding the one you care about means knowing the mat, guessing the time and scrolling.
 
-The official results do say who fought, on which mat and roughly when. But the times are often off, and when a stream is cut or restarted, everything after that point moves.
+The official results do not always say who fought, on which mat and when. Even when they do, the right point of the video still has to be worked out, and it moves every time a stream is cut or restarted.
 
 ## The solution
 

@@ -64,12 +64,12 @@ refuses.
 
 | Method | How it looks for the start | When to use it | Video read | Label |
 |---|---|---|---|---|
-| **`--plan guided`** | It trusts JudoManager's time as a first guess: it goes to that point of the video, looks for the scoreboard with the two names, and reads on until the clock starts. Not there? It looks further and further around. | The usual choice: JudoManager's times are about right | 30–60% | `SCAN_GUIDED_JM` |
+| **`--plan guided`** | It starts from the point of the video [calculated from JudoManager's time](video-timing.md#from-a-time-of-day-to-a-point-of-the-video): it goes there, looks for the scoreboard with the two names, and reads on until the clock starts. Not there? It looks further and further around. | The usual choice: JudoManager's times are about right | 30–60% | `SCAN_GUIDED_JM` |
 | **`--plan wide`** | It ignores JudoManager's times: it looks at one picture every 30 seconds of the whole video to see which contest is on, then reads closely around each one found. | `check` says "unreliable times" | 40–50% | `SCAN_WIDE_30` |
 | **checks in the browser** | It reads nothing: it keeps JudoManager's times, Claude looks at a few contests on the video, and moves the links where they are off. Only those few are checked. | YouTube refuses the reading, or a quick result is enough | almost none | `JUDOMANAGER` |
 
-For example, for a contest JudoManager puts at 1:20:00, `guided` starts reading at 1:19:45. `wide` finds
-it because the picture at 1:21:30 shows its two names.
+For example, for a contest calculated at 1:20:00 of the video, `guided` starts reading at about 1:19:35.
+`wide` finds it because the picture at 1:21:30 shows its two names.
 
 The label `SCAN_FULL_5` on the first tournaments is a method no longer used: the whole video, one picture
 every 5 seconds or so. It downloaded everything, YouTube started refusing, and `guided` and `wide` found

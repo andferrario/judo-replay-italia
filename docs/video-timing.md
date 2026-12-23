@@ -69,6 +69,29 @@ What was read stays in `.verify/`, out of git: it can be read again.
 In the code, `read` and `match` are in `src/judo_replay_italia/timing/`; the review page and its notes in
 `src/judo_replay_italia/backoffice/`.
 
+## From a time of day to a point of the video
+
+JudoManager does not say where a contest is in the video. It gives the time of day (UTC) when the contest
+started; YouTube gives the time of day when the broadcast started. The program works out the rest, on
+`fetch`:
+
+```
+point of the video = contest's start − broadcast's start − 10 s
+```
+
+For example, a broadcast that started at 08:30:00 and a contest at 09:50:00: the contest is at 1:20:00 of
+the video, and the link opens at 1:19:50.
+
+In these documents, "JudoManager's time in the video" is this calculated point. It is only as good as what
+it starts from, and it is wrong when:
+
+* the contest was recorded late or early in JudoManager;
+* the broadcast was cut: the video lacks those seconds, and every later contest comes earlier in it;
+* the broadcast stopped and restarted in another video;
+* YouTube does not say when the broadcast started: then nothing can be calculated.
+
+So it is where to start looking, and the video decides. A tournament not read yet uses it as it is.
+
 ## `check`: what the saved data say
 
 Opens no video. Per day and mat:
