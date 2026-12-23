@@ -9,7 +9,7 @@ shown where ``starts.json`` has it. ``check``'s findings come first. What the us
 written to the tournament's hand corrections, as entries marked ``"why": "review"``.
 
 Each tournament shows its method labels and a state: checked, or to check with its open cases, the
-ones the user has to decide (design/timing-methods.md, section 7).
+ones the user has to decide; and whether the site shows it (design/timing-methods.md, section 7).
 """
 from __future__ import annotations
 
@@ -142,11 +142,12 @@ def labels(t: Tournament, starts_data: dict | None, entries: list[dict],
 
 def state(starts_data: dict | None, entries: list[dict]) -> dict:
     """``checked``: when the user marked the tournament checked, unless ``match`` wrote its starts
-    again since; then ``read_again`` says when."""
+    again since; then ``read_again`` says when. ``hidden``: left out of the site."""
     checked = next((e["checked"] for e in reversed(entries) if "checked" in e), None)
     matched = (starts_data or {}).get("matched")
     again = bool(checked and matched and matched > checked)
-    return {"checked": None if again else checked, "read_again": matched if again else None}
+    return {"checked": None if again else checked, "read_again": matched if again else None,
+            "hidden": any(e.get("hidden") for e in entries)}
 
 
 def _row(c: Contest, e: dict | None, link: tuple[str, int | None, str], decided: dict) -> dict:
@@ -174,7 +175,7 @@ def with_notes(data: dict, written: list[dict]) -> dict:
 def summary(t: Tournament, data: dict) -> dict:
     """A tournament in the list of the page, from its ``page_data``: its labels, state and notes."""
     return {"slug": t.slug, "title": data["title"], "date": t.date_from, "labels": data["labels"],
-            "checked": data["checked"], "read_again": data["read_again"], "open": data["open"],
+            "checked": data["checked"], "read_again": data["read_again"], "hidden": data["hidden"], "open": data["open"],
             "notes": data.get("notes", 0)}
 
 
@@ -250,7 +251,7 @@ def serve(tournaments: Path, corrections_dir: Path, port: int, notes_dir: Path) 
         def do_POST(self):  # noqa: N802
             url = urlparse(self.path)
             slug = parse_qs(url.query).get("t", [""])[0]
-            if url.path not in ("/decision", "/checked", "/close", "/note") \
+            if url.path not in ("/decision", "/checked", "/hidden", "/close", "/note") \
                     or not (tournaments / slug / "tournament.json").exists():
                 self.send_error(404)
                 return
@@ -264,9 +265,11 @@ def serve(tournaments: Path, corrections_dir: Path, port: int, notes_dir: Path) 
                 out = decide(entries(slug), body)
             elif url.path == "/checked":
                 out = mark_checked(entries(slug), datetime.now().isoformat(timespec="minutes") if body["checked"] else None)
+            elif url.path == "/hidden":
+                out = corrections.with_hidden(entries(slug), body["hidden"])
             else:
                 out = close(entries(slug), body["case"], body["closed"])
-            (corrections_dir / f"{slug}.json").write_text(entries_text(out), encoding="utf-8")
+            (corrections_dir / f"{slug}.json").write_text(corrections.text(out), encoding="utf-8")
             self._json({})
 
         def _json(self, data) -> None:
@@ -283,11 +286,6 @@ def serve(tournaments: Path, corrections_dir: Path, port: int, notes_dir: Path) 
             pass
 
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
-
-
-def entries_text(entries: list[dict]) -> str:
-    """A corrections file as the repository keeps it: one entry a line, so a decision is a one-line diff."""
-    return "[\n" + ",\n".join("  " + json.dumps(e, ensure_ascii=False) for e in entries) + "\n]\n"
 
 
 def _title(t: Tournament, entries: list[dict]) -> str:

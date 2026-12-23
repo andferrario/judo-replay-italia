@@ -242,6 +242,13 @@ Followed from `docs/import.md`, so every import is done the same way. In short:
   its draws and results when a case needs it.
 * **"Tournament checked"**, a button in the tournament, when the user's samples are done:
   `{"checked": "<date>"}` in its corrections file. Open cases left then are left on purpose.
+* **Shown on the site or hidden (2026-12-23).** Everything is always committed (the repository is
+  the backup, a tournament half reviewed included); being in the repository is not being shown.
+  Each tournament has a switch, "on the site" or "hidden", on its row in the list (both lists, no
+  list of its own) and in the tournament: `{"hidden": true}` in its corrections file, an entry
+  that changes no link. `export` leaves hidden tournaments out of the site. `fetch` writes it for
+  a tournament it saves for the first time: a new import is hidden until the user shows it.
+  Publishing stays the user's push: what the page decided is already in the corrections file.
 * Closing a passage is also written in the corrections file, so the state survives a new `match`:
   `{"closed": {"day": 1, "mat": 2, "video": "<id>", "first": 1234}}`. A passage whose contest is
   decided is closed with it.

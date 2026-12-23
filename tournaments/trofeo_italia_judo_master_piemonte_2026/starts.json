@@ -1,0 +1,7769 @@
+{
+ "version": 1,
+ "mats": [
+  {
+   "day": 1,
+   "mat": 1,
+   "videos": [
+    "8d0Xf0BEy-g"
+   ],
+   "no_scoreboard": [],
+   "contests": [
+    {
+     "white": "Daniel LOMBARDO",
+     "blue": "Marco DI CUGNO",
+     "round": "round 1",
+     "time": "2026-04-11T07:22:10+00:00",
+     "category": "-73 kg Veterans M1",
+     "how": "started",
+     "video": "8d0Xf0BEy-g",
+     "start": 0,
+     "hajime": null,
+     "seen": [
+      0.0,
+      72.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       0.0,
+       "0:52"
+      ],
+      [
+       5.067,
+       "0:47"
+      ],
+      [
+       10.133,
+       "0:42"
+      ]
+     ]
+    },
+    {
+     "white": "Lorenzo MAGGI",
+     "blue": "Domenico PUGLIANO",
+     "round": "round 1",
+     "time": "2026-04-11T07:27:16+00:00",
+     "category": "-73 kg Veterans M1",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 116,
+     "hajime": 126.6,
+     "seen": [
+      87.6,
+      212.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       117.6,
+       "3:00"
+      ],
+      [
+       122.6,
+       "3:00"
+      ],
+      [
+       127.6,
+       "2:59"
+      ],
+      [
+       132.6,
+       "2:54"
+      ],
+      [
+       137.6,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Denis BORODIN",
+     "blue": "Michael AMATO",
+     "round": "round 1",
+     "time": "2026-04-11T07:29:10+00:00",
+     "category": "-81 kg Veterans M1",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 231,
+     "hajime": 241.6,
+     "seen": [
+      222.6,
+      482.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       232.6,
+       "3:00"
+      ],
+      [
+       237.6,
+       "3:00"
+      ],
+      [
+       242.6,
+       "2:59"
+      ],
+      [
+       247.6,
+       "2:54"
+      ],
+      [
+       252.6,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Gabriele Mauro FARINA",
+     "blue": "Guido ANTINORI",
+     "round": "round 1",
+     "time": "2026-04-11T07:33:58+00:00",
+     "category": "-90 kg Veterans M1",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 519,
+     "hajime": 529.6,
+     "seen": [
+      492.6,
+      772.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       522.6,
+       "3:00"
+      ],
+      [
+       527.6,
+       "3:00"
+      ],
+      [
+       532.6,
+       "2:57"
+      ],
+      [
+       537.6,
+       "2:52"
+      ],
+      [
+       542.6,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Marco DI CUGNO",
+     "blue": "Domenico PUGLIANO",
+     "round": "round 2",
+     "time": "2026-04-11T07:38:45+00:00",
+     "category": "-73 kg Veterans M1",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 806,
+     "hajime": 816.6,
+     "seen": [
+      787.6,
+      1002.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       807.6,
+       "3:00"
+      ],
+      [
+       812.6,
+       "3:00"
+      ],
+      [
+       817.6,
+       "2:59"
+      ],
+      [
+       822.6,
+       "2:54"
+      ],
+      [
+       827.6,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Lorenzo MAGGI",
+     "blue": "Daniel LOMBARDO",
+     "round": "round 2",
+     "time": "2026-04-11T07:42:50+00:00",
+     "category": "-73 kg Veterans M1",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 1051,
+     "hajime": 1061.6,
+     "seen": [
+      1017.6,
+      1182.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       1052.6,
+       "3:00"
+      ],
+      [
+       1057.6,
+       "3:00"
+      ],
+      [
+       1062.6,
+       "2:59"
+      ],
+      [
+       1067.6,
+       "2:54"
+      ],
+      [
+       1072.6,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Denis BORODIN",
+     "blue": "Michael AMATO",
+     "round": "round 2",
+     "time": "2026-04-11T07:45:49+00:00",
+     "category": "-81 kg Veterans M1",
+     "how": "clock_still",
+     "video": "8d0Xf0BEy-g",
+     "start": 1197,
+     "hajime": null,
+     "seen": [
+      1197.6,
+      1197.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       1197.6,
+       "3:00"
+      ]
+     ]
+    },
+    {
+     "white": "Gabriele Mauro FARINA",
+     "blue": "Alessandro LAMPINEN",
+     "round": "round 2",
+     "time": "2026-04-11T07:51:03+00:00",
+     "category": "-90 kg Veterans M1",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 1543,
+     "hajime": 1553.6,
+     "seen": [
+      1532.6,
+      1637.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       1547.6,
+       "3:00"
+      ],
+      [
+       1552.6,
+       "3:00"
+      ],
+      [
+       1557.6,
+       "2:56"
+      ],
+      [
+       1562.6,
+       "2:52"
+      ],
+      [
+       1567.6,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Lorenzo MAGGI",
+     "blue": "Marco DI CUGNO",
+     "round": "round 3",
+     "time": "2026-04-11T07:52:55+00:00",
+     "category": "-73 kg Veterans M1",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 1656,
+     "hajime": 1666.6,
+     "seen": [
+      1647.6,
+      1772.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       1662.6,
+       "3:00"
+      ],
+      [
+       1667.6,
+       "2:59"
+      ],
+      [
+       1672.6,
+       "2:54"
+      ],
+      [
+       1677.6,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Daniel LOMBARDO",
+     "blue": "Domenico PUGLIANO",
+     "round": "round 3",
+     "time": "2026-04-11T07:55:35+00:00",
+     "category": "-73 kg Veterans M1",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 1816,
+     "hajime": 1826.6,
+     "seen": [
+      1792.6,
+      1857.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       1817.6,
+       "3:00"
+      ],
+      [
+       1822.6,
+       "3:00"
+      ],
+      [
+       1827.6,
+       "2:59"
+      ],
+      [
+       1832.6,
+       "2:54"
+      ],
+      [
+       1837.6,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Guido ANTINORI",
+     "blue": "Alessandro LAMPINEN",
+     "round": "round 3",
+     "time": "2026-04-11T07:57:00+00:00",
+     "category": "-90 kg Veterans M1",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 1900,
+     "hajime": 1910.6,
+     "seen": [
+      1872.6,
+      1957.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       1902.6,
+       "3:00"
+      ],
+      [
+       1907.6,
+       "3:00"
+      ],
+      [
+       1912.6,
+       "2:58"
+      ],
+      [
+       1917.6,
+       "2:53"
+      ],
+      [
+       1922.6,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Simone GIANNONE",
+     "blue": "Danilo MARCUZZO",
+     "round": "round 1",
+     "time": "2026-04-11T07:59:14+00:00",
+     "category": "-66 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 2034,
+     "hajime": 2044.6,
+     "seen": [
+      1967.6,
+      2067.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       2037.6,
+       "3:00"
+      ],
+      [
+       2042.6,
+       "3:00"
+      ],
+      [
+       2047.6,
+       "2:57"
+      ],
+      [
+       2052.6,
+       "2:52"
+      ],
+      [
+       2057.6,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Alessandro SANSOVINI",
+     "blue": "Angelo CAPASSO",
+     "round": "round 1",
+     "time": "2026-04-11T08:00:46+00:00",
+     "category": "-66 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 2127,
+     "hajime": 2137.6,
+     "seen": [
+      2082.6,
+      2197.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       2132.6,
+       "3:00"
+      ],
+      [
+       2137.6,
+       "3:00"
+      ],
+      [
+       2142.6,
+       "2:55"
+      ],
+      [
+       2147.6,
+       "2:50"
+      ],
+      [
+       2152.6,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Alessio BIAGI",
+     "blue": "Enrico FRANCESCONI",
+     "round": "round 1",
+     "time": "2026-04-11T08:02:30+00:00",
+     "category": "-60 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 2230,
+     "hajime": 2240.6,
+     "seen": [
+      2212.6,
+      2347.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       2232.6,
+       "3:00"
+      ],
+      [
+       2237.6,
+       "3:00"
+      ],
+      [
+       2242.6,
+       "2:58"
+      ],
+      [
+       2247.6,
+       "2:53"
+      ],
+      [
+       2252.6,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Mattia MAZZOCATO",
+     "blue": "Marco MURGIA",
+     "round": "round 1",
+     "time": "2026-04-11T08:04:45+00:00",
+     "category": "-60 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 2366,
+     "hajime": 2376.6,
+     "seen": [
+      2362.6,
+      2402.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       2367.6,
+       "3:00"
+      ],
+      [
+       2372.6,
+       "3:00"
+      ],
+      [
+       2377.6,
+       "2:59"
+      ],
+      [
+       2382.6,
+       "2:54"
+      ],
+      [
+       2387.6,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Simone GIANNONE",
+     "blue": "Daniele PASSERINI",
+     "round": "round 2",
+     "time": "2026-04-11T08:06:09+00:00",
+     "category": "-66 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 2449,
+     "hajime": 2459.6,
+     "seen": [
+      2412.6,
+      2522.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       2452.6,
+       "3:00"
+      ],
+      [
+       2457.6,
+       "3:00"
+      ],
+      [
+       2462.6,
+       "2:57"
+      ],
+      [
+       2467.6,
+       "2:52"
+      ],
+      [
+       2472.6,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Danilo MARCUZZO",
+     "blue": "Alessandro SANSOVINI",
+     "round": "round 2",
+     "time": "2026-04-11T08:08:01+00:00",
+     "category": "-66 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 2562,
+     "hajime": 2572.6,
+     "seen": [
+      2532.6,
+      2657.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       2567.6,
+       "3:00"
+      ],
+      [
+       2572.6,
+       "3:00"
+      ],
+      [
+       2577.6,
+       "2:55"
+      ],
+      [
+       2582.6,
+       "2:50"
+      ],
+      [
+       2587.6,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Enrico FRANCESCONI",
+     "blue": "Marco MURGIA",
+     "round": "round 2",
+     "time": "2026-04-11T08:10:22+00:00",
+     "category": "-60 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 2703,
+     "hajime": 2713.6,
+     "seen": [
+      2672.6,
+      2752.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       2707.6,
+       "3:00"
+      ],
+      [
+       2712.6,
+       "3:00"
+      ],
+      [
+       2717.6,
+       "2:56"
+      ],
+      [
+       2722.6,
+       "2:51"
+      ],
+      [
+       2727.6,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Mattia MAZZOCATO",
+     "blue": "Alessio BIAGI",
+     "round": "round 2",
+     "time": "2026-04-11T08:12:00+00:00",
+     "category": "-60 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 2800,
+     "hajime": 2810.6,
+     "seen": [
+      2762.6,
+      2997.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       2802.6,
+       "3:00"
+      ],
+      [
+       2807.6,
+       "3:00"
+      ],
+      [
+       2812.6,
+       "2:58"
+      ],
+      [
+       2817.6,
+       "2:53"
+      ],
+      [
+       2822.6,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Angelo CAPASSO",
+     "blue": "Daniele PASSERINI",
+     "round": "round 3",
+     "time": "2026-04-11T08:15:31+00:00",
+     "category": "-66 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 3011,
+     "hajime": 3021.6,
+     "seen": [
+      3012.6,
+      3567.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       3012.6,
+       "3:00"
+      ],
+      [
+       3017.6,
+       "3:00"
+      ],
+      [
+       3022.6,
+       "2:59"
+      ],
+      [
+       3027.6,
+       "2:54"
+      ],
+      [
+       3032.6,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Simone GIANNONE",
+     "blue": "Alessandro SANSOVINI",
+     "round": "round 3",
+     "time": "2026-04-11T08:26:06+00:00",
+     "category": "-66 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 3647,
+     "hajime": 3657.6,
+     "seen": [
+      3582.6,
+      3702.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       3652.6,
+       "3:00"
+      ],
+      [
+       3657.6,
+       "3:00"
+      ],
+      [
+       3662.6,
+       "2:55"
+      ],
+      [
+       3667.6,
+       "2:50"
+      ],
+      [
+       3672.6,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Mattia MAZZOCATO",
+     "blue": "Enrico FRANCESCONI",
+     "round": "round 3",
+     "time": "2026-04-11T08:27:19+00:00",
+     "category": "-60 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 3720,
+     "hajime": 3730.6,
+     "seen": [
+      3717.6,
+      3807.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       3722.6,
+       "3:00"
+      ],
+      [
+       3727.6,
+       "3:00"
+      ],
+      [
+       3732.6,
+       "2:58"
+      ],
+      [
+       3737.6,
+       "2:53"
+      ],
+      [
+       3742.6,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Alessio BIAGI",
+     "blue": "Marco MURGIA",
+     "round": "round 3",
+     "time": "2026-04-11T08:29:16+00:00",
+     "category": "-60 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 3836,
+     "hajime": 3846.6,
+     "seen": [
+      3827.6,
+      4282.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       3837.6,
+       "3:00"
+      ],
+      [
+       3842.6,
+       "3:00"
+      ],
+      [
+       3847.6,
+       "2:59"
+      ],
+      [
+       3852.6,
+       "2:55"
+      ],
+      [
+       3857.6,
+       "2:50"
+      ]
+     ]
+    },
+    {
+     "white": "Danilo MARCUZZO",
+     "blue": "Daniele PASSERINI",
+     "round": "round 4",
+     "time": "2026-04-11T08:37:32+00:00",
+     "category": "-66 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 4333,
+     "hajime": 4343.6,
+     "seen": [
+      4292.6,
+      4407.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       4337.6,
+       "3:00"
+      ],
+      [
+       4342.6,
+       "3:00"
+      ],
+      [
+       4347.6,
+       "2:56"
+      ],
+      [
+       4352.6,
+       "2:53"
+      ],
+      [
+       4357.6,
+       "2:53"
+      ]
+     ]
+    },
+    {
+     "white": "Simone GIANNONE",
+     "blue": "Angelo CAPASSO",
+     "round": "round 4",
+     "time": "2026-04-11T08:39:52+00:00",
+     "category": "-66 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 4473,
+     "hajime": 4483.6,
+     "seen": [
+      4422.6,
+      4527.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       4477.6,
+       "3:00"
+      ],
+      [
+       4482.6,
+       "3:00"
+      ],
+      [
+       4487.6,
+       "2:56"
+      ],
+      [
+       4492.6,
+       "2:51"
+      ],
+      [
+       4497.6,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Alessio GIUGNO",
+     "blue": "Stefano CHERUBINI",
+     "round": "quarter-final",
+     "time": "2026-04-11T08:41:07+00:00",
+     "category": "-81 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 4547,
+     "hajime": 4557.6,
+     "seen": [
+      4537.6,
+      4592.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       4552.6,
+       "3:00"
+      ],
+      [
+       4557.6,
+       "3:00"
+      ],
+      [
+       4562.6,
+       "2:55"
+      ],
+      [
+       4567.6,
+       "2:50"
+      ],
+      [
+       4572.6,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Andrea SILIPO",
+     "blue": "Davide LANZONI",
+     "round": "quarter-final",
+     "time": "2026-04-11T08:42:23+00:00",
+     "category": "-81 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 4624,
+     "hajime": 4634.6,
+     "seen": [
+      4607.6,
+      4692.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       4627.6,
+       "3:00"
+      ],
+      [
+       4632.6,
+       "3:00"
+      ],
+      [
+       4637.6,
+       "2:57"
+      ],
+      [
+       4642.6,
+       "2:52"
+      ],
+      [
+       4647.6,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Alessandro SANSOVINI",
+     "blue": "Daniele PASSERINI",
+     "round": "round 5",
+     "time": "2026-04-11T08:44:08+00:00",
+     "category": "-66 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 4729,
+     "hajime": 4739.6,
+     "seen": [
+      4702.6,
+      4967.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       4732.6,
+       "3:00"
+      ],
+      [
+       4737.6,
+       "3:00"
+      ],
+      [
+       4742.6,
+       "2:57"
+      ],
+      [
+       4747.6,
+       "2:52"
+      ],
+      [
+       4752.6,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Danilo MARCUZZO",
+     "blue": "Angelo CAPASSO",
+     "round": "round 5",
+     "time": "2026-04-11T08:48:29+00:00",
+     "category": "-66 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 4990,
+     "hajime": 5000.6,
+     "seen": [
+      4977.6,
+      5002.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       4992.6,
+       "3:00"
+      ],
+      [
+       4997.6,
+       "3:00"
+      ],
+      [
+       5002.6,
+       "2:58"
+      ]
+     ]
+    },
+    {
+     "white": "Giulio VALENTI",
+     "blue": "Damiano LEONI",
+     "round": "quarter-final",
+     "time": "2026-04-11T08:50:26+00:00",
+     "category": "-81 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 5107,
+     "hajime": 5117.6,
+     "seen": [
+      5017.6,
+      5142.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       5112.6,
+       "3:00"
+      ],
+      [
+       5117.6,
+       "3:00"
+      ],
+      [
+       5122.6,
+       "2:55"
+      ],
+      [
+       5127.6,
+       "2:50"
+      ],
+      [
+       5132.6,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Stefano MARCI",
+     "blue": "Daniele CARBONE",
+     "round": "round 1",
+     "time": "2026-04-11T08:51:52+00:00",
+     "category": "-73 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 5193,
+     "hajime": 5203.6,
+     "seen": [
+      5152.6,
+      5237.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       5197.6,
+       "3:00"
+      ],
+      [
+       5202.6,
+       "3:00"
+      ],
+      [
+       5207.6,
+       "2:56"
+      ],
+      [
+       5212.6,
+       "2:51"
+      ],
+      [
+       5217.6,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Lorenzo CIONI",
+     "blue": "Davide TURCO",
+     "round": "round 1",
+     "time": "2026-04-11T08:53:03+00:00",
+     "category": "-73 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 5263,
+     "hajime": 5273.6,
+     "seen": [
+      5252.6,
+      5637.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       5267.6,
+       "3:00"
+      ],
+      [
+       5272.6,
+       "3:00"
+      ],
+      [
+       5277.6,
+       "2:56"
+      ],
+      [
+       5282.6,
+       "2:51"
+      ],
+      [
+       5287.6,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Stefano CHERUBINI",
+     "blue": "Mauro FERRETTI",
+     "round": "semi-final",
+     "time": "2026-04-11T09:00:11+00:00",
+     "category": "-81 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 5692,
+     "hajime": 5702.6,
+     "seen": [
+      5662.6,
+      5737.6
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       5697.6,
+       "3:00"
+      ],
+      [
+       5702.6,
+       "3:00"
+      ],
+      [
+       5707.6,
+       "2:55"
+      ],
+      [
+       5712.6,
+       "2:50"
+      ],
+      [
+       5717.6,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Davide LANZONI",
+     "blue": "Giulio VALENTI",
+     "round": "semi-final",
+     "time": "2026-04-11T09:01:26+00:00",
+     "category": "-81 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 5767,
+     "hajime": 5777.6,
+     "seen": [
+      5757.6,
+      6017.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       5772.6,
+       "3:00"
+      ],
+      [
+       5777.6,
+       "3:00"
+      ],
+      [
+       5782.6,
+       "2:55"
+      ],
+      [
+       5787.6,
+       "2:50"
+      ],
+      [
+       5792.6,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Daniele CARBONE",
+     "blue": "Davide TURCO",
+     "round": "round 2",
+     "time": "2026-04-11T09:05:59+00:00",
+     "category": "-73 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 6040,
+     "hajime": 6050.6,
+     "seen": [
+      6027.6,
+      6272.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       6042.6,
+       "3:00"
+      ],
+      [
+       6047.6,
+       "3:00"
+      ],
+      [
+       6052.6,
+       "2:58"
+      ],
+      [
+       6057.6,
+       "2:53"
+      ],
+      [
+       6062.6,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Lorenzo CIONI",
+     "blue": "Stefano MARCI",
+     "round": "round 2",
+     "time": "2026-04-11T09:10:47+00:00",
+     "category": "-73 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 6328,
+     "hajime": 6338.6,
+     "seen": [
+      6282.6,
+      6482.6
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       6332.6,
+       "3:00"
+      ],
+      [
+       6337.6,
+       "3:00"
+      ],
+      [
+       6342.6,
+       "2:56"
+      ],
+      [
+       6347.6,
+       "2:51"
+      ],
+      [
+       6352.6,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Andrea SILIPO",
+     "blue": "Damiano LEONI",
+     "round": "rep-final",
+     "time": "2026-04-11T09:13:53+00:00",
+     "category": "-81 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 6514,
+     "hajime": 6524.6,
+     "seen": [
+      6502.6,
+      6582.6
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       6517.6,
+       "3:00"
+      ],
+      [
+       6522.6,
+       "3:00"
+      ],
+      [
+       6527.6,
+       "2:57"
+      ],
+      [
+       6532.6,
+       "2:52"
+      ],
+      [
+       6537.6,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Alessio GIUGNO",
+     "blue": "Giulio VALENTI",
+     "round": "bronze",
+     "time": "2026-04-11T09:15:30+00:00",
+     "category": "-81 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 6610,
+     "hajime": 6620.6,
+     "seen": [
+      6592.6,
+      7022.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       6612.6,
+       "3:00"
+      ],
+      [
+       6617.6,
+       "3:00"
+      ],
+      [
+       6622.6,
+       "2:58"
+      ],
+      [
+       6627.6,
+       "2:54"
+      ],
+      [
+       6632.6,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Lorenzo CIONI",
+     "blue": "Daniele CARBONE",
+     "round": "round 3",
+     "time": "2026-04-11T09:23:01+00:00",
+     "category": "-73 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 7056,
+     "hajime": 7066.4,
+     "seen": [
+      7037.4,
+      7277.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       7057.4,
+       "3:00"
+      ],
+      [
+       7062.4,
+       "3:00"
+      ],
+      [
+       7067.4,
+       "2:59"
+      ],
+      [
+       7072.4,
+       "2:54"
+      ],
+      [
+       7077.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Stefano MARCI",
+     "blue": "Davide TURCO",
+     "round": "round 3",
+     "time": "2026-04-11T09:27:23+00:00",
+     "category": "-73 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 7319,
+     "hajime": 7329.4,
+     "seen": [
+      7292.4,
+      7382.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       7322.4,
+       "3:00"
+      ],
+      [
+       7327.4,
+       "3:00"
+      ],
+      [
+       7332.4,
+       "2:57"
+      ],
+      [
+       7337.4,
+       "2:52"
+      ],
+      [
+       7342.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Andrea SILIPO",
+     "blue": "Mauro FERRETTI",
+     "round": "bronze",
+     "time": "2026-04-11T09:29:32+00:00",
+     "category": "-81 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 7447,
+     "hajime": 7457.4,
+     "seen": [
+      7397.4,
+      7672.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       7452.4,
+       "3:00"
+      ],
+      [
+       7457.4,
+       "3:00"
+      ],
+      [
+       7462.4,
+       "2:55"
+      ],
+      [
+       7467.4,
+       "2:50"
+      ],
+      [
+       7472.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Stefano CHERUBINI",
+     "blue": "Davide LANZONI",
+     "round": "final",
+     "time": "2026-04-11T09:33:37+00:00",
+     "category": "-81 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 7693,
+     "hajime": 7703.4,
+     "seen": [
+      7687.4,
+      8112.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       7697.4,
+       "3:00"
+      ],
+      [
+       7702.4,
+       "3:00"
+      ],
+      [
+       7707.4,
+       "2:56"
+      ],
+      [
+       7712.4,
+       "2:51"
+      ],
+      [
+       7717.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Federico FLAVIANELLI",
+     "blue": "Daniel CIBULKA",
+     "round": "quarter-final",
+     "time": "2026-04-11T09:41:00+00:00",
+     "category": "-90 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 8136,
+     "hajime": 8146.4,
+     "seen": [
+      8127.4,
+      8187.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       8137.4,
+       "3:00"
+      ],
+      [
+       8142.4,
+       "3:00"
+      ],
+      [
+       8147.4,
+       "2:59"
+      ],
+      [
+       8152.4,
+       "2:54"
+      ],
+      [
+       8157.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Giulio ROSINI",
+     "blue": "Roberto POLI",
+     "round": "quarter-final",
+     "time": "2026-04-11T09:42:43+00:00",
+     "category": "-90 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 8238,
+     "hajime": 8248.4,
+     "seen": [
+      8202.4,
+      8287.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       8242.4,
+       "3:00"
+      ],
+      [
+       8247.4,
+       "3:00"
+      ],
+      [
+       8252.4,
+       "2:56"
+      ],
+      [
+       8257.4,
+       "2:51"
+      ],
+      [
+       8262.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Massimo GUAZZONE",
+     "blue": "Davide CAPRA",
+     "round": "round 1",
+     "time": "2026-04-11T09:45:54+00:00",
+     "category": "-100 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 8429,
+     "hajime": 8439.4,
+     "seen": [
+      8307.4,
+      8642.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       8432.4,
+       "3:00"
+      ],
+      [
+       8437.4,
+       "3:00"
+      ],
+      [
+       8442.4,
+       "2:57"
+      ],
+      [
+       8447.4,
+       "2:52"
+      ],
+      [
+       8452.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Giordano FAUSTI",
+     "blue": "Daniele COSTANTINI",
+     "round": "round 1",
+     "time": "2026-04-11T09:50:11+00:00",
+     "category": "+100 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 8686,
+     "hajime": 8696.4,
+     "seen": [
+      8652.4,
+      8762.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       8687.4,
+       "3:00"
+      ],
+      [
+       8692.4,
+       "3:00"
+      ],
+      [
+       8697.4,
+       "2:59"
+      ],
+      [
+       8702.4,
+       "2:54"
+      ],
+      [
+       8707.4,
+       "2:50"
+      ]
+     ]
+    },
+    {
+     "white": "Matteo LOMBARDI",
+     "blue": "Federico FLAVIANELLI",
+     "round": "semi-final",
+     "time": "2026-04-11T09:51:53+00:00",
+     "category": "-90 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 8789,
+     "hajime": 8799.4,
+     "seen": [
+      8782.4,
+      8887.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       8792.4,
+       "3:00"
+      ],
+      [
+       8797.4,
+       "3:00"
+      ],
+      [
+       8802.4,
+       "2:57"
+      ],
+      [
+       8807.4,
+       "2:52"
+      ],
+      [
+       8812.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Giulio ROSINI",
+     "blue": "Davide CAVAZZI",
+     "round": "semi-final",
+     "time": "2026-04-11T09:54:09+00:00",
+     "category": "-90 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 8925,
+     "hajime": 8935.4,
+     "seen": [
+      8912.4,
+      9092.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       8927.4,
+       "3:00"
+      ],
+      [
+       8932.4,
+       "3:00"
+      ],
+      [
+       8937.4,
+       "2:58"
+      ],
+      [
+       8942.4,
+       "2:53"
+      ],
+      [
+       8947.4,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Massimo GUAZZONE",
+     "blue": "Davide CAPRA",
+     "round": "round 2",
+     "time": "2026-04-11T09:57:09+00:00",
+     "category": "-100 kg Veterans M2",
+     "how": "clock_still",
+     "video": "8d0Xf0BEy-g",
+     "start": 9107,
+     "hajime": null,
+     "seen": [
+      9107.4,
+      9107.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       9107.4,
+       "3:00"
+      ]
+     ]
+    },
+    {
+     "white": "Giordano FAUSTI",
+     "blue": "Pavel GURGHIS",
+     "round": "round 2",
+     "time": "2026-04-11T10:02:05+00:00",
+     "category": "+100 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 9401,
+     "hajime": 9411.4,
+     "seen": [
+      9372.4,
+      9487.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       9402.4,
+       "3:00"
+      ],
+      [
+       9407.4,
+       "3:00"
+      ],
+      [
+       9412.4,
+       "2:59"
+      ],
+      [
+       9417.4,
+       "2:54"
+      ],
+      [
+       9422.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Massimo GUAZZONE",
+     "blue": "Davide CAPRA",
+     "round": "round 3",
+     "time": "2026-04-11T10:05:22+00:00",
+     "category": "-100 kg Veterans M2",
+     "how": "clock_still",
+     "video": "8d0Xf0BEy-g",
+     "start": 9547,
+     "hajime": null,
+     "seen": [
+      9547.4,
+      9547.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       9547.4,
+       "3:00"
+      ]
+     ]
+    },
+    {
+     "white": "Pavel GURGHIS",
+     "blue": "Daniele COSTANTINI",
+     "round": "round 3",
+     "time": "2026-04-11T10:07:01+00:00",
+     "category": "+100 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 9697,
+     "hajime": 9707.4,
+     "seen": [
+      9672.4,
+      9747.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       9702.4,
+       "3:00"
+      ],
+      [
+       9707.4,
+       "3:00"
+      ],
+      [
+       9712.4,
+       "2:55"
+      ],
+      [
+       9717.4,
+       "2:50"
+      ],
+      [
+       9722.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Daniel CIBULKA",
+     "blue": "Giulio ROSINI",
+     "round": "bronze",
+     "time": "2026-04-11T10:09:24+00:00",
+     "category": "-90 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 9839,
+     "hajime": 9849.4,
+     "seen": [
+      9762.4,
+      10017.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       9842.4,
+       "3:00"
+      ],
+      [
+       9847.4,
+       "3:00"
+      ],
+      [
+       9852.4,
+       "2:57"
+      ],
+      [
+       9857.4,
+       "2:52"
+      ],
+      [
+       9862.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Roberto POLI",
+     "blue": "Matteo LOMBARDI",
+     "round": "bronze",
+     "time": "2026-04-11T10:12:27+00:00",
+     "category": "-90 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 10026,
+     "hajime": 10036.4,
+     "seen": [
+      10032.4,
+      10132.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       10032.4,
+       "3:00"
+      ],
+      [
+       10037.4,
+       "2:59"
+      ],
+      [
+       10042.4,
+       "2:59"
+      ],
+      [
+       10047.4,
+       "2:59"
+      ]
+     ]
+    },
+    {
+     "white": "Federico FLAVIANELLI",
+     "blue": "Davide CAVAZZI",
+     "round": "final",
+     "time": "2026-04-11T10:15:10+00:00",
+     "category": "-90 kg Veterans M2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 10186,
+     "hajime": 10196.4,
+     "seen": [
+      10147.4,
+      10312.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       10187.4,
+       "3:00"
+      ],
+      [
+       10192.4,
+       "3:00"
+      ],
+      [
+       10197.4,
+       "2:59"
+      ],
+      [
+       10202.4,
+       "2:54"
+      ],
+      [
+       10207.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Federica FARAONE",
+     "blue": "Maria Elisa BALDERI",
+     "round": "round 1",
+     "time": "2026-04-11T10:18:21+00:00",
+     "category": "+78 kg Veterans F1",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 10377,
+     "hajime": 10387.4,
+     "seen": [
+      10327.4,
+      10592.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       10382.4,
+       "3:00"
+      ],
+      [
+       10387.4,
+       "3:00"
+      ],
+      [
+       10392.4,
+       "2:55"
+      ],
+      [
+       10397.4,
+       "2:50"
+      ],
+      [
+       10402.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Erica BRACCHI",
+     "blue": "Gala D'ERRICO",
+     "round": "round 1",
+     "time": "2026-04-11T10:22:55+00:00",
+     "category": "-57 kg Veterans F2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 10651,
+     "hajime": 10661.4,
+     "seen": [
+      10607.4,
+      10802.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       10652.4,
+       "3:00"
+      ],
+      [
+       10657.4,
+       "3:00"
+      ],
+      [
+       10662.4,
+       "2:59"
+      ],
+      [
+       10667.4,
+       "2:54"
+      ],
+      [
+       10672.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Melissa CICUTO",
+     "blue": "Michela RUBINI",
+     "round": "round 1",
+     "time": "2026-04-11T10:28:15+00:00",
+     "category": "-70 kg Veterans F2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 10970,
+     "hajime": 10980.4,
+     "seen": [
+      10927.4,
+      11242.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       10972.4,
+       "3:00"
+      ],
+      [
+       10977.4,
+       "3:00"
+      ],
+      [
+       10982.4,
+       "2:58"
+      ],
+      [
+       10987.4,
+       "2:53"
+      ],
+      [
+       10992.4,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Federica FARAONE",
+     "blue": "Maria Elisa BALDERI",
+     "round": "round 2",
+     "time": "2026-04-11T10:33:32+00:00",
+     "category": "+78 kg Veterans F1",
+     "how": "no_clock",
+     "video": "8d0Xf0BEy-g",
+     "start": 11257,
+     "hajime": null,
+     "seen": [
+      11257.4,
+      11257.4
+     ],
+     "winner": null,
+     "clocks": []
+    },
+    {
+     "white": "Erica BRACCHI",
+     "blue": "Ersida TUCI",
+     "round": "round 2",
+     "time": "2026-04-11T10:37:18+00:00",
+     "category": "-57 kg Veterans F2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 11513,
+     "hajime": 11523.4,
+     "seen": [
+      11447.4,
+      11567.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       11517.4,
+       "3:00"
+      ],
+      [
+       11522.4,
+       "3:00"
+      ],
+      [
+       11527.4,
+       "2:56"
+      ],
+      [
+       11532.4,
+       "2:51"
+      ],
+      [
+       11537.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Melissa CICUTO",
+     "blue": "Giorgia NOVERO",
+     "round": "round 2",
+     "time": "2026-04-11T10:38:32+00:00",
+     "category": "-70 kg Veterans F2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 11587,
+     "hajime": 11597.4,
+     "seen": [
+      11582.4,
+      11902.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       11592.4,
+       "3:00"
+      ],
+      [
+       11597.4,
+       "3:00"
+      ],
+      [
+       11602.4,
+       "2:55"
+      ],
+      [
+       11607.4,
+       "2:50"
+      ],
+      [
+       11612.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Gala D'ERRICO",
+     "blue": "Ersida TUCI",
+     "round": "round 3",
+     "time": "2026-04-11T10:44:42+00:00",
+     "category": "-57 kg Veterans F2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 11964,
+     "hajime": 11974.4,
+     "seen": [
+      11917.4,
+      11982.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       11962.4,
+       "3:00"
+      ],
+      [
+       11967.4,
+       "3:00"
+      ],
+      [
+       11977.4,
+       "2:57"
+      ],
+      [
+       11982.4,
+       "2:57"
+      ]
+     ]
+    },
+    {
+     "white": "Michela RUBINI",
+     "blue": "Giorgia NOVERO",
+     "round": "round 3",
+     "time": "2026-04-11T10:49:37+00:00",
+     "category": "-70 kg Veterans F2",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 12252,
+     "hajime": 12262.4,
+     "seen": [
+      11992.4,
+      12382.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       12257.4,
+       "3:00"
+      ],
+      [
+       12262.4,
+       "3:00"
+      ],
+      [
+       12267.4,
+       "2:55"
+      ],
+      [
+       12272.4,
+       "2:50"
+      ],
+      [
+       12277.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Stefania MUSSINO",
+     "blue": "Alessandra D'AMARIO",
+     "round": "round 1",
+     "time": "2026-04-11T10:52:07+00:00",
+     "category": "-63 kg Veterans F4",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 12403,
+     "hajime": 12413.4,
+     "seen": [
+      12392.4,
+      12457.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       12407.4,
+       "3:00"
+      ],
+      [
+       12412.4,
+       "3:00"
+      ],
+      [
+       12417.4,
+       "2:56"
+      ],
+      [
+       12422.4,
+       "2:56"
+      ],
+      [
+       12427.4,
+       "2:53"
+      ]
+     ]
+    },
+    {
+     "white": "Andretta BERTONE",
+     "blue": "Ilenia PAOLETTI",
+     "round": "round 1",
+     "time": "2026-04-11T10:53:43+00:00",
+     "category": "-70 kg Veterans F5",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 12498,
+     "hajime": 12508.4,
+     "seen": [
+      12467.4,
+      12687.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       12502.4,
+       "3:00"
+      ],
+      [
+       12507.4,
+       "3:00"
+      ],
+      [
+       12512.4,
+       "2:56"
+      ],
+      [
+       12527.4,
+       "2:42"
+      ],
+      [
+       12532.4,
+       "2:38"
+      ]
+     ]
+    },
+    {
+     "white": "Cristina MAGINI",
+     "blue": "Melissa Sara LAZZARI",
+     "round": "round 1",
+     "time": "2026-04-11T10:57:39+00:00",
+     "category": "+78 kg Veterans F5",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 12737,
+     "hajime": 12747.4,
+     "seen": [
+      12707.4,
+      12892.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       12742.4,
+       "3:00"
+      ],
+      [
+       12747.4,
+       "3:00"
+      ],
+      [
+       12752.4,
+       "2:54"
+      ],
+      [
+       12757.4,
+       "2:48"
+      ],
+      [
+       12762.4,
+       "2:43"
+      ]
+     ]
+    },
+    {
+     "white": "Stefania MUSSINO",
+     "blue": "Claudia CORIASCO",
+     "round": "round 2",
+     "time": "2026-04-11T11:01:01+00:00",
+     "category": "-63 kg Veterans F4",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 12937,
+     "hajime": 12947.4,
+     "seen": [
+      12912.4,
+      13017.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       12942.4,
+       "3:00"
+      ],
+      [
+       12947.4,
+       "3:00"
+      ],
+      [
+       12952.4,
+       "2:55"
+      ],
+      [
+       12957.4,
+       "2:51"
+      ],
+      [
+       12962.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Andretta BERTONE",
+     "blue": "Cristina MARSILI",
+     "round": "round 2",
+     "time": "2026-04-11T11:02:56+00:00",
+     "category": "-70 kg Veterans F5",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 13052,
+     "hajime": 13062.4,
+     "seen": [
+      13027.4,
+      13192.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       13057.4,
+       "3:00"
+      ],
+      [
+       13062.4,
+       "3:00"
+      ],
+      [
+       13067.4,
+       "2:55"
+      ],
+      [
+       13072.4,
+       "2:51"
+      ],
+      [
+       13077.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Cristina MAGINI",
+     "blue": "Melissa Sara LAZZARI",
+     "round": "round 2",
+     "time": "2026-04-11T11:05:29+00:00",
+     "category": "+78 kg Veterans F5",
+     "how": "clock_still",
+     "video": "8d0Xf0BEy-g",
+     "start": 13207,
+     "hajime": null,
+     "seen": [
+      13207.4,
+      13207.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       13207.4,
+       "3:00"
+      ]
+     ]
+    },
+    {
+     "white": "Alessandra D'AMARIO",
+     "blue": "Claudia CORIASCO",
+     "round": "round 3",
+     "time": "2026-04-11T11:09:13+00:00",
+     "category": "-63 kg Veterans F4",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 13431,
+     "hajime": 13441.4,
+     "seen": [
+      13427.4,
+      13552.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       13432.4,
+       "3:00"
+      ],
+      [
+       13437.4,
+       "3:00"
+      ],
+      [
+       13442.4,
+       "2:59"
+      ],
+      [
+       13447.4,
+       "2:56"
+      ],
+      [
+       13452.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Ilenia PAOLETTI",
+     "blue": "Cristina MARSILI",
+     "round": "round 3",
+     "time": "2026-04-11T11:11:33+00:00",
+     "category": "-70 kg Veterans F5",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 13570,
+     "hajime": 13580.4,
+     "seen": [
+      13567.4,
+      13732.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       13572.4,
+       "3:00"
+      ],
+      [
+       13577.4,
+       "3:00"
+      ],
+      [
+       13582.4,
+       "2:58"
+      ],
+      [
+       13587.4,
+       "2:53"
+      ],
+      [
+       13592.4,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Rosanna DELL'ACCIO",
+     "blue": "Francesca GARDINI",
+     "round": "round 1",
+     "time": "2026-04-11T11:15:09+00:00",
+     "category": "-52 kg Veterans F7",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 13825,
+     "hajime": 13835.4,
+     "seen": [
+      13742.4,
+      14027.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       13827.4,
+       "2:30"
+      ],
+      [
+       13832.4,
+       "2:30"
+      ],
+      [
+       13837.4,
+       "2:28"
+      ],
+      [
+       13842.4,
+       "2:24"
+      ],
+      [
+       13847.4,
+       "2:19"
+      ]
+     ]
+    },
+    {
+     "white": "Giuseppe INFANTINO",
+     "blue": "Armando VETTORI",
+     "round": "round 1",
+     "time": "2026-04-11T11:19:33+00:00",
+     "category": "-100 kg Veterans M8",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 14049,
+     "hajime": 14059.4,
+     "seen": [
+      14037.4,
+      14317.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       14052.4,
+       "2:30"
+      ],
+      [
+       14057.4,
+       "2:30"
+      ],
+      [
+       14062.4,
+       "2:27"
+      ],
+      [
+       14067.4,
+       "2:22"
+      ],
+      [
+       14072.4,
+       "2:18"
+      ]
+     ]
+    },
+    {
+     "white": "Rosanna DELL'ACCIO",
+     "blue": "Francesca GARDINI",
+     "round": "round 2",
+     "time": "2026-04-11T11:25:22+00:00",
+     "category": "-52 kg Veterans F7",
+     "how": "no_clock",
+     "video": "8d0Xf0BEy-g",
+     "start": 14337,
+     "hajime": null,
+     "seen": [
+      14337.4,
+      14337.4
+     ],
+     "winner": null,
+     "clocks": []
+    },
+    {
+     "white": "Armando VETTORI",
+     "blue": "Massimo FIORI",
+     "round": "round 2",
+     "time": "2026-04-11T11:29:02+00:00",
+     "category": "-100 kg Veterans M8",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 14619,
+     "hajime": 14629.4,
+     "seen": [
+      14602.4,
+      14662.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       14622.4,
+       "2:30"
+      ],
+      [
+       14627.4,
+       "2:30"
+      ],
+      [
+       14632.4,
+       "2:27"
+      ],
+      [
+       14637.4,
+       "2:23"
+      ],
+      [
+       14642.4,
+       "2:16"
+      ]
+     ]
+    },
+    {
+     "white": "Rosanna DELL'ACCIO",
+     "blue": "Francesca GARDINI",
+     "round": "round 3",
+     "time": "2026-04-11T11:41:58+00:00",
+     "category": "-52 kg Veterans F7",
+     "how": "clock_still",
+     "video": "8d0Xf0BEy-g",
+     "start": 14677,
+     "hajime": null,
+     "seen": [
+      14677.4,
+      14677.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       14677.4,
+       "2:30"
+      ]
+     ]
+    },
+    {
+     "white": "Rony FALETRA",
+     "blue": "Luciano DE GIOSA",
+     "round": "round 3",
+     "time": "2026-04-11T11:53:47+00:00",
+     "category": "+100 kg Veterans M6",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 16102,
+     "hajime": 16112.4,
+     "seen": [
+      15912.4,
+      16132.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       16107.4,
+       "3:00"
+      ],
+      [
+       16112.4,
+       "3:00"
+      ],
+      [
+       16117.4,
+       "2:55"
+      ],
+      [
+       16122.4,
+       "2:51"
+      ],
+      [
+       16132.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Oscar NICCACCI",
+     "blue": "Fabrizio CERUTI",
+     "round": "round 3",
+     "time": "2026-04-11T11:54:59+00:00",
+     "category": "+100 kg Veterans M6",
+     "how": "hajime",
+     "video": "8d0Xf0BEy-g",
+     "start": 16176,
+     "hajime": 16186.4,
+     "seen": [
+      16147.4,
+      16287.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       16177.4,
+       "3:00"
+      ],
+      [
+       16182.4,
+       "3:00"
+      ],
+      [
+       16187.4,
+       "2:59"
+      ],
+      [
+       16192.4,
+       "2:53"
+      ],
+      [
+       16197.4,
+       "2:49"
+      ]
+     ]
+    }
+   ],
+   "strays": [
+    {
+     "white": "Denis BORODIN",
+     "blue": "Michael AMATO",
+     "round": "round 1",
+     "time": "2026-04-11T07:29:10+00:00",
+     "category": "-81 kg Veterans M1",
+     "video": "8d0Xf0BEy-g",
+     "first": 1197.6,
+     "last": 1517.6,
+     "winner": "white"
+    },
+    {
+     "white": "Massimo GUAZZONE",
+     "blue": "Davide CAPRA",
+     "round": "round 1",
+     "time": "2026-04-11T09:45:54+00:00",
+     "category": "-100 kg Veterans M2",
+     "video": "8d0Xf0BEy-g",
+     "first": 9107.4,
+     "last": 9357.4,
+     "winner": "blue"
+    },
+    {
+     "white": "Massimo GUAZZONE",
+     "blue": "Davide CAPRA",
+     "round": "round 1",
+     "time": "2026-04-11T09:45:54+00:00",
+     "category": "-100 kg Veterans M2",
+     "video": "8d0Xf0BEy-g",
+     "first": 9547.4,
+     "last": 9657.4,
+     "winner": "blue"
+    },
+    {
+     "white": "Federica FARAONE",
+     "blue": "Maria Elisa BALDERI",
+     "round": "round 1",
+     "time": "2026-04-11T10:18:21+00:00",
+     "category": "+78 kg Veterans F1",
+     "video": "8d0Xf0BEy-g",
+     "first": 11257.4,
+     "last": 11432.4,
+     "winner": null
+    },
+    {
+     "white": "Cristina MAGINI",
+     "blue": "Melissa Sara LAZZARI",
+     "round": "round 1",
+     "time": "2026-04-11T10:57:39+00:00",
+     "category": "+78 kg Veterans F5",
+     "video": "8d0Xf0BEy-g",
+     "first": 13207.4,
+     "last": 13412.4,
+     "winner": "white"
+    },
+    {
+     "white": "Rosanna DELL'ACCIO",
+     "blue": "Francesca GARDINI",
+     "round": "round 1",
+     "time": "2026-04-11T11:15:09+00:00",
+     "category": "-52 kg Veterans F7",
+     "video": "8d0Xf0BEy-g",
+     "first": 14337.4,
+     "last": 14592.4,
+     "winner": "blue"
+    },
+    {
+     "white": "Rosanna DELL'ACCIO",
+     "blue": "Francesca GARDINI",
+     "round": "round 1",
+     "time": "2026-04-11T11:15:09+00:00",
+     "category": "-52 kg Veterans F7",
+     "video": "8d0Xf0BEy-g",
+     "first": 14677.4,
+     "last": 14682.4,
+     "winner": null
+    },
+    {
+     "white": "Rosanna DELL'ACCIO",
+     "blue": "Francesca GARDINI",
+     "round": "round 1",
+     "time": "2026-04-11T11:15:09+00:00",
+     "category": "-52 kg Veterans F7",
+     "video": "8d0Xf0BEy-g",
+     "first": 15302.4,
+     "last": 15457.4,
+     "winner": "white"
+    }
+   ]
+  },
+  {
+   "day": 1,
+   "mat": 2,
+   "videos": [
+    "_epTMJ1Z1SU"
+   ],
+   "no_scoreboard": [],
+   "contests": [
+    {
+     "white": "Francesco PORCELLONI",
+     "blue": "Vincenzo BARRETTA",
+     "round": "round 1",
+     "time": "2026-04-11T07:22:26+00:00",
+     "category": "-60 kg Veterans M3",
+     "how": "not_seen",
+     "video": null,
+     "start": null,
+     "hajime": null,
+     "seen": null,
+     "winner": null,
+     "clocks": []
+    },
+    {
+     "white": "Marco MARCHESELLI",
+     "blue": "Daniele MANNINA",
+     "round": "round 1",
+     "time": "2026-04-11T07:26:28+00:00",
+     "category": "-66 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 35,
+     "hajime": 45.133,
+     "seen": [
+      0.0,
+      75.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       40.133,
+       "3:00"
+      ],
+      [
+       45.133,
+       "3:00"
+      ],
+      [
+       50.133,
+       "2:55"
+      ],
+      [
+       55.133,
+       "2:50"
+      ],
+      [
+       60.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Carlo BOTRUGNO",
+     "blue": "Alessandro FRISO",
+     "round": "round 1",
+     "time": "2026-04-11T07:27:54+00:00",
+     "category": "-66 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 121,
+     "hajime": 131.133,
+     "seen": [
+      90.133,
+      400.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       125.133,
+       "3:00"
+      ],
+      [
+       130.133,
+       "3:00"
+      ],
+      [
+       135.133,
+       "2:56"
+      ],
+      [
+       140.133,
+       "2:51"
+      ],
+      [
+       145.133,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Christian GEROIN",
+     "blue": "Daniele MUNNO",
+     "round": "round 1",
+     "time": "2026-04-11T07:32:56+00:00",
+     "category": "-73 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 423,
+     "hajime": 433.133,
+     "seen": [
+      410.133,
+      455.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       425.133,
+       "3:00"
+      ],
+      [
+       430.133,
+       "3:00"
+      ],
+      [
+       435.133,
+       "2:58"
+      ],
+      [
+       440.133,
+       "2:53"
+      ],
+      [
+       445.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Arcangelo ROCIOLA",
+     "blue": "Damiano RIZZELLI",
+     "round": "round 1",
+     "time": "2026-04-11T07:34:34+00:00",
+     "category": "-73 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 521,
+     "hajime": 531.133,
+     "seen": [
+      470.133,
+      575.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       525.133,
+       "3:00"
+      ],
+      [
+       530.133,
+       "3:00"
+      ],
+      [
+       535.133,
+       "2:56"
+      ],
+      [
+       540.133,
+       "2:50"
+      ],
+      [
+       545.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Francesco PORCELLONI",
+     "blue": "Vincenzo BARRETTA",
+     "round": "round 2",
+     "time": "2026-04-11T07:36:07+00:00",
+     "category": "-60 kg Veterans M3",
+     "how": "no_clock",
+     "video": "_epTMJ1Z1SU",
+     "start": 585,
+     "hajime": null,
+     "seen": [
+      585.133,
+      585.133
+     ],
+     "winner": null,
+     "clocks": []
+    },
+    {
+     "white": "Daniele MANNINA",
+     "blue": "Alessandro FRISO",
+     "round": "round 2",
+     "time": "2026-04-11T07:42:39+00:00",
+     "category": "-66 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 1005,
+     "hajime": 1015.133,
+     "seen": [
+      830.133,
+      1290.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       1010.133,
+       "3:00"
+      ],
+      [
+       1015.133,
+       "3:00"
+      ],
+      [
+       1020.133,
+       "2:55"
+      ],
+      [
+       1025.133,
+       "2:51"
+      ],
+      [
+       1030.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Carlo BOTRUGNO",
+     "blue": "Marco MARCHESELLI",
+     "round": "round 2",
+     "time": "2026-04-11T07:47:50+00:00",
+     "category": "-66 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 1317,
+     "hajime": 1327.133,
+     "seen": [
+      1300.133,
+      1475.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       1320.133,
+       "3:00"
+      ],
+      [
+       1325.133,
+       "3:00"
+      ],
+      [
+       1330.133,
+       "2:57"
+      ],
+      [
+       1335.133,
+       "2:52"
+      ],
+      [
+       1340.133,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Daniele MUNNO",
+     "blue": "Damiano RIZZELLI",
+     "round": "round 2",
+     "time": "2026-04-11T07:50:53+00:00",
+     "category": "-73 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 1501,
+     "hajime": 1511.133,
+     "seen": [
+      1485.133,
+      1565.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       1505.133,
+       "3:00"
+      ],
+      [
+       1510.133,
+       "3:00"
+      ],
+      [
+       1515.133,
+       "2:56"
+      ],
+      [
+       1520.133,
+       "2:56"
+      ],
+      [
+       1525.133,
+       "2:56"
+      ]
+     ]
+    },
+    {
+     "white": "Arcangelo ROCIOLA",
+     "blue": "Christian GEROIN",
+     "round": "round 2",
+     "time": "2026-04-11T07:52:56+00:00",
+     "category": "-73 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 1623,
+     "hajime": 1633.133,
+     "seen": [
+      1580.133,
+      1665.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       1625.133,
+       "3:00"
+      ],
+      [
+       1630.133,
+       "3:00"
+      ],
+      [
+       1635.133,
+       "2:58"
+      ],
+      [
+       1640.133,
+       "2:53"
+      ],
+      [
+       1645.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Carlo BOTRUGNO",
+     "blue": "Daniele MANNINA",
+     "round": "round 3",
+     "time": "2026-04-11T07:55:36+00:00",
+     "category": "-66 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 1783,
+     "hajime": 1793.133,
+     "seen": [
+      1680.133,
+      1935.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       1785.133,
+       "3:00"
+      ],
+      [
+       1790.133,
+       "3:00"
+      ],
+      [
+       1795.133,
+       "2:58"
+      ],
+      [
+       1800.133,
+       "2:53"
+      ],
+      [
+       1805.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Marco MARCHESELLI",
+     "blue": "Alessandro FRISO",
+     "round": "round 3",
+     "time": "2026-04-11T07:58:45+00:00",
+     "category": "-66 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 1971,
+     "hajime": 1981.133,
+     "seen": [
+      1950.133,
+      2165.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       1975.133,
+       "3:00"
+      ],
+      [
+       1980.133,
+       "3:00"
+      ],
+      [
+       1985.133,
+       "2:56"
+      ],
+      [
+       1990.133,
+       "2:51"
+      ],
+      [
+       1995.133,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Arcangelo ROCIOLA",
+     "blue": "Daniele MUNNO",
+     "round": "round 3",
+     "time": "2026-04-11T08:03:21+00:00",
+     "category": "-73 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 2248,
+     "hajime": 2258.133,
+     "seen": [
+      2180.133,
+      2350.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       2250.133,
+       "3:00"
+      ],
+      [
+       2255.133,
+       "3:00"
+      ],
+      [
+       2260.133,
+       "2:58"
+      ],
+      [
+       2265.133,
+       "2:53"
+      ],
+      [
+       2270.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Christian GEROIN",
+     "blue": "Damiano RIZZELLI",
+     "round": "round 3",
+     "time": "2026-04-11T08:05:58+00:00",
+     "category": "-73 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 2404,
+     "hajime": 2414.133,
+     "seen": [
+      2365.133,
+      2425.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       2405.133,
+       "3:00"
+      ],
+      [
+       2410.133,
+       "3:00"
+      ],
+      [
+       2415.133,
+       "2:59"
+      ],
+      [
+       2420.133,
+       "2:55"
+      ],
+      [
+       2425.133,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Nicolae FOLTEA",
+     "blue": "Moreno CARNEVALE",
+     "round": "quarter-final",
+     "time": "2026-04-11T08:08:21+00:00",
+     "category": "-81 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 2548,
+     "hajime": 2558.133,
+     "seen": [
+      2450.133,
+      2810.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       2550.133,
+       "3:00"
+      ],
+      [
+       2555.133,
+       "3:00"
+      ],
+      [
+       2560.133,
+       "2:58"
+      ],
+      [
+       2565.133,
+       "2:53"
+      ],
+      [
+       2570.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Simone GORI",
+     "blue": "Lillo MONTALTO MONELLA",
+     "round": "quarter-final",
+     "time": "2026-04-11T08:13:00+00:00",
+     "category": "-81 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 2826,
+     "hajime": 2836.133,
+     "seen": [
+      2825.133,
+      2855.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       2830.133,
+       "3:00"
+      ],
+      [
+       2835.133,
+       "3:00"
+      ],
+      [
+       2840.133,
+       "2:56"
+      ],
+      [
+       2845.133,
+       "2:51"
+      ],
+      [
+       2850.133,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Angelo STIVILLA",
+     "blue": "Guelfo CARBONE",
+     "round": "round 1",
+     "time": "2026-04-11T08:15:31+00:00",
+     "category": "-90 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 2977,
+     "hajime": 2987.133,
+     "seen": [
+      2870.133,
+      3070.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       2980.133,
+       "3:00"
+      ],
+      [
+       2985.133,
+       "3:00"
+      ],
+      [
+       2990.133,
+       "2:57"
+      ],
+      [
+       2995.133,
+       "2:52"
+      ],
+      [
+       3000.133,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Simone GORI",
+     "blue": "Guilherme JACOPI",
+     "round": "semi-final",
+     "time": "2026-04-11T08:18:34+00:00",
+     "category": "-81 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 3161,
+     "hajime": 3171.133,
+     "seen": [
+      3105.133,
+      3615.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       3165.133,
+       "3:00"
+      ],
+      [
+       3170.133,
+       "3:00"
+      ],
+      [
+       3175.133,
+       "2:56"
+      ],
+      [
+       3180.133,
+       "2:51"
+      ],
+      [
+       3185.133,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Angelo STIVILLA",
+     "blue": "Guelfo CARBONE",
+     "round": "round 2",
+     "time": "2026-04-11T08:26:38+00:00",
+     "category": "-90 kg Veterans M3",
+     "how": "clock_still",
+     "video": "_epTMJ1Z1SU",
+     "start": 3625,
+     "hajime": null,
+     "seen": [
+      3625.133,
+      3625.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       3625.133,
+       "3:00"
+      ]
+     ]
+    },
+    {
+     "white": "Massimo DE LUCA",
+     "blue": "Omar PEZZOTTA",
+     "round": "round 1",
+     "time": "2026-04-11T08:30:06+00:00",
+     "category": "-73 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 3853,
+     "hajime": 3863.133,
+     "seen": [
+      3830.133,
+      3965.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       3855.133,
+       "3:00"
+      ],
+      [
+       3860.133,
+       "3:00"
+      ],
+      [
+       3865.133,
+       "2:58"
+      ],
+      [
+       3870.133,
+       "2:53"
+      ],
+      [
+       3875.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Nicolae FOLTEA",
+     "blue": "Guilherme JACOPI",
+     "round": "bronze",
+     "time": "2026-04-11T08:32:51+00:00",
+     "category": "-81 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 4018,
+     "hajime": 4028.133,
+     "seen": [
+      3985.133,
+      4055.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       4020.133,
+       "3:00"
+      ],
+      [
+       4025.133,
+       "3:00"
+      ],
+      [
+       4030.133,
+       "2:58"
+      ],
+      [
+       4035.133,
+       "2:53"
+      ],
+      [
+       4040.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Angelo STIVILLA",
+     "blue": "Guelfo CARBONE",
+     "round": "round 3",
+     "time": "2026-04-11T08:33:56+00:00",
+     "category": "-90 kg Veterans M3",
+     "how": "clock_still",
+     "video": "_epTMJ1Z1SU",
+     "start": 4070,
+     "hajime": null,
+     "seen": [
+      4070.133,
+      4070.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       4070.133,
+       "3:00"
+      ]
+     ]
+    },
+    {
+     "white": "Moreno CARNEVALE",
+     "blue": "Simone GORI",
+     "round": "final",
+     "time": "2026-04-11T08:40:59+00:00",
+     "category": "-81 kg Veterans M3",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 4506,
+     "hajime": 4516.133,
+     "seen": [
+      4495.133,
+      4545.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       4510.133,
+       "3:00"
+      ],
+      [
+       4515.133,
+       "3:00"
+      ],
+      [
+       4520.133,
+       "2:56"
+      ],
+      [
+       4525.133,
+       "2:51"
+      ],
+      [
+       4530.133,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Costel TIMOFTE",
+     "blue": "Luca DIOMAIUTA",
+     "round": "1/16",
+     "time": "2026-04-11T08:42:26+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 4592,
+     "hajime": 4602.133,
+     "seen": [
+      4555.133,
+      4970.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       4595.133,
+       "3:00"
+      ],
+      [
+       4600.133,
+       "3:00"
+      ],
+      [
+       4605.133,
+       "2:57"
+      ],
+      [
+       4610.133,
+       "2:52"
+      ],
+      [
+       4615.133,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Christian PARISI",
+     "blue": "Michelangelo LANZA",
+     "round": "quarter-final",
+     "time": "2026-04-11T08:49:02+00:00",
+     "category": "-66 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 4989,
+     "hajime": 4999.133,
+     "seen": [
+      4980.133,
+      5110.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       4990.133,
+       "3:00"
+      ],
+      [
+       4995.133,
+       "3:00"
+      ],
+      [
+       5000.133,
+       "2:59"
+      ],
+      [
+       5005.133,
+       "2:54"
+      ],
+      [
+       5010.133,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Massimo DE LUCA",
+     "blue": "Marco VERANI",
+     "round": "round 2",
+     "time": "2026-04-11T08:51:44+00:00",
+     "category": "-73 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 5151,
+     "hajime": 5161.133,
+     "seen": [
+      5125.133,
+      5360.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       5155.133,
+       "3:00"
+      ],
+      [
+       5160.133,
+       "3:00"
+      ],
+      [
+       5165.133,
+       "2:56"
+      ],
+      [
+       5170.133,
+       "2:51"
+      ],
+      [
+       5175.133,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Luca Bruno Matteo MINUTO",
+     "blue": "Davide BRONZIN",
+     "round": "quarter-final",
+     "time": "2026-04-11T08:55:28+00:00",
+     "category": "-66 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 5375,
+     "hajime": 5385.133,
+     "seen": [
+      5375.133,
+      5525.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       5380.133,
+       "3:00"
+      ],
+      [
+       5385.133,
+       "3:00"
+      ],
+      [
+       5390.133,
+       "2:55"
+      ],
+      [
+       5395.133,
+       "2:50"
+      ],
+      [
+       5400.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Fabrizio FLORIS",
+     "blue": "Marco MALATESTA",
+     "round": "quarter-final",
+     "time": "2026-04-11T09:00:01+00:00",
+     "category": "-66 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 5647,
+     "hajime": 5657.133,
+     "seen": [
+      5650.133,
+      5920.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       5650.133,
+       "3:00"
+      ],
+      [
+       5655.133,
+       "3:00"
+      ],
+      [
+       5660.133,
+       "2:57"
+      ],
+      [
+       5665.133,
+       "2:52"
+      ],
+      [
+       5670.133,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Omar PEZZOTTA",
+     "blue": "Marco VERANI",
+     "round": "round 3",
+     "time": "2026-04-11T09:05:08+00:00",
+     "category": "-73 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 5955,
+     "hajime": 5965.133,
+     "seen": [
+      5935.133,
+      6020.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       5960.133,
+       "3:00"
+      ],
+      [
+       5965.133,
+       "3:00"
+      ],
+      [
+       5970.133,
+       "2:55"
+      ],
+      [
+       5975.133,
+       "2:50"
+      ],
+      [
+       5980.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Luca DIOMAIUTA",
+     "blue": "Ruslan CANTIR",
+     "round": "quarter-final",
+     "time": "2026-04-11T09:07:00+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 6066,
+     "hajime": 6076.133,
+     "seen": [
+      6035.133,
+      6265.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       6070.133,
+       "3:00"
+      ],
+      [
+       6075.133,
+       "3:00"
+      ],
+      [
+       6080.133,
+       "2:56"
+      ],
+      [
+       6085.133,
+       "2:51"
+      ],
+      [
+       6090.133,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Giovanni LO PICCOLO",
+     "blue": "Gabriele CARMINATI",
+     "round": "quarter-final",
+     "time": "2026-04-11T09:11:01+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 6308,
+     "hajime": 6318.133,
+     "seen": [
+      6275.133,
+      6365.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       6310.133,
+       "3:00"
+      ],
+      [
+       6315.133,
+       "3:00"
+      ],
+      [
+       6320.133,
+       "2:58"
+      ],
+      [
+       6325.133,
+       "2:53"
+      ],
+      [
+       6330.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Maurizio MISSANA",
+     "blue": "Vito COSTANZA",
+     "round": "quarter-final",
+     "time": "2026-04-11T09:12:17+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 6383,
+     "hajime": 6393.133,
+     "seen": [
+      6380.133,
+      6645.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       6385.133,
+       "3:00"
+      ],
+      [
+       6390.133,
+       "3:00"
+      ],
+      [
+       6395.133,
+       "2:58"
+      ],
+      [
+       6400.133,
+       "2:53"
+      ],
+      [
+       6405.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Alex PRUSSIANI",
+     "blue": "Giovanni Rosario DELL'AQUILA",
+     "round": "quarter-final",
+     "time": "2026-04-11T09:17:30+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 6697,
+     "hajime": 6707.133,
+     "seen": [
+      6660.133,
+      6755.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       6695.133,
+       "3:00"
+      ],
+      [
+       6700.133,
+       "3:00"
+      ],
+      [
+       6710.133,
+       "2:57"
+      ],
+      [
+       6715.133,
+       "2:52"
+      ],
+      [
+       6740.133,
+       "2:27"
+      ]
+     ]
+    },
+    {
+     "white": "Alessandro Rosario Vittorio SPATA",
+     "blue": "Michelangelo LANZA",
+     "round": "semi-final",
+     "time": "2026-04-11T09:18:49+00:00",
+     "category": "-66 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 6776,
+     "hajime": 6786.133,
+     "seen": [
+      6770.133,
+      7115.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       6780.133,
+       "3:00"
+      ],
+      [
+       6785.133,
+       "3:00"
+      ],
+      [
+       6790.133,
+       "2:56"
+      ],
+      [
+       6795.133,
+       "2:51"
+      ],
+      [
+       6800.133,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Luca Bruno Matteo MINUTO",
+     "blue": "Marco MALATESTA",
+     "round": "semi-final",
+     "time": "2026-04-11T09:24:47+00:00",
+     "category": "-66 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 7134,
+     "hajime": 7144.133,
+     "seen": [
+      7130.133,
+      7560.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       7135.133,
+       "3:00"
+      ],
+      [
+       7140.133,
+       "3:00"
+      ],
+      [
+       7145.133,
+       "2:59"
+      ],
+      [
+       7150.133,
+       "2:54"
+      ],
+      [
+       7155.133,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Davide BRONZIN",
+     "blue": "Fabrizio FLORIS",
+     "round": "rep-final",
+     "time": "2026-04-11T09:32:48+00:00",
+     "category": "-66 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 7615,
+     "hajime": 7625.133,
+     "seen": [
+      7575.133,
+      7815.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       7620.133,
+       "3:00"
+      ],
+      [
+       7625.133,
+       "3:00"
+      ],
+      [
+       7630.133,
+       "2:55"
+      ],
+      [
+       7635.133,
+       "2:50"
+      ],
+      [
+       7640.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Ruslan CANTIR",
+     "blue": "Gabriele CARMINATI",
+     "round": "semi-final",
+     "time": "2026-04-11T09:36:36+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 7843,
+     "hajime": 7853.133,
+     "seen": [
+      7830.133,
+      7970.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       7845.133,
+       "3:00"
+      ],
+      [
+       7850.133,
+       "3:00"
+      ],
+      [
+       7855.133,
+       "2:58"
+      ],
+      [
+       7860.133,
+       "2:53"
+      ],
+      [
+       7865.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Maurizio MISSANA",
+     "blue": "Giovanni Rosario DELL'AQUILA",
+     "round": "semi-final",
+     "time": "2026-04-11T09:39:19+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 8005,
+     "hajime": 8015.133,
+     "seen": [
+      8020.133,
+      8225.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       8020.133,
+       "2:55"
+      ],
+      [
+       8025.133,
+       "2:50"
+      ],
+      [
+       8030.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Christian PARISI",
+     "blue": "Luca Bruno Matteo MINUTO",
+     "round": "bronze",
+     "time": "2026-04-11T09:43:20+00:00",
+     "category": "-66 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 8246,
+     "hajime": 8256.133,
+     "seen": [
+      8240.133,
+      8540.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       8250.133,
+       "3:00"
+      ],
+      [
+       8255.133,
+       "3:00"
+      ],
+      [
+       8260.133,
+       "2:56"
+      ],
+      [
+       8265.133,
+       "2:51"
+      ],
+      [
+       8270.133,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Davide BRONZIN",
+     "blue": "Michelangelo LANZA",
+     "round": "bronze",
+     "time": "2026-04-11T09:48:30+00:00",
+     "category": "-66 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 8557,
+     "hajime": 8567.133,
+     "seen": [
+      8555.133,
+      8755.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       8560.133,
+       "3:00"
+      ],
+      [
+       8565.133,
+       "3:00"
+      ],
+      [
+       8570.133,
+       "2:57"
+      ],
+      [
+       8575.133,
+       "2:52"
+      ],
+      [
+       8580.133,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Luca DIOMAIUTA",
+     "blue": "Giovanni LO PICCOLO",
+     "round": "rep-final",
+     "time": "2026-04-11T09:53:54+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 8881,
+     "hajime": 8891.133,
+     "seen": [
+      8770.133,
+      9015.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       8885.133,
+       "3:00"
+      ],
+      [
+       8890.133,
+       "3:00"
+      ],
+      [
+       8895.133,
+       "2:56"
+      ],
+      [
+       8900.133,
+       "2:51"
+      ],
+      [
+       8905.133,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Vito COSTANZA",
+     "blue": "Alex PRUSSIANI",
+     "round": "rep-final",
+     "time": "2026-04-11T09:57:12+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 9078,
+     "hajime": 9088.133,
+     "seen": [
+      9030.133,
+      9175.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       9080.133,
+       "3:00"
+      ],
+      [
+       9085.133,
+       "3:00"
+      ],
+      [
+       9090.133,
+       "2:58"
+      ],
+      [
+       9095.133,
+       "2:53"
+      ],
+      [
+       9100.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Alessandro Rosario Vittorio SPATA",
+     "blue": "Marco MALATESTA",
+     "round": "final",
+     "time": "2026-04-11T09:59:07+00:00",
+     "category": "-66 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 9193,
+     "hajime": 9203.133,
+     "seen": [
+      9190.133,
+      9365.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       9195.133,
+       "3:00"
+      ],
+      [
+       9200.133,
+       "3:00"
+      ],
+      [
+       9205.133,
+       "2:58"
+      ],
+      [
+       9210.133,
+       "2:53"
+      ],
+      [
+       9215.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Luca DIOMAIUTA",
+     "blue": "Maurizio MISSANA",
+     "round": "bronze",
+     "time": "2026-04-11T10:02:22+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 9389,
+     "hajime": 9399.133,
+     "seen": [
+      9380.133,
+      9725.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       9390.133,
+       "3:00"
+      ],
+      [
+       9395.133,
+       "3:00"
+      ],
+      [
+       9400.133,
+       "2:59"
+      ],
+      [
+       9405.133,
+       "2:54"
+      ],
+      [
+       9410.133,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Vito COSTANZA",
+     "blue": "Gabriele CARMINATI",
+     "round": "bronze",
+     "time": "2026-04-11T10:14:53+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 9792,
+     "hajime": 9802.133,
+     "seen": [
+      9735.133,
+      9940.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       9795.133,
+       "3:00"
+      ],
+      [
+       9800.133,
+       "3:00"
+      ],
+      [
+       9805.133,
+       "2:57"
+      ],
+      [
+       9810.133,
+       "2:52"
+      ],
+      [
+       9815.133,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Ruslan CANTIR",
+     "blue": "Giovanni Rosario DELL'AQUILA",
+     "round": "final",
+     "time": "2026-04-11T10:18:11+00:00",
+     "category": "-81 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 10337,
+     "hajime": 10347.133,
+     "seen": [
+      10325.133,
+      10630.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       10325.133,
+       "3:00"
+      ],
+      [
+       10345.133,
+       "3:00"
+      ],
+      [
+       10350.133,
+       "2:57"
+      ],
+      [
+       10355.133,
+       "2:52"
+      ],
+      [
+       10360.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Roman CEBANU",
+     "blue": "Gianni Alex BASSO",
+     "round": "round 1",
+     "time": "2026-04-11T10:24:07+00:00",
+     "category": "-90 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 10693,
+     "hajime": 10703.133,
+     "seen": [
+      10645.133,
+      10845.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       10695.133,
+       "3:00"
+      ],
+      [
+       10700.133,
+       "3:00"
+      ],
+      [
+       10705.133,
+       "2:58"
+      ],
+      [
+       10710.133,
+       "2:53"
+      ],
+      [
+       10715.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Ivan MANDRILE",
+     "blue": "Massimo SILIPO",
+     "round": "round 1",
+     "time": "2026-04-11T10:27:32+00:00",
+     "category": "-90 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 10898,
+     "hajime": 10908.133,
+     "seen": [
+      10860.133,
+      11040.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       10900.133,
+       "3:00"
+      ],
+      [
+       10905.133,
+       "3:00"
+      ],
+      [
+       10910.133,
+       "2:58"
+      ],
+      [
+       10915.133,
+       "2:56"
+      ],
+      [
+       10920.133,
+       "2:56"
+      ]
+     ]
+    },
+    {
+     "white": "Riccardo ABATE",
+     "blue": "Davide ROCCO",
+     "round": "round 1",
+     "time": "2026-04-11T10:30:25+00:00",
+     "category": "-100 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 11071,
+     "hajime": 11081.133,
+     "seen": [
+      11065.133,
+      11160.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       11075.133,
+       "3:00"
+      ],
+      [
+       11080.133,
+       "3:00"
+      ],
+      [
+       11085.133,
+       "2:56"
+      ],
+      [
+       11090.133,
+       "2:51"
+      ],
+      [
+       11095.133,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Lorenzo SOLDINI",
+     "blue": "Sergiu TIOSA",
+     "round": "round 1",
+     "time": "2026-04-11T10:32:08+00:00",
+     "category": "-100 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 11174,
+     "hajime": 11184.133,
+     "seen": [
+      11170.133,
+      11445.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       11175.133,
+       "3:00"
+      ],
+      [
+       11180.133,
+       "3:00"
+      ],
+      [
+       11185.133,
+       "2:59"
+      ],
+      [
+       11190.133,
+       "2:54"
+      ],
+      [
+       11195.133,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Massimo LAURENZI",
+     "blue": "Luca SPECCHIA",
+     "round": "round 1",
+     "time": "2026-04-11T10:37:19+00:00",
+     "category": "+100 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 11485,
+     "hajime": 11495.133,
+     "seen": [
+      11455.133,
+      11675.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       11490.133,
+       "3:00"
+      ],
+      [
+       11495.133,
+       "3:00"
+      ],
+      [
+       11500.133,
+       "2:55"
+      ],
+      [
+       11505.133,
+       "2:50"
+      ],
+      [
+       11510.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Gianni Alex BASSO",
+     "blue": "Massimo SILIPO",
+     "round": "round 2",
+     "time": "2026-04-11T10:41:44+00:00",
+     "category": "-90 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 11750,
+     "hajime": 11760.133,
+     "seen": [
+      11735.133,
+      12015.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       11755.133,
+       "3:00"
+      ],
+      [
+       11760.133,
+       "3:00"
+      ],
+      [
+       11765.133,
+       "2:55"
+      ],
+      [
+       11770.133,
+       "2:50"
+      ],
+      [
+       11775.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Ivan MANDRILE",
+     "blue": "Roman CEBANU",
+     "round": "round 2",
+     "time": "2026-04-11T10:46:47+00:00",
+     "category": "-90 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 12053,
+     "hajime": 12063.133,
+     "seen": [
+      12030.133,
+      12345.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       12055.133,
+       "3:00"
+      ],
+      [
+       12060.133,
+       "3:00"
+      ],
+      [
+       12065.133,
+       "2:58"
+      ],
+      [
+       12070.133,
+       "2:53"
+      ],
+      [
+       12075.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Davide ROCCO",
+     "blue": "Sergiu TIOSA",
+     "round": "round 2",
+     "time": "2026-04-11T10:52:14+00:00",
+     "category": "-100 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 12380,
+     "hajime": 12390.133,
+     "seen": [
+      12355.133,
+      12625.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       12385.133,
+       "3:00"
+      ],
+      [
+       12390.133,
+       "3:00"
+      ],
+      [
+       12395.133,
+       "2:55"
+      ],
+      [
+       12400.133,
+       "2:50"
+      ],
+      [
+       12405.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Lorenzo SOLDINI",
+     "blue": "Riccardo ABATE",
+     "round": "round 2",
+     "time": "2026-04-11T10:56:37+00:00",
+     "category": "-100 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 12643,
+     "hajime": 12653.133,
+     "seen": [
+      12640.133,
+      12985.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       12645.133,
+       "3:00"
+      ],
+      [
+       12650.133,
+       "3:00"
+      ],
+      [
+       12655.133,
+       "2:58"
+      ],
+      [
+       12660.133,
+       "2:53"
+      ],
+      [
+       12665.133,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Massimo LAURENZI",
+     "blue": "Luca SPECCHIA",
+     "round": "round 2",
+     "time": "2026-04-11T11:02:45+00:00",
+     "category": "+100 kg Veterans M4",
+     "how": "no_clock",
+     "video": "_epTMJ1Z1SU",
+     "start": 12995,
+     "hajime": null,
+     "seen": [
+      12995.133,
+      12995.133
+     ],
+     "winner": null,
+     "clocks": []
+    },
+    {
+     "white": "Ivan MANDRILE",
+     "blue": "Gianni Alex BASSO",
+     "round": "round 3",
+     "time": "2026-04-11T11:07:08+00:00",
+     "category": "-90 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 13275,
+     "hajime": 13285.133,
+     "seen": [
+      13245.133,
+      13575.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       13280.133,
+       "3:00"
+      ],
+      [
+       13285.133,
+       "3:00"
+      ],
+      [
+       13290.133,
+       "2:55"
+      ],
+      [
+       13295.133,
+       "2:50"
+      ],
+      [
+       13300.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Roman CEBANU",
+     "blue": "Massimo SILIPO",
+     "round": "round 3",
+     "time": "2026-04-11T11:13:09+00:00",
+     "category": "-90 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 13635,
+     "hajime": 13645.133,
+     "seen": [
+      13590.133,
+      13925.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       13640.133,
+       "3:00"
+      ],
+      [
+       13645.133,
+       "3:00"
+      ],
+      [
+       13650.133,
+       "2:55"
+      ],
+      [
+       13655.133,
+       "2:50"
+      ],
+      [
+       13660.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Lorenzo SOLDINI",
+     "blue": "Davide ROCCO",
+     "round": "round 3",
+     "time": "2026-04-11T11:18:11+00:00",
+     "category": "-100 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 13952,
+     "hajime": 13962.133,
+     "seen": [
+      13935.133,
+      14055.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       13955.133,
+       "3:00"
+      ],
+      [
+       13960.133,
+       "3:00"
+      ],
+      [
+       13965.133,
+       "2:57"
+      ],
+      [
+       13970.133,
+       "2:52"
+      ],
+      [
+       13975.133,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Riccardo ABATE",
+     "blue": "Sergiu TIOSA",
+     "round": "round 3",
+     "time": "2026-04-11T11:20:34+00:00",
+     "category": "-100 kg Veterans M4",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 14080,
+     "hajime": 14090.133,
+     "seen": [
+      14070.133,
+      14330.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       14085.133,
+       "3:00"
+      ],
+      [
+       14090.133,
+       "3:00"
+      ],
+      [
+       14095.133,
+       "2:55"
+      ],
+      [
+       14100.133,
+       "2:50"
+      ],
+      [
+       14105.133,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Andrea Giuseppe LEOBONO",
+     "blue": "Alberto BERNOCCO",
+     "round": "quarter-final",
+     "time": "2026-04-11T11:26:15+00:00",
+     "category": "-66 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 14421,
+     "hajime": 14431.133,
+     "seen": [
+      14340.133,
+      14495.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       14425.133,
+       "2:30"
+      ],
+      [
+       14430.133,
+       "2:30"
+      ],
+      [
+       14435.133,
+       "2:26"
+      ],
+      [
+       14440.133,
+       "2:21"
+      ],
+      [
+       14445.133,
+       "2:16"
+      ]
+     ]
+    },
+    {
+     "white": "Alberto FOZZI",
+     "blue": "Filippo OGGERO",
+     "round": "quarter-final",
+     "time": "2026-04-11T11:27:54+00:00",
+     "category": "-66 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 14520,
+     "hajime": 14530.133,
+     "seen": [
+      14510.133,
+      14555.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       14525.133,
+       "2:30"
+      ],
+      [
+       14530.133,
+       "2:30"
+      ],
+      [
+       14535.133,
+       "2:25"
+      ],
+      [
+       14540.133,
+       "2:20"
+      ],
+      [
+       14545.133,
+       "2:15"
+      ]
+     ]
+    },
+    {
+     "white": "Fabio Aldo BRAMBILLA",
+     "blue": "Valerio FOGLIATTO",
+     "round": "round 1",
+     "time": "2026-04-11T11:29:14+00:00",
+     "category": "-81 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 14600,
+     "hajime": 14610.133,
+     "seen": [
+      14570.133,
+      14700.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       14605.133,
+       "2:30"
+      ],
+      [
+       14610.133,
+       "2:30"
+      ],
+      [
+       14615.133,
+       "2:25"
+      ],
+      [
+       14620.133,
+       "2:20"
+      ],
+      [
+       14625.133,
+       "2:15"
+      ]
+     ]
+    },
+    {
+     "white": "Roberto COSTANZI",
+     "blue": "Vittorio PLATI'",
+     "round": "round 1",
+     "time": "2026-04-11T11:31:19+00:00",
+     "category": "-81 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 14726,
+     "hajime": 14736.133,
+     "seen": [
+      14710.133,
+      15010.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       14730.133,
+       "2:30"
+      ],
+      [
+       14735.133,
+       "2:30"
+      ],
+      [
+       14740.133,
+       "2:26"
+      ],
+      [
+       14745.133,
+       "2:21"
+      ],
+      [
+       14750.133,
+       "2:15"
+      ]
+     ]
+    },
+    {
+     "white": "Andrea Giuseppe LEOBONO",
+     "blue": "Alessandro DE NARDI",
+     "round": "semi-final",
+     "time": "2026-04-11T11:36:42+00:00",
+     "category": "-66 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 15048,
+     "hajime": 15058.133,
+     "seen": [
+      15025.133,
+      15195.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       15050.133,
+       "2:30"
+      ],
+      [
+       15055.133,
+       "2:30"
+      ],
+      [
+       15060.133,
+       "2:28"
+      ],
+      [
+       15065.133,
+       "2:23"
+      ],
+      [
+       15070.133,
+       "2:18"
+      ]
+     ]
+    },
+    {
+     "white": "Alberto FOZZI",
+     "blue": "Claudio BARBONI",
+     "round": "semi-final",
+     "time": "2026-04-11T11:39:30+00:00",
+     "category": "-66 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 15216,
+     "hajime": 15226.133,
+     "seen": [
+      15205.133,
+      15250.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       15220.133,
+       "2:30"
+      ],
+      [
+       15225.133,
+       "2:30"
+      ],
+      [
+       15230.133,
+       "2:26"
+      ],
+      [
+       15235.133,
+       "2:21"
+      ],
+      [
+       15245.133,
+       "2:17"
+      ]
+     ]
+    },
+    {
+     "white": "Valerio FOGLIATTO",
+     "blue": "Vittorio PLATI'",
+     "round": "round 2",
+     "time": "2026-04-11T11:40:34+00:00",
+     "category": "-81 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 15281,
+     "hajime": 15291.133,
+     "seen": [
+      15260.133,
+      15460.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       15285.133,
+       "2:30"
+      ],
+      [
+       15290.133,
+       "2:30"
+      ],
+      [
+       15295.133,
+       "2:26"
+      ],
+      [
+       15300.133,
+       "2:21"
+      ],
+      [
+       15305.133,
+       "2:16"
+      ]
+     ]
+    },
+    {
+     "white": "Roberto COSTANZI",
+     "blue": "Fabio Aldo BRAMBILLA",
+     "round": "round 2",
+     "time": "2026-04-11T11:44:24+00:00",
+     "category": "-81 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 15511,
+     "hajime": 15521.133,
+     "seen": [
+      15475.133,
+      15560.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       15515.133,
+       "2:30"
+      ],
+      [
+       15520.133,
+       "2:30"
+      ],
+      [
+       15525.133,
+       "2:26"
+      ],
+      [
+       15530.133,
+       "2:20"
+      ],
+      [
+       15535.133,
+       "2:15"
+      ]
+     ]
+    },
+    {
+     "white": "Alberto BERNOCCO",
+     "blue": "Claudio BARBONI",
+     "round": "bronze",
+     "time": "2026-04-11T11:45:54+00:00",
+     "category": "-66 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 15600,
+     "hajime": 15610.133,
+     "seen": [
+      15575.133,
+      15850.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       15605.133,
+       "2:30"
+      ],
+      [
+       15610.133,
+       "2:30"
+      ],
+      [
+       15615.133,
+       "2:25"
+      ],
+      [
+       15620.133,
+       "2:20"
+      ],
+      [
+       15625.133,
+       "2:15"
+      ]
+     ]
+    },
+    {
+     "white": "Filippo OGGERO",
+     "blue": "Alessandro DE NARDI",
+     "round": "bronze",
+     "time": "2026-04-11T11:50:39+00:00",
+     "category": "-66 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 15886,
+     "hajime": 15896.133,
+     "seen": [
+      15865.133,
+      15935.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       15890.133,
+       "2:30"
+      ],
+      [
+       15895.133,
+       "2:30"
+      ],
+      [
+       15900.133,
+       "2:26"
+      ],
+      [
+       15905.133,
+       "2:21"
+      ],
+      [
+       15910.133,
+       "2:16"
+      ]
+     ]
+    },
+    {
+     "white": "Roberto COSTANZI",
+     "blue": "Valerio FOGLIATTO",
+     "round": "round 3",
+     "time": "2026-04-11T11:51:57+00:00",
+     "category": "-81 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 15963,
+     "hajime": 15973.133,
+     "seen": [
+      15945.133,
+      16165.133
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       15965.133,
+       "2:30"
+      ],
+      [
+       15970.133,
+       "2:30"
+      ],
+      [
+       15975.133,
+       "2:28"
+      ],
+      [
+       15980.133,
+       "2:23"
+      ],
+      [
+       15985.133,
+       "2:18"
+      ]
+     ]
+    },
+    {
+     "white": "Fabio Aldo BRAMBILLA",
+     "blue": "Vittorio PLATI'",
+     "round": "round 3",
+     "time": "2026-04-11T11:56:11+00:00",
+     "category": "-81 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 16217,
+     "hajime": 16227.133,
+     "seen": [
+      16180.133,
+      16460.133
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       16220.133,
+       "2:30"
+      ],
+      [
+       16225.133,
+       "2:30"
+      ],
+      [
+       16230.133,
+       "2:27"
+      ],
+      [
+       16235.133,
+       "2:22"
+      ],
+      [
+       16240.133,
+       "2:17"
+      ]
+     ]
+    },
+    {
+     "white": "Andrea Giuseppe LEOBONO",
+     "blue": "Alberto FOZZI",
+     "round": "final",
+     "time": "2026-04-11T12:00:48+00:00",
+     "category": "-66 kg Veterans M7",
+     "how": "hajime",
+     "video": "_epTMJ1Z1SU",
+     "start": 16494,
+     "hajime": 16504.133,
+     "seen": [
+      16470.133,
+      16545.133
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       16495.133,
+       "2:30"
+      ],
+      [
+       16500.133,
+       "2:30"
+      ],
+      [
+       16505.133,
+       "2:29"
+      ],
+      [
+       16510.133,
+       "2:24"
+      ],
+      [
+       16515.133,
+       "2:19"
+      ]
+     ]
+    }
+   ],
+   "strays": [
+    {
+     "white": "Francesco PORCELLONI",
+     "blue": "Vincenzo BARRETTA",
+     "round": "round 1",
+     "time": "2026-04-11T07:22:26+00:00",
+     "category": "-60 kg Veterans M3",
+     "video": "_epTMJ1Z1SU",
+     "first": 585.133,
+     "last": 820.133,
+     "winner": null
+    },
+    {
+     "white": "Angelo STIVILLA",
+     "blue": "Guelfo CARBONE",
+     "round": "round 1",
+     "time": "2026-04-11T08:15:31+00:00",
+     "category": "-90 kg Veterans M3",
+     "video": "_epTMJ1Z1SU",
+     "first": 3625.133,
+     "last": 3815.133,
+     "winner": "white"
+    },
+    {
+     "white": "Angelo STIVILLA",
+     "blue": "Guelfo CARBONE",
+     "round": "round 1",
+     "time": "2026-04-11T08:15:31+00:00",
+     "category": "-90 kg Veterans M3",
+     "video": "_epTMJ1Z1SU",
+     "first": 4070.133,
+     "last": 4420.133,
+     "winner": null
+    },
+    {
+     "white": "Luca Bruno Matteo MINUTO",
+     "blue": "Davide BRONZIN",
+     "round": "quarter-final",
+     "time": "2026-04-11T08:55:28+00:00",
+     "category": "-66 kg Veterans M4",
+     "video": "_epTMJ1Z1SU",
+     "first": 5530.133,
+     "last": 5635.133,
+     "winner": null
+    },
+    {
+     "white": "Ruslan CANTIR",
+     "blue": "Giovanni Rosario DELL'AQUILA",
+     "round": "final",
+     "time": "2026-04-11T10:18:11+00:00",
+     "category": "-81 kg Veterans M4",
+     "video": "_epTMJ1Z1SU",
+     "first": 9955.133,
+     "last": 10110.133,
+     "winner": null
+    },
+    {
+     "white": "Vito COSTANZA",
+     "blue": "Gabriele CARMINATI",
+     "round": "bronze",
+     "time": "2026-04-11T10:14:53+00:00",
+     "category": "-81 kg Veterans M4",
+     "video": "_epTMJ1Z1SU",
+     "first": 10140.133,
+     "last": 10305.133,
+     "winner": "white"
+    },
+    {
+     "white": "Massimo LAURENZI",
+     "blue": "Luca SPECCHIA",
+     "round": "round 1",
+     "time": "2026-04-11T10:37:19+00:00",
+     "category": "+100 kg Veterans M4",
+     "video": "_epTMJ1Z1SU",
+     "first": 11680.133,
+     "last": 11720.133,
+     "winner": "white"
+    },
+    {
+     "white": "Massimo LAURENZI",
+     "blue": "Luca SPECCHIA",
+     "round": "round 1",
+     "time": "2026-04-11T10:37:19+00:00",
+     "category": "+100 kg Veterans M4",
+     "video": "_epTMJ1Z1SU",
+     "first": 12995.133,
+     "last": 13235.133,
+     "winner": null
+    }
+   ]
+  },
+  {
+   "day": 1,
+   "mat": 3,
+   "videos": [
+    "K5N9_QA7Evs"
+   ],
+   "no_scoreboard": [],
+   "contests": [
+    {
+     "white": "Simone STINCA",
+     "blue": "Alessio MELONI",
+     "round": "round 1",
+     "time": "2026-04-11T07:22:22+00:00",
+     "category": "-60 kg Veterans M5",
+     "how": "not_seen",
+     "video": null,
+     "start": null,
+     "hajime": null,
+     "seen": null,
+     "winner": null,
+     "clocks": []
+    },
+    {
+     "white": "Angelo PICCIONI",
+     "blue": "Viktor CHOVNYK",
+     "round": "round 1",
+     "time": "2026-04-11T07:24:22+00:00",
+     "category": "-81 kg Veterans M5",
+     "how": "started",
+     "video": "K5N9_QA7Evs",
+     "start": 0,
+     "hajime": null,
+     "seen": [
+      0.0,
+      25.333
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       0.0,
+       "1:24"
+      ],
+      [
+       5.067,
+       "1:19"
+      ],
+      [
+       10.133,
+       "1:14"
+      ]
+     ]
+    },
+    {
+     "white": "Massimo INZILLO",
+     "blue": "Marco BORGHI",
+     "round": "round 1",
+     "time": "2026-04-11T07:27:27+00:00",
+     "category": "-81 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 74,
+     "hajime": 84.4,
+     "seen": [
+      47.4,
+      412.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       77.4,
+       "3:00"
+      ],
+      [
+       82.4,
+       "3:00"
+      ],
+      [
+       87.4,
+       "2:57"
+      ],
+      [
+       92.4,
+       "2:52"
+      ],
+      [
+       97.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Simone STINCA",
+     "blue": "Alessio MELONI",
+     "round": "round 2",
+     "time": "2026-04-11T07:34:06+00:00",
+     "category": "-60 kg Veterans M5",
+     "how": "no_clock",
+     "video": "K5N9_QA7Evs",
+     "start": 462,
+     "hajime": null,
+     "seen": [
+      462.4,
+      462.4
+     ],
+     "winner": null,
+     "clocks": []
+    },
+    {
+     "white": "Enrico BERSANETTI",
+     "blue": "Fabio Stefano BROCCHIERI",
+     "round": "round 1",
+     "time": "2026-04-11T07:42:01+00:00",
+     "category": "-73 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 948,
+     "hajime": 958.4,
+     "seen": [
+      772.4,
+      1027.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       952.4,
+       "3:00"
+      ],
+      [
+       957.4,
+       "3:00"
+      ],
+      [
+       962.4,
+       "2:56"
+      ],
+      [
+       967.4,
+       "2:51"
+      ],
+      [
+       972.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Angelo PICCIONI",
+     "blue": "Gabriele VERONA",
+     "round": "round 2",
+     "time": "2026-04-11T07:49:29+00:00",
+     "category": "-81 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 1396,
+     "hajime": 1406.4,
+     "seen": [
+      1327.4,
+      1542.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       1397.4,
+       "3:00"
+      ],
+      [
+       1402.4,
+       "3:00"
+      ],
+      [
+       1407.4,
+       "2:59"
+      ],
+      [
+       1412.4,
+       "2:54"
+      ],
+      [
+       1417.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Viktor CHOVNYK",
+     "blue": "Massimo INZILLO",
+     "round": "round 2",
+     "time": "2026-04-11T07:53:09+00:00",
+     "category": "-81 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 1616,
+     "hajime": 1626.4,
+     "seen": [
+      1557.4,
+      1647.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       1617.4,
+       "3:00"
+      ],
+      [
+       1622.4,
+       "3:00"
+      ],
+      [
+       1627.4,
+       "2:59"
+      ],
+      [
+       1632.4,
+       "2:54"
+      ],
+      [
+       1637.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Fabio Stefano BROCCHIERI",
+     "blue": "Davide MARAVITA",
+     "round": "round 2",
+     "time": "2026-04-11T07:54:12+00:00",
+     "category": "-73 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 1678,
+     "hajime": 1688.4,
+     "seen": [
+      1662.4,
+      1787.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       1682.4,
+       "3:00"
+      ],
+      [
+       1687.4,
+       "3:00"
+      ],
+      [
+       1692.4,
+       "2:56"
+      ],
+      [
+       1697.4,
+       "2:51"
+      ],
+      [
+       1702.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Marco BORGHI",
+     "blue": "Gabriele VERONA",
+     "round": "round 3",
+     "time": "2026-04-11T08:01:29+00:00",
+     "category": "-81 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 2116,
+     "hajime": 2126.4,
+     "seen": [
+      1822.4,
+      2402.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       2117.4,
+       "3:00"
+      ],
+      [
+       2122.4,
+       "3:00"
+      ],
+      [
+       2127.4,
+       "2:59"
+      ],
+      [
+       2132.4,
+       "2:54"
+      ],
+      [
+       2137.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Angelo PICCIONI",
+     "blue": "Massimo INZILLO",
+     "round": "round 3",
+     "time": "2026-04-11T08:06:54+00:00",
+     "category": "-81 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 2441,
+     "hajime": 2451.4,
+     "seen": [
+      2417.4,
+      2672.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       2442.4,
+       "3:00"
+      ],
+      [
+       2447.4,
+       "3:00"
+      ],
+      [
+       2452.4,
+       "2:59"
+      ],
+      [
+       2457.4,
+       "2:54"
+      ],
+      [
+       2462.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Enrico BERSANETTI",
+     "blue": "Davide MARAVITA",
+     "round": "round 3",
+     "time": "2026-04-11T08:11:16+00:00",
+     "category": "-73 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 2703,
+     "hajime": 2713.4,
+     "seen": [
+      2687.4,
+      2812.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       2707.4,
+       "3:00"
+      ],
+      [
+       2712.4,
+       "3:00"
+      ],
+      [
+       2717.4,
+       "2:56"
+      ],
+      [
+       2722.4,
+       "2:51"
+      ],
+      [
+       2727.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Viktor CHOVNYK",
+     "blue": "Gabriele VERONA",
+     "round": "round 4",
+     "time": "2026-04-11T08:14:02+00:00",
+     "category": "-81 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 2869,
+     "hajime": 2879.4,
+     "seen": [
+      2827.4,
+      2962.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       2872.4,
+       "3:00"
+      ],
+      [
+       2877.4,
+       "3:00"
+      ],
+      [
+       2882.4,
+       "2:57"
+      ],
+      [
+       2887.4,
+       "2:52"
+      ],
+      [
+       2892.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Angelo PICCIONI",
+     "blue": "Marco BORGHI",
+     "round": "round 4",
+     "time": "2026-04-11T08:19:48+00:00",
+     "category": "-81 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 3215,
+     "hajime": 3225.4,
+     "seen": [
+      3017.4,
+      3377.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       3217.4,
+       "3:00"
+      ],
+      [
+       3222.4,
+       "3:00"
+      ],
+      [
+       3227.4,
+       "2:58"
+      ],
+      [
+       3232.4,
+       "2:53"
+      ],
+      [
+       3237.4,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Andrea CAPPANERA",
+     "blue": "Luca GUERRAZZI",
+     "round": "quarter-final",
+     "time": "2026-04-11T08:23:23+00:00",
+     "category": "-100 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 3430,
+     "hajime": 3440.4,
+     "seen": [
+      3387.4,
+      3827.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       3432.4,
+       "3:00"
+      ],
+      [
+       3437.4,
+       "3:00"
+      ],
+      [
+       3442.4,
+       "2:58"
+      ],
+      [
+       3447.4,
+       "2:53"
+      ],
+      [
+       3452.4,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Leonid CARAMAN",
+     "blue": "Omar Roberto LAZZARI",
+     "round": "quarter-final",
+     "time": "2026-04-11T08:30:49+00:00",
+     "category": "-100 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 3876,
+     "hajime": 3886.4,
+     "seen": [
+      3842.4,
+      3927.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       3877.4,
+       "3:00"
+      ],
+      [
+       3882.4,
+       "3:00"
+      ],
+      [
+       3887.4,
+       "2:59"
+      ],
+      [
+       3892.4,
+       "2:54"
+      ],
+      [
+       3897.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Massimo INZILLO",
+     "blue": "Gabriele VERONA",
+     "round": "round 5",
+     "time": "2026-04-11T08:32:10+00:00",
+     "category": "-81 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 3957,
+     "hajime": 3967.4,
+     "seen": [
+      3947.4,
+      4202.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       3962.4,
+       "3:00"
+      ],
+      [
+       3967.4,
+       "3:00"
+      ],
+      [
+       3972.4,
+       "2:55"
+      ],
+      [
+       3977.4,
+       "2:50"
+      ],
+      [
+       3982.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Gabriele DE MARNI",
+     "blue": "Alessio CARNEVALE",
+     "round": "round 1",
+     "time": "2026-04-11T08:37:54+00:00",
+     "category": "-90 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 4301,
+     "hajime": 4311.4,
+     "seen": [
+      4302.4,
+      4902.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       4302.4,
+       "3:00"
+      ],
+      [
+       4307.4,
+       "3:00"
+      ],
+      [
+       4312.4,
+       "2:59"
+      ],
+      [
+       4317.4,
+       "2:54"
+      ],
+      [
+       4322.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Salvatore BASOLU",
+     "blue": "Andrea DIMATTIA",
+     "round": "round 1",
+     "time": "2026-04-11T08:48:11+00:00",
+     "category": "-90 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 4918,
+     "hajime": 4928.4,
+     "seen": [
+      4917.4,
+      5147.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       4922.4,
+       "3:00"
+      ],
+      [
+       4927.4,
+       "3:00"
+      ],
+      [
+       4932.4,
+       "2:56"
+      ],
+      [
+       4937.4,
+       "2:51"
+      ],
+      [
+       4942.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Andrea CAPPANERA",
+     "blue": "Paolo COMITTI",
+     "round": "semi-final",
+     "time": "2026-04-11T08:53:02+00:00",
+     "category": "-100 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 5209,
+     "hajime": 5219.4,
+     "seen": [
+      5162.4,
+      5487.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       5212.4,
+       "3:00"
+      ],
+      [
+       5217.4,
+       "3:00"
+      ],
+      [
+       5222.4,
+       "2:57"
+      ],
+      [
+       5227.4,
+       "2:52"
+      ],
+      [
+       5232.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Leonid CARAMAN",
+     "blue": "Denis FRATTE",
+     "round": "semi-final",
+     "time": "2026-04-11T08:58:19+00:00",
+     "category": "-100 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 5526,
+     "hajime": 5536.4,
+     "seen": [
+      5507.4,
+      5602.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       5527.4,
+       "3:00"
+      ],
+      [
+       5532.4,
+       "3:00"
+      ],
+      [
+       5537.4,
+       "2:59"
+      ],
+      [
+       5542.4,
+       "2:54"
+      ],
+      [
+       5547.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Alessio CARNEVALE",
+     "blue": "Andrea DIMATTIA",
+     "round": "round 2",
+     "time": "2026-04-11T09:00:54+00:00",
+     "category": "-90 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 5681,
+     "hajime": 5691.4,
+     "seen": [
+      5622.4,
+      5817.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       5687.4,
+       "3:00"
+      ],
+      [
+       5692.4,
+       "2:59"
+      ],
+      [
+       5697.4,
+       "2:54"
+      ],
+      [
+       5702.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Salvatore BASOLU",
+     "blue": "Gabriele DE MARNI",
+     "round": "round 2",
+     "time": "2026-04-11T09:03:28+00:00",
+     "category": "-90 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 5835,
+     "hajime": 5845.4,
+     "seen": [
+      5832.4,
+      5942.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       5837.4,
+       "3:00"
+      ],
+      [
+       5842.4,
+       "3:00"
+      ],
+      [
+       5847.4,
+       "2:58"
+      ],
+      [
+       5852.4,
+       "2:53"
+      ],
+      [
+       5857.4,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Luca GUERRAZZI",
+     "blue": "Denis FRATTE",
+     "round": "bronze",
+     "time": "2026-04-11T09:06:03+00:00",
+     "category": "-100 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 5990,
+     "hajime": 6000.4,
+     "seen": [
+      5967.4,
+      6207.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       5992.4,
+       "3:00"
+      ],
+      [
+       5997.4,
+       "3:00"
+      ],
+      [
+       6002.4,
+       "2:58"
+      ],
+      [
+       6007.4,
+       "2:53"
+      ],
+      [
+       6012.4,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Omar Roberto LAZZARI",
+     "blue": "Andrea CAPPANERA",
+     "round": "bronze",
+     "time": "2026-04-11T09:10:47+00:00",
+     "category": "-100 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 6273,
+     "hajime": 6283.4,
+     "seen": [
+      6222.4,
+      6402.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       6277.4,
+       "3:00"
+      ],
+      [
+       6282.4,
+       "3:00"
+      ],
+      [
+       6287.4,
+       "2:56"
+      ],
+      [
+       6292.4,
+       "2:51"
+      ],
+      [
+       6297.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Salvatore BASOLU",
+     "blue": "Alessio CARNEVALE",
+     "round": "round 3",
+     "time": "2026-04-11T09:13:41+00:00",
+     "category": "-90 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 6447,
+     "hajime": 6457.4,
+     "seen": [
+      6422.4,
+      6757.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       6452.4,
+       "3:00"
+      ],
+      [
+       6457.4,
+       "3:00"
+      ],
+      [
+       6462.4,
+       "2:55"
+      ],
+      [
+       6467.4,
+       "2:50"
+      ],
+      [
+       6472.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Gabriele DE MARNI",
+     "blue": "Andrea DIMATTIA",
+     "round": "round 3",
+     "time": "2026-04-11T09:19:49+00:00",
+     "category": "-90 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 6816,
+     "hajime": 6826.4,
+     "seen": [
+      6772.4,
+      7067.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       6817.4,
+       "3:00"
+      ],
+      [
+       6822.4,
+       "3:00"
+      ],
+      [
+       6827.4,
+       "2:59"
+      ],
+      [
+       6832.4,
+       "2:54"
+      ],
+      [
+       6837.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Paolo COMITTI",
+     "blue": "Leonid CARAMAN",
+     "round": "final",
+     "time": "2026-04-11T09:25:00+00:00",
+     "category": "-100 kg Veterans M5",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 7127,
+     "hajime": 7137.4,
+     "seen": [
+      7082.4,
+      7212.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       7132.4,
+       "3:00"
+      ],
+      [
+       7137.4,
+       "3:00"
+      ],
+      [
+       7142.4,
+       "2:55"
+      ],
+      [
+       7147.4,
+       "2:50"
+      ],
+      [
+       7152.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Daniele Augusto GIGLIONI",
+     "blue": "Omar Luigi ZOLLER",
+     "round": "quarter-final",
+     "time": "2026-04-11T09:27:11+00:00",
+     "category": "-66 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 7258,
+     "hajime": 7268.4,
+     "seen": [
+      7227.4,
+      7377.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       7262.4,
+       "3:00"
+      ],
+      [
+       7267.4,
+       "3:00"
+      ],
+      [
+       7272.4,
+       "2:56"
+      ],
+      [
+       7277.4,
+       "2:51"
+      ],
+      [
+       7282.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Francesco DE LUCA",
+     "blue": "Paolo MIDIRI",
+     "round": "quarter-final",
+     "time": "2026-04-11T09:30:48+00:00",
+     "category": "-66 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 7474,
+     "hajime": 7484.4,
+     "seen": [
+      7387.4,
+      7762.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       7477.4,
+       "3:00"
+      ],
+      [
+       7482.4,
+       "3:00"
+      ],
+      [
+       7487.4,
+       "2:57"
+      ],
+      [
+       7492.4,
+       "2:52"
+      ],
+      [
+       7497.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Francesco PASCALI",
+     "blue": "Giacomo GIGANTE",
+     "round": "round 1",
+     "time": "2026-04-11T09:36:10+00:00",
+     "category": "-73 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 7797,
+     "hajime": 7807.4,
+     "seen": [
+      7792.4,
+      8057.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       7807.4,
+       "3:00"
+      ],
+      [
+       7812.4,
+       "2:55"
+      ],
+      [
+       7817.4,
+       "2:50"
+      ],
+      [
+       7822.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Mauro TOSADORI",
+     "blue": "Christiano SILVANI",
+     "round": "round 1",
+     "time": "2026-04-11T09:41:51+00:00",
+     "category": "-73 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 8138,
+     "hajime": 8148.4,
+     "seen": [
+      8092.4,
+      8297.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       8142.4,
+       "3:00"
+      ],
+      [
+       8147.4,
+       "3:00"
+      ],
+      [
+       8152.4,
+       "2:56"
+      ],
+      [
+       8157.4,
+       "2:51"
+      ],
+      [
+       8162.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Luca MARANIN",
+     "blue": "Omar Luigi ZOLLER",
+     "round": "semi-final",
+     "time": "2026-04-11T09:45:46+00:00",
+     "category": "-66 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 8373,
+     "hajime": 8383.4,
+     "seen": [
+      8312.4,
+      8692.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       8377.4,
+       "3:00"
+      ],
+      [
+       8382.4,
+       "3:00"
+      ],
+      [
+       8387.4,
+       "2:56"
+      ],
+      [
+       8392.4,
+       "2:51"
+      ],
+      [
+       8397.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Paolo MIDIRI",
+     "blue": "Pasquale IACOMINO",
+     "round": "semi-final",
+     "time": "2026-04-11T09:51:26+00:00",
+     "category": "-66 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 8713,
+     "hajime": 8723.4,
+     "seen": [
+      8707.4,
+      8862.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       8717.4,
+       "3:00"
+      ],
+      [
+       8722.4,
+       "3:00"
+      ],
+      [
+       8727.4,
+       "2:56"
+      ],
+      [
+       8732.4,
+       "2:51"
+      ],
+      [
+       8737.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Giacomo GIGANTE",
+     "blue": "Christiano SILVANI",
+     "round": "round 2",
+     "time": "2026-04-11T09:55:15+00:00",
+     "category": "-73 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 8942,
+     "hajime": 8952.4,
+     "seen": [
+      8892.4,
+      9197.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       8947.4,
+       "3:00"
+      ],
+      [
+       8952.4,
+       "3:00"
+      ],
+      [
+       8957.4,
+       "2:55"
+      ],
+      [
+       8962.4,
+       "2:50"
+      ],
+      [
+       8967.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Mauro TOSADORI",
+     "blue": "Francesco PASCALI",
+     "round": "round 2",
+     "time": "2026-04-11T10:00:19+00:00",
+     "category": "-73 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 9246,
+     "hajime": 9256.4,
+     "seen": [
+      9227.4,
+      9357.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       9247.4,
+       "3:00"
+      ],
+      [
+       9252.4,
+       "3:00"
+      ],
+      [
+       9257.4,
+       "2:59"
+      ],
+      [
+       9262.4,
+       "2:54"
+      ],
+      [
+       9267.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Daniele Augusto GIGLIONI",
+     "blue": "Pasquale IACOMINO",
+     "round": "bronze",
+     "time": "2026-04-11T10:02:35+00:00",
+     "category": "-66 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 9381,
+     "hajime": 9391.4,
+     "seen": [
+      9377.4,
+      9432.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       9382.4,
+       "3:00"
+      ],
+      [
+       9387.4,
+       "3:00"
+      ],
+      [
+       9392.4,
+       "2:59"
+      ],
+      [
+       9397.4,
+       "2:54"
+      ],
+      [
+       9402.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Francesco DE LUCA",
+     "blue": "Luca MARANIN",
+     "round": "bronze",
+     "time": "2026-04-11T10:04:45+00:00",
+     "category": "-66 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 9512,
+     "hajime": 9522.4,
+     "seen": [
+      9447.4,
+      9752.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       9517.4,
+       "3:00"
+      ],
+      [
+       9522.4,
+       "3:00"
+      ],
+      [
+       9527.4,
+       "2:55"
+      ],
+      [
+       9532.4,
+       "2:50"
+      ],
+      [
+       9537.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Mauro TOSADORI",
+     "blue": "Giacomo GIGANTE",
+     "round": "round 3",
+     "time": "2026-04-11T10:11:29+00:00",
+     "category": "-73 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 9915,
+     "hajime": 9925.4,
+     "seen": [
+      9767.4,
+      10057.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       9917.4,
+       "3:00"
+      ],
+      [
+       9922.4,
+       "3:00"
+      ],
+      [
+       9927.4,
+       "2:58"
+      ],
+      [
+       9932.4,
+       "2:53"
+      ],
+      [
+       9937.4,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Francesco PASCALI",
+     "blue": "Christiano SILVANI",
+     "round": "round 3",
+     "time": "2026-04-11T10:14:16+00:00",
+     "category": "-73 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 10082,
+     "hajime": 10092.4,
+     "seen": [
+      10077.4,
+      10347.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       10087.4,
+       "3:00"
+      ],
+      [
+       10092.4,
+       "3:00"
+      ],
+      [
+       10097.4,
+       "2:55"
+      ],
+      [
+       10102.4,
+       "2:52"
+      ],
+      [
+       10107.4,
+       "2:51"
+      ]
+     ]
+    },
+    {
+     "white": "Omar Luigi ZOLLER",
+     "blue": "Paolo MIDIRI",
+     "round": "final",
+     "time": "2026-04-11T10:19:03+00:00",
+     "category": "-66 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 10370,
+     "hajime": 10380.4,
+     "seen": [
+      10357.4,
+      10467.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       10372.4,
+       "3:00"
+      ],
+      [
+       10377.4,
+       "3:00"
+      ],
+      [
+       10382.4,
+       "2:58"
+      ],
+      [
+       10387.4,
+       "2:53"
+      ],
+      [
+       10392.4,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Luca SPADINI",
+     "blue": "Ivan D'AURIA",
+     "round": "round 1",
+     "time": "2026-04-11T10:23:27+00:00",
+     "category": "-81 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 10634,
+     "hajime": 10644.4,
+     "seen": [
+      10567.4,
+      11942.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       10637.4,
+       "3:00"
+      ],
+      [
+       10642.4,
+       "3:00"
+      ],
+      [
+       10647.4,
+       "2:57"
+      ],
+      [
+       10652.4,
+       "2:52"
+      ],
+      [
+       10657.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Valerio ROMEO",
+     "blue": "Gianluca ZORZI",
+     "round": "round 1",
+     "time": "2026-04-11T10:45:52+00:00",
+     "category": "-90 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 11979,
+     "hajime": 11989.4,
+     "seen": [
+      11967.4,
+      12517.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       11982.4,
+       "3:00"
+      ],
+      [
+       11987.4,
+       "3:00"
+      ],
+      [
+       11992.4,
+       "2:57"
+      ],
+      [
+       11997.4,
+       "2:52"
+      ],
+      [
+       12002.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Alessandro Sergio BENGALA",
+     "blue": "Giovanni MANUPPELLI",
+     "round": "round 1",
+     "time": "2026-04-11T10:55:55+00:00",
+     "category": "-100 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 12582,
+     "hajime": 12592.4,
+     "seen": [
+      12527.4,
+      12787.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       12587.4,
+       "3:00"
+      ],
+      [
+       12592.4,
+       "3:00"
+      ],
+      [
+       12597.4,
+       "2:55"
+      ],
+      [
+       12602.4,
+       "2:50"
+      ],
+      [
+       12607.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Fernando MARVERTI",
+     "blue": "Ivan D'AURIA",
+     "round": "round 2",
+     "time": "2026-04-11T10:59:46+00:00",
+     "category": "-81 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 12812,
+     "hajime": 12822.4,
+     "seen": [
+      12802.4,
+      12912.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       12817.4,
+       "3:00"
+      ],
+      [
+       12822.4,
+       "3:00"
+      ],
+      [
+       12827.4,
+       "2:55"
+      ],
+      [
+       12832.4,
+       "2:50"
+      ],
+      [
+       12837.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Valerio ROMEO",
+     "blue": "Gianluca ZORZI",
+     "round": "round 2",
+     "time": "2026-04-11T11:05:50+00:00",
+     "category": "-90 kg Veterans M6",
+     "how": "no_clock",
+     "video": "K5N9_QA7Evs",
+     "start": 12942,
+     "hajime": null,
+     "seen": [
+      12942.4,
+      12942.4
+     ],
+     "winner": null,
+     "clocks": []
+    },
+    {
+     "white": "Oscar NICCACCI",
+     "blue": "Luciano DE GIOSA",
+     "round": "round 1",
+     "time": "2026-04-11T11:12:43+00:00",
+     "category": "+100 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 13590,
+     "hajime": 13600.4,
+     "seen": [
+      13557.4,
+      13637.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       13592.4,
+       "3:00"
+      ],
+      [
+       13597.4,
+       "3:00"
+      ],
+      [
+       13602.4,
+       "2:58"
+      ],
+      [
+       13607.4,
+       "2:53"
+      ],
+      [
+       13612.4,
+       "2:48"
+      ]
+     ]
+    },
+    {
+     "white": "Rony FALETRA",
+     "blue": "Fabrizio CERUTI",
+     "round": "round 1",
+     "time": "2026-04-11T11:14:32+00:00",
+     "category": "+100 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 13698,
+     "hajime": 13708.4,
+     "seen": [
+      13652.4,
+      13762.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       13702.4,
+       "3:00"
+      ],
+      [
+       13707.4,
+       "3:00"
+      ],
+      [
+       13712.4,
+       "2:56"
+      ],
+      [
+       13717.4,
+       "2:51"
+      ],
+      [
+       13722.4,
+       "2:46"
+      ]
+     ]
+    },
+    {
+     "white": "Luca SPADINI",
+     "blue": "Fernando MARVERTI",
+     "round": "round 3",
+     "time": "2026-04-11T11:16:00+00:00",
+     "category": "-81 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 13786,
+     "hajime": 13796.4,
+     "seen": [
+      13777.4,
+      14167.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       13787.4,
+       "3:00"
+      ],
+      [
+       13792.4,
+       "3:00"
+      ],
+      [
+       13797.4,
+       "2:59"
+      ],
+      [
+       13802.4,
+       "2:54"
+      ],
+      [
+       13807.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Valerio ROMEO",
+     "blue": "Gianluca ZORZI",
+     "round": "round 3",
+     "time": "2026-04-11T11:22:46+00:00",
+     "category": "-90 kg Veterans M6",
+     "how": "no_clock",
+     "video": "K5N9_QA7Evs",
+     "start": 14187,
+     "hajime": null,
+     "seen": [
+      14187.4,
+      14187.4
+     ],
+     "winner": null,
+     "clocks": []
+    },
+    {
+     "white": "Alessandro Sergio BENGALA",
+     "blue": "Francesco Maria DESERVENTI",
+     "round": "round 2",
+     "time": "2026-04-11T11:28:19+00:00",
+     "category": "-100 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 14526,
+     "hajime": 14536.4,
+     "seen": [
+      14487.4,
+      14817.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       14527.4,
+       "3:00"
+      ],
+      [
+       14532.4,
+       "3:00"
+      ],
+      [
+       14537.4,
+       "2:59"
+      ],
+      [
+       14542.4,
+       "2:54"
+      ],
+      [
+       14547.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Luciano DE GIOSA",
+     "blue": "Fabrizio CERUTI",
+     "round": "round 2",
+     "time": "2026-04-11T11:33:26+00:00",
+     "category": "+100 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 14833,
+     "hajime": 14843.4,
+     "seen": [
+      14832.4,
+      14867.4
+     ],
+     "winner": null,
+     "clocks": [
+      [
+       14837.4,
+       "3:00"
+      ],
+      [
+       14842.4,
+       "3:00"
+      ],
+      [
+       14847.4,
+       "2:56"
+      ],
+      [
+       14852.4,
+       "2:51"
+      ],
+      [
+       14862.4,
+       "2:47"
+      ]
+     ]
+    },
+    {
+     "white": "Rony FALETRA",
+     "blue": "Oscar NICCACCI",
+     "round": "round 2",
+     "time": "2026-04-11T11:34:21+00:00",
+     "category": "+100 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 14887,
+     "hajime": 14897.4,
+     "seen": [
+      14877.4,
+      14997.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       14892.4,
+       "3:00"
+      ],
+      [
+       14897.4,
+       "3:00"
+      ],
+      [
+       14902.4,
+       "2:55"
+      ],
+      [
+       14907.4,
+       "2:50"
+      ],
+      [
+       14912.4,
+       "2:45"
+      ]
+     ]
+    },
+    {
+     "white": "Giovanni MANUPPELLI",
+     "blue": "Francesco Maria DESERVENTI",
+     "round": "round 3",
+     "time": "2026-04-11T11:42:43+00:00",
+     "category": "-100 kg Veterans M6",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 15390,
+     "hajime": 15400.4,
+     "seen": [
+      15017.4,
+      15712.4
+     ],
+     "winner": "white",
+     "clocks": [
+      [
+       15392.4,
+       "3:00"
+      ],
+      [
+       15397.4,
+       "3:00"
+      ],
+      [
+       15402.4,
+       "2:58"
+      ],
+      [
+       15407.4,
+       "2:53"
+      ],
+      [
+       15412.4,
+       "2:49"
+      ]
+     ]
+    },
+    {
+     "white": "Diana ARRIGONI",
+     "blue": "Giada FALLANI",
+     "round": "round 1",
+     "time": "2026-04-11T11:48:32+00:00",
+     "category": "-63 kg Veterans F7",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 16315,
+     "hajime": 16325.4,
+     "seen": [
+      15997.4,
+      16387.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       16317.4,
+       "2:30"
+      ],
+      [
+       16322.4,
+       "2:30"
+      ],
+      [
+       16327.4,
+       "2:28"
+      ],
+      [
+       16332.4,
+       "2:23"
+      ],
+      [
+       16337.4,
+       "2:18"
+      ]
+     ]
+    },
+    {
+     "white": "Alessandra BURATTINI",
+     "blue": "Enrica CATTAI",
+     "round": "round 1",
+     "time": "2026-04-11T11:50:37+00:00",
+     "category": "-57 kg Veterans F7",
+     "how": "hajime",
+     "video": "K5N9_QA7Evs",
+     "start": 16541,
+     "hajime": 16551.4,
+     "seen": [
+      16402.4,
+      16712.4
+     ],
+     "winner": "blue",
+     "clocks": [
+      [
+       16542.4,
+       "2:30"
+      ],
+      [
+       16547.4,
+       "2:30"
+      ],
+      [
+       16552.4,
+       "2:29"
+      ],
+      [
+       16557.4,
+       "2:24"
+      ],
+      [
+       16562.4,
+       "2:19"
+      ]
+     ]
+    },
+    {
+     "white": "Diana ARRIGONI",
+     "blue": "Giada FALLANI",
+     "round": "round 2",
+     "time": "2026-04-11T11:58:09+00:00",
+     "category": "-63 kg Veterans F7",
+     "how": "not_seen",
+     "video": null,
+     "start": null,
+     "hajime": null,
+     "seen": null,
+     "winner": null,
+     "clocks": []
+    },
+    {
+     "white": "Alessandra BURATTINI",
+     "blue": "Enrica CATTAI",
+     "round": "round 2",
+     "time": "2026-04-11T12:01:55+00:00",
+     "category": "-57 kg Veterans F7",
+     "how": "not_seen",
+     "video": null,
+     "start": null,
+     "hajime": null,
+     "seen": null,
+     "winner": null,
+     "clocks": []
+    }
+   ],
+   "strays": [
+    {
+     "white": "Simone STINCA",
+     "blue": "Alessio MELONI",
+     "round": "round 1",
+     "time": "2026-04-11T07:22:22+00:00",
+     "category": "-60 kg Veterans M5",
+     "video": "K5N9_QA7Evs",
+     "first": 462.4,
+     "last": 752.4,
+     "winner": "blue"
+    },
+    {
+     "white": "Valerio ROMEO",
+     "blue": "Gianluca ZORZI",
+     "round": "round 1",
+     "time": "2026-04-11T10:45:52+00:00",
+     "category": "-90 kg Veterans M6",
+     "video": "K5N9_QA7Evs",
+     "first": 12942.4,
+     "last": 13547.4,
+     "winner": "blue"
+    },
+    {
+     "white": "Valerio ROMEO",
+     "blue": "Gianluca ZORZI",
+     "round": "round 1",
+     "time": "2026-04-11T10:45:52+00:00",
+     "category": "-90 kg Veterans M6",
+     "video": "K5N9_QA7Evs",
+     "first": 14187.4,
+     "last": 14452.4,
+     "winner": "blue"
+    },
+    {
+     "white": "Diana ARRIGONI",
+     "blue": "Giada FALLANI",
+     "round": "round 1",
+     "time": "2026-04-11T11:48:32+00:00",
+     "category": "-63 kg Veterans F7",
+     "video": "K5N9_QA7Evs",
+     "first": 15727.4,
+     "last": 15807.4,
+     "winner": "blue"
+    },
+    {
+     "white": "Alessandra BURATTINI",
+     "blue": "Enrica CATTAI",
+     "round": "round 1",
+     "time": "2026-04-11T11:50:37+00:00",
+     "category": "-57 kg Veterans F7",
+     "video": "K5N9_QA7Evs",
+     "first": 15822.4,
+     "last": 15982.4,
+     "winner": "blue"
+    }
+   ]
+  }
+ ]
+}

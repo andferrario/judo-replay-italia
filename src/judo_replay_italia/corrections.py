@@ -19,7 +19,8 @@ An entry ``{"title": "..."}`` replaces the tournament's title, when JudoManager'
 Entries that change no link, for the review page (design/timing-methods.md, section 7):
 ``{"method": "AI_CHECK"}`` a method label no reading recorded; ``{"day": 1, "mat": 2, "info": "..."}``
 something about a mat the review page shows in grey; ``{"checked": "2026-12-23T01:50"}``
-the tournament checked; ``{"closed": {"day": 1, "mat": 2, "video": "<id>", "first": 1234}}`` a passage
+the tournament checked; ``{"hidden": true}`` the tournament left out of the site (a new import,
+until the user shows it); ``{"closed": {"day": 1, "mat": 2, "video": "<id>", "first": 1234}}`` a passage
 left out, dealt with.
 
 An entry with only a ``"day"`` and a ``"video"`` is a video of the whole day beyond its mats', such
@@ -45,7 +46,28 @@ from pathlib import Path
 
 from .tournament import Tournament, Video
 
-REVIEW_ONLY = {"method", "checked", "closed", "info"}  # keys of entries that change no link
+REVIEW_ONLY = {"method", "checked", "closed", "info", "hidden"}  # keys of entries that change no link
+
+
+def hidden(path: Path) -> bool:
+    """Whether the tournament of the corrections file ``path`` is left out of the site."""
+    return any(e.get("hidden") for e in _entries(path))
+
+
+def with_hidden(entries: list[dict], hide: bool) -> list[dict]:
+    """The corrections with the tournament hidden from the site, or shown."""
+    return [e for e in entries if "hidden" not in e] + ([{"hidden": True}] if hide else [])
+
+
+def hide(path: Path) -> None:
+    """Leave the tournament of the corrections file ``path`` out of the site."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text(with_hidden(_entries(path), True)), encoding="utf-8")
+
+
+def text(entries: list[dict]) -> str:
+    """A corrections file as the repository keeps it: one entry a line, so a decision is a one-line diff."""
+    return "[\n" + ",\n".join("  " + json.dumps(e, ensure_ascii=False) for e in entries) + "\n]\n"
 
 
 class CorrectionError(ValueError):

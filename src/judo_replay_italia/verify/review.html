@@ -62,6 +62,16 @@
            border: 1px solid #f1dcb2; background: #fffaf0; border-radius: 6px; padding: 4px 6px; resize: vertical; }
   #tnote { margin-bottom: 8px; font-size: 13px; color: var(--muted); }
   #tnote summary { cursor: pointer; }
+  .site { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--card);
+          border-radius: 999px; padding: 2px 10px 2px 3px; cursor: pointer; font-size: 12px; color: var(--muted); }
+  .site i { width: 26px; height: 15px; border-radius: 999px; background: #cfd5dd; position: relative; transition: background .15s; }
+  .site i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%;
+          background: #fff; transition: left .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .site.on { color: var(--ok); border-color: #bfe3c9; background: #f1faf3; }
+  .site.on i { background: var(--ok); }
+  .site.on i::after { left: 13px; }
+  #index .state .site { margin-bottom: 4px; }
+  #index .row.hidden-site .who b { color: var(--muted); }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -72,6 +82,7 @@
   <div id="labels"></div>
   <a id="jm" target="_blank" rel="noopener" hidden>JudoManager ↗</a>
   <button id="checked" hidden></button>
+  <button id="site" class="site" hidden></button>
   <div class="tabs" id="tabs"></div>
   <div class="keys">↑ ↓ incontro · <b>O</b> giusto · <b>X</b> non trovato · <b>L</b> link qui · <b>Spazio</b> play/pausa</div>
 </header>
@@ -272,6 +283,18 @@ async function closeCase(item, c) {
 const day = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "";
 const labelsOf = ls => ls.map(l => `<span class="label">${l}</span>`).join("");
 
+// The switch that shows a tournament on the site or hides it; ``after`` redraws what shows it.
+function siteSwitch(b, t, after) {
+  b.className = "site" + (t.hidden ? "" : " on");
+  b.innerHTML = `<i></i>${t.hidden ? "hidden" : "sul sito"}`;
+  b.title = t.hidden ? "Non è sul sito: clic per mostrarla (al prossimo push)" : "È sul sito: clic per nasconderla (al prossimo push)";
+  b.onclick = async ev => {
+    ev.stopPropagation();
+    await fetch(`/hidden?t=${t.slug}`, { method: "POST", body: JSON.stringify({ hidden: !t.hidden }) });
+    after();
+  };
+}
+
 function header(d) {
   document.getElementById("labels").innerHTML = labelsOf(d.labels);
   const jm = document.getElementById("jm");
@@ -285,6 +308,9 @@ function header(d) {
     await fetch(`/checked?t=${slug}`, { method: "POST", body: JSON.stringify({ checked: !d.checked }) });
     showTournament(slug, true);
   };
+  const s = document.getElementById("site");
+  s.hidden = false;
+  siteSwitch(s, d, () => showTournament(slug, true));
 }
 
 async function decide(i, verdict) {
@@ -331,6 +357,7 @@ async function showIndex() {
   document.getElementById("back").hidden = true;
   document.getElementById("labels").innerHTML = "";
   document.getElementById("checked").hidden = true;
+  document.getElementById("site").hidden = true;
   document.getElementById("jm").hidden = true;
   document.getElementById("title").textContent = "Revisione link";
   const box = document.getElementById("index");
@@ -345,13 +372,19 @@ async function showIndex() {
     box.appendChild(h);
     ts.forEach(t => {
       const r = document.createElement("div");
-      r.className = "row" + (t.checked ? " done-ok" : "");
+      r.className = "row" + (t.checked ? " done-ok" : "") + (t.hidden ? " hidden-site" : "");
       const state = t.checked ? `controllata il ${day(t.checked)}`
         : (t.open ? `<span class="open">${t.open} aperti</span>` : "nessun caso aperto")
           + (t.read_again ? `<div class="again">riletta il ${day(t.read_again)}</div>` : "");
       const notes = t.notes ? `<div class="again">📝 ${t.notes} ${t.notes === 1 ? "nota" : "note"}</div>` : "";
       r.innerHTML = `<div class="who"><b>${t.title}</b><div class="sub">${day(t.date)}</div><div>${labelsOf(t.labels)}</div></div>
-        <div class="state sub">${state}${notes}</div>`;
+        <div class="state sub"><button class="site"></button><div>${state}</div>${notes}</div>`;
+      const flip = () => {  // redrawn in place: the list keeps its scroll
+        t.hidden = !t.hidden;
+        r.classList.toggle("hidden-site", t.hidden);
+        siteSwitch(r.querySelector(".site"), t, flip);
+      };
+      siteSwitch(r.querySelector(".site"), t, flip);
       r.onclick = () => { location.hash = t.slug; };
       box.appendChild(r);
     });

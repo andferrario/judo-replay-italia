@@ -1,6 +1,6 @@
 """The data the website is built from: the contract between this package and the frontend.
 
-``judoreplay export`` writes, for every saved tournament with its hand corrections applied::
+``judoreplay export`` writes, for every saved tournament not hidden, with its hand corrections applied::
 
     <out>/index.json            the list of tournaments and the site's totals
     <out>/tournaments/<slug>.json   everything one tournament page shows
@@ -79,6 +79,8 @@ def export(folders: list[Path], corrections_dir: Path, out: Path) -> list[dict]:
     data = []
     for folder in folders:
         t = Tournament.load(folder / "tournament.json")
+        if corrections.hidden(corrections_dir / f"{t.slug}.json"):
+            continue
         corrections.apply(t, corrections_dir / f"{t.slug}.json",
                           measured=lambda t, starts=folder / "starts.json": video_starts.apply(t, starts))
         data.append(tournament_data(t))

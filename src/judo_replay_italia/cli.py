@@ -125,11 +125,15 @@ def main(argv: list[str] | None = None) -> int:
     _resolve_streams(videos, folder / "tournament.json", refresh=args.refresh_videos)
 
     t = build(comp, videos, source=args.url)
+    new = not (folder / "tournament.json").exists()
     t.save(folder / "tournament.json")
+    if new:  # a new import stays off the site until the user shows it from the review page
+        corrections.hide(args.corrections / f"{comp.slug}.json")
     placed = sum(c.offset is not None for c in t.contests)
     walkovers = sum(c.walkover for c in t.contests)
     print(f"  {len(t.contests)} contests, {placed} placed in a video, {walkovers} walkovers")
-    print(f"Saved: {(folder / 'tournament.json').resolve()}\nRun `judoreplay export` and build the site to see it.")
+    print(f"Saved: {(folder / 'tournament.json').resolve()}"
+          + ("\nHidden from the site: show it from the review page (`judoreplay review`)." if new else ""))
     return 0
 
 

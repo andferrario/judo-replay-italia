@@ -1,5 +1,6 @@
 import json
 
+from judo_replay_italia import corrections
 from judo_replay_italia.checks import Finding, Kind
 from judo_replay_italia.tournament import Athlete, Contest, Tournament, Video
 from judo_replay_italia.verify.review import (
@@ -9,7 +10,6 @@ from judo_replay_italia.verify.review import (
     VIDEO,
     close,
     decide,
-    entries_text,
     links,
     mark_checked,
     page_data,
@@ -146,12 +146,13 @@ def test_a_tournament_checked_is_to_check_again_once_matched_again(tmp_path):
     assert (data["checked"], data["read_again"]) == (None, "2026-12-22T08:00")
     assert mark_checked(entries, None) == [{"title": "Tidy"}]
     assert summary(t, data) == {"slug": "t", "title": "Tidy", "date": "2026-12-12", "labels": ["JUDOMANAGER"],
-                                "checked": None, "read_again": "2026-12-22T08:00", "open": 0, "notes": 0}
+                                "checked": None, "read_again": "2026-12-22T08:00", "hidden": False, "open": 0,
+                                "notes": 0}
 
 
 def test_the_page_writes_one_correction_a_line():
     entries = [{"method": "AI_CHECK"}, {"white": "Àda ROSSI", "blue": "Eva BIANCHI", "ok": True, "why": "review"}]
-    text = entries_text(entries)
+    text = corrections.text(entries)
     assert text.splitlines()[1:3] == ['  {"method": "AI_CHECK"},',
                                       '  {"white": "Àda ROSSI", "blue": "Eva BIANCHI", "ok": true, "why": "review"}']
     assert json.loads(text) == entries
@@ -170,3 +171,11 @@ def test_a_mat_says_in_grey_what_its_corrections_tell_and_its_links_stay(tmp_pat
     data = page(t, s, [info], tmp_path)
     assert data["mats"][0]["findings"] == ["The video is frozen for its first 59 minutes."]
     assert data["mats"][0]["contests"][0]["start"] == 95
+
+
+def test_a_tournament_hidden_from_the_site_says_so_and_can_be_shown(tmp_path):
+    t = tournament()
+    s = read(t, ("hajime", 95))
+    entries = corrections.with_hidden([{"method": "AI_CHECK"}], True)
+    assert page(t, s, entries, tmp_path)["hidden"] is True
+    assert corrections.with_hidden(entries, False) == [{"method": "AI_CHECK"}]

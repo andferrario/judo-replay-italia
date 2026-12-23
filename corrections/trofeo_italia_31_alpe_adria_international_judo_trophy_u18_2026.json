@@ -26,5 +26,6 @@
   {"white": "Rebecca SERAFINI", "blue": "Erin ROSSI", "round": "1/16", "ok": true, "why": "review"},
   {"white": "Francesca SECHI", "blue": "Rebecca SERAFINI", "round": "semi-final", "ok": true, "why": "review"},
   {"white": "Filippo GIOIA", "blue": "Antonio SAVINO", "round": "1/32", "ok": true, "why": "review"},
-  {"checked": "2026-12-23T12:57"}
+  {"checked": "2026-12-23T12:57"},
+  {"hidden": true}
 ]
