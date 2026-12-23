@@ -32,6 +32,11 @@ class Competition:
     results: list[dict] = field(default_factory=list)  # official final ranking, one entry per placed athlete
 
 
+def competition_page(source: str) -> str:
+    """The public page of a competition, from its link or slug: where its draws and results are."""
+    return f"https://portal.judomanager.com/competition/{slug_from_url(source)}"
+
+
 def slug_from_url(url: str) -> str:
     """'https://portal.judomanager.com/competition/<slug>/watch' → '<slug>'. A bare slug is returned as is."""
     m = _SLUG.search(url)

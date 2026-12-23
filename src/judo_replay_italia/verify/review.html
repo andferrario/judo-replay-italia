@@ -54,6 +54,7 @@
            padding: 2px 8px; cursor: pointer; font-size: 12px; margin-left: 6px; }
   #checked.on { background: var(--ok); color: #fff; border-color: var(--ok); }
   #labels { display: flex; flex-wrap: wrap; }
+  #jm { color: var(--blue); font-size: 13px; text-decoration: none; }
   .state { text-align: right; white-space: nowrap; }
   .state .open { color: var(--warn); font-weight: 600; }
   .state .again { color: var(--muted); font-size: 12px; }
@@ -69,6 +70,7 @@
   <button id="back" hidden>← Gare</button>
   <h1 id="title">Revisione link</h1>
   <div id="labels"></div>
+  <a id="jm" target="_blank" rel="noopener" hidden>JudoManager ↗</a>
   <button id="checked" hidden></button>
   <div class="tabs" id="tabs"></div>
   <div class="keys">↑ ↓ incontro · <b>O</b> giusto · <b>X</b> non trovato · <b>L</b> link qui · <b>Spazio</b> play/pausa</div>
@@ -297,6 +299,9 @@ const labelsOf = ls => ls.map(l => `<span class="label">${l}</span>`).join("");
 
 function header(d) {
   document.getElementById("labels").innerHTML = labelsOf(d.labels);
+  const jm = document.getElementById("jm");
+  jm.href = d.judomanager;
+  jm.hidden = false;
   const b = document.getElementById("checked");
   b.hidden = false;
   b.className = d.checked ? "on" : "";
@@ -350,6 +355,7 @@ async function showIndex() {
   document.getElementById("back").hidden = true;
   document.getElementById("labels").innerHTML = "";
   document.getElementById("checked").hidden = true;
+  document.getElementById("jm").hidden = true;
   document.getElementById("title").textContent = "Revisione link";
   const box = document.getElementById("index");
   box.hidden = false;

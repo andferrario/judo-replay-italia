@@ -235,6 +235,8 @@ Followed from `docs/import.md`, so every import is done the same way. In short:
   * a passage left out: dealt with (whatever was done about its contest);
   * a finding: dealt with (corrected, or nothing to do).
   A closed case leaves the count; it stays shown in its mat, marked as closed.
+* **A link to the tournament's JudoManager page** (its general page, not a contest's), to look at
+  its draws and results when a case needs it.
 * **"Tournament checked"**, a button in the tournament, when the user's samples are done:
   `{"checked": "<date>"}` in its corrections file. Open cases left then are left on purpose.
 * Closing a passage or a finding is also written in the corrections file, so the state survives

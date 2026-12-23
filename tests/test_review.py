@@ -142,3 +142,9 @@ def test_the_page_writes_one_correction_a_line():
     assert text.splitlines()[1:3] == ['  {"method": "AI_CHECK"},',
                                       '  {"white": "Àda ROSSI", "blue": "Eva BIANCHI", "ok": true, "why": "review"}']
     assert json.loads(text) == entries
+
+
+def test_the_page_links_the_tournaments_judomanager_page(tmp_path):
+    t = tournament()
+    t.source = "https://portal.judomanager.com/competition/some_trophy_2026/watch"
+    assert page(t, read(t), [], tmp_path)["judomanager"] == "https://portal.judomanager.com/competition/some_trophy_2026"

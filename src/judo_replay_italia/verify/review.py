@@ -22,6 +22,7 @@ from urllib.parse import parse_qs, urlparse
 
 from .. import checks, corrections
 from ..corrections import seconds
+from ..judomanager import competition_page
 from ..tournament import Contest, Tournament
 from . import notes, starts
 from .match import HAJIME, NOT_SEEN
@@ -99,6 +100,7 @@ def page_data(t: Tournament, starts_data: dict | None, entries: list[dict],
         mats.append(m)
     first_video = next((r["video"] for m in mats for r in m["contests"] if r["video"]), "")
     return {"title": _title(t, entries), "slug": t.slug, "mats": mats, "video": first_video,
+            "judomanager": competition_page(t.source or t.slug),
             "labels": labels(t, starts_data, entries, linked), **state(starts_data, entries),
             "open": sum(m["open"] for m in mats)}
 
