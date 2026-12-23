@@ -2,8 +2,19 @@ import json
 
 from judo_replay_italia.checks import Finding, Kind
 from judo_replay_italia.tournament import Athlete, Contest, Tournament, Video
-from judo_replay_italia.verify.review import (HAND, JM, SHIFTED, VIDEO, close, decide, entries_text, links, mark_checked,
-                                              page_data, summary)
+from judo_replay_italia.verify.review import (
+    HAND,
+    JM,
+    SHIFTED,
+    VIDEO,
+    close,
+    decide,
+    entries_text,
+    links,
+    mark_checked,
+    page_data,
+    summary,
+)
 from judo_replay_italia.verify.starts import key
 
 
@@ -57,9 +68,10 @@ def test_the_page_flags_what_a_reading_doubts_and_shows_the_findings_of_each_mat
     rows = m["contests"]
     assert [(r["source"], r["doubt"]) for r in rows] == [(VIDEO, False), (VIDEO, True), (VIDEO, True), (JM, False)]
     assert rows[1]["previous"]["start"] == 95 and rows[1]["next"]["start"] == 1290
-    assert m["findings"] == [{"text": "day 1 mat 2 (v): the video lacks 36 s of its broadcast", "closed": False}]
+    assert m["findings"] == [("Il video perde 36 s di diretta: i link presi dagli orari di JudoManager dopo quel punto "
+                              "possono essere in ritardo di circa 36 s. Quelli letti dal video non ne risentono.")]
     assert data["video"] == "v"
-    assert (m["open"], data["open"]) == (3, 3)  # two doubtful contests and a finding
+    assert (m["open"], data["open"]) == (2, 2)  # the two doubtful contests: a finding is information, not a case
 
 
 def test_a_decision_replaces_the_earlier_review_of_the_same_contest(tmp_path):
@@ -100,17 +112,18 @@ def page(t, s, entries, tmp_path, findings=()):
                      list(findings))
 
 
-def test_a_case_closes_with_a_decision_and_a_finding_when_dealt_with(tmp_path):
+def test_a_case_closes_with_a_decision_and_a_passage_when_dealt_with(tmp_path):
     t = tournament()
     s = read(t, ("hajime", 95), ("not_seen", None))
-    gap = Finding(Kind.GAP, 1, 2, "v", 36)
-    assert page(t, s, [], tmp_path, [gap])["open"] == 2
+    s["mats"][0]["strays"] = [{"white": "Zoe MARE", "blue": "Ivy LAGO", "round": "1/32", "video": "v", "first": 450,
+                               "last": 480, "winner": None}]  # a contest of another mat: no row here
+    assert page(t, s, [], tmp_path)["open"] == 2
     entries = decide([], {"white": "Ida VERDI", "blue": "Uma NERI", "round": "1/32", "verdict": "wrong"})
-    entries = close(entries, {"day": 1, "mat": 2, "finding": str(gap)}, True)
-    data = page(t, s, entries, tmp_path, [gap])
-    assert data["open"] == 0 and data["mats"][0]["findings"][0]["closed"]
+    entries = close(entries, {"day": 1, "mat": 2, "video": "v", "first": 450}, True)
+    data = page(t, s, entries, tmp_path)
+    assert data["open"] == 0 and data["mats"][0]["strays"][0]["closed"]
     assert data["mats"][0]["contests"][1]["decision"] == "wrong"  # not found: no link
-    assert close(entries, {"day": 1, "mat": 2, "finding": str(gap)}, False) == entries[:1]
+    assert close(entries, {"day": 1, "mat": 2, "video": "v", "first": 450}, False) == entries[:1]
 
 
 def test_the_labels_say_how_the_links_were_found(tmp_path):

@@ -227,22 +227,24 @@ Followed from `docs/import.md`, so every import is done the same way. In short:
   Tournaments to check come first, newest first; checked ones last.
 * **Open cases** are the ones the user has to decide, each until it has a decision:
   * a contest a reading found doubtful (clock never started, hajime not seen, not seen at all...);
-  * a passage a reading left out;
-  * a finding of `check`.
+  * a passage a reading left out.
+  `check`'s findings are not cases (2026-12-23): they tell the plan to read with, not something
+  the user can fix; what they cause shows on the contests themselves.
 * **Every open case can be closed from the page**:
   * a contest: right (O), link here (L), or **not found (X)**: checked, no start found, **no link**
     rather than a wrong one (`"wrong": true`, as today);
-  * a passage left out: dealt with (whatever was done about its contest);
-  * a finding: dealt with (corrected, or nothing to do).
+  * a passage left out: dealt with (whatever was done about its contest).
   A closed case leaves the count; it stays shown in its mat, marked as closed.
+* **Each mat has two lists** (2026-12-23): "to check" (its open cases) and every contest in order.
+  A passage left out is told on its contest's row ("board seen: … ← used · …") and closes with it;
+  one whose contest is not on the mat is a row of its own in "to check". No list of passages apart.
 * **A link to the tournament's JudoManager page** (its general page, not a contest's), to look at
   its draws and results when a case needs it.
 * **"Tournament checked"**, a button in the tournament, when the user's samples are done:
   `{"checked": "<date>"}` in its corrections file. Open cases left then are left on purpose.
-* Closing a passage or a finding is also written in the corrections file, so the state survives
-  a new `match`: `{"closed": {"day": 1, "mat": 2, "finding": "<its text>"}}` or `{"closed": {"day": 1,
-  "mat": 2, "video": "<id>", "first": 1234}}` for a passage. A passage whose contest is decided is
-  closed with it.
+* Closing a passage is also written in the corrections file, so the state survives a new `match`:
+  `{"closed": {"day": 1, "mat": 2, "video": "<id>", "first": 1234}}`. A passage whose contest is
+  decided is closed with it.
 
 ### Method labels (2026-12-23)
 
@@ -269,7 +271,8 @@ with the parameter that changes the result. A tournament has as many as were use
 * `{"checked": "<date and time>"}` in the corrections file marks the tournament checked.
 * Each tournament shows **the links the site will have**, computed as export computes them, with
   their source: JudoManager, JudoManager shifted by a correction, read on the video, set by hand.
-* `check`'s findings for the tournament come first, each with a link to where to look.
+* `check`'s findings for each mat come first, as information in plain Italian (grey, no button, not
+  counted): what they mean for the links, so a doubtful contest near them is understood.
 * What a reading found (clock seen, passages left out, winner read) is shown when `starts.json`
   has it, as today; C's tournaments simply have none.
 

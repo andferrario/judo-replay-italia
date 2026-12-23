@@ -42,7 +42,7 @@
   .near a { color: var(--blue); cursor: pointer; margin-right: 10px; }
   .count { color: var(--muted); font-weight: normal; }
   .badge.src { background: #eef2f8; color: var(--muted); }
-  .findings { background: #fdf3e1; border: 1px solid #f1dcb2; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; font-size: 13px; }
+  .findings { background: #f1f3f6; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; font-size: 13px; }
   .findings div + div { margin-top: 4px; }
   #back { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
   #index { max-width: 760px; margin: 16px auto; padding: 0 16px; }
@@ -128,24 +128,14 @@ function render() {
   if (m.findings.length) {
     const f = document.createElement("div");
     f.className = "findings";
-    m.findings.forEach(x => {
-      const d = document.createElement("div");
-      d.className = x.closed ? "closed" : "";
-      d.innerHTML = `⚠ ${x.text}<button>${x.closed ? "riapri" : "sistemato"}</button>`;
-      d.querySelector("button").onclick = () =>
-        closeCase(x, { day: m.day, mat: m.mat, finding: x.text });
-      f.appendChild(d);
-    });
+    f.innerHTML = m.findings.map(x => `<div>ℹ︎ ${x}</div>`).join("");
     list.appendChild(f);
   }
   const doubtful = m.contests.map((c, i) => [c, i]).filter(([c]) => c.doubt);
-  section(list, `Da controllare <span class="count">${doubtful.length}</span>`, doubtful);
-  if (m.strays.length) {
-    const h = document.createElement("h2");
-    h.innerHTML = `Avvistamenti scartati <span class="count">${m.strays.length}</span>`;
-    list.appendChild(h);
-    m.strays.forEach(s => list.appendChild(strayRow(s, m)));
-  }
+  // A passage left out is told on its contest's row; only one with no contest on this mat has a row of its own.
+  const lone = m.strays.filter(s => s.i == null);
+  section(list, `Da controllare <span class="count">${doubtful.length + lone.length}</span>`, doubtful);
+  lone.forEach(s => list.appendChild(strayRow(s, m)));
   section(list, `Tutti gli incontri <span class="count">${m.contests.length}</span>`, m.contests.map((c, i) => [c, i]));
   if (current != null) mark(current);
 }
@@ -173,38 +163,23 @@ async function saveNote(c, text) {
 const won = w => w ? ` (vince <b>${w}</b>)` : "";
 const pair = c => c ? `${c.white} – ${c.blue}` : "";
 
-// A run of sightings left out, told plainly: where the board was seen, and why it was not used.
+// A run of sightings left out whose contest is not on this mat: where the board was seen, and
+// between which contests it falls. (One whose contest is here is told on that contest's row.)
 function strayRow(s, m) {
-  const c = s.i != null ? m.contests[s.i] : null;
   let story = `Tabellone visto da <a data-video="${s.video}" data-go="${s.first}">${mmss(s.first)}</a> a ${mmss(s.last)}${won(s.winner)}.`;
-  if (c && c.seen) {
-    story += ` Non usato: l'incontro è già abbinato al passaggio da
-      <a data-video="${c.seen_video}" data-go="${c.seen[0]}">${mmss(c.seen[0])}</a> a ${mmss(c.seen[1])}${won(c.seen_winner)},
-      link ${mmss(c.start)}. Scegli tu: i tasti qui sotto valgono per l'incontro.`;
-  } else if (s.between) {
+  if (s.between) {
     const [a, b] = s.between;
     story += ` Cade tra ${a ? pair(a) : "l'inizio del video"} e ${b ? pair(b) : "la fine del video"}:
       fuori dall'ordine di JudoManager.`;
   }
   const r = document.createElement("div");
-  r.className = "row" + (c && c.decision ? " done-" + c.decision : "") + (!c && s.closed ? " closed" : "");
+  r.className = "row" + (s.closed ? " closed" : "");
   r.innerHTML = `<span class="at">${mmss(s.first)}</span>
     <div class="who"><b>${s.white}</b> – <b>${s.blue}</b><div class="sub">${s.round}</div><div class="near">${story}</div></div>
-    ${c ? acts(c) : `<button class="close" data-close="1">${s.closed ? "riapri" : "sistemato"}</button>`}`;
+    <button class="close" data-close="1">${s.closed ? "riapri" : "sistemato"}</button>`;
   r.onclick = e => {
-    const v = e.target.dataset.v, go = e.target.dataset.go;
-    if (e.target.dataset.n && s.i != null) {  // the note of a contest is written on its own row
-      const own = rows().find(x => +x.dataset.i === s.i);
-      if (own) { own.querySelector(".note").hidden = false; own.scrollIntoView({ block: "center" }); own.querySelector("textarea").focus(); }
-      return;
-    }
-    if (e.target.dataset.close) {
-      closeCase(s, { day: m.day, mat: m.mat, video: s.video, first: s.first });
-      return;
-    }
-    if (s.i != null) select(s.i, false);
-    if (v) decide(s.i, v);
-    else play(go != null ? e.target.dataset.video : s.video, go != null ? +go : s.first);
+    if (e.target.dataset.close) closeCase(s, { day: m.day, mat: m.mat, video: s.video, first: s.first });
+    else play(e.target.dataset.go != null ? e.target.dataset.video : s.video, +(e.target.dataset.go ?? s.first));
   };
   return r;
 }
@@ -287,7 +262,7 @@ function play(video, second) {
   }
 }
 
-// Close a finding or a passage left out (it leaves the open count), or open it again.
+// Close a passage left out (it leaves the open count), or open it again.
 async function closeCase(item, c) {
   item.closed = !item.closed;
   await fetch(`/close?t=${slug}`, { method: "POST", body: JSON.stringify({ case: c, closed: item.closed }) });

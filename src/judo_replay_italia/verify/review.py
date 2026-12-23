@@ -93,8 +93,7 @@ def page_data(t: Tournament, starts_data: dict | None, entries: list[dict],
         left_out = [_stray(s, rows) for s in strays.get((day, mat), [])]
         for s in left_out:
             s["closed"] = {"day": day, "mat": mat, "video": s["video"], "first": s["first"]} in closed
-        said = [{"text": str(f), "closed": {"day": day, "mat": mat, "finding": str(f)} in closed}
-                for f in findings if (f.day, f.mat) == (day, mat)]
+        said = [told(f) for f in findings if (f.day, f.mat) == (day, mat)]
         m = {"day": day, "mat": mat, "contests": rows, "strays": left_out, "findings": said}
         m["open"] = _open(m)
         mats.append(m)
@@ -106,11 +105,26 @@ def page_data(t: Tournament, starts_data: dict | None, entries: list[dict],
 
 
 def _open(m: dict) -> int:
-    """A mat's cases still to decide: doubtful contests, passages left out that name no contest of
-    the mat (the others close with their contest), findings."""
+    """A mat's cases still to decide: doubtful contests, and passages left out that name no contest
+    of the mat (the others close with their contest). ``check``'s findings are information, not cases."""
     return (sum(r["doubt"] and not r.get("decision") for r in m["contests"])
-            + sum(s["i"] is None and not s["closed"] for s in m["strays"])
-            + sum(not f["closed"] for f in m["findings"]))
+            + sum(s["i"] is None and not s["closed"] for s in m["strays"]))
+
+
+def told(f: checks.Finding) -> str:
+    """A finding of ``check`` as the page tells it: what it means for the links, in Italian."""
+    n = f.seconds
+    return {
+        checks.Kind.GAP: f"Il video perde {n} s di diretta: i link presi dagli orari di JudoManager dopo quel punto "
+                         f"possono essere in ritardo di circa {n} s. Quelli letti dal video non ne risentono.",
+        checks.Kind.OUTSIDE: (f"{n} incontri hanno" if n > 1 else "Un incontro ha")
+                             + " l'orario di JudoManager fuori dal video: da quell'orario non avrebbe"
+                             + ("ro" if n > 1 else "") + " un link.",
+        checks.Kind.UNRELIABLE: f"{n} incontri iniziano a meno di {checks.MIN_GAP} s dal precedente: "
+                                "gli orari di JudoManager di questo tatami non sono affidabili.",
+        checks.Kind.NO_VIDEO: "Il tatami ha incontri ma nessun video: nessun link.",
+        checks.Kind.NO_START: "Il video non ha l'orario d'inizio: i suoi incontri non si possono collocare.",
+    }[f.kind]
 
 
 def labels(t: Tournament, starts_data: dict | None, entries: list[dict],
@@ -169,7 +183,7 @@ def mark_checked(entries: list[dict], when: str | None) -> list[dict]:
 
 
 def close(entries: list[dict], case: dict, closed: bool) -> list[dict]:
-    """The hand corrections with ``case`` (a finding or a passage left out) closed, or open again."""
+    """The hand corrections with ``case`` (a passage left out) closed, or open again."""
     return [e for e in entries if e.get("closed") != case] + ([{"closed": case}] if closed else [])
 
 
