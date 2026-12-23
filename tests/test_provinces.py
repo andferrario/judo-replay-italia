@@ -1,5 +1,4 @@
 from judo_replay_italia.provinces import province_from_club_code
-from judo_replay_italia.tournament import athlete
 
 
 def test_province_from_club_code():
@@ -9,15 +8,6 @@ def test_province_from_club_code():
     assert province_from_club_code("JUDO CLUB") == ""
     assert province_from_club_code("03XX2853-UNKNOWN") == ""
     assert province_from_club_code("") == ""
-
-
-def test_athlete_carries_province_and_region():
-    a = athlete({
-        "givenName": "ADA", "familyName": "Esempio",
-        "club": {"name": "03CO2853-CIRCOLO GDF", "intName": "CIRCOLO GDF CO"},
-        "region": {"name": "LOM", "nameOfficial": "Lombardia"},
-    })
-    assert (a.name, a.club, a.province, a.region) == ("Ada ESEMPIO", "CIRCOLO GDF CO", "Como", "Lombardia")
 
 
 def test_every_province_has_a_region():

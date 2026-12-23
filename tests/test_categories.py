@@ -1,15 +1,14 @@
 import json
+from dataclasses import replace
 
 from judo_replay_italia.categories import views
-from judo_replay_italia.judomanager import Competition
 from judo_replay_italia.tournament import (
     Athlete,
+    Bye,
     Category,
     Contest,
     Placing,
     Tournament,
-    categories_of,
-    placings_of,
 )
 
 A, B, C, D = (Athlete(n, "CLUB") for n in ("Anna ROSSI", "Bea BIANCHI", "Carla VERDI", "Dora NERI"))
@@ -45,23 +44,11 @@ def test_official_ranking_wins_over_derived_one():
     assert [(r.place, r.name) for r in v.ranking] == [(1, "Bea BIANCHI"), (5, "Dora NERI")]
 
 
-def test_categories_and_placings_from_judomanager():
-    wc = lambda name, order, age, age_order: {  # noqa: E731
-        "officialName": name, "orderNumber": order, "ageCategory": {"name": age, "orderNumber": age_order}}
-    comp = Competition(1, "t", "T", "", "", "", [], contests=[
-        {"weightCategory": wc("-52 kg", 2, "Seniors - Female", 2)},
-        {"weightCategory": wc("-60 kg", 1, "Seniors - Male", 1)},
-        {"weightCategory": wc("-48 kg", 1, "Seniors - Female", 2)},
-    ], results=[
-        {"place": 1, "person": {"givenName": "ANNA", "familyName": "Rossi", "club": None},
-         "club": {"name": "03MI1448-JUDO CLUB", "intName": None},
-         "weightCategory": wc("-52 kg", 2, "Seniors - Female", 2)},
-        {"place": None, "person": None, "weightCategory": wc("-52 kg", 2, "Seniors - Female", 2)},
-    ])
-    assert [(c.age, c.name) for c in categories_of(comp)] == [
-        ("Seniors - Male", "-60 kg"), ("Seniors - Female", "-48 kg"), ("Seniors - Female", "-52 kg")]
-    (p,) = placings_of(comp)
-    assert (p.place, p.athlete.name, p.athlete.club) == (1, "Anna ROSSI", "JUDO CLUB")
+def test_the_draw_has_the_byes_among_the_contests():
+    t = tournament([replace(CONTESTS[3], fight=2, pool=1)])
+    t.byes = [Bye("Seniors - Female", "-52 kg", "1/16", fight=1, pool=1, athlete=A)]
+    (v,) = views(t)
+    assert [(e.fight, e.blue is None) for e in v.draw] == [(1, True), (2, False)]
 
 
 def test_load_files_saved_before_categories_existed(tmp_path):

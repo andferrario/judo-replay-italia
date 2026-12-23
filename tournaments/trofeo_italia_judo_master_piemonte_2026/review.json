@@ -1,0 +1,30 @@
+{
+ "hidden": false,
+ "checked": "2026-12-23T12:18",
+ "methods": [
+  "SCAN_FULL_5"
+ ],
+ "info": [
+  {"day": 1, "mat": 2, "info": "The video is frozen for its first 59 minutes: only the scoreboard runs. Links there lead to a still picture."}
+ ],
+ "ok": [
+  {"white": "Daniel LOMBARDO", "blue": "Marco DI CUGNO", "round": "round 1"},
+  {"white": "Denis BORODIN", "blue": "Michael AMATO", "round": "round 1"},
+  {"white": "Massimo GUAZZONE", "blue": "Davide CAPRA", "round": "round 2"},
+  {"white": "Massimo GUAZZONE", "blue": "Davide CAPRA", "round": "round 1"},
+  {"white": "Federica FARAONE", "blue": "Maria Elisa BALDERI", "round": "round 1"},
+  {"white": "Cristina MAGINI", "blue": "Melissa Sara LAZZARI", "round": "round 1"},
+  {"white": "Cristina MAGINI", "blue": "Melissa Sara LAZZARI", "round": "round 2"},
+  {"white": "Rosanna DELL'ACCIO", "blue": "Francesca GARDINI", "round": "round 1"},
+  {"white": "Melissa CICUTO", "blue": "Giorgia NOVERO", "round": "round 2"},
+  {"white": "Francesco PORCELLONI", "blue": "Vincenzo BARRETTA", "round": "round 2"},
+  {"white": "Luca Bruno Matteo MINUTO", "blue": "Davide BRONZIN", "round": "quarter-final"},
+  {"white": "Vito COSTANZA", "blue": "Gabriele CARMINATI", "round": "bronze"},
+  {"white": "Ruslan CANTIR", "blue": "Giovanni Rosario DELL'AQUILA", "round": "final"},
+  {"white": "Massimo LAURENZI", "blue": "Luca SPECCHIA", "round": "round 1"},
+  {"white": "Simone STINCA", "blue": "Alessio MELONI", "round": "round 2"},
+  {"white": "Valerio ROMEO", "blue": "Gianluca ZORZI", "round": "round 1"},
+  {"white": "Valerio ROMEO", "blue": "Gianluca ZORZI", "round": "round 3"}
+ ],
+ "closed": []
+}

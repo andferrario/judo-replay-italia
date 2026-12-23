@@ -1,7 +1,8 @@
 """Client for the JudoManager portal data API.
 
 This is the API the public portal (portal.judomanager.com) calls from the browser. It is not
-documented and may change without notice; everything that depends on its shape lives here.
+documented and may change without notice; everything that depends on its shape lives in this package:
+here how it is asked, in ``mapper`` what its answers mean.
 """
 
 from __future__ import annotations
@@ -11,11 +12,13 @@ from dataclasses import dataclass, field
 
 import requests
 
+from ..source import SourceError
+
 API = "https://datav2.judomanager.com/api/"
 _SLUG = re.compile(r"judomanager\.com/competition/([^/?#]+)")
 
 
-class JudoManagerError(RuntimeError):
+class JudoManagerError(SourceError):
     pass
 
 

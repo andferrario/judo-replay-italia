@@ -15,11 +15,10 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from . import corrections
 from .athletes import records
 from .categories import views
 from .clubs import regions
-from .timing import starts as video_starts
+from .saved import SavedTournament
 from .tournament import Tournament
 
 VERSION = 2
@@ -42,7 +41,7 @@ def _public(obj) -> dict:
 
 
 def tournament_data(t: Tournament) -> dict:
-    """One tournament, as its page needs it. Apply the corrections to ``t`` first."""
+    """One tournament, as its page needs it, from what the site shows of it (``SavedTournament.final``)."""
     recs = records(t)
     return {
         "version": VERSION,
@@ -74,16 +73,9 @@ def index_data(tournaments: list[dict]) -> dict:
     }
 
 
-def export(folders: list[Path], out: Path) -> list[dict]:
-    """Write the data of the tournaments saved in ``folders`` into ``out``; returns them."""
-    data = []
-    for folder in folders:
-        t = Tournament.load(folder / "tournament.json")
-        if corrections.hidden(folder / corrections.FILE):
-            continue
-        corrections.apply(t, folder / corrections.FILE,
-                          measured=lambda t, starts=folder / "starts.json": video_starts.apply(t, starts))
-        data.append(tournament_data(t))
+def export(saved: list[SavedTournament], out: Path) -> list[dict]:
+    """Write the data of the ``saved`` tournaments into ``out``, but for the hidden ones; returns them."""
+    data = [tournament_data(s.final()[0]) for s in saved if not s.review().hidden]
     (out / "tournaments").mkdir(parents=True, exist_ok=True)
     for d in data:
         _write(out / "tournaments" / f"{d['slug']}.json", d)

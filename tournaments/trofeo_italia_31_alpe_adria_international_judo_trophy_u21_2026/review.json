@@ -1,0 +1,16 @@
+{
+ "hidden": false,
+ "checked": "2026-12-23T12:26",
+ "methods": [
+  "SCAN_FULL_5"
+ ],
+ "info": [],
+ "ok": [
+  {"white": "Edoardo VALLINO", "blue": "Alessandro VALLINO", "round": "bronze"},
+  {"white": "Aaron Isaac Serse FRAZZINI", "blue": "Kimy POTOČNIK", "round": "rep-final"},
+  {"white": "Samuele CATALANO", "blue": "Jacopo SCARPA", "round": "bronze"},
+  {"white": "Andrea LASPINA", "blue": "Leonardo ANDREAZZOLI", "round": "1/32"},
+  {"white": "Davide NIOLA", "blue": "Leonardo PIO", "round": "1/16"}
+ ],
+ "closed": []
+}

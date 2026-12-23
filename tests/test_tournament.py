@@ -1,146 +1,80 @@
 from datetime import datetime, timezone
 
-import pytest
-
-from judo_replay_italia.judomanager import Competition, JudoManagerError, slug_from_url
 from judo_replay_italia.tournament import (
     LEAD_SECONDS,
+    Athlete,
+    Category,
+    Contest,
+    ContestId,
     Tournament,
     Video,
-    athlete,
-    build,
-    club_name,
     offset_in_video,
-    parse_utc,
-    videos_of,
+    place,
 )
 
 START = datetime(2026, 11, 8, 7, 57, 54, tzinfo=timezone.utc).timestamp()
 
 
-def person(pid, given, family, club="03MI1448-JUDO CLUB", int_name=None):
-    return {"idPerson": pid, "givenName": given, "familyName": family,
-            "club": {"name": club, "intName": int_name}}
+def at(time):
+    return datetime.fromisoformat(f"2026-11-08T{time}+00:00")
 
 
-def contest(**kw):
-    base = {
-        "bye": False, "idFragment": 2, "mat": 3, "ytId": "VID3", "timeStart": "2026-11-08T08:00:15",
-        "duration": 120, "roundName": "1/32", "idWinner": 1,
-        "weightCategory": {"officialName": "-63 kg", "ageCategory": {"name": "Seniors - Female"}},
-        "personWhite": person(1, "MARIA", "Rossi"), "personBlue": person(2, "Lucia", "BIANCHI"),
-    }
-    return {**base, **kw}
+def contest(time="08:00:15", video="VID3", mat=3, white="Maria ROSSI", blue="Lucia BIANCHI", **kw):
+    """A contest as a source gives it: no point in the video."""
+    fields = {"winner": "white", "walkover": time is None, "fight": 1, **kw}
+    return Contest(day=2, mat=mat, video_id=video, time_utc=at(time).isoformat() if time else None, offset=None,
+                   age="Seniors - Female", category="-63 kg", round="1/32", white=Athlete(white), blue=Athlete(blue),
+                   **fields)
 
 
-def competition(contests):
-    fragments = [
-        {"idFragment": 1, "day": 1, "mats": [{"mat": 3, "externalVideoId": "VID1"}]},
-        {"idFragment": 2, "day": 2, "mats": [{"mat": 3, "externalVideoId": "VID3"},
-                                             {"mat": 4, "externalVideoId": None}]},
-    ]
-    return Competition(7356, "a2_2026", "A2", "Rome", "2026-11-07", "2026-11-08", fragments, contests)
+def tournament(*contests):
+    return Tournament("a2_2026", "A2", "Rome", "2026-11-07", "2026-11-08", "https://results.example/a2_2026",
+                      videos=[Video("VID3", 2, 3, stream_start=START, duration=19789)], contests=list(contests),
+                      categories=[Category("Seniors - Female", "-63 kg")])
 
 
-def test_slug_from_url():
-    url = "https://portal.judomanager.com/competition/campionato_italiano_assoluto_a2_2026/watch"
-    assert slug_from_url(url) == "campionato_italiano_assoluto_a2_2026"
-    assert slug_from_url("some_slug_2026") == "some_slug_2026"
-    with pytest.raises(JudoManagerError):
-        slug_from_url("https://example.com/not/judomanager")
-
-
-def test_parse_utc_with_and_without_z():
-    assert parse_utc("2026-11-08T08:00:15") == parse_utc("2026-11-08T08:00:15Z")
-    assert parse_utc(None) is None
+def placed(*contests):
+    t = tournament(*contests)
+    place(t)
+    return t
 
 
 def test_offset_in_video():
     video = Video("VID3", 2, 3, stream_start=START, duration=19789)
-    t = parse_utc("2026-11-08T08:00:15")
-    assert offset_in_video(t, video) == 141 - LEAD_SECONDS
-    assert offset_in_video(parse_utc("2026-11-08T07:57:58"), video) == 0  # just after the stream start
-    assert offset_in_video(parse_utc("2026-11-08T07:00:00"), video) is None  # before the recording
-    assert offset_in_video(parse_utc("2026-11-09T07:00:00"), video) is None  # after it
-    assert offset_in_video(t, Video("VID3", 2, 3)) is None  # stream start unknown
+    assert offset_in_video(at("08:00:15"), video) == 141 - LEAD_SECONDS
+    assert offset_in_video(at("07:57:58"), video) == 0  # just after the stream start
+    assert offset_in_video(at("07:00:00"), video) is None  # before the recording
+    assert offset_in_video(at("23:00:00"), video) is None  # after it
+    assert offset_in_video(at("08:00:15"), Video("VID3", 2, 3)) is None  # stream start unknown
 
 
-def test_athlete_and_club_names():
-    assert athlete(person(1, "ANNA vittoria", "Rossi")).name == "Anna Vittoria ROSSI"
-    assert athlete(person(145957, "Anna", "Rossi")).person_id == 145957
-    assert club_name({"name": "03MI1448-ISAO OKANO", "intName": None}) == "ISAO OKANO"
-    assert club_name({"name": "03MI1448-ISAO OKANO", "intName": "ISAO OKANO CLUB"}) == "ISAO OKANO CLUB"
-
-
-def test_videos_of_skips_mats_without_video():
-    videos = videos_of(competition([]))
-    assert [(v.video_id, v.day, v.mat) for v in videos] == [("VID1", 1, 3), ("VID3", 2, 3)]
-
-
-def test_build_places_contests_and_flags_walkovers():
-    comp = competition([
-        contest(),
-        contest(timeStart=None, duration=0, idWinner=2),  # walkover
-        contest(bye=True),  # bye: not a contest
-        contest(ytId=None, mat=4),  # mat without a video
-    ])
-    videos = videos_of(comp)
-    videos[1].stream_start, videos[1].duration = START, 19789
-    t = build(comp, videos, source="test")
-
-    assert len(t.contests) == 3
-    fought, walkover, no_video = sorted(t.contests, key=lambda c: (c.mat, c.walkover))
-    assert (fought.day, fought.mat, fought.offset, fought.winner) == (2, 3, 131, "white")
-    assert fought.white.name == "Maria ROSSI" and fought.category == "-63 kg"
+def test_place_gives_each_contest_its_point_of_the_video():
+    t = placed(contest(), contest(time=None), contest(video="", mat=4))
+    fought, walkover, no_video = t.contests
+    assert fought.offset == 131
     assert t.link(fought) == "https://www.youtube.com/watch?v=VID3&t=131s"
-    assert walkover.walkover and walkover.offset is None and walkover.winner == "blue"
+    assert walkover.offset is None
     assert no_video.video_id == "" and t.link(no_video) is None
 
 
-def test_build_drops_stale_copies_of_a_contest():
-    code = {"contestCodeLong": "a1_2026_0001_m_0090_0010"}
-    comp = competition([
-        contest(**code, timeStart=None, duration=None, idWinner=None),  # stale copy from the draw
-        contest(**code),  # the contest actually fought
-        contest(contestCodeLong="other", timeStart=None, duration=None, idWinner=None),  # not decided yet
-    ])
-    t = build(comp, videos_of(comp), source="test")
+def test_place_uses_the_restarted_stream_of_the_same_mat():
+    # The source links VID3, which stopped at 08:57; the broadcast went on in VID3B from 09:11.
+    t = tournament(contest(), contest(time="09:30:00"))
+    t.videos[0].duration = 3600
+    t.videos.append(Video("VID3B", day=2, mat=3, stream_start=START + 4400, duration=3600))
+    place(t)
+    early, late = t.contests
+    assert (early.video_id, early.offset) == ("VID3", 131)
+    assert (late.video_id, late.offset) == ("VID3B", int(at("09:30:00").timestamp() - (START + 4400)) - LEAD_SECONDS)
 
-    assert [(c.time_utc is not None, c.walkover) for c in t.contests] == [(True, False), (False, True)]
+
+def test_a_contest_is_the_same_whatever_its_time_and_names():
+    moved = contest(time="09:00:00", white="Marta ROSSI")
+    assert contest().id == moved.id == ContestId("Seniors - Female", "-63 kg", 1)
+    assert contest().id != contest(fight=2).id
 
 
 def test_save_and_load(tmp_path):
-    comp = competition([contest(personWhite=person(1, "X", "</script><b>"))])
-    t = build(comp, videos_of(comp), source="test")
+    t = placed(contest(white="X </script><b>"))
     t.save(tmp_path / "tournament.json")
     assert Tournament.load(tmp_path / "tournament.json") == t
-
-
-def test_build_keeps_fight_numbers_pools_and_byes():
-    comp = competition([
-        contest(fightNo=2, pool=1),
-        contest(bye=True, fightNo=1, pool=1, personBlue=None),  # Maria goes through without an opponent
-    ])
-    t = build(comp, videos_of(comp), source="test")
-
-    assert [(c.fight, c.pool) for c in t.contests] == [(2, 1)]
-    assert [(b.fight, b.pool, b.round, b.athlete.name) for b in t.byes] == [(1, 1, "1/32", "Maria ROSSI")]
-
-    from judo_replay_italia.categories import views
-    from judo_replay_italia.tournament import Category
-    t.categories = [Category("Seniors - Female", "-63 kg")]
-    draw = views(t)[0].draw
-    assert [(e.fight, e.blue is None) for e in draw] == [(1, True), (2, False)]
-
-
-def test_build_uses_the_restarted_stream_of_the_same_mat():
-    # JudoManager links VID3, which stopped at 09:00; the broadcast went on in VID3B from 09:10.
-    comp = competition([contest(), contest(timeStart="2026-11-08T09:30:00")])
-    videos = videos_of(comp) + [Video("VID3B", day=2, mat=3)]
-    videos[1].stream_start, videos[1].duration = START, 3600
-    videos[2].stream_start, videos[2].duration = START + 4400, 3600
-    t = build(comp, videos, source="test")
-    early, late = sorted(t.contests, key=lambda c: c.time_utc)
-    assert (early.video_id, early.offset) == ("VID3", 131)
-    expected = int(parse_utc("2026-11-08T09:30:00").timestamp() - (START + 4400)) - LEAD_SECONDS
-    assert (late.video_id, late.offset) == ("VID3B", expected)

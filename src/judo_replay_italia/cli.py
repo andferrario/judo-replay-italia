@@ -5,13 +5,15 @@ from __future__ import annotations
 import argparse
 import shlex
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
 
-from . import __version__, checks, corrections, export
-from .judomanager import JudoManagerError, fetch
-from .tournament import Tournament, Video, build, videos_of
+from . import __version__, checks
+from .export import export
+from .importer import import_tournament
+from .judomanager import JudoManager
+from .saved import SavedError, SavedTournament, all_in
+from .source import SourceError
 from .youtube import stream_info
 
 
@@ -70,6 +72,18 @@ def main(argv: list[str] | None = None) -> int:
     p_notes.add_argument("--notes", type=Path, default=NOTES, help=f"where the notes are (default: {NOTES})")
 
     args = parser.parse_args(argv)
+    try:
+        return _run(args, sys.argv[1:] if argv is None else argv)
+    except (SourceError, SavedError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+
+
+def _run(args: argparse.Namespace, argv: list[str]) -> int:
+    if args.command == "fetch":
+        return _fetch(args.url, args.out, args.refresh_videos)
+    if args.command == "export":
+        return _export(args.tournaments, args.out)
     if args.command == "check":
         return _check(args.tournaments, args.slugs)
     if args.command == "review":
@@ -77,63 +91,39 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "notes":
         return _notes(args.notes, args.slugs)
     if args.command == "match":
-        return _match(args.tournaments / args.slug, args.work / args.slug)
-    if args.command == "read":
-        try:
-            mats = [(int(d), int(m)) for d, m in (x.split(":") for x in args.mat)]
-        except ValueError:
-            print("Error: --mat is DAY:MAT, as 1:3", file=sys.stderr)
-            return 1
-        again = "judoreplay " + shlex.join(sys.argv[1:] if argv is None else argv)
-        return _read(args.tournaments / args.slug / "tournament.json", args.plan, mats, args.per_hour, args.work,
-                     args.at_once, again, args.open_through)
-    if args.command == "export":
-        folders = sorted(p.parent for p in args.tournaments.glob("*/tournament.json"))
-        try:
-            data = export.export(folders, args.out)
-        except corrections.CorrectionError as e:
-            print(f"Error: {e}", file=sys.stderr)
-            return 1
-        print(f"{len(data)} tournaments written to {args.out.resolve()}")
-        return 0
-
+        return _match(SavedTournament(args.tournaments / args.slug), args.work / args.slug)
     try:
-        comp = fetch(args.url)
-    except JudoManagerError as e:
-        print(f"Error: {e}", file=sys.stderr)
+        mats = [(int(d), int(m)) for d, m in (x.split(":") for x in args.mat)]
+    except ValueError:
+        print("Error: --mat is DAY:MAT, as 1:3", file=sys.stderr)
         return 1
-    folder = args.out / comp.slug
-    print(f"{comp.title} ({comp.date_from}) – {len(comp.contests)} contests")
+    return _read(SavedTournament(args.tournaments / args.slug), args.plan, mats, args.per_hour, args.work,
+                 args.at_once, "judoreplay " + shlex.join(argv), args.open_through)
 
-    videos = videos_of(comp)
-    try:
-        extra = corrections.extra_videos(folder / corrections.FILE)
-    except corrections.CorrectionError as e:
-        print(f"Error: {e}", file=sys.stderr)
-        return 1
-    videos += [v for v in extra if v.video_id not in {w.video_id for w in videos}]
-    _resolve_streams(videos, folder / "tournament.json", refresh=args.refresh_videos)
 
-    t = build(comp, videos, source=args.url)
-    new = not (folder / "tournament.json").exists()
-    t.save(folder / "tournament.json")
-    if new:  # a new import stays off the site until the user shows it from the review page
-        corrections.hide(folder / corrections.FILE)
-    placed = sum(c.offset is not None for c in t.contests)
-    walkovers = sum(c.walkover for c in t.contests)
-    print(f"  {len(t.contests)} contests, {placed} placed in a video, {walkovers} walkovers")
-    print(f"Saved: {(folder / 'tournament.json').resolve()}"
-          + ("\nHidden from the site: show it from the review page (`judoreplay review`)." if new else ""))
+def _fetch(link: str, tournaments: Path, refresh_videos: bool) -> int:
+    done = import_tournament(JudoManager(), link, tournaments, stream_info, refresh_videos,
+                             warn=lambda line: print(line, file=sys.stderr))
+    contests = done.tournament.contests
+    placed = sum(c.offset is not None for c in contests)
+    walkovers = sum(c.walkover for c in contests)
+    print(f"  {len(contests)} contests, {placed} placed in a video, {walkovers} walkovers")
+    print(f"Saved: {done.saved.path.resolve()}"
+          + ("\nHidden from the site: show it from the review page (`judoreplay review`)." if done.new else ""))
+    return 0
+
+
+def _export(tournaments: Path, out: Path) -> int:
+    data = export(all_in(tournaments), out)
+    print(f"{len(data)} tournaments written to {out.resolve()}")
     return 0
 
 
 def _check(folder: Path, slugs: list[str]) -> int:
-    paths = [folder / s / "tournament.json" for s in slugs] or sorted(folder.glob("*/tournament.json"))
-    for path in paths:
-        if not path.exists():
-            print(f"Error: no saved tournament at {path}", file=sys.stderr)
-            return 1
-        t = Tournament.load(path)
+    for saved in [SavedTournament(folder / s) for s in slugs] or all_in(folder):
+        if not saved.exists():
+            return _not_saved(saved)
+        t = saved.imported()
         findings = checks.check(t)
         print(f"{t.slug}: {len(findings) or 'no'} finding{'s' * (len(findings) != 1)}")
         for f in findings:
@@ -144,11 +134,16 @@ def _check(folder: Path, slugs: list[str]) -> int:
     return 0
 
 
+def _not_saved(saved: SavedTournament) -> int:
+    print(f"Error: no saved tournament at {saved.path}", file=sys.stderr)
+    return 1
+
+
 NOTES = Path(".verify/notes")  # the review page's notes: on this computer only
 PAUSED = 2  # exit code of `read` when YouTube refused: nothing to fix, resume later with the same command
 
 
-def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, work: Path, at_once: int,
+def _read(saved: SavedTournament, plan: str, mats: list[tuple[int, int]], per_hour: float, work: Path, at_once: int,
           again: str, open_through: str | None = None) -> int:
     from .timing import plans
     from .timing.isolated import IsolatedReader
@@ -171,11 +166,10 @@ def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, w
             return 1
         open_pictures = partial(YouTubePictures, open_from=address)
         print(f"Opening the videos through {open_through} ({address})", flush=True)
-    if not path.exists():
-        print(f"Error: no saved tournament at {path}", file=sys.stderr)
-        return 1
-    t = Tournament.load(path)
-    t.videos += corrections.day_videos(path.with_name(corrections.FILE))
+    if not saved.exists():
+        return _not_saved(saved)
+    t = saved.imported()
+    t.videos += saved.day_videos()
     missing = mats_without_video(t)
     if missing:
         for day, mat in missing:
@@ -202,25 +196,18 @@ def _read(path: Path, plan: str, mats: list[tuple[int, int]], per_hour: float, w
     return 1 if failed else 0
 
 
-def _match(folder: Path, work: Path) -> int:
+def _match(saved: SavedTournament, work: Path) -> int:
     from collections import Counter
     from datetime import datetime
 
-    from .timing import starts
     from .timing.match import match_tournament
     from .timing.read import done_marker, done_method
     from .timing.readings import ReadingsFile
 
-    if not (folder / "tournament.json").exists():
-        print(f"Error: no saved tournament at {folder}", file=sys.stderr)
-        return 1
-    t = Tournament.load(folder / "tournament.json")
-    mat_videos: dict[tuple[int, int], list[str]] = {}
-    for v in sorted(t.videos, key=lambda v: (v.day, v.mat, v.stream_start or float("inf"))):
-        mat_videos.setdefault((v.day, v.mat), []).append(v.video_id)
-    day_videos: dict[int, list[str]] = {}
-    for v in corrections.day_videos(folder / corrections.FILE):
-        day_videos.setdefault(v.day, []).append(v.video_id)
+    if not saved.exists():
+        return _not_saved(saved)
+    t = saved.imported()
+    mat_videos, day_videos = saved.videos_to_match()
     every = [v for ids in [*mat_videos.values(), *day_videos.values()] for v in ids]
     unread = [v for v in every if not (work / f"{v}.jsonl").exists()]
     if unread:
@@ -236,14 +223,14 @@ def _match(folder: Path, work: Path) -> int:
         print(f"Error: no broadcast scoreboard found in {', '.join(no_board)}: nothing written", file=sys.stderr)
         return 1
     slots = {**mat_videos, **{(d, 0): ids for d, ids in day_videos.items()}}
-    starts.write(folder / "starts.json", results, slots, {s: done_method(work, *s) for s in slots},
-                 datetime.now().isoformat(timespec="minutes"))
+    path = saved.save_starts(results, slots, {s: done_method(work, *s) for s in slots},
+                             datetime.now().isoformat(timespec="minutes"))
     for r in results:
         if r.timed:
             how = Counter(x.how for x in r.timed)
             print(f"day {r.day} mat {r.mat}: {len(r.timed)} contests: "
                   + ", ".join(f"{n} {k}" for k, n in how.most_common()) + f"; {len(r.strays)} left out")
-    print(f"Saved: {(folder / 'starts.json').resolve()}")
+    print(f"Saved: {path.resolve()}")
     return 0
 
 
@@ -265,40 +252,13 @@ def _review(tournaments: Path, port: int, notes_dir: Path) -> int:
 
     server = serve(tournaments, port, notes_dir)
     # "localhost", not 127.0.0.1: YouTube refuses to embed some videos in a page served from a bare IP.
-    print(f"Review page: http://localhost:{port}/  (decisions go to {tournaments}/<slug>/{corrections.FILE}; Ctrl-C to stop)",
+    print(f"Review page: http://localhost:{port}/  (decisions go to {tournaments}/<slug>/; Ctrl-C to stop)",
           flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         pass
     return 0
-
-
-def _resolve_streams(videos: list[Video], saved: Path, refresh: bool) -> None:
-    """Fill each video's stream start and end, reusing values saved by a previous run."""
-    known = {}
-    if saved.exists() and not refresh:
-        known = {v.video_id: v for v in Tournament.load(saved).videos if v.stream_start}
-    todo = []
-    for v in videos:
-        if v.video_id in known:
-            k = known[v.video_id]
-            v.title, v.stream_start, v.stream_end, v.duration = k.title, k.stream_start, k.stream_end, k.duration
-        else:
-            todo.append(v)
-
-    def resolve(v: Video) -> None:
-        try:
-            info = stream_info(v.video_id)
-        except Exception as e:  # a private or deleted video must not stop the others
-            print(f"  day {v.day} mat {v.mat}: cannot read video {v.video_id} ({e})", file=sys.stderr)
-            return
-        v.title, v.stream_start, v.stream_end, v.duration = info.title, info.start, info.end, info.duration
-        state = "ok" if info.start else "no stream start time"
-        print(f"  day {v.day} mat {v.mat}: {v.video_id} {state}")
-
-    with ThreadPoolExecutor(4) as pool:
-        list(pool.map(resolve, todo))
 
 
 if __name__ == "__main__":

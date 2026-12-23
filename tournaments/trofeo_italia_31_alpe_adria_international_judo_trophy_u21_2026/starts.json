@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "mats": [
   {
    "day": 1,
@@ -10,11 +10,12 @@
    "no_scoreboard": [],
    "contests": [
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 3,
      "white": "Matteo POGGI",
      "blue": "Alessandro Francesco MALATESTA",
      "round": "1/128",
-     "time": "2026-01-25T08:01:07+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 284,
@@ -48,11 +49,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 13,
      "white": "Brendon D'AQUILA",
      "blue": "Giorgi SIMONISHVILI",
      "round": "1/128",
-     "time": "2026-01-25T08:10:24+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 842,
@@ -86,11 +88,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 19,
      "white": "Enrico BELLINZANI",
      "blue": "Youssef MSALMI",
      "round": "1/128",
-     "time": "2026-01-25T08:15:19+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 1136,
@@ -124,11 +127,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 23,
      "white": "Thomas COLAONI",
      "blue": "Alessandro Ignazio VIRGILIO",
      "round": "1/128",
-     "time": "2026-01-25T08:21:18+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 1494,
@@ -162,11 +166,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 27,
      "white": "Davide GORRARA",
      "blue": "Pietro CRESTI",
      "round": "1/128",
-     "time": "2026-01-25T08:23:35+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 1633,
@@ -200,11 +205,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 65,
      "white": "Gabriele PICCOLO",
      "blue": "Vlad CIOBANU",
      "round": "1/64",
-     "time": "2026-01-25T08:26:34+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 1811,
@@ -238,11 +244,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 66,
      "white": "Matteo POGGI",
      "blue": "Brandon MILAZZO",
      "round": "1/64",
-     "time": "2026-01-25T08:27:50+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 1888,
@@ -276,11 +283,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 67,
      "white": "Luca ZAMBONI",
      "blue": "Matteo RIGHETTO",
      "round": "1/64",
-     "time": "2026-01-25T08:34:32+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 2289,
@@ -314,11 +322,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 68,
      "white": "Emanuele Zeqiu LASAGNA",
      "blue": "Gianluca SPANU",
      "round": "1/64",
-     "time": "2026-01-25T08:41:17+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 2698,
@@ -352,11 +361,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 69,
      "white": "Matteo DI LORENZO",
      "blue": "Edoardo MENTASTI",
      "round": "1/64",
-     "time": "2026-01-25T08:43:32+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 2830,
@@ -390,11 +400,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 70,
      "white": "Davide LOMBARDI",
      "blue": "Edoardo ULIVIERI",
      "round": "1/64",
-     "time": "2026-01-25T08:48:43+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 3139,
@@ -428,11 +439,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 71,
      "white": "Giorgi SIMONISHVILI",
      "blue": "Tommaso GHITTI",
      "round": "1/64",
-     "time": "2026-01-25T08:50:24+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 3241,
@@ -466,11 +478,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 72,
      "white": "Luca MANCINI",
      "blue": "Vid VALANT",
      "round": "1/64",
-     "time": "2026-01-25T08:56:19+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 3597,
@@ -504,11 +517,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 73,
      "white": "Jacopo SCARPA",
      "blue": "Francesco DAL DOSSO",
      "round": "1/64",
-     "time": "2026-01-25T08:58:01+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 3698,
@@ -542,11 +556,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 75,
      "white": "Matteo GIROTTI",
      "blue": "Ariel David FEKETE",
      "round": "1/64",
-     "time": "2026-01-25T09:05:17+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 4135,
@@ -580,11 +595,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 76,
      "white": "Alessandro Ignazio VIRGILIO",
      "blue": "Massimo TEOLI",
      "round": "1/64",
-     "time": "2026-01-25T09:15:24+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 4740,
@@ -618,11 +634,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 77,
      "white": "Eric MEROLA",
      "blue": "Ibrahim MESSAOUD",
      "round": "1/64",
-     "time": "2026-01-25T09:26:45+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 5422,
@@ -656,11 +673,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 78,
      "white": "Pietro CRESTI",
      "blue": "Tommaso PAROLINI",
      "round": "1/64",
-     "time": "2026-01-25T09:29:03+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 5559,
@@ -694,11 +712,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 79,
      "white": "Simone SCIACCA",
      "blue": "Cristian FAZIO",
      "round": "1/64",
-     "time": "2026-01-25T09:30:10+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 5626,
@@ -732,11 +751,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 80,
      "white": "Pasquale ROMEO",
      "blue": "Aaron MULLER",
      "round": "1/64",
-     "time": "2026-01-25T09:36:04+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 5981,
@@ -770,11 +790,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 97,
      "white": "Gabriele PICCOLO",
      "blue": "Matteo POGGI",
      "round": "1/32",
-     "time": "2026-01-25T09:37:44+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 6080,
@@ -808,11 +829,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 98,
      "white": "Luca ZAMBONI",
      "blue": "Emanuele Zeqiu LASAGNA",
      "round": "1/32",
-     "time": "2026-01-25T09:44:18+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 6474,
@@ -842,11 +864,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 99,
      "white": "Matteo DI LORENZO",
      "blue": "Edoardo ULIVIERI",
      "round": "1/32",
-     "time": "2026-01-25T09:49:42+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 6798,
@@ -880,11 +903,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 100,
      "white": "Giorgi SIMONISHVILI",
      "blue": "Vid VALANT",
      "round": "1/32",
-     "time": "2026-01-25T09:51:29+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 6908,
@@ -918,11 +942,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 101,
      "white": "Jacopo SCARPA",
      "blue": "Youssef MSALMI",
      "round": "1/32",
-     "time": "2026-01-25T09:58:56+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 7353,
@@ -956,11 +981,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 102,
      "white": "Ariel David FEKETE",
      "blue": "Massimo TEOLI",
      "round": "1/32",
-     "time": "2026-01-25T10:06:12+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 7788,
@@ -994,11 +1020,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 103,
      "white": "Eric MEROLA",
      "blue": "Pietro CRESTI",
      "round": "1/32",
-     "time": "2026-01-25T10:09:45+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 8002,
@@ -1032,11 +1059,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 104,
      "white": "Cristian FAZIO",
      "blue": "Aaron MULLER",
      "round": "1/32",
-     "time": "2026-01-25T10:16:24+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 8401,
@@ -1070,11 +1098,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 113,
      "white": "Gabriele PICCOLO",
      "blue": "Emanuele Zeqiu LASAGNA",
      "round": "1/16",
-     "time": "2026-01-25T10:21:29+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 8705,
@@ -1108,11 +1137,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 114,
      "white": "Matteo DI LORENZO",
      "blue": "Vid VALANT",
      "round": "1/16",
-     "time": "2026-01-25T10:27:02+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 9038,
@@ -1146,11 +1176,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 115,
      "white": "Jacopo SCARPA",
      "blue": "Ariel David FEKETE",
      "round": "1/16",
-     "time": "2026-01-25T10:33:37+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 9436,
@@ -1184,11 +1215,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 116,
      "white": "Eric MEROLA",
      "blue": "Aaron MULLER",
      "round": "1/16",
-     "time": "2026-01-25T10:39:04+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 9761,
@@ -1222,11 +1254,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 121,
      "white": "Gabriele PICCOLO",
      "blue": "Vid VALANT",
      "round": "quarter-final",
-     "time": "2026-01-25T10:42:49+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 9984,
@@ -1256,11 +1289,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 122,
      "white": "Jacopo SCARPA",
      "blue": "Aaron MULLER",
      "round": "quarter-final",
-     "time": "2026-01-25T10:52:13+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 10549,
@@ -1294,11 +1328,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 2,
      "white": "Francesco GAMBUZZA",
      "blue": "Mattia ZUCCHI",
      "round": "1/32",
-     "time": "2026-01-25T11:01:02+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 11080,
@@ -1332,11 +1367,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 8,
      "white": "Yuri Marcus MARTIN",
      "blue": "Pietro ANTONINI",
      "round": "1/32",
-     "time": "2026-01-25T11:03:13+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 11209,
@@ -1370,11 +1406,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 129,
      "white": "Vlad CIOBANU",
      "blue": "Matteo POGGI",
      "round": "rep-round 2",
-     "time": "2026-01-25T11:06:56+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 11435,
@@ -1408,11 +1445,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 130,
      "white": "Francesco DAL DOSSO",
      "blue": "Youssef MSALMI",
      "round": "rep-round 2",
-     "time": "2026-01-25T11:09:12+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 11568,
@@ -1446,11 +1484,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 17,
      "white": "Leonardo COPAT",
      "blue": "Francesco GAMBUZZA",
      "round": "1/16",
-     "time": "2026-01-25T11:17:43+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 12080,
@@ -1484,11 +1523,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 18,
      "white": "Gabriele MARTINONE",
      "blue": "Tommaso BELLEI",
      "round": "1/16",
-     "time": "2026-01-25T11:19:14+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 12171,
@@ -1522,11 +1562,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 133,
      "white": "Matteo POGGI",
      "blue": "Emanuele Zeqiu LASAGNA",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:22:37+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 12373,
@@ -1560,11 +1601,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 134,
      "white": "Francesco DAL DOSSO",
      "blue": "Ariel David FEKETE",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:24:47+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 12504,
@@ -1598,11 +1640,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 19,
      "white": "Matteo SCHIAVON",
      "blue": "Mircea CASCAVAL",
      "round": "1/16",
-     "time": "2026-01-25T11:28:43+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "not_seen",
      "video": null,
      "start": null,
@@ -1612,11 +1655,12 @@
      "clocks": []
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 20,
      "white": "Enrico Ilie MIROGLIO",
      "blue": "Pietro ANTONINI",
      "round": "1/16",
-     "time": "2026-01-25T11:29:36+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "started",
      "video": "AD40kzRe16g",
      "start": 12820,
@@ -1634,11 +1678,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 137,
      "white": "Matteo POGGI",
      "blue": "Vid VALANT",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:30:33+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 12849,
@@ -1672,11 +1717,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 138,
      "white": "Ariel David FEKETE",
      "blue": "Aaron MULLER",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:34:43+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 13099,
@@ -1710,11 +1756,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 141,
      "white": "Gabriele PICCOLO",
      "blue": "Jacopo SCARPA",
      "round": "semi-final",
-     "time": "2026-01-25T11:36:07+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 13184,
@@ -1748,11 +1795,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 25,
      "white": "Leonardo COPAT",
      "blue": "Tommaso BELLEI",
      "round": "quarter-final",
-     "time": "2026-01-25T11:43:00+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 13599,
@@ -1786,11 +1834,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 26,
      "white": "Matteo SCHIAVON",
      "blue": "Enrico Ilie MIROGLIO",
      "round": "quarter-final",
-     "time": "2026-01-25T11:46:02+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 13779,
@@ -1820,11 +1869,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 143,
      "white": "Vid VALANT",
      "blue": "Ariel David FEKETE",
      "round": "rep-final",
-     "time": "2026-01-25T11:51:52+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 14128,
@@ -1858,11 +1908,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 145,
      "white": "Vid VALANT",
      "blue": "Cristian ATTANASI",
      "round": "bronze",
-     "time": "2026-01-25T12:04:03+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 14861,
@@ -1896,11 +1947,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 146,
      "white": "Samuele CATALANO",
      "blue": "Jacopo SCARPA",
      "round": "bronze",
-     "time": "2026-01-25T12:23:38+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 16036,
@@ -1934,11 +1986,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 33,
      "white": "Francesco GAMBUZZA",
      "blue": "Tommaso BELLEI",
      "round": "rep-round 2",
-     "time": "2026-01-25T12:27:04+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 16241,
@@ -1972,11 +2025,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 34,
      "white": "Mircea CASCAVAL",
      "blue": "Enrico Ilie MIROGLIO",
      "round": "rep-round 2",
-     "time": "2026-01-25T12:32:28+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 16567,
@@ -2010,11 +2064,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 37,
      "white": "Leonardo COPAT",
      "blue": "Matteo SCHIAVON",
      "round": "semi-final",
-     "time": "2026-01-25T12:37:14+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 16853,
@@ -2048,11 +2103,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 39,
      "white": "Francesco GAMBUZZA",
      "blue": "Enrico Ilie MIROGLIO",
      "round": "rep-final",
-     "time": "2026-01-25T12:47:14+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 17452,
@@ -2086,11 +2142,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 41,
      "white": "Enrico Ilie MIROGLIO",
      "blue": "Niccolo' TAMBURINI",
      "round": "bronze",
-     "time": "2026-01-25T13:00:04+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 18221,
@@ -2124,11 +2181,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 42,
      "white": "Federico CERULLO",
      "blue": "Matteo SCHIAVON",
      "round": "bronze",
-     "time": "2026-01-25T13:02:49+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 18387,
@@ -2162,11 +2220,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 43,
      "white": "Leonardo COPAT",
      "blue": "Alex MARTIN",
      "round": "final",
-     "time": "2026-01-25T13:05:30+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 18547,
@@ -2200,11 +2259,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 2,
      "white": "Ludovica STORIONE",
      "blue": "Alice BELTRANO",
      "round": "1/16",
-     "time": "2026-01-25T13:16:31+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 19209,
@@ -2238,11 +2298,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 6,
      "white": "Beatrice IVALDI",
      "blue": "Clio SPONZA",
      "round": "1/16",
-     "time": "2026-01-25T13:20:39+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 19456,
@@ -2276,11 +2337,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-44 kg",
+     "fight": 1,
      "white": "Giulia PISATURO",
      "blue": "Sofia LONGO",
      "round": "round 1",
-     "time": "2026-01-25T13:25:26+00:00",
-     "category": "-44 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 19743,
@@ -2314,11 +2376,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-44 kg",
+     "fight": 2,
      "white": "Alice LIETI",
      "blue": "Claudia GUSMINI",
      "round": "round 1",
-     "time": "2026-01-25T13:33:47+00:00",
-     "category": "-44 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 20245,
@@ -2352,11 +2415,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 10,
      "white": "Margot CORSI",
      "blue": "Francesca NESE",
      "round": "quarter-final",
-     "time": "2026-01-25T13:35:59+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 20378,
@@ -2390,11 +2454,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 11,
      "white": "Sara SALVADORI",
      "blue": "Beatrice IVALDI",
      "round": "quarter-final",
-     "time": "2026-01-25T13:37:24+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 20464,
@@ -2428,11 +2493,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 12,
      "white": "Angelica CASAFINA",
      "blue": "Chiara CESANA",
      "round": "quarter-final",
-     "time": "2026-01-25T13:52:06+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 21345,
@@ -2466,11 +2532,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-44 kg",
+     "fight": 3,
      "white": "Sofia LONGO",
      "blue": "Claudia GUSMINI",
      "round": "round 2",
-     "time": "2026-01-25T13:57:48+00:00",
-     "category": "-44 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 21684,
@@ -2504,11 +2571,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-44 kg",
+     "fight": 4,
      "white": "Alice LIETI",
      "blue": "Giulia PISATURO",
      "round": "round 2",
-     "time": "2026-01-25T14:02:27+00:00",
-     "category": "-44 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 21965,
@@ -2542,11 +2610,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-44 kg",
+     "fight": 5,
      "white": "Alice LIETI",
      "blue": "Sofia LONGO",
      "round": "round 3",
-     "time": "2026-01-25T14:26:12+00:00",
-     "category": "-44 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 23388,
@@ -2580,11 +2649,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-44 kg",
+     "fight": 6,
      "white": "Giulia PISATURO",
      "blue": "Claudia GUSMINI",
      "round": "round 3",
-     "time": "2026-01-25T14:30:10+00:00",
-     "category": "-44 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 23626,
@@ -2618,11 +2688,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 17,
      "white": "Ludovica STORIONE",
      "blue": "Margot CORSI",
      "round": "semi-final",
-     "time": "2026-01-25T14:33:15+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 23811,
@@ -2656,11 +2727,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 18,
      "white": "Sara SALVADORI",
      "blue": "Chiara CESANA",
      "round": "semi-final",
-     "time": "2026-01-25T14:36:21+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 23997,
@@ -2694,11 +2766,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 19,
      "white": "Alice BELTRANO",
      "blue": "Francesca NESE",
      "round": "rep-final",
-     "time": "2026-01-25T14:38:58+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 24153,
@@ -2732,11 +2805,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 20,
      "white": "Beatrice IVALDI",
      "blue": "Angelica CASAFINA",
      "round": "rep-final",
-     "time": "2026-01-25T14:49:46+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 24803,
@@ -2770,11 +2844,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 21,
      "white": "Francesca NESE",
      "blue": "Sara SALVADORI",
      "round": "bronze",
-     "time": "2026-01-25T15:06:09+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 25784,
@@ -2808,11 +2883,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 22,
      "white": "Beatrice IVALDI",
      "blue": "Margot CORSI",
      "round": "bronze",
-     "time": "2026-01-25T15:13:16+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 26212,
@@ -2846,11 +2922,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-48 kg",
+     "fight": 23,
      "white": "Ludovica STORIONE",
      "blue": "Chiara CESANA",
      "round": "final",
-     "time": "2026-01-25T15:21:48+00:00",
-     "category": "-48 kg U21 - Female",
      "how": "hajime",
      "video": "AD40kzRe16g",
      "start": 26724,
@@ -2886,11 +2963,12 @@
    ],
    "strays": [
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 146,
      "white": "Samuele CATALANO",
      "blue": "Jacopo SCARPA",
      "round": "bronze",
-     "time": "2026-01-25T12:23:38+00:00",
-     "category": "-73 kg U21 - Male",
      "video": "AD40kzRe16g",
      "first": 15380.067,
      "last": 15385.067,
@@ -2907,11 +2985,12 @@
    "no_scoreboard": [],
    "contests": [
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 34,
      "white": "Francesco DANIEL",
      "blue": "Luca TONIZZO",
      "round": "1/128",
-     "time": "2026-01-25T08:01:11+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 289,
@@ -2937,11 +3016,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 42,
      "white": "Louis Vincent GRAF",
      "blue": "Alfredo DE LUCA",
      "round": "1/128",
-     "time": "2026-01-25T08:08:51+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 746,
@@ -2975,11 +3055,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 53,
      "white": "Elia FERIOLI",
      "blue": "Riccardo CASELLA",
      "round": "1/128",
-     "time": "2026-01-25T08:12:05+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 941,
@@ -3013,11 +3094,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 59,
      "white": "Dejan PIJUNOVIC",
      "blue": "Théo MATT",
      "round": "1/128",
-     "time": "2026-01-25T08:18:04+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 1298,
@@ -3051,11 +3133,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 63,
      "white": "Gabriele BRIVIO",
      "blue": "Niko MAIR",
      "round": "1/128",
-     "time": "2026-01-25T08:25:18+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 1733,
@@ -3089,11 +3172,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 81,
      "white": "Lorenzo ROAGNA",
      "blue": "Luca TONIZZO",
      "round": "1/64",
-     "time": "2026-01-25T08:27:06+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 1840,
@@ -3127,11 +3211,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 82,
      "white": "Alberto MERICO",
      "blue": "Michele TEORA",
      "round": "1/64",
-     "time": "2026-01-25T08:31:07+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 2082,
@@ -3165,11 +3250,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 83,
      "white": "Cristian BIFFI",
      "blue": "Ivan MENEGHINI",
      "round": "1/64",
-     "time": "2026-01-25T08:37:30+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 2464,
@@ -3203,11 +3289,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 85,
      "white": "Cristian ATTANASI",
      "blue": "Alfredo DE LUCA",
      "round": "1/64",
-     "time": "2026-01-25T08:46:17+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 2992,
@@ -3241,11 +3328,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 86,
      "white": "Pietro SINIGAGLIA",
      "blue": "Yuri ZHAO",
      "round": "1/64",
-     "time": "2026-01-25T08:49:52+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 3207,
@@ -3279,11 +3367,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 87,
      "white": "Pietro COLTRINARI",
      "blue": "Pietro FALAVIGNA",
      "round": "1/64",
-     "time": "2026-01-25T08:57:44+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 3678,
@@ -3317,11 +3406,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 88,
      "white": "Maksym PASLAVSKYY",
      "blue": "Giovanni CRAIGHERO",
      "round": "1/64",
-     "time": "2026-01-25T09:05:00+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 4115,
@@ -3355,11 +3445,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 89,
      "white": "Francesco MARTINELLI",
      "blue": "Pietro TOSCHI",
      "round": "1/64",
-     "time": "2026-01-25T09:06:49+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 4224,
@@ -3393,11 +3484,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 91,
      "white": "Elia FERIOLI",
      "blue": "Alex TRUGLIO",
      "round": "1/64",
-     "time": "2026-01-25T09:10:25+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 4440,
@@ -3431,11 +3523,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 92,
      "white": "Fran MECILOŠEK",
      "blue": "Tiziano FIORELLI",
      "round": "1/64",
-     "time": "2026-01-25T09:12:49+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 4584,
@@ -3469,11 +3562,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 93,
      "white": "Samuele CATALANO",
      "blue": "Andrea BOSCHI",
      "round": "1/64",
-     "time": "2026-01-25T09:14:59+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 4714,
@@ -3507,11 +3601,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 94,
      "white": "Théo MATT",
      "blue": "Alessio CUCCU",
      "round": "1/64",
-     "time": "2026-01-25T09:16:47+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "started",
      "video": "jxf3aAe-ma8",
      "start": 4815,
@@ -3537,11 +3632,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 95,
      "white": "Teo SAMMARTANO",
      "blue": "Lorenzo GIANAZZA",
      "round": "1/64",
-     "time": "2026-01-25T09:18:18+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 4913,
@@ -3575,11 +3671,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 96,
      "white": "Gabriele BRIVIO",
      "blue": "Matteo BORCHETTO",
      "round": "1/64",
-     "time": "2026-01-25T09:21:50+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 5124,
@@ -3609,11 +3706,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 105,
      "white": "Lorenzo ROAGNA",
      "blue": "Alberto MERICO",
      "round": "1/32",
-     "time": "2026-01-25T09:24:27+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 5281,
@@ -3647,11 +3745,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 106,
      "white": "Ivan MENEGHINI",
      "blue": "Gianmaria FIALDINI",
      "round": "1/32",
-     "time": "2026-01-25T09:25:40+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 5354,
@@ -3685,11 +3784,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 107,
      "white": "Cristian ATTANASI",
      "blue": "Yuri ZHAO",
      "round": "1/32",
-     "time": "2026-01-25T09:33:31+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 5826,
@@ -3723,11 +3823,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 108,
      "white": "Pietro FALAVIGNA",
      "blue": "Maksym PASLAVSKYY",
      "round": "1/32",
-     "time": "2026-01-25T09:36:38+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 6012,
@@ -3761,11 +3862,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 109,
      "white": "Francesco MARTINELLI",
      "blue": "Thomas CHIERICI",
      "round": "1/32",
-     "time": "2026-01-25T09:44:51+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 6505,
@@ -3799,11 +3901,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 110,
      "white": "Elia FERIOLI",
      "blue": "Fran MECILOŠEK",
      "round": "1/32",
-     "time": "2026-01-25T09:46:23+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 6598,
@@ -3837,11 +3940,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 111,
      "white": "Samuele CATALANO",
      "blue": "Alessio CUCCU",
      "round": "1/32",
-     "time": "2026-01-25T09:47:54+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 6688,
@@ -3875,11 +3979,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 112,
      "white": "Teo SAMMARTANO",
      "blue": "Gabriele BRIVIO",
      "round": "1/32",
-     "time": "2026-01-25T09:54:40+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 7094,
@@ -3913,11 +4018,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 117,
      "white": "Lorenzo ROAGNA",
      "blue": "Ivan MENEGHINI",
      "round": "1/16",
-     "time": "2026-01-25T09:59:07+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 7362,
@@ -3951,11 +4057,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 118,
      "white": "Cristian ATTANASI",
      "blue": "Pietro FALAVIGNA",
      "round": "1/16",
-     "time": "2026-01-25T10:02:15+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 7549,
@@ -3989,11 +4096,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 119,
      "white": "Thomas CHIERICI",
      "blue": "Fran MECILOŠEK",
      "round": "1/16",
-     "time": "2026-01-25T10:08:13+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 7909,
@@ -4027,11 +4135,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 120,
      "white": "Samuele CATALANO",
      "blue": "Gabriele BRIVIO",
      "round": "1/16",
-     "time": "2026-01-25T10:10:31+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 8046,
@@ -4065,11 +4174,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 123,
      "white": "Lorenzo ROAGNA",
      "blue": "Cristian ATTANASI",
      "round": "quarter-final",
-     "time": "2026-01-25T10:20:01+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 8616,
@@ -4103,11 +4213,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 124,
      "white": "Fran MECILOŠEK",
      "blue": "Samuele CATALANO",
      "round": "quarter-final",
-     "time": "2026-01-25T10:29:53+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 9207,
@@ -4141,11 +4252,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 12,
      "white": "Alex MARTIN",
      "blue": "Federico CERULLO",
      "round": "1/32",
-     "time": "2026-01-25T10:32:38+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 9373,
@@ -4179,11 +4291,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 16,
      "white": "Nikoloz TURDZELADZE",
      "blue": "Zakaria BOUDJELLA",
      "round": "1/32",
-     "time": "2026-01-25T10:41:23+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 9897,
@@ -4217,11 +4330,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 131,
      "white": "Alfredo DE LUCA",
      "blue": "Yuri ZHAO",
      "round": "rep-round 2",
-     "time": "2026-01-25T10:42:22+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 9957,
@@ -4255,11 +4369,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 132,
      "white": "Tiziano FIORELLI",
      "blue": "Elia FERIOLI",
      "round": "rep-round 2",
-     "time": "2026-01-25T10:43:36+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 10032,
@@ -4293,11 +4408,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 21,
      "white": "Artem KHABATIUK",
      "blue": "Riccardo NOLLI",
      "round": "1/16",
-     "time": "2026-01-25T10:46:47+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 10224,
@@ -4331,11 +4447,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 22,
      "white": "Lorenzo LO GRASSO",
      "blue": "Alex MARTIN",
      "round": "1/16",
-     "time": "2026-01-25T10:52:36+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 10569,
@@ -4369,11 +4486,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 135,
      "white": "Alfredo DE LUCA",
      "blue": "Pietro FALAVIGNA",
      "round": "rep-round 3",
-     "time": "2026-01-25T10:54:09+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 10663,
@@ -4407,11 +4525,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 136,
      "white": "Elia FERIOLI",
      "blue": "Thomas CHIERICI",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:05:19+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 11334,
@@ -4445,11 +4564,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 23,
      "white": "Niccolo' TAMBURINI",
      "blue": "Manuel MONETA",
      "round": "1/16",
-     "time": "2026-01-25T11:14:49+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 11904,
@@ -4483,11 +4603,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 24,
      "white": "Mattia ROSSI",
      "blue": "Nikoloz TURDZELADZE",
      "round": "1/16",
-     "time": "2026-01-25T11:15:38+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 11952,
@@ -4521,11 +4642,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 139,
      "white": "Pietro FALAVIGNA",
      "blue": "Lorenzo ROAGNA",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:19:40+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 12194,
@@ -4559,11 +4681,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 140,
      "white": "Thomas CHIERICI",
      "blue": "Samuele CATALANO",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:26:08+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 12582,
@@ -4589,11 +4712,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 142,
      "white": "Cristian ATTANASI",
      "blue": "Fran MECILOŠEK",
      "round": "semi-final",
-     "time": "2026-01-25T11:28:37+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 12731,
@@ -4627,11 +4751,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 27,
      "white": "Riccardo NOLLI",
      "blue": "Alex MARTIN",
      "round": "quarter-final",
-     "time": "2026-01-25T11:41:45+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 13520,
@@ -4661,11 +4786,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 28,
      "white": "Niccolo' TAMBURINI",
      "blue": "Mattia ROSSI",
      "round": "quarter-final",
-     "time": "2026-01-25T11:52:30+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 14164,
@@ -4699,11 +4825,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-73 kg",
+     "fight": 144,
      "white": "Lorenzo ROAGNA",
      "blue": "Samuele CATALANO",
      "round": "rep-final",
-     "time": "2026-01-25T11:58:04+00:00",
-     "category": "-73 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 14501,
@@ -4737,11 +4864,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 31,
      "white": "Federico CERULLO",
      "blue": "Lorenzo LO GRASSO",
      "round": "rep-round 1",
-     "time": "2026-01-25T12:08:35+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 15131,
@@ -4771,11 +4899,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 35,
      "white": "Federico CERULLO",
      "blue": "Riccardo NOLLI",
      "round": "rep-round 2",
-     "time": "2026-01-25T12:19:08+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 15764,
@@ -4809,11 +4938,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 36,
      "white": "Manuel MONETA",
      "blue": "Mattia ROSSI",
      "round": "rep-round 2",
-     "time": "2026-01-25T12:24:40+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 16096,
@@ -4847,11 +4977,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 38,
      "white": "Alex MARTIN",
      "blue": "Niccolo' TAMBURINI",
      "round": "semi-final",
-     "time": "2026-01-25T12:25:40+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 16159,
@@ -4885,11 +5016,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-90 kg",
+     "fight": 40,
      "white": "Federico CERULLO",
      "blue": "Mattia ROSSI",
      "round": "rep-final",
-     "time": "2026-01-25T12:38:52+00:00",
-     "category": "-90 kg U21 - Male",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 16947,
@@ -4923,11 +5055,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 2,
      "white": "Francesca CASCIARO",
      "blue": "Sofia GUION",
      "round": "1/16",
-     "time": "2026-01-25T13:16:59+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 19235,
@@ -4961,11 +5094,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 3,
      "white": "Ilenia LO TUFO",
      "blue": "Camilla PICCOLO",
      "round": "1/16",
-     "time": "2026-01-25T13:22:21+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 19557,
@@ -4999,11 +5133,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 4,
      "white": "Gaia NASTASI",
      "blue": "Federica COSTA",
      "round": "1/16",
-     "time": "2026-01-25T13:29:33+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 19989,
@@ -5037,11 +5172,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 5,
      "white": "Iulia AIROLA GRANACI",
      "blue": "Ilaria MANZONI",
      "round": "1/16",
-     "time": "2026-01-25T13:32:08+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 20144,
@@ -5067,11 +5203,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 6,
      "white": "Emma NASTASI",
      "blue": "Ginevra ALOISE",
      "round": "1/16",
-     "time": "2026-01-25T13:33:39+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 20234,
@@ -5105,11 +5242,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 7,
      "white": "Angelica TAIT",
      "blue": "Elisabetta BARILI",
      "round": "1/16",
-     "time": "2026-01-25T13:35:05+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 20320,
@@ -5139,11 +5277,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 8,
      "white": "Sara BURACCHI",
      "blue": "Matilda MARIELLO",
      "round": "1/16",
-     "time": "2026-01-25T13:37:08+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 20443,
@@ -5177,11 +5316,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "+78 kg",
+     "fight": 1,
      "white": "Martina CRESCI",
      "blue": "Sara POSTIGLIONE",
      "round": "round 1",
-     "time": "2026-01-25T13:40:39+00:00",
-     "category": "+78 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 20654,
@@ -5215,11 +5355,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "+78 kg",
+     "fight": 2,
      "white": "Eva COSTNER",
      "blue": "Valeria Luisa Maria LANDOLFA",
      "round": "round 1",
-     "time": "2026-01-25T13:51:07+00:00",
-     "category": "+78 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 21282,
@@ -5253,11 +5394,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 9,
      "white": "Jennifer MACIS",
      "blue": "Sofia GUION",
      "round": "quarter-final",
-     "time": "2026-01-25T13:53:37+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 21431,
@@ -5291,11 +5433,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 10,
      "white": "Ilenia LO TUFO",
      "blue": "Gaia NASTASI",
      "round": "quarter-final",
-     "time": "2026-01-25T14:03:40+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 22034,
@@ -5329,11 +5472,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 11,
      "white": "Iulia AIROLA GRANACI",
      "blue": "Emma NASTASI",
      "round": "quarter-final",
-     "time": "2026-01-25T14:05:47+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 22162,
@@ -5359,11 +5503,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 12,
      "white": "Angelica TAIT",
      "blue": "Matilda MARIELLO",
      "round": "quarter-final",
-     "time": "2026-01-25T14:08:20+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 22314,
@@ -5397,11 +5542,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "+78 kg",
+     "fight": 3,
      "white": "Sara POSTIGLIONE",
      "blue": "Valeria Luisa Maria LANDOLFA",
      "round": "round 2",
-     "time": "2026-01-25T14:10:34+00:00",
-     "category": "+78 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 22447,
@@ -5435,11 +5581,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "+78 kg",
+     "fight": 4,
      "white": "Eva COSTNER",
      "blue": "Martina CRESCI",
      "round": "round 2",
-     "time": "2026-01-25T14:11:52+00:00",
-     "category": "+78 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 22527,
@@ -5473,11 +5620,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 13,
      "white": "Francesca CASCIARO",
      "blue": "Jennifer MACIS",
      "round": "rep-round 1",
-     "time": "2026-01-25T14:15:54+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 22768,
@@ -5511,11 +5659,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 14,
      "white": "Camilla PICCOLO",
      "blue": "Gaia NASTASI",
      "round": "rep-round 1",
-     "time": "2026-01-25T14:27:36+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 23469,
@@ -5549,11 +5698,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 15,
      "white": "Ilaria MANZONI",
      "blue": "Emma NASTASI",
      "round": "rep-round 1",
-     "time": "2026-01-25T14:34:16+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 23869,
@@ -5587,11 +5737,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 16,
      "white": "Sara BURACCHI",
      "blue": "Angelica TAIT",
      "round": "rep-round 1",
-     "time": "2026-01-25T14:36:27+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 24000,
@@ -5625,11 +5776,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "+78 kg",
+     "fight": 5,
      "white": "Eva COSTNER",
      "blue": "Sara POSTIGLIONE",
      "round": "round 3",
-     "time": "2026-01-25T14:41:11+00:00",
-     "category": "+78 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 24285,
@@ -5663,11 +5815,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "+78 kg",
+     "fight": 6,
      "white": "Martina CRESCI",
      "blue": "Valeria Luisa Maria LANDOLFA",
      "round": "round 3",
-     "time": "2026-01-25T14:48:58+00:00",
-     "category": "+78 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 24754,
@@ -5701,11 +5854,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 17,
      "white": "Sofia GUION",
      "blue": "Ilenia LO TUFO",
      "round": "semi-final",
-     "time": "2026-01-25T14:50:24+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 24837,
@@ -5739,11 +5893,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 18,
      "white": "Iulia AIROLA GRANACI",
      "blue": "Matilda MARIELLO",
      "round": "semi-final",
-     "time": "2026-01-25T14:58:15+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "not_seen",
      "video": null,
      "start": null,
@@ -5753,11 +5908,12 @@
      "clocks": []
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 19,
      "white": "Francesca CASCIARO",
      "blue": "Camilla PICCOLO",
      "round": "rep-final",
-     "time": "2026-01-25T15:00:17+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 25432,
@@ -5791,11 +5947,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 20,
      "white": "Emma NASTASI",
      "blue": "Angelica TAIT",
      "round": "rep-final",
-     "time": "2026-01-25T15:07:44+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 25878,
@@ -5829,11 +5986,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 21,
      "white": "Francesca CASCIARO",
      "blue": "Matilda MARIELLO",
      "round": "bronze",
-     "time": "2026-01-25T15:29:53+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 27209,
@@ -5867,11 +6025,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 22,
      "white": "Angelica TAIT",
      "blue": "Ilenia LO TUFO",
      "round": "bronze",
-     "time": "2026-01-25T15:33:35+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 27435,
@@ -5905,11 +6064,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-52 kg",
+     "fight": 23,
      "white": "Sofia GUION",
      "blue": "Iulia AIROLA GRANACI",
      "round": "final",
-     "time": "2026-01-25T15:41:53+00:00",
-     "category": "-52 kg U21 - Female",
      "how": "hajime",
      "video": "jxf3aAe-ma8",
      "start": 27929,
@@ -5954,11 +6114,12 @@
    "no_scoreboard": [],
    "contests": [
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 2,
      "white": "Gioele SARTORELLI",
      "blue": "Simone FIORE",
      "round": "1/32",
-     "time": "2026-01-25T08:01:10+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 271,
@@ -5992,11 +6153,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 3,
      "white": "Giordano Bruno MUNARI",
      "blue": "Tommaso COLOTTA",
      "round": "1/32",
-     "time": "2026-01-25T08:03:21+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 401,
@@ -6030,11 +6192,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 4,
      "white": "Claudio LAZZARI LOPEZ",
      "blue": "Arsen Martino BOSCARATO",
      "round": "1/32",
-     "time": "2026-01-25T08:04:46+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 486,
@@ -6068,11 +6231,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 6,
      "white": "Matteo DOUINE",
      "blue": "Mattia OROBELLO",
      "round": "1/32",
-     "time": "2026-01-25T08:09:23+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 763,
@@ -6106,11 +6270,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 8,
      "white": "Pietro BUONAMICI",
      "blue": "Guglielmo LIPPI",
      "round": "1/32",
-     "time": "2026-01-25T08:11:31+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 892,
@@ -6144,11 +6309,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 10,
      "white": "Riccardo SOMASCHI",
      "blue": "Ismael MEHABRA",
      "round": "1/32",
-     "time": "2026-01-25T08:20:17+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 1416,
@@ -6182,11 +6348,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 11,
      "white": "Federico COMAROLI",
      "blue": "Marco LUINI",
      "round": "1/32",
-     "time": "2026-01-25T08:22:50+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 1569,
@@ -6220,11 +6387,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 12,
      "white": "Matteo SEGATEL",
      "blue": "Leonardo PORTELLI",
      "round": "1/32",
-     "time": "2026-01-25T08:23:56+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 1635,
@@ -6258,11 +6426,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 14,
      "white": "Luca BUSSELLI",
      "blue": "Daniel BUDA",
      "round": "1/32",
-     "time": "2026-01-25T08:30:59+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 2058,
@@ -6296,11 +6465,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 15,
      "white": "Francesco SIRACUSA",
      "blue": "Luca Din BASILICO",
      "round": "1/32",
-     "time": "2026-01-25T08:33:46+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 2224,
@@ -6334,11 +6504,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 16,
      "white": "Matteo BRIDI",
      "blue": "Jacopo ATZORI",
      "round": "1/32",
-     "time": "2026-01-25T08:37:14+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 2433,
@@ -6372,11 +6543,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 17,
      "white": "Giosue' Celeste FRAGLICA",
      "blue": "Simone FIORE",
      "round": "1/16",
-     "time": "2026-01-25T08:41:06+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 2665,
@@ -6410,11 +6582,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 18,
      "white": "Giordano Bruno MUNARI",
      "blue": "Arsen Martino BOSCARATO",
      "round": "1/16",
-     "time": "2026-01-25T08:43:19+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 2798,
@@ -6448,11 +6621,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 19,
      "white": "Leonardo RICAGNI TUDORICA",
      "blue": "Matteo DOUINE",
      "round": "1/16",
-     "time": "2026-01-25T08:44:59+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 2898,
@@ -6486,11 +6660,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 20,
      "white": "Jacopo VANOLI",
      "blue": "Pietro BUONAMICI",
      "round": "1/16",
-     "time": "2026-01-25T08:47:24+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 3043,
@@ -6524,11 +6699,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 22,
      "white": "Federico COMAROLI",
      "blue": "Leonardo PORTELLI",
      "round": "1/16",
-     "time": "2026-01-25T09:04:21+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 4062,
@@ -6562,11 +6738,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 23,
      "white": "Alessandro TANTARDINI",
      "blue": "Daniel BUDA",
      "round": "1/16",
-     "time": "2026-01-25T09:13:05+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 4584,
@@ -6600,11 +6777,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 24,
      "white": "Francesco SIRACUSA",
      "blue": "Matteo BRIDI",
      "round": "1/16",
-     "time": "2026-01-25T09:21:36+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 5095,
@@ -6638,11 +6816,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 21,
      "white": "Natan GIVANNI",
      "blue": "Ismael MEHABRA",
      "round": "1/16",
-     "time": "2026-01-25T09:29:28+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 5567,
@@ -6676,11 +6855,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 25,
      "white": "Giosue' Celeste FRAGLICA",
      "blue": "Giordano Bruno MUNARI",
      "round": "quarter-final",
-     "time": "2026-01-25T09:35:38+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 5939,
@@ -6714,11 +6894,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 26,
      "white": "Matteo DOUINE",
      "blue": "Jacopo VANOLI",
      "round": "quarter-final",
-     "time": "2026-01-25T09:37:51+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 6069,
@@ -6744,11 +6925,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 27,
      "white": "Ismael MEHABRA",
      "blue": "Leonardo PORTELLI",
      "round": "quarter-final",
-     "time": "2026-01-25T09:43:13+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 6392,
@@ -6782,11 +6964,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 28,
      "white": "Daniel BUDA",
      "blue": "Francesco SIRACUSA",
      "round": "quarter-final",
-     "time": "2026-01-25T09:47:13+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 6632,
@@ -6820,11 +7003,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 30,
      "white": "Mattia OROBELLO",
      "blue": "Leonardo RICAGNI TUDORICA",
      "round": "rep-round 1",
-     "time": "2026-01-25T09:52:37+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 6959,
@@ -6858,11 +7042,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 31,
      "white": "Riccardo SOMASCHI",
      "blue": "Natan GIVANNI",
      "round": "rep-round 1",
-     "time": "2026-01-25T09:59:22+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 7361,
@@ -6896,11 +7081,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 32,
      "white": "Luca Din BASILICO",
      "blue": "Matteo BRIDI",
      "round": "rep-round 1",
-     "time": "2026-01-25T10:01:11+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 7469,
@@ -6934,11 +7120,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 33,
      "white": "Simone FIORE",
      "blue": "Giordano Bruno MUNARI",
      "round": "rep-round 2",
-     "time": "2026-01-25T10:05:50+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 7749,
@@ -6972,11 +7159,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 34,
      "white": "Leonardo RICAGNI TUDORICA",
      "blue": "Jacopo VANOLI",
      "round": "rep-round 2",
-     "time": "2026-01-25T10:11:20+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 8079,
@@ -7010,11 +7198,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 35,
      "white": "Natan GIVANNI",
      "blue": "Leonardo PORTELLI",
      "round": "rep-round 2",
-     "time": "2026-01-25T10:19:33+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 8572,
@@ -7048,11 +7237,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 36,
      "white": "Luca Din BASILICO",
      "blue": "Daniel BUDA",
      "round": "rep-round 2",
-     "time": "2026-01-25T10:22:53+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 8772,
@@ -7086,11 +7276,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 37,
      "white": "Giosue' Celeste FRAGLICA",
      "blue": "Matteo DOUINE",
      "round": "semi-final",
-     "time": "2026-01-25T10:29:39+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 9178,
@@ -7124,11 +7315,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 38,
      "white": "Ismael MEHABRA",
      "blue": "Francesco SIRACUSA",
      "round": "semi-final",
-     "time": "2026-01-25T10:37:41+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 9660,
@@ -7162,11 +7354,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 2,
      "white": "Alexandru ADANILOAEI",
      "blue": "Rodolfo BONINSEGNA",
      "round": "1/64",
-     "time": "2026-01-25T10:44:12+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 10051,
@@ -7200,11 +7393,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 39,
      "white": "Giordano Bruno MUNARI",
      "blue": "Jacopo VANOLI",
      "round": "rep-final",
-     "time": "2026-01-25T10:46:46+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 10204,
@@ -7238,11 +7432,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 40,
      "white": "Natan GIVANNI",
      "blue": "Daniel BUDA",
      "round": "rep-final",
-     "time": "2026-01-25T10:48:04+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 10283,
@@ -7276,11 +7471,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 33,
      "white": "Giuseppe BRACCIOFORTE",
      "blue": "Rodolfo BONINSEGNA",
      "round": "1/32",
-     "time": "2026-01-25T10:57:51+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 10870,
@@ -7314,11 +7510,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 34,
      "white": "Luca DEANGELIS",
      "blue": "Arsene TONGA SAMBOU",
      "round": "1/32",
-     "time": "2026-01-25T11:00:33+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 11033,
@@ -7352,11 +7549,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 41,
      "white": "Giordano Bruno MUNARI",
      "blue": "Ismael MEHABRA",
      "round": "bronze",
-     "time": "2026-01-25T11:05:52+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 11351,
@@ -7390,11 +7588,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 42,
      "white": "Natan GIVANNI",
      "blue": "Giosue' Celeste FRAGLICA",
      "round": "bronze",
-     "time": "2026-01-25T11:13:52+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 11831,
@@ -7428,11 +7627,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 43,
      "white": "Matteo DOUINE",
      "blue": "Francesco SIRACUSA",
      "round": "final",
-     "time": "2026-01-25T11:20:50+00:00",
-     "category": "-55 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 12249,
@@ -7466,11 +7666,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 35,
      "white": "Pietro Maria ACTIS",
      "blue": "Federico GRIGOLETTO",
      "round": "1/32",
-     "time": "2026-01-25T11:24:41+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 12480,
@@ -7504,11 +7705,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 37,
      "white": "Marco CLAVERIO",
      "blue": "Federico SORU",
      "round": "1/32",
-     "time": "2026-01-25T11:33:00+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 12979,
@@ -7534,11 +7736,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 38,
      "white": "Riccardo DI FRANCO",
      "blue": "Giacomo BERSEZIO",
      "round": "1/32",
-     "time": "2026-01-25T11:36:39+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 13198,
@@ -7572,11 +7775,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 39,
      "white": "Pietro SANTORO",
      "blue": "Carlos CASADEI",
      "round": "1/32",
-     "time": "2026-01-25T11:39:10+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 13349,
@@ -7610,11 +7814,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 40,
      "white": "Alessandro ZUANON",
      "blue": "Jurij VOH ŠALEJ",
      "round": "1/32",
-     "time": "2026-01-25T11:40:47+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 13450,
@@ -7648,11 +7853,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 49,
      "white": "Giuseppe BRACCIOFORTE",
      "blue": "Arsene TONGA SAMBOU",
      "round": "1/16",
-     "time": "2026-01-25T11:44:16+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 13654,
@@ -7686,11 +7892,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 50,
      "white": "Pietro Maria ACTIS",
      "blue": "Francesco RIZZO",
      "round": "1/16",
-     "time": "2026-01-25T11:46:06+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 13764,
@@ -7724,11 +7931,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 51,
      "white": "Marco CLAVERIO",
      "blue": "Giacomo BERSEZIO",
      "round": "1/16",
-     "time": "2026-01-25T11:47:00+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 13819,
@@ -7762,11 +7970,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 52,
      "white": "Pietro SANTORO",
      "blue": "Alessandro ZUANON",
      "round": "1/16",
-     "time": "2026-01-25T11:52:12+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 14132,
@@ -7800,11 +8009,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 57,
      "white": "Giuseppe BRACCIOFORTE",
      "blue": "Pietro Maria ACTIS",
      "round": "quarter-final",
-     "time": "2026-01-25T11:55:49+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 14349,
@@ -7838,11 +8048,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 58,
      "white": "Marco CLAVERIO",
      "blue": "Pietro SANTORO",
      "round": "quarter-final",
-     "time": "2026-01-25T12:03:41+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 14822,
@@ -7876,11 +8087,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 41,
      "white": "Federico CENA",
      "blue": "Lorenzo BERTOLINI",
      "round": "bronze",
-     "time": "2026-01-25T12:14:47+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 15487,
@@ -7914,11 +8126,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 42,
      "white": "Luca CHIARELLA",
      "blue": "Gabriele CARABOTTO",
      "round": "bronze",
-     "time": "2026-01-25T12:23:41+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 16022,
@@ -7952,11 +8165,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 43,
      "white": "Mattia PELLIZZARO",
      "blue": "Emiliano LATTANZI",
      "round": "final",
-     "time": "2026-01-25T12:32:26+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 16549,
@@ -7990,11 +8204,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 65,
      "white": "Rodolfo BONINSEGNA",
      "blue": "Arsene TONGA SAMBOU",
      "round": "rep-round 2",
-     "time": "2026-01-25T12:41:17+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 17077,
@@ -8028,11 +8243,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 66,
      "white": "Federico SORU",
      "blue": "Giacomo BERSEZIO",
      "round": "rep-round 2",
-     "time": "2026-01-25T12:44:58+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 17303,
@@ -8066,11 +8282,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 69,
      "white": "Rodolfo BONINSEGNA",
      "blue": "Pietro Maria ACTIS",
      "round": "rep-round 3",
-     "time": "2026-01-25T12:51:55+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 17715,
@@ -8104,11 +8321,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 70,
      "white": "Giacomo BERSEZIO",
      "blue": "Pietro SANTORO",
      "round": "rep-round 3",
-     "time": "2026-01-25T13:00:43+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 18244,
@@ -8142,11 +8360,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 73,
      "white": "Giuseppe BRACCIOFORTE",
      "blue": "Marco CLAVERIO",
      "round": "semi-final",
-     "time": "2026-01-25T13:02:26+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 18347,
@@ -8180,11 +8399,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 75,
      "white": "Pietro Maria ACTIS",
      "blue": "Pietro SANTORO",
      "round": "rep-final",
-     "time": "2026-01-25T13:10:39+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 18840,
@@ -8218,11 +8438,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 2,
      "white": "Anna BARBETTA",
      "blue": "Aurora SALMASO",
      "round": "1/32",
-     "time": "2026-01-25T13:19:32+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 19373,
@@ -8256,11 +8477,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 6,
      "white": "Elizabeth LEOPARDI",
      "blue": "Emma RICCIALDELLI",
      "round": "1/32",
-     "time": "2026-01-25T13:21:58+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 19517,
@@ -8294,11 +8516,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 17,
      "white": "Elena STORIONE",
      "blue": "Aurora SALMASO",
      "round": "1/16",
-     "time": "2026-01-25T13:28:49+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 19929,
@@ -8332,11 +8555,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 18,
      "white": "Maddalena LODI",
      "blue": "Arabela KOSTANJEVEC",
      "round": "1/16",
-     "time": "2026-01-25T13:33:14+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 20194,
@@ -8370,11 +8594,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 19,
      "white": "Anastasia COMMODARI",
      "blue": "Emma RICCIALDELLI",
      "round": "1/16",
-     "time": "2026-01-25T13:37:25+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 20444,
@@ -8408,11 +8633,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 20,
      "white": "Serena BOTTEON",
      "blue": "Irene BACIU",
      "round": "1/16",
-     "time": "2026-01-25T13:42:25+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 20744,
@@ -8446,11 +8672,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 25,
      "white": "Elena STORIONE",
      "blue": "Maddalena LODI",
      "round": "quarter-final",
-     "time": "2026-01-25T13:45:06+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 20904,
@@ -8484,11 +8711,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 26,
      "white": "Anastasia COMMODARI",
      "blue": "Serena BOTTEON",
      "round": "quarter-final",
-     "time": "2026-01-25T13:52:31+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 21350,
@@ -8522,11 +8750,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-78 kg",
+     "fight": 1,
      "white": "Lucia MAGLI",
      "blue": "Rachele PARIS",
      "round": "round 1",
-     "time": "2026-01-25T13:55:26+00:00",
-     "category": "-78 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 21525,
@@ -8560,11 +8789,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-78 kg",
+     "fight": 2,
      "white": "Marica SPANU",
      "blue": "Aida BIASIBETTI",
      "round": "round 1",
-     "time": "2026-01-25T14:03:59+00:00",
-     "category": "-78 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 22038,
@@ -8598,11 +8828,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-78 kg",
+     "fight": 3,
      "white": "Lucia MAGLI",
      "blue": "Carlotta SCHIAVON",
      "round": "round 2",
-     "time": "2026-01-25T14:10:05+00:00",
-     "category": "-78 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 22404,
@@ -8636,11 +8867,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-78 kg",
+     "fight": 4,
      "white": "Rachele PARIS",
      "blue": "Marica SPANU",
      "round": "round 2",
-     "time": "2026-01-25T14:20:06+00:00",
-     "category": "-78 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 23004,
@@ -8674,11 +8906,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 10,
      "white": "Miryam OTERI",
      "blue": "Elisa BUSSAGLIA",
      "round": "1/32",
-     "time": "2026-01-25T14:22:13+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 23134,
@@ -8712,11 +8945,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 14,
      "white": "Margherita ACTIS",
      "blue": "Ariane OPRANDI",
      "round": "1/32",
-     "time": "2026-01-25T14:23:40+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 23222,
@@ -8742,11 +8976,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 21,
      "white": "Sofia NIUTTA",
      "blue": "Miryam OTERI",
      "round": "1/16",
-     "time": "2026-01-25T14:31:15+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 23674,
@@ -8780,11 +9015,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 22,
      "white": "Ludovica MASTROPIETRO",
      "blue": "Ilaria LETTERE",
      "round": "1/16",
-     "time": "2026-01-25T14:33:47+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 23826,
@@ -8818,11 +9054,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 33,
      "white": "Aurora SALMASO",
      "blue": "Maddalena LODI",
      "round": "rep-round 2",
-     "time": "2026-01-25T14:38:51+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 24130,
@@ -8856,11 +9093,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 34,
      "white": "Emma RICCIALDELLI",
      "blue": "Serena BOTTEON",
      "round": "rep-round 2",
-     "time": "2026-01-25T14:40:25+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 24224,
@@ -8894,11 +9132,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-78 kg",
+     "fight": 5,
      "white": "Aida BIASIBETTI",
      "blue": "Carlotta SCHIAVON",
      "round": "round 3",
-     "time": "2026-01-25T14:41:22+00:00",
-     "category": "-78 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 24281,
@@ -8932,11 +9171,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-78 kg",
+     "fight": 6,
      "white": "Lucia MAGLI",
      "blue": "Marica SPANU",
      "round": "round 3",
-     "time": "2026-01-25T14:48:53+00:00",
-     "category": "-78 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 24734,
@@ -8962,11 +9202,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 37,
      "white": "Elena STORIONE",
      "blue": "Anastasia COMMODARI",
      "round": "semi-final",
-     "time": "2026-01-25T14:51:07+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 24869,
@@ -8996,11 +9237,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 39,
      "white": "Aurora SALMASO",
      "blue": "Serena BOTTEON",
      "round": "rep-final",
-     "time": "2026-01-25T14:59:33+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 25373,
@@ -9034,11 +9276,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-78 kg",
+     "fight": 7,
      "white": "Rachele PARIS",
      "blue": "Carlotta SCHIAVON",
      "round": "round 4",
-     "time": "2026-01-25T15:05:50+00:00",
-     "category": "-78 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 25749,
@@ -9072,11 +9315,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-78 kg",
+     "fight": 8,
      "white": "Lucia MAGLI",
      "blue": "Aida BIASIBETTI",
      "round": "round 4",
-     "time": "2026-01-25T15:13:01+00:00",
-     "category": "-78 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 26179,
@@ -9110,11 +9354,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-78 kg",
+     "fight": 10,
      "white": "Rachele PARIS",
      "blue": "Aida BIASIBETTI",
      "round": "round 5",
-     "time": "2026-01-25T15:26:11+00:00",
-     "category": "-78 kg U21 - Female",
      "how": "hajime",
      "video": "rdDLLLWqWoQ",
      "start": 26969,
@@ -9150,11 +9395,12 @@
    ],
    "strays": [
     {
+     "age": "U21 - Male",
+     "category": "-55 kg",
+     "fight": 21,
      "white": "Natan GIVANNI",
      "blue": "Ismael MEHABRA",
      "round": "1/16",
-     "time": "2026-01-25T09:29:28+00:00",
-     "category": "-55 kg U21 - Male",
      "video": "rdDLLLWqWoQ",
      "first": 3545.0,
      "last": 3985.0,
@@ -9171,11 +9417,12 @@
    "no_scoreboard": [],
    "contests": [
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 1,
      "white": "Mattia PELLIZZARO",
      "blue": "Giulian SONZOGNI",
      "round": "1/32",
-     "time": "2026-01-25T08:01:06+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 216,
@@ -9209,11 +9456,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 2,
      "white": "Lorenzo STEFANIZZI",
      "blue": "Lukas MORO",
      "round": "1/32",
-     "time": "2026-01-25T08:04:01+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 391,
@@ -9247,11 +9495,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 3,
      "white": "Matteo ANACARDI",
      "blue": "Davide Mathias MACRI'",
      "round": "1/32",
-     "time": "2026-01-25T08:09:19+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 709,
@@ -9285,11 +9534,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 5,
      "white": "Eros TANZI",
      "blue": "Giulio RAMAZZOTTO",
      "round": "1/32",
-     "time": "2026-01-25T08:18:52+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 1281,
@@ -9323,11 +9573,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 6,
      "white": "Younes HAITAM",
      "blue": "Filippo BELLETTI",
      "round": "1/32",
-     "time": "2026-01-25T08:24:11+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 1601,
@@ -9361,11 +9612,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 7,
      "white": "Mattia GIULIODORI",
      "blue": "Gabriele CARABOTTO",
      "round": "1/32",
-     "time": "2026-01-25T08:28:48+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 1878,
@@ -9399,11 +9651,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 8,
      "white": "Andrea NARDINI",
      "blue": "Federico CENA",
      "round": "1/32",
-     "time": "2026-01-25T08:37:52+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 2421,
@@ -9437,11 +9690,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 9,
      "white": "Emiliano LATTANZI",
      "blue": "Nicolò ELIA",
      "round": "1/32",
-     "time": "2026-01-25T08:40:03+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 2552,
@@ -9471,11 +9725,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 10,
      "white": "Octavio BOSTAN",
      "blue": "Andrea PALAZZOLO",
      "round": "1/32",
-     "time": "2026-01-25T08:46:59+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 2971,
@@ -9509,11 +9764,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 11,
      "white": "Davide FAGNONI",
      "blue": "Ruben CHRISTOFF",
      "round": "1/32",
-     "time": "2026-01-25T08:51:04+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 3214,
@@ -9547,11 +9803,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 12,
      "white": "Emanuele NESE",
      "blue": "Alessio GIAMBONA",
      "round": "1/32",
-     "time": "2026-01-25T08:57:12+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 3581,
@@ -9585,11 +9842,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 13,
      "white": "Angelo Karol SANDRINI",
      "blue": "Alessandro TOMBARI",
      "round": "1/32",
-     "time": "2026-01-25T09:03:42+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 3971,
@@ -9623,11 +9881,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 14,
      "white": "Luca MARTINANGELI",
      "blue": "Lian PERISTI",
      "round": "1/32",
-     "time": "2026-01-25T09:11:41+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 4450,
@@ -9661,11 +9920,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 15,
      "white": "Luca CHIARELLA",
      "blue": "Marco CANOBBIO",
      "round": "1/32",
-     "time": "2026-01-25T09:12:38+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 4508,
@@ -9699,11 +9959,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 16,
      "white": "Lorenzo BERTOLINI",
      "blue": "Pietro GAGGERO",
      "round": "1/32",
-     "time": "2026-01-25T09:20:07+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 4957,
@@ -9737,11 +9998,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 17,
      "white": "Mattia PELLIZZARO",
      "blue": "Lorenzo STEFANIZZI",
      "round": "1/16",
-     "time": "2026-01-25T09:25:23+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 5272,
@@ -9775,11 +10037,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 18,
      "white": "Matteo ANACARDI",
      "blue": "Matteo CHICCOLI",
      "round": "1/16",
-     "time": "2026-01-25T09:26:36+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 5346,
@@ -9813,11 +10076,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 19,
      "white": "Giulio RAMAZZOTTO",
      "blue": "Younes HAITAM",
      "round": "1/16",
-     "time": "2026-01-25T09:30:12+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 5561,
@@ -9851,11 +10115,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 20,
      "white": "Gabriele CARABOTTO",
      "blue": "Federico CENA",
      "round": "1/16",
-     "time": "2026-01-25T09:33:25+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 5755,
@@ -9889,11 +10154,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 21,
      "white": "Emiliano LATTANZI",
      "blue": "Andrea PALAZZOLO",
      "round": "1/16",
-     "time": "2026-01-25T09:36:35+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 5944,
@@ -9927,11 +10193,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 22,
      "white": "Davide FAGNONI",
      "blue": "Emanuele NESE",
      "round": "1/16",
-     "time": "2026-01-25T09:38:42+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 6071,
@@ -9965,11 +10232,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 23,
      "white": "Angelo Karol SANDRINI",
      "blue": "Lian PERISTI",
      "round": "1/16",
-     "time": "2026-01-25T09:46:17+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 6527,
@@ -10003,11 +10271,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 24,
      "white": "Luca CHIARELLA",
      "blue": "Lorenzo BERTOLINI",
      "round": "1/16",
-     "time": "2026-01-25T09:53:10+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 6939,
@@ -10041,11 +10310,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 25,
      "white": "Mattia PELLIZZARO",
      "blue": "Matteo ANACARDI",
      "round": "quarter-final",
-     "time": "2026-01-25T10:04:14+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 7603,
@@ -10079,11 +10349,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 26,
      "white": "Younes HAITAM",
      "blue": "Gabriele CARABOTTO",
      "round": "quarter-final",
-     "time": "2026-01-25T10:09:16+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 7906,
@@ -10117,11 +10388,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 27,
      "white": "Emiliano LATTANZI",
      "blue": "Davide FAGNONI",
      "round": "quarter-final",
-     "time": "2026-01-25T10:18:42+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 8471,
@@ -10155,11 +10427,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 28,
      "white": "Lian PERISTI",
      "blue": "Lorenzo BERTOLINI",
      "round": "quarter-final",
-     "time": "2026-01-25T10:22:59+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 8729,
@@ -10193,11 +10466,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 29,
      "white": "Giulian SONZOGNI",
      "blue": "Lorenzo STEFANIZZI",
      "round": "rep-round 1",
-     "time": "2026-01-25T10:27:01+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 8971,
@@ -10231,11 +10505,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 30,
      "white": "Mattia GIULIODORI",
      "blue": "Federico CENA",
      "round": "rep-round 1",
-     "time": "2026-01-25T10:35:13+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 9462,
@@ -10269,11 +10544,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 31,
      "white": "Nicolò ELIA",
      "blue": "Andrea PALAZZOLO",
      "round": "rep-round 1",
-     "time": "2026-01-25T10:42:49+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 9919,
@@ -10307,11 +10583,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 32,
      "white": "Pietro GAGGERO",
      "blue": "Luca CHIARELLA",
      "round": "rep-round 1",
-     "time": "2026-01-25T10:46:55+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 10165,
@@ -10345,11 +10622,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 33,
      "white": "Giulian SONZOGNI",
      "blue": "Matteo ANACARDI",
      "round": "rep-round 2",
-     "time": "2026-01-25T10:52:37+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 10506,
@@ -10383,11 +10661,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 34,
      "white": "Federico CENA",
      "blue": "Younes HAITAM",
      "round": "rep-round 2",
-     "time": "2026-01-25T11:01:40+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 11050,
@@ -10421,11 +10700,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 35,
      "white": "Andrea PALAZZOLO",
      "blue": "Davide FAGNONI",
      "round": "rep-round 2",
-     "time": "2026-01-25T11:05:27+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 11276,
@@ -10459,11 +10739,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 36,
      "white": "Luca CHIARELLA",
      "blue": "Lian PERISTI",
      "round": "rep-round 2",
-     "time": "2026-01-25T11:13:20+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 11749,
@@ -10497,11 +10778,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 37,
      "white": "Mattia PELLIZZARO",
      "blue": "Gabriele CARABOTTO",
      "round": "semi-final",
-     "time": "2026-01-25T11:20:21+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 12170,
@@ -10535,11 +10817,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 38,
      "white": "Emiliano LATTANZI",
      "blue": "Lorenzo BERTOLINI",
      "round": "semi-final",
-     "time": "2026-01-25T11:28:20+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 12650,
@@ -10573,11 +10856,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 19,
      "white": "Amine AZADI",
      "blue": "Til KROTKO",
      "round": "1/64",
-     "time": "2026-01-25T11:38:14+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 13244,
@@ -10611,11 +10895,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 41,
      "white": "Erik SEMANJAKU",
      "blue": "Lorenzo SILVESTRINI",
      "round": "1/32",
-     "time": "2026-01-25T11:46:12+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 13722,
@@ -10649,11 +10934,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 39,
      "white": "Matteo ANACARDI",
      "blue": "Federico CENA",
      "round": "rep-final",
-     "time": "2026-01-25T11:49:17+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 13907,
@@ -10687,11 +10973,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-60 kg",
+     "fight": 40,
      "white": "Andrea PALAZZOLO",
      "blue": "Luca CHIARELLA",
      "round": "rep-final",
-     "time": "2026-01-25T11:56:46+00:00",
-     "category": "-60 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 14355,
@@ -10725,11 +11012,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 42,
      "white": "Amine AZADI",
      "blue": "Cristian PARISI",
      "round": "1/32",
-     "time": "2026-01-25T12:04:43+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 14833,
@@ -10763,11 +11051,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 43,
      "white": "Aaron Isaac Serse FRAZZINI",
      "blue": "Davide TASSI",
      "round": "1/32",
-     "time": "2026-01-25T12:13:48+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 15378,
@@ -10797,11 +11086,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 44,
      "white": "Mattia GORRERI",
      "blue": "Simone PURICELLI",
      "round": "1/32",
-     "time": "2026-01-25T12:14:44+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 15434,
@@ -10835,11 +11125,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 45,
      "white": "Giacomo Sebastian GAETTI",
      "blue": "Nicolo' CARTA",
      "round": "1/32",
-     "time": "2026-01-25T12:16:27+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 15537,
@@ -10873,11 +11164,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 46,
      "white": "Jerome RUCKSTUHL",
      "blue": "Mauro TASSONE",
      "round": "1/32",
-     "time": "2026-01-25T12:24:57+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 16046,
@@ -10911,11 +11203,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 47,
      "white": "Salvatore MAZZOLA",
      "blue": "Kimy POTOČNIK",
      "round": "1/32",
-     "time": "2026-01-25T12:28:06+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 16236,
@@ -10949,11 +11242,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 48,
      "white": "Paolo TAHO",
      "blue": "Sebastian HAMAC",
      "round": "1/32",
-     "time": "2026-01-25T12:32:59+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 16528,
@@ -10987,11 +11281,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 53,
      "white": "Erik SEMANJAKU",
      "blue": "Amine AZADI",
      "round": "1/16",
-     "time": "2026-01-25T12:37:42+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 16811,
@@ -11021,11 +11316,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 54,
      "white": "Aaron Isaac Serse FRAZZINI",
      "blue": "Mattia GORRERI",
      "round": "1/16",
-     "time": "2026-01-25T12:44:44+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 17233,
@@ -11055,11 +11351,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 55,
      "white": "Giacomo Sebastian GAETTI",
      "blue": "Jerome RUCKSTUHL",
      "round": "1/16",
-     "time": "2026-01-25T12:46:42+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 17352,
@@ -11093,11 +11390,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 56,
      "white": "Salvatore MAZZOLA",
      "blue": "Sebastian HAMAC",
      "round": "1/16",
-     "time": "2026-01-25T12:55:30+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 17880,
@@ -11131,11 +11429,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 59,
      "white": "Erik SEMANJAKU",
      "blue": "Aaron Isaac Serse FRAZZINI",
      "round": "quarter-final",
-     "time": "2026-01-25T12:59:38+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 18128,
@@ -11169,11 +11468,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 60,
      "white": "Giacomo Sebastian GAETTI",
      "blue": "Salvatore MAZZOLA",
      "round": "quarter-final",
-     "time": "2026-01-25T13:06:22+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 18531,
@@ -11207,11 +11507,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 67,
      "white": "Lorenzo SILVESTRINI",
      "blue": "Amine AZADI",
      "round": "rep-round 2",
-     "time": "2026-01-25T13:09:27+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 18716,
@@ -11245,11 +11546,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 68,
      "white": "Kimy POTOČNIK",
      "blue": "Sebastian HAMAC",
      "round": "rep-round 2",
-     "time": "2026-01-25T13:14:40+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 19029,
@@ -11283,11 +11585,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 71,
      "white": "Amine AZADI",
      "blue": "Aaron Isaac Serse FRAZZINI",
      "round": "rep-round 3",
-     "time": "2026-01-25T13:20:53+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 19403,
@@ -11321,11 +11624,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 72,
      "white": "Kimy POTOČNIK",
      "blue": "Giacomo Sebastian GAETTI",
      "round": "rep-round 3",
-     "time": "2026-01-25T13:23:57+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 19587,
@@ -11359,11 +11663,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 74,
      "white": "Erik SEMANJAKU",
      "blue": "Salvatore MAZZOLA",
      "round": "semi-final",
-     "time": "2026-01-25T13:31:50+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 20059,
@@ -11397,11 +11702,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 76,
      "white": "Aaron Isaac Serse FRAZZINI",
      "blue": "Kimy POTOČNIK",
      "round": "rep-final",
-     "time": "2026-01-25T13:36:49+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 20358,
@@ -11435,11 +11741,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 146,
      "white": "Flavio ANGELINI",
      "blue": "Nicholas ANNINO",
      "round": "bronze",
-     "time": "2026-01-25T13:44:29+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 20818,
@@ -11473,11 +11780,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 77,
      "white": "Pietro SANTORO",
      "blue": "Salvatore MAZZOLA",
      "round": "bronze",
-     "time": "2026-01-25T13:49:52+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 21142,
@@ -11511,11 +11819,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 78,
      "white": "Kimy POTOČNIK",
      "blue": "Giuseppe BRACCIOFORTE",
      "round": "bronze",
-     "time": "2026-01-25T13:56:03+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 21512,
@@ -11549,11 +11858,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 145,
      "white": "Giovanni GARRAMONE",
      "blue": "Davide NIOLA",
      "round": "bronze",
-     "time": "2026-01-25T13:57:25+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 21594,
@@ -11587,11 +11897,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-81 kg",
+     "fight": 79,
      "white": "Marco CLAVERIO",
      "blue": "Erik SEMANJAKU",
      "round": "final",
-     "time": "2026-01-25T14:05:29+00:00",
-     "category": "-81 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 22078,
@@ -11625,11 +11936,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 147,
      "white": "Thomas GHIDONI",
      "blue": "Akim CHTIR",
      "round": "final",
-     "time": "2026-01-25T14:11:39+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 22448,
@@ -11663,11 +11975,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 21,
      "white": "Diego BALLARDINI",
      "blue": "Leonardo GALIZIA",
      "round": "bronze",
-     "time": "2026-01-25T14:17:04+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 22773,
@@ -11701,11 +12014,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 22,
      "white": "Edoardo VALLINO",
      "blue": "Alessandro VALLINO",
      "round": "bronze",
-     "time": "2026-01-25T14:20:19+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 22968,
@@ -11739,11 +12053,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 23,
      "white": "Francesco MAZZON",
      "blue": "Giorgio CAPPELLO",
      "round": "final",
-     "time": "2026-01-25T14:25:53+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 23303,
@@ -11777,11 +12092,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 23,
      "white": "Matilde ROCCA",
      "blue": "Margherita ACTIS",
      "round": "1/16",
-     "time": "2026-01-25T14:34:58+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 23848,
@@ -11815,11 +12131,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 24,
      "white": "Viola LUNATI",
      "blue": "Caterina DAMIANI",
      "round": "1/16",
-     "time": "2026-01-25T14:42:23+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 24293,
@@ -11853,11 +12170,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 27,
      "white": "Sofia NIUTTA",
      "blue": "Ludovica MASTROPIETRO",
      "round": "quarter-final",
-     "time": "2026-01-25T14:46:38+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 24547,
@@ -11891,11 +12209,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 28,
      "white": "Margherita ACTIS",
      "blue": "Viola LUNATI",
      "round": "quarter-final",
-     "time": "2026-01-25T14:56:15+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 25125,
@@ -11929,11 +12248,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 32,
      "white": "Ariane OPRANDI",
      "blue": "Matilde ROCCA",
      "round": "rep-round 1",
-     "time": "2026-01-25T15:02:43+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 25513,
@@ -11967,11 +12287,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 36,
      "white": "Matilde ROCCA",
      "blue": "Viola LUNATI",
      "round": "rep-round 2",
-     "time": "2026-01-25T15:13:42+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 26171,
@@ -12005,11 +12326,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 38,
      "white": "Ludovica MASTROPIETRO",
      "blue": "Margherita ACTIS",
      "round": "semi-final",
-     "time": "2026-01-25T15:21:25+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 26635,
@@ -12043,11 +12365,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 40,
      "white": "Sofia NIUTTA",
      "blue": "Viola LUNATI",
      "round": "rep-final",
-     "time": "2026-01-25T15:30:16+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 27165,
@@ -12081,11 +12404,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 41,
      "white": "Serena BOTTEON",
      "blue": "Ludovica MASTROPIETRO",
      "round": "bronze",
-     "time": "2026-01-25T15:46:49+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 28193,
@@ -12119,11 +12443,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 42,
      "white": "Viola LUNATI",
      "blue": "Anastasia COMMODARI",
      "round": "bronze",
-     "time": "2026-01-25T15:58:44+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 28873,
@@ -12157,11 +12482,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-57 kg",
+     "fight": 43,
      "white": "Elena STORIONE",
      "blue": "Margherita ACTIS",
      "round": "final",
-     "time": "2026-01-25T16:09:15+00:00",
-     "category": "-57 kg U21 - Female",
      "how": "hajime",
      "video": "PjpfQn4-e3w",
      "start": 29505,
@@ -12206,11 +12532,12 @@
    "no_scoreboard": [],
    "contests": [
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 13,
      "white": "George FOTACHE",
      "blue": "Davide VECCHIO",
      "round": "1/128",
-     "time": "2026-01-25T08:01:07+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 258,
@@ -12244,11 +12571,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 31,
      "white": "Fabio CANALINI",
      "blue": "Nicholas Renzo STURLA",
      "round": "1/128",
-     "time": "2026-01-25T08:07:23+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 634,
@@ -12282,11 +12610,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 65,
      "white": "Thomas GHIDONI",
      "blue": "Alessandro FABBRI",
      "round": "1/64",
-     "time": "2026-01-25T08:14:46+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 1077,
@@ -12320,11 +12649,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 66,
      "white": "Michele DE LAURENTIS",
      "blue": "Edoardo STANO",
      "round": "1/64",
-     "time": "2026-01-25T08:20:49+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 1440,
@@ -12358,11 +12688,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 67,
      "white": "Giuseppe ZIROLIA",
      "blue": "Luca D'ANDREIS",
      "round": "1/64",
-     "time": "2026-01-25T08:25:59+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 1750,
@@ -12392,11 +12723,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 68,
      "white": "Lorenzo BENDONI",
      "blue": "Leonardo LO BASSO",
      "round": "1/64",
-     "time": "2026-01-25T08:28:16+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 1888,
@@ -12430,11 +12762,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 69,
      "white": "Andrea LASPINA",
      "blue": "Davide RINALDI",
      "round": "1/64",
-     "time": "2026-01-25T08:31:46+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 2098,
@@ -12468,11 +12801,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 70,
      "white": "Leonardo ANDREAZZOLI",
      "blue": "Giulio BREZZA",
      "round": "1/64",
-     "time": "2026-01-25T08:39:17+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 2549,
@@ -12506,11 +12840,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 71,
      "white": "Davide VECCHIO",
      "blue": "Manuel PARISI",
      "round": "1/64",
-     "time": "2026-01-25T08:41:59+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 2709,
@@ -12544,11 +12879,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 72,
      "white": "Patrick STRGAR",
      "blue": "Elia Giovanni PANIGADA",
      "round": "1/64",
-     "time": "2026-01-25T08:44:51+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 2882,
@@ -12582,11 +12918,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 73,
      "white": "Nicholas ANNINO",
      "blue": "Jacopo SODDU",
      "round": "1/64",
-     "time": "2026-01-25T08:45:49+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 2939,
@@ -12620,11 +12957,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 74,
      "white": "Michele Libero SPERONI",
      "blue": "Davide ZINI",
      "round": "1/64",
-     "time": "2026-01-25T08:47:57+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 3069,
@@ -12658,11 +12996,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 75,
      "white": "Lorenzo SERAFINI",
      "blue": "Federico DI GIANNI",
      "round": "1/64",
-     "time": "2026-01-25T08:53:59+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 3430,
@@ -12696,11 +13035,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 77,
      "white": "Giovanni GARRAMONE",
      "blue": "Mattia SAVI",
      "round": "1/64",
-     "time": "2026-01-25T08:58:46+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 3718,
@@ -12734,11 +13074,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 78,
      "white": "Diego FLORIAN",
      "blue": "Andreas WINZECK",
      "round": "1/64",
-     "time": "2026-01-25T09:00:36+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 3827,
@@ -12772,11 +13113,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 79,
      "white": "Jacopo ZANON",
      "blue": "Federico IEZZI",
      "round": "1/64",
-     "time": "2026-01-25T09:03:24+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 3995,
@@ -12810,11 +13152,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 80,
      "white": "Fabio CANALINI",
      "blue": "Leonardo SPINOSO",
      "round": "1/64",
-     "time": "2026-01-25T09:06:00+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 4151,
@@ -12848,11 +13191,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 97,
      "white": "Thomas GHIDONI",
      "blue": "Michele DE LAURENTIS",
      "round": "1/32",
-     "time": "2026-01-25T09:08:25+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 4296,
@@ -12886,11 +13230,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 98,
      "white": "Luca D'ANDREIS",
      "blue": "Lorenzo BENDONI",
      "round": "1/32",
-     "time": "2026-01-25T09:40:41+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 5637,
@@ -12924,11 +13269,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 99,
      "white": "Andrea LASPINA",
      "blue": "Leonardo ANDREAZZOLI",
      "round": "1/32",
-     "time": "2026-01-25T09:44:57+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 6489,
@@ -12962,11 +13308,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 100,
      "white": "Manuel PARISI",
      "blue": "Elia Giovanni PANIGADA",
      "round": "1/32",
-     "time": "2026-01-25T09:47:56+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 6667,
@@ -13000,11 +13347,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 101,
      "white": "Nicholas ANNINO",
      "blue": "Michele Libero SPERONI",
      "round": "1/32",
-     "time": "2026-01-25T09:55:29+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 7120,
@@ -13038,11 +13386,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 102,
      "white": "Federico DI GIANNI",
      "blue": "Simon VESTALI",
      "round": "1/32",
-     "time": "2026-01-25T10:02:03+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 7514,
@@ -13076,11 +13425,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 103,
      "white": "Giovanni GARRAMONE",
      "blue": "Andreas WINZECK",
      "round": "1/32",
-     "time": "2026-01-25T10:06:12+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 7763,
@@ -13114,11 +13464,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 104,
      "white": "Federico IEZZI",
      "blue": "Leonardo SPINOSO",
      "round": "1/32",
-     "time": "2026-01-25T10:10:06+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 7997,
@@ -13152,11 +13503,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 113,
      "white": "Thomas GHIDONI",
      "blue": "Luca D'ANDREIS",
      "round": "1/16",
-     "time": "2026-01-25T10:27:36+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 9048,
@@ -13190,11 +13542,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 114,
      "white": "Andrea LASPINA",
      "blue": "Elia Giovanni PANIGADA",
      "round": "1/16",
-     "time": "2026-01-25T10:31:58+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 9309,
@@ -13228,11 +13581,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 115,
      "white": "Nicholas ANNINO",
      "blue": "Simon VESTALI",
      "round": "1/16",
-     "time": "2026-01-25T10:35:30+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 9522,
@@ -13262,11 +13616,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 116,
      "white": "Giovanni GARRAMONE",
      "blue": "Federico IEZZI",
      "round": "1/16",
-     "time": "2026-01-25T10:55:53+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 10744,
@@ -13300,11 +13655,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 121,
      "white": "Thomas GHIDONI",
      "blue": "Andrea LASPINA",
      "round": "quarter-final",
-     "time": "2026-01-25T11:01:24+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 11075,
@@ -13338,11 +13694,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 122,
      "white": "Nicholas ANNINO",
      "blue": "Giovanni GARRAMONE",
      "round": "quarter-final",
-     "time": "2026-01-25T11:10:54+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 11646,
@@ -13376,11 +13733,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 2,
      "white": "Federico VALENTI-BRUSESCHI",
      "blue": "Diego BALLARDINI",
      "round": "1/16",
-     "time": "2026-01-25T11:19:09+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 12141,
@@ -13414,11 +13772,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 3,
      "white": "Alessandro VALLINO",
      "blue": "Mattia MONETA",
      "round": "1/16",
-     "time": "2026-01-25T11:23:57+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 12428,
@@ -13452,11 +13811,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 129,
      "white": "Alessandro FABBRI",
      "blue": "Michele DE LAURENTIS",
      "round": "rep-round 2",
-     "time": "2026-01-25T11:27:41+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 12652,
@@ -13490,11 +13850,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 130,
      "white": "Jacopo SODDU",
      "blue": "Michele Libero SPERONI",
      "round": "rep-round 2",
-     "time": "2026-01-25T11:34:29+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 13060,
@@ -13528,11 +13889,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 4,
      "white": "Filippo ARMANO",
      "blue": "Vigninou Akmel SEGBEDJI",
      "round": "1/16",
-     "time": "2026-01-25T11:36:46+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 13197,
@@ -13566,11 +13928,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 6,
      "white": "Nicolo' ASSI",
      "blue": "Edoardo VALLINO",
      "round": "1/16",
-     "time": "2026-01-25T11:41:24+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 13474,
@@ -13604,11 +13967,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 133,
      "white": "Michele DE LAURENTIS",
      "blue": "Luca D'ANDREIS",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:47:45+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 13856,
@@ -13642,11 +14006,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 134,
      "white": "Michele Libero SPERONI",
      "blue": "Simon VESTALI",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:54:34+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 14266,
@@ -13680,11 +14045,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 8,
      "white": "Alessio LOI",
      "blue": "Stefano SANTO",
      "round": "1/16",
-     "time": "2026-01-25T12:18:30+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 15701,
@@ -13718,11 +14084,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 9,
      "white": "Francesco MAZZON",
      "blue": "Diego BALLARDINI",
      "round": "quarter-final",
-     "time": "2026-01-25T12:25:27+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 16119,
@@ -13756,11 +14123,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 137,
      "white": "Michele DE LAURENTIS",
      "blue": "Andrea LASPINA",
      "round": "rep-round 3",
-     "time": "2026-01-25T12:26:56+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 16207,
@@ -13794,11 +14162,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 138,
      "white": "Simon VESTALI",
      "blue": "Giovanni GARRAMONE",
      "round": "rep-round 3",
-     "time": "2026-01-25T12:47:38+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 17449,
@@ -13832,11 +14201,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 141,
      "white": "Thomas GHIDONI",
      "blue": "Nicholas ANNINO",
      "round": "semi-final",
-     "time": "2026-01-25T12:57:56+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 18067,
@@ -13870,11 +14240,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 10,
      "white": "Alessandro VALLINO",
      "blue": "Filippo ARMANO",
      "round": "quarter-final",
-     "time": "2026-01-25T13:12:23+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 18934,
@@ -13900,11 +14271,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 11,
      "white": "Giorgio CAPPELLO",
      "blue": "Edoardo VALLINO",
      "round": "quarter-final",
-     "time": "2026-01-25T13:16:51+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 19202,
@@ -13938,11 +14310,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 12,
      "white": "Leonardo GALIZIA",
      "blue": "Stefano SANTO",
      "round": "quarter-final",
-     "time": "2026-01-25T13:20:06+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 19397,
@@ -13976,11 +14349,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 143,
      "white": "Andrea LASPINA",
      "blue": "Giovanni GARRAMONE",
      "round": "rep-final",
-     "time": "2026-01-25T13:35:53+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 20344,
@@ -14014,11 +14388,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 14,
      "white": "Mattia MONETA",
      "blue": "Filippo ARMANO",
      "round": "rep-round 1",
-     "time": "2026-01-25T13:46:40+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 20992,
@@ -14052,11 +14427,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 17,
      "white": "Francesco MAZZON",
      "blue": "Alessandro VALLINO",
      "round": "semi-final",
-     "time": "2026-01-25T13:49:42+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 21173,
@@ -14090,11 +14466,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 18,
      "white": "Giorgio CAPPELLO",
      "blue": "Leonardo GALIZIA",
      "round": "semi-final",
-     "time": "2026-01-25T13:51:29+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 21279,
@@ -14128,11 +14505,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 19,
      "white": "Diego BALLARDINI",
      "blue": "Filippo ARMANO",
      "round": "rep-final",
-     "time": "2026-01-25T13:57:51+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 21663,
@@ -14166,11 +14544,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-100 kg",
+     "fight": 20,
      "white": "Edoardo VALLINO",
      "blue": "Stefano SANTO",
      "round": "rep-final",
-     "time": "2026-01-25T14:01:02+00:00",
-     "category": "-100 kg U21 - Male",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 21853,
@@ -14204,11 +14583,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 2,
      "white": "Chiara D'ADDAZIO",
      "blue": "Irene CAPUANO",
      "round": "1/16",
-     "time": "2026-01-25T14:02:28+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 21939,
@@ -14234,11 +14614,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 3,
      "white": "Elisa SCANZI",
      "blue": "Victoria Marie MANNONI",
      "round": "1/16",
-     "time": "2026-01-25T14:05:01+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 22093,
@@ -14264,11 +14645,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 4,
      "white": "Alessia ESPOSITO",
      "blue": "Olivia Fiore FRACCARO",
      "round": "1/16",
-     "time": "2026-01-25T14:07:10+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 22221,
@@ -14302,11 +14684,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 5,
      "white": "Asia GIANESE",
      "blue": "Maya ANCHISI",
      "round": "1/16",
-     "time": "2026-01-25T14:17:47+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 22858,
@@ -14336,11 +14719,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 6,
      "white": "Noemi ZOLEZZI",
      "blue": "Anna Vittoria FORLANI",
      "round": "1/16",
-     "time": "2026-01-25T14:18:55+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 22927,
@@ -14374,11 +14758,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 7,
      "white": "Claudia MARCHIO'",
      "blue": "Alice MARCON",
      "round": "1/16",
-     "time": "2026-01-25T14:29:45+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 23577,
@@ -14404,11 +14789,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 8,
      "white": "Eleonora FIORENZA",
      "blue": "Domitilla CAPRARA",
      "round": "1/16",
-     "time": "2026-01-25T14:41:22+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 24273,
@@ -14442,11 +14828,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 9,
      "white": "Giorgia GRASSI",
      "blue": "Irene CAPUANO",
      "round": "quarter-final",
-     "time": "2026-01-25T14:43:42+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 24413,
@@ -14480,11 +14867,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 10,
      "white": "Elisa SCANZI",
      "blue": "Alessia ESPOSITO",
      "round": "quarter-final",
-     "time": "2026-01-25T14:50:49+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 24840,
@@ -14518,11 +14906,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 11,
      "white": "Asia GIANESE",
      "blue": "Noemi ZOLEZZI",
      "round": "quarter-final",
-     "time": "2026-01-25T14:54:22+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 25054,
@@ -14556,11 +14945,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 12,
      "white": "Claudia MARCHIO'",
      "blue": "Eleonora FIORENZA",
      "round": "quarter-final",
-     "time": "2026-01-25T14:56:23+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 25174,
@@ -14594,11 +14984,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 14,
      "white": "Victoria Marie MANNONI",
      "blue": "Alessia ESPOSITO",
      "round": "rep-round 1",
-     "time": "2026-01-25T15:03:12+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 25583,
@@ -14632,11 +15023,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 15,
      "white": "Maya ANCHISI",
      "blue": "Noemi ZOLEZZI",
      "round": "rep-round 1",
-     "time": "2026-01-25T15:04:42+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 25674,
@@ -14670,11 +15062,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 16,
      "white": "Domitilla CAPRARA",
      "blue": "Claudia MARCHIO'",
      "round": "rep-round 1",
-     "time": "2026-01-25T15:06:40+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 25792,
@@ -14708,11 +15101,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 17,
      "white": "Giorgia GRASSI",
      "blue": "Elisa SCANZI",
      "round": "semi-final",
-     "time": "2026-01-25T15:11:30+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 26081,
@@ -14746,11 +15140,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 18,
      "white": "Asia GIANESE",
      "blue": "Eleonora FIORENZA",
      "round": "semi-final",
-     "time": "2026-01-25T15:25:22+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 26914,
@@ -14784,11 +15179,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 19,
      "white": "Irene CAPUANO",
      "blue": "Alessia ESPOSITO",
      "round": "rep-final",
-     "time": "2026-01-25T15:27:43+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 27054,
@@ -14822,11 +15218,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 20,
      "white": "Noemi ZOLEZZI",
      "blue": "Claudia MARCHIO'",
      "round": "rep-final",
-     "time": "2026-01-25T15:29:27+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 27158,
@@ -14860,11 +15257,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 21,
      "white": "Irene CAPUANO",
      "blue": "Eleonora FIORENZA",
      "round": "bronze",
-     "time": "2026-01-25T15:45:25+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 28116,
@@ -14898,11 +15296,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 22,
      "white": "Claudia MARCHIO'",
      "blue": "Elisa SCANZI",
      "round": "bronze",
-     "time": "2026-01-25T15:51:44+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 28495,
@@ -14936,11 +15335,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-70 kg",
+     "fight": 23,
      "white": "Giorgia GRASSI",
      "blue": "Asia GIANESE",
      "round": "final",
-     "time": "2026-01-25T15:59:55+00:00",
-     "category": "-70 kg U21 - Female",
      "how": "hajime",
      "video": "SOzEM1nFwOg",
      "start": 28987,
@@ -14976,22 +15376,24 @@
    ],
    "strays": [
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 99,
      "white": "Andrea LASPINA",
      "blue": "Leonardo ANDREAZZOLI",
      "round": "1/32",
-     "time": "2026-01-25T09:44:57+00:00",
-     "category": "-66 kg U21 - Male",
      "video": "SOzEM1nFwOg",
      "first": 6155.0,
      "last": 6215.0,
      "winner": null
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 98,
      "white": "Luca D'ANDREIS",
      "blue": "Lorenzo BENDONI",
      "round": "1/32",
-     "time": "2026-01-25T09:40:41+00:00",
-     "category": "-66 kg U21 - Male",
      "video": "SOzEM1nFwOg",
      "first": 6230.0,
      "last": 6475.0,
@@ -15008,11 +15410,12 @@
    "no_scoreboard": [],
    "contests": [
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 53,
      "white": "Riccardo MOGLIA",
      "blue": "Alessio ESPOSITO",
      "round": "1/128",
-     "time": "2026-01-25T08:01:04+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 253,
@@ -15046,11 +15449,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 61,
      "white": "Leonardo PIO",
      "blue": "Tommaso VASSALLE",
      "round": "1/128",
-     "time": "2026-01-25T08:09:24+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 753,
@@ -15084,11 +15488,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 81,
      "white": "Akim CHTIR",
      "blue": "Flavio ANGELINI",
      "round": "1/64",
-     "time": "2026-01-25T08:12:15+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 924,
@@ -15122,11 +15527,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 83,
      "white": "Michele GUALANO",
      "blue": "Gianfranco CAPODIECI",
      "round": "1/64",
-     "time": "2026-01-25T08:22:43+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 1552,
@@ -15160,11 +15566,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 84,
      "white": "Pietro SEGATTO",
      "blue": "Jan MOSCARDINO",
      "round": "1/64",
-     "time": "2026-01-25T08:27:58+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 1868,
@@ -15198,11 +15605,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 85,
      "white": "Gesu' Francis AMAN",
      "blue": "Marco CORÒ",
      "round": "1/64",
-     "time": "2026-01-25T08:29:13+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 1943,
@@ -15236,11 +15644,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 86,
      "white": "Simone Michele LUONGO",
      "blue": "Filippo SANTI",
      "round": "1/64",
-     "time": "2026-01-25T08:34:15+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 2244,
@@ -15274,11 +15683,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 87,
      "white": "Pietro GIUSTO",
      "blue": "Christian TOSELLO",
      "round": "1/64",
-     "time": "2026-01-25T08:36:12+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 2362,
@@ -15312,11 +15722,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 88,
      "white": "Andrea CARPEGNA",
      "blue": "Ettore PASQUINI",
      "round": "1/64",
-     "time": "2026-01-25T08:43:28+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 2798,
@@ -15350,11 +15761,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 89,
      "white": "Samuele CANOVA",
      "blue": "Michelangelo ARRABITO",
      "round": "1/64",
-     "time": "2026-01-25T08:44:26+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 2855,
@@ -15388,11 +15800,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 90,
      "white": "Matteo ZILIOLI",
      "blue": "Luca FIORITO",
      "round": "1/64",
-     "time": "2026-01-25T08:50:00+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 3190,
@@ -15426,11 +15839,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 91,
      "white": "Riccardo MOGLIA",
      "blue": "Mattia PALAZZINI",
      "round": "1/64",
-     "time": "2026-01-25T08:55:01+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 3490,
@@ -15464,11 +15878,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 92,
      "white": "Matteo DIMA",
      "blue": "Filippo CAIAZZA",
      "round": "1/64",
-     "time": "2026-01-25T08:56:53+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 3602,
@@ -15502,11 +15917,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 93,
      "white": "Davide NIOLA",
      "blue": "Mirco BETTELLI",
      "round": "1/64",
-     "time": "2026-01-25T09:01:52+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 3902,
@@ -15540,11 +15956,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 94,
      "white": "Simone DI GIORGIO",
      "blue": "Federico ZANIER",
      "round": "1/64",
-     "time": "2026-01-25T09:05:29+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 4118,
@@ -15578,11 +15995,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 95,
      "white": "Leonardo PIO",
      "blue": "Matteo LISI",
      "round": "1/64",
-     "time": "2026-01-25T09:09:20+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 4349,
@@ -15616,11 +16034,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 96,
      "white": "Matteo PICCIONE",
      "blue": "Luca VINCENZI",
      "round": "1/64",
-     "time": "2026-01-25T09:10:34+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 4423,
@@ -15654,11 +16073,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 105,
      "white": "Akim CHTIR",
      "blue": "Nicolo' GELMETTI",
      "round": "1/32",
-     "time": "2026-01-25T09:12:50+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 4559,
@@ -15692,11 +16112,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 106,
      "white": "Michele GUALANO",
      "blue": "Jan MOSCARDINO",
      "round": "1/32",
-     "time": "2026-01-25T09:17:17+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 4826,
@@ -15730,11 +16151,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 107,
      "white": "Gesu' Francis AMAN",
      "blue": "Filippo SANTI",
      "round": "1/32",
-     "time": "2026-01-25T09:20:27+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 5017,
@@ -15768,11 +16190,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 108,
      "white": "Christian TOSELLO",
      "blue": "Ettore PASQUINI",
      "round": "1/32",
-     "time": "2026-01-25T09:25:31+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 5320,
@@ -15806,11 +16229,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 109,
      "white": "Samuele CANOVA",
      "blue": "Matteo ZILIOLI",
      "round": "1/32",
-     "time": "2026-01-25T09:32:16+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 5726,
@@ -15844,11 +16268,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 110,
      "white": "Riccardo MOGLIA",
      "blue": "Matteo DIMA",
      "round": "1/32",
-     "time": "2026-01-25T09:39:07+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 6137,
@@ -15874,11 +16299,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 111,
      "white": "Davide NIOLA",
      "blue": "Federico ZANIER",
      "round": "1/32",
-     "time": "2026-01-25T09:50:01+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 6791,
@@ -15912,11 +16338,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 112,
      "white": "Leonardo PIO",
      "blue": "Luca VINCENZI",
      "round": "1/32",
-     "time": "2026-01-25T09:53:42+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 7011,
@@ -15950,11 +16377,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 117,
      "white": "Akim CHTIR",
      "blue": "Michele GUALANO",
      "round": "1/16",
-     "time": "2026-01-25T10:02:55+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 7565,
@@ -15988,11 +16416,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 118,
      "white": "Gesu' Francis AMAN",
      "blue": "Ettore PASQUINI",
      "round": "1/16",
-     "time": "2026-01-25T10:08:47+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 7917,
@@ -16026,11 +16455,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 119,
      "white": "Samuele CANOVA",
      "blue": "Riccardo MOGLIA",
      "round": "1/16",
-     "time": "2026-01-25T10:10:39+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 8029,
@@ -16064,11 +16494,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 120,
      "white": "Davide NIOLA",
      "blue": "Leonardo PIO",
      "round": "1/16",
-     "time": "2026-01-25T10:24:05+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 8835,
@@ -16102,11 +16533,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 123,
      "white": "Akim CHTIR",
      "blue": "Gesu' Francis AMAN",
      "round": "quarter-final",
-     "time": "2026-01-25T10:26:50+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 8999,
@@ -16140,11 +16572,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 124,
      "white": "Riccardo MOGLIA",
      "blue": "Davide NIOLA",
      "round": "quarter-final",
-     "time": "2026-01-25T10:39:16+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 9746,
@@ -16178,11 +16611,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "+100 kg",
+     "fight": 2,
      "white": "Michael MAC DONNACHA",
      "blue": "Federico LABATE",
      "round": "quarter-final",
-     "time": "2026-01-25T10:44:43+00:00",
-     "category": "+100 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 10073,
@@ -16216,11 +16650,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 131,
      "white": "Flavio ANGELINI",
      "blue": "Nicolo' GELMETTI",
      "round": "rep-round 2",
-     "time": "2026-01-25T10:50:48+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 10438,
@@ -16254,11 +16689,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 132,
      "white": "Mirco BETTELLI",
      "blue": "Federico ZANIER",
      "round": "rep-round 2",
-     "time": "2026-01-25T10:53:34+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 10603,
@@ -16292,11 +16728,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "+100 kg",
+     "fight": 4,
      "white": "Leonardo BELLÒ",
      "blue": "Giorgi KUTIVADZE",
      "round": "quarter-final",
-     "time": "2026-01-25T10:55:30+00:00",
-     "category": "+100 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 10719,
@@ -16330,11 +16767,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 135,
      "white": "Flavio ANGELINI",
      "blue": "Michele GUALANO",
      "round": "rep-round 3",
-     "time": "2026-01-25T10:58:59+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 10928,
@@ -16368,11 +16806,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 136,
      "white": "Mirco BETTELLI",
      "blue": "Leonardo PIO",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:00:26+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 11017,
@@ -16406,11 +16845,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "+100 kg",
+     "fight": 5,
      "white": "Edoardo FROSIO",
      "blue": "Michael MAC DONNACHA",
      "round": "semi-final",
-     "time": "2026-01-25T11:08:08+00:00",
-     "category": "+100 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 11477,
@@ -16444,11 +16884,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 139,
      "white": "Flavio ANGELINI",
      "blue": "Gesu' Francis AMAN",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:24:11+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 12441,
@@ -16482,11 +16923,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 140,
      "white": "Mirco BETTELLI",
      "blue": "Riccardo MOGLIA",
      "round": "rep-round 3",
-     "time": "2026-01-25T11:28:16+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 12686,
@@ -16520,11 +16962,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 142,
      "white": "Akim CHTIR",
      "blue": "Davide NIOLA",
      "round": "semi-final",
-     "time": "2026-01-25T11:36:01+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 13150,
@@ -16558,11 +17001,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "+100 kg",
+     "fight": 6,
      "white": "Edoardo NOVELLI",
      "blue": "Giorgi KUTIVADZE",
      "round": "semi-final",
-     "time": "2026-01-25T11:41:27+00:00",
-     "category": "+100 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 13477,
@@ -16596,11 +17040,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "-66 kg",
+     "fight": 144,
      "white": "Flavio ANGELINI",
      "blue": "Mirco BETTELLI",
      "round": "rep-final",
-     "time": "2026-01-25T11:48:59+00:00",
-     "category": "-66 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 13928,
@@ -16634,11 +17079,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "+100 kg",
+     "fight": 9,
      "white": "Federico LABATE",
      "blue": "Giorgi KUTIVADZE",
      "round": "bronze",
-     "time": "2026-01-25T11:59:44+00:00",
-     "category": "+100 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 14573,
@@ -16672,11 +17118,12 @@
      ]
     },
     {
+     "age": "U21 - Male",
+     "category": "+100 kg",
+     "fight": 11,
      "white": "Edoardo FROSIO",
      "blue": "Edoardo NOVELLI",
      "round": "final",
-     "time": "2026-01-25T12:03:47+00:00",
-     "category": "+100 kg U21 - Male",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 14816,
@@ -16710,11 +17157,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 2,
      "white": "Lana KOPITAR",
      "blue": "Ilaria TSURKAN",
      "round": "1/32",
-     "time": "2026-01-25T13:30:44+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "not_seen",
      "video": null,
      "start": null,
@@ -16724,11 +17172,12 @@
      "clocks": []
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 4,
      "white": "Eloisa DAPPIANO",
      "blue": "Emma FORATTINI",
      "round": "1/32",
-     "time": "2026-01-25T13:32:32+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "started",
      "video": "FRmp2xeKKd8",
      "start": 20185,
@@ -16754,11 +17203,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 8,
      "white": "Martina PACE",
      "blue": "Agata CAMPANA",
      "round": "1/32",
-     "time": "2026-01-25T13:35:00+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 20289,
@@ -16792,11 +17242,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 10,
      "white": "Petra VALSESIA",
      "blue": "Paulina SELAN",
      "round": "1/32",
-     "time": "2026-01-25T13:38:09+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 20478,
@@ -16830,11 +17281,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 12,
      "white": "Aurora RAINERI",
      "blue": "Asia MUSAZZI",
      "round": "1/32",
-     "time": "2026-01-25T13:40:29+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 20619,
@@ -16868,11 +17320,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 14,
      "white": "Alessandra SIRIGU",
      "blue": "Svenja HALBHEER",
      "round": "1/32",
-     "time": "2026-01-25T13:41:54+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 20704,
@@ -16906,11 +17359,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 17,
      "white": "Rachele MORUZZI",
      "blue": "Ilaria TSURKAN",
      "round": "1/16",
-     "time": "2026-01-25T13:42:30+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 20739,
@@ -16940,11 +17394,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 18,
      "white": "Nicole DI MICHELE",
      "blue": "Emma FORATTINI",
      "round": "1/16",
-     "time": "2026-01-25T13:53:37+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 21407,
@@ -16978,11 +17433,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 19,
      "white": "Giorgia BERGAMIN",
      "blue": "Reika ZAMBON",
      "round": "1/16",
-     "time": "2026-01-25T13:55:40+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 21529,
@@ -17008,11 +17464,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 20,
      "white": "Rossella FUSCO",
      "blue": "Agata CAMPANA",
      "round": "1/16",
-     "time": "2026-01-25T14:03:51+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 22020,
@@ -17046,11 +17503,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 21,
      "white": "Marika CAVAGLIA'",
      "blue": "Paulina SELAN",
      "round": "1/16",
-     "time": "2026-01-25T14:06:48+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 22201,
@@ -17084,11 +17542,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 22,
      "white": "Alessia ORLANDI",
      "blue": "Asia MUSAZZI",
      "round": "1/16",
-     "time": "2026-01-25T14:16:13+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 22763,
@@ -17122,11 +17581,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 23,
      "white": "Giorgia PIAGGIO",
      "blue": "Svenja HALBHEER",
      "round": "1/16",
-     "time": "2026-01-25T14:17:32+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 22842,
@@ -17160,11 +17620,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 24,
      "white": "Greta PELLEGRINI",
      "blue": "Lucrezia LIBERATI",
      "round": "1/16",
-     "time": "2026-01-25T14:18:41+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 22911,
@@ -17198,11 +17659,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 25,
      "white": "Rachele MORUZZI",
      "blue": "Nicole DI MICHELE",
      "round": "quarter-final",
-     "time": "2026-01-25T14:31:15+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 23664,
@@ -17236,11 +17698,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 26,
      "white": "Reika ZAMBON",
      "blue": "Rossella FUSCO",
      "round": "quarter-final",
-     "time": "2026-01-25T14:34:18+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 23847,
@@ -17274,11 +17737,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 27,
      "white": "Paulina SELAN",
      "blue": "Alessia ORLANDI",
      "round": "quarter-final",
-     "time": "2026-01-25T14:40:27+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 24217,
@@ -17312,11 +17776,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 28,
      "white": "Svenja HALBHEER",
      "blue": "Greta PELLEGRINI",
      "round": "quarter-final",
-     "time": "2026-01-25T14:42:48+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 24358,
@@ -17350,11 +17815,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 32,
      "white": "Alessandra SIRIGU",
      "blue": "Giorgia PIAGGIO",
      "round": "rep-round 1",
-     "time": "2026-01-25T14:45:47+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 24537,
@@ -17388,11 +17854,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 33,
      "white": "Ilaria TSURKAN",
      "blue": "Nicole DI MICHELE",
      "round": "rep-round 2",
-     "time": "2026-01-25T14:46:58+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 24608,
@@ -17422,11 +17889,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 34,
      "white": "Giorgia BERGAMIN",
      "blue": "Rossella FUSCO",
      "round": "rep-round 2",
-     "time": "2026-01-25T14:52:08+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 24917,
@@ -17460,11 +17928,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 35,
      "white": "Petra VALSESIA",
      "blue": "Alessia ORLANDI",
      "round": "rep-round 2",
-     "time": "2026-01-25T14:55:14+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 25104,
@@ -17498,11 +17967,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 36,
      "white": "Giorgia PIAGGIO",
      "blue": "Greta PELLEGRINI",
      "round": "rep-round 2",
-     "time": "2026-01-25T15:00:10+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 25399,
@@ -17536,11 +18006,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 37,
      "white": "Rachele MORUZZI",
      "blue": "Reika ZAMBON",
      "round": "semi-final",
-     "time": "2026-01-25T15:04:05+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 25634,
@@ -17574,11 +18045,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 38,
      "white": "Paulina SELAN",
      "blue": "Svenja HALBHEER",
      "round": "semi-final",
-     "time": "2026-01-25T15:11:28+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 26078,
@@ -17612,11 +18084,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 39,
      "white": "Ilaria TSURKAN",
      "blue": "Giorgia BERGAMIN",
      "round": "rep-final",
-     "time": "2026-01-25T15:13:13+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 26183,
@@ -17646,11 +18119,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 40,
      "white": "Petra VALSESIA",
      "blue": "Giorgia PIAGGIO",
      "round": "rep-final",
-     "time": "2026-01-25T15:26:18+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 26967,
@@ -17684,11 +18158,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 41,
      "white": "Ilaria TSURKAN",
      "blue": "Svenja HALBHEER",
      "round": "bronze",
-     "time": "2026-01-25T15:37:06+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 27615,
@@ -17722,11 +18197,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 42,
      "white": "Giorgia PIAGGIO",
      "blue": "Reika ZAMBON",
      "round": "bronze",
-     "time": "2026-01-25T15:44:13+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 28043,
@@ -17760,11 +18236,12 @@
      ]
     },
     {
+     "age": "U21 - Female",
+     "category": "-63 kg",
+     "fight": 43,
      "white": "Rachele MORUZZI",
      "blue": "Paulina SELAN",
      "round": "final",
-     "time": "2026-01-25T15:46:42+00:00",
-     "category": "-63 kg U21 - Female",
      "how": "hajime",
      "video": "FRmp2xeKKd8",
      "start": 28192,

@@ -2,21 +2,19 @@ import json
 
 import pytest
 
-from judo_replay_italia.corrections import CorrectionError, apply, seconds
-from judo_replay_italia.tournament import build
+from judo_replay_italia.corrections import (
+    CorrectionError,
+    apply_to_contests,
+    apply_to_tournament,
+    day_videos,
+    extra_videos,
+    seconds,
+    text,
+)
 
-from test_tournament import competition, contest, person, videos_of
+from test_tournament import contest, placed, tournament
 
-
-def tournament(*contests):
-    comp = competition(list(contests))
-    return build(comp, videos_of(comp), source="test")
-
-
-def write(tmp_path, entries):
-    path = tmp_path / "fix.json"
-    path.write_text(json.dumps(entries))
-    return path
+PAIR = {"white": "Maria ROSSI", "blue": "Lucia BIANCHI"}
 
 
 def test_seconds_reads_minutes_and_hours():
@@ -27,109 +25,81 @@ def test_seconds_reads_minutes_and_hours():
             seconds(bad)
 
 
-def test_apply_moves_the_named_contest_whatever_the_side(tmp_path):
-    t = tournament(contest())
-    path = write(tmp_path, [{"white": "lucia bianchi", "blue": "Maria ROSSI", "start": "4:29"}])
-    assert apply(t, path) == 1
+def test_moves_the_named_contest_whatever_the_side():
+    t = placed(contest())
+    apply_to_contests(t, [{"white": "lucia bianchi", "blue": "Maria ROSSI", "start": "4:29"}])
     assert t.contests[0].offset == 269
     assert t.link(t.contests[0]).endswith("t=269s")
 
 
-def test_apply_without_a_file_changes_nothing(tmp_path):
-    t = tournament(contest())
-    before = t.contests[0].offset
-    assert apply(t, tmp_path / "missing.json") == 0
-    assert t.contests[0].offset == before
-
-
-def test_apply_rejects_unknown_and_ambiguous_contests(tmp_path):
-    t = tournament(contest(), contest(roundName="Final", personWhite=person(2, "Lucia", "BIANCHI"),
-                                      personBlue=person(1, "MARIA", "Rossi")))
+def test_rejects_unknown_and_ambiguous_contests():
+    final = contest(white="Lucia BIANCHI", blue="Maria ROSSI", fight=2)
+    final.round = "Final"
+    t = placed(contest(), final)
     with pytest.raises(CorrectionError, match="no contest"):
-        apply(t, write(tmp_path, [{"white": "Anna VERDI", "blue": "Maria ROSSI", "start": "1:00"}]))
+        apply_to_contests(t, [{"white": "Anna VERDI", "blue": "Maria ROSSI", "start": "1:00"}])
     with pytest.raises(CorrectionError, match="round"):
-        apply(t, write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "1:00"}]))
-    apply(t, write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "1:00", "round": "Final"}]))
-    assert [c.offset for c in t.contests if c.round == "Final"] == [60]
+        apply_to_contests(t, [{**PAIR, "start": "1:00"}])
+    apply_to_contests(t, [{**PAIR, "start": "1:00", "round": "Final"}])
+    assert [c.offset for c in t.contests] == [131, 60]
 
 
-def test_apply_can_move_a_contest_to_another_video(tmp_path):
-    t = tournament(contest())
-    t.contests[0].video_id, t.contests[0].offset = "", None  # no video linked in JudoManager
-    apply(t, write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "5:00",
-                               "video": "zjeeEX0Il74"}]))
+def test_can_move_a_contest_to_another_video():
+    t = tournament(contest(video=""))
+    apply_to_contests(t, [{**PAIR, "start": "5:00", "video": "zjeeEX0Il74"}])
     assert t.short_link(t.contests[0]) == "https://youtu.be/zjeeEX0Il74?t=300"
     with pytest.raises(CorrectionError, match="video id"):
-        apply(t, write(tmp_path, [{"white": "Maria ROSSI", "blue": "Lucia BIANCHI", "start": "5:00",
-                                   "video": "https://youtu.be/zjeeEX0Il74"}]))
+        apply_to_contests(t, [{**PAIR, "start": "5:00", "video": "https://youtu.be/zjeeEX0Il74"}])
 
 
-def test_a_mat_can_have_another_stream_or_wrong_times(tmp_path):
-    from judo_replay_italia.corrections import extra_videos
-    path = write(tmp_path, [{"day": 2, "mat": 3, "video": "733f3stBarY", "why": "restarted"},
-                            {"day": 2, "mat": 3, "times": "wrong"}])
-    assert [(v.video_id, v.day, v.mat) for v in extra_videos(path)] == [("733f3stBarY", 2, 3)]
-    t = tournament(contest())
-    t.contests[0].offset = 131
-    apply(t, path)
+def test_a_wrong_link_with_no_better_start_is_no_link():
+    t = placed(contest())
+    apply_to_contests(t, [{**PAIR, "wrong": True}])
+    assert t.contests[0].offset is None
+
+
+def test_a_mat_can_have_another_stream_or_wrong_times():
+    entries = [{"day": 2, "mat": 3, "video": "733f3stBarY", "why": "restarted"}, {"day": 2, "mat": 3, "times": "wrong"}]
+    assert [(v.video_id, v.day, v.mat) for v in extra_videos(entries)] == [("733f3stBarY", 2, 3)]
+    t = placed(contest())
+    apply_to_tournament(t, entries)
     assert t.contests[0].offset is None
     with pytest.raises(CorrectionError, match="video"):
-        apply(t, write(tmp_path, [{"day": 2, "mat": 3}]))
+        apply_to_tournament(t, [{"day": 2, "mat": 3}])
 
 
-def test_a_cut_in_the_broadcast_shifts_the_later_contests(tmp_path):
-    t = tournament(contest(), contest(personWhite=person(3, "Anna", "VERDI")))
+def test_a_day_can_have_a_video_beyond_its_mats():
+    entries = [{"day": 1, "video": "finals12345"}]
+    assert [(v.video_id, v.day, v.mat) for v in day_videos(entries)] == [("finals12345", 1, 0)]
+    assert extra_videos(entries) == []
+    t = placed(contest())
+    apply_to_tournament(t, entries)
+    assert t.contests[0].offset == 131
+
+
+def test_a_cut_in_the_broadcast_shifts_the_later_contests():
+    t = placed(contest(), contest(white="Anna VERDI", fight=2))
     t.contests[0].offset, t.contests[1].offset = 600, 4000
-    apply(t, write(tmp_path, [{"day": 2, "mat": 3, "from": "1:00:00", "shift": -22}]))
-    assert sorted(c.offset for c in t.contests) == [600, 3978]
+    apply_to_tournament(t, [{"day": 2, "mat": 3, "from": "1:00:00", "shift": -22}])
+    assert [c.offset for c in t.contests] == [600, 3978]
 
 
-def test_a_correction_can_name_the_winner(tmp_path):
-    t = tournament(contest())
-    t.contests[0].winner, before = None, t.contests[0].offset
-    apply(t, write(tmp_path, [{"white": "Lucia BIANCHI", "blue": "Maria ROSSI", "winner": "maria rossi"}]))
-    assert (t.contests[0].winner, t.contests[0].offset) == ("white", before)
+def test_a_correction_can_name_the_winner():
+    t = placed(contest(winner=None))
+    apply_to_contests(t, [{"white": "Lucia BIANCHI", "blue": "Maria ROSSI", "winner": "maria rossi"}])
+    assert (t.contests[0].winner, t.contests[0].offset) == ("white", 131)
     with pytest.raises(CorrectionError, match="winner"):
-        apply(t, write(tmp_path, [{"white": "Lucia BIANCHI", "blue": "Maria ROSSI", "winner": "Anna VERDI"}]))
+        apply_to_contests(t, [{**PAIR, "winner": "Anna VERDI"}])
 
 
-def test_a_correction_can_tidy_the_title(tmp_path):
-    t = tournament(contest())
-    apply(t, write(tmp_path, [{"title": "Trofeo Italia Judo Master - Piemonte"}]))
+def test_a_correction_can_tidy_the_title():
+    t = tournament()
+    apply_to_tournament(t, [{"title": "Trofeo Italia Judo Master - Piemonte"}])
     assert t.title == "Trofeo Italia Judo Master - Piemonte"
 
 
-def test_a_review_marks_a_link_right_or_wrong(tmp_path):
-    from judo_replay_italia.corrections import apply
-    from judo_replay_italia.tournament import Athlete, Contest, Tournament
-
-    def c(white, blue):
-        return Contest(day=1, mat=1, video_id="v", time_utc=None, offset=100, age="", category="", round="",
-                       white=Athlete(white), blue=Athlete(blue), winner=None)
-
-    right, wrong = c("Ada ROSSI", "Eva BIANCHI"), c("Ida VERDI", "Uma NERI")
-    path = tmp_path / "fix.json"
-    path.write_text(json.dumps([{"white": "Ada ROSSI", "blue": "Eva BIANCHI", "ok": True},
-                                {"white": "Ida VERDI", "blue": "Uma NERI", "wrong": True},
-                                {"day": 1, "video": "finals12345"}]))
-    apply(Tournament("t", "T", "", "", "", "", contests=[right, wrong]), path)
-    assert (right.offset, wrong.offset) == (100, None)
-
-
-def test_measured_starts_come_between_mats_and_single_contests(tmp_path):
-    from judo_replay_italia.corrections import apply
-    from judo_replay_italia.tournament import Athlete, Contest, Tournament
-
-    one = Contest(day=1, mat=1, video_id="v", time_utc=None, offset=100, age="", category="", round="",
-                  white=Athlete("Ada ROSSI"), blue=Athlete("Eva BIANCHI"), winner=None)
-    path = tmp_path / "fix.json"
-    path.write_text(json.dumps([{"white": "Ada ROSSI", "blue": "Eva BIANCHI", "start": "1:00"},
-                                {"day": 1, "mat": 1, "from": "0:00", "shift": -10}]))
-    order = []
-
-    def measured(t):
-        order.append(one.offset)  # shifted already, not yet the contest's own start
-        one.offset = 500
-
-    apply(Tournament("t", "T", "", "", "", "", contests=[one]), path, measured)
-    assert order == [90] and one.offset == 60
+def test_the_file_has_one_correction_a_line():
+    entries = [{"title": "Tidy"}, {"white": "Àda ROSSI", "blue": "Eva BIANCHI", "wrong": True, "why": "review"}]
+    assert text(entries).splitlines()[1:3] == [
+        '  {"title": "Tidy"},', '  {"white": "Àda ROSSI", "blue": "Eva BIANCHI", "wrong": true, "why": "review"}']
+    assert json.loads(text(entries)) == entries

@@ -54,7 +54,7 @@ fetch    JudoManager + YouTube stream times     tournaments/<slug>/tournament.js
 check    the saved data alone                   findings and the plan, per mat        (seconds)
 read     only the pictures the plan asks for    .verify/<slug>/<video>.jsonl          (hours, resumable)
 match    what was read + JudoManager's order    tournaments/<slug>/starts.json        (seconds)
-review   the user                               tournaments/<slug>/corrections.json
+review   the user                               tournaments/<slug>/corrections.json, review.json
 export   data for the site                      data/
 ```
 
@@ -62,7 +62,12 @@ export   data for the site                      data/
 tournament not read keeps JudoManager's times. Hand corrections of *when* (shifts, starts) made
 before a reading are dropped once the tournament is read and reviewed; what the video cannot give
 (titles, winners, extra videos) stays. Every kind of correction is described in
-[`corrections.py`](../src/judo_replay_italia/corrections.py).
+[`corrections.py`](../src/judo_replay_italia/corrections.py), and what the review keeps without changing a link in
+[`review_state.py`](../src/judo_replay_italia/review_state.py). How the files combine is in one place,
+[`saved.py`](../src/judo_replay_italia/saved.py), for the site and the review page alike.
+
+A contest is told by its age group, category and fight number, which stay the same when JudoManager
+corrects a start time. If a number is given to another pair, `export` stops and asks for a new `match`.
 
 What was read stays in `.verify/`, out of git: it can be read again.
 
@@ -178,7 +183,7 @@ tool, with the parameter that changes the result. A tournament has as many label
 
 A new parameter makes a new label (`SCAN_WIDE_60`). `plans.label` builds it, `read` writes it in the
 mat's `.done` marker, and `match` copies it into `starts.json`. `JUDOMANAGER` is computed. What no
-reading recorded is written once in `corrections.json`: `{"method": "AI_CHECK"}`.
+reading recorded is written once in `review.json`: `"methods": ["AI_CHECK"]`.
 
 ## Reading (`judoreplay read`)
 
@@ -286,7 +291,8 @@ that link comes from, and a player that stays open.
   missing, the user chooses what the viewer sees first.
 * **On the site or hidden.** A switch for each tournament, in the list and in its page. Hidden ones are
   in the repository but `export` leaves them out. A tournament fetched for the first time is hidden.
-* **Everything decided is saved at once** in the tournament's `corrections.json`, and survives a new `match`. It
+* **Everything decided is saved at once** in the tournament's folder (❌ and ⏱ in `corrections.json`, the
+  rest in `review.json`), and survives a new `match`. It
   reaches the site with the user's push.
 * **Notes** 📝 on a contest or on the tournament, for Claude: reading errors above all, so the program
   can be improved. They stay on this computer (`.verify/notes/<slug>.json`), never in git, and keep what

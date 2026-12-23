@@ -11,24 +11,18 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from judo_replay_italia import corrections
-from judo_replay_italia.tournament import Tournament
+from judo_replay_italia.saved import SavedTournament
 from judo_replay_italia.timing import plans
 from judo_replay_italia.timing.match import match_tournament
 from judo_replay_italia.timing.readings import ReadingsFile
-from judo_replay_italia.timing.starts import key
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def bench(slug: str, plan, show: int) -> None:
-    t = Tournament.load(ROOT / "tournaments" / slug / "tournament.json")
-    mat_videos: dict[tuple[int, int], list[str]] = {}
-    for v in sorted(t.videos, key=lambda v: (v.day, v.mat, v.stream_start or float("inf"))):
-        mat_videos.setdefault((v.day, v.mat), []).append(v.video_id)
-    day_videos: dict[int, list[str]] = {}
-    for v in corrections.day_videos(ROOT / "tournaments" / slug / corrections.FILE):
-        day_videos.setdefault(v.day, []).append(v.video_id)
+    tournament = SavedTournament(ROOT / "tournaments" / slug)
+    t = tournament.imported()
+    mat_videos, day_videos = tournament.videos_to_match()
     every = [v for ids in [*mat_videos.values(), *day_videos.values()] for v in ids]
     saved = {v: {r.second: r for r in ReadingsFile(ROOT / ".verify" / slug / f"{v}.jsonl").all()} for v in every}
     asked: dict[str, set[float]] = {v: set() for v in every}
@@ -45,7 +39,7 @@ def bench(slug: str, plan, show: int) -> None:
                         look)
 
     def starts(readings):
-        return {key(x.contest): x for r in match_tournament(t.contests, mat_videos, day_videos, readings)
+        return {x.contest.id: x for r in match_tournament(t.contests, mat_videos, day_videos, readings)
                 for x in r.timed}
 
     whole = starts(lambda v: sorted(saved[v].values(), key=lambda r: r.second))
@@ -61,21 +55,22 @@ def bench(slug: str, plan, show: int) -> None:
             continue
         if p_second is None:
             lost += 1
-            wrong.append((k, "lost", w, p))
+            wrong.append((w.contest, "lost", w, p))
         elif p_video != video or abs(p_second - second) > 10:
             far += 1
-            wrong.append((k, f"{p_second - second:+.0f} s" if p_video == video else "other video",
+            wrong.append((w.contest, f"{p_second - second:+.0f} s" if p_video == video else "other video",
                           w, p))
         elif abs(p_second - second) > 2:
             near += 1
-            wrong.append((k, f"{p_second - second:+.0f} s", w, p))
+            wrong.append((w.contest, f"{p_second - second:+.0f} s", w, p))
         else:
             same += 1
     read = sum(len(a) for a in asked.values()) / sum(len(s) for s in saved.values())
     print(f"{slug}: {plan.__name__} reads {read:.0%}; of {same + near + far + lost} starts: same {same}, "
           f"within 10 s {near}, further {far}, lost {lost}; new {new}")
-    for (white, blue, rnd, _), what, w, p in wrong[:show]:
-        print(f"    {white} – {blue} ({rnd}): {what}; whole {w.how} {w.video} {w.second} seen {w.seen}"
+    for c, what, w, p in wrong[:show]:
+        print(f"    {c.white.name} – {c.blue.name} ({c.round}): {what}; "
+              f"whole {w.how} {w.video} {w.second} seen {w.seen}"
               f" | part {p.how if p else '-'} {p.video if p else ''} {p.second if p else ''} seen {p.seen if p else ''}")
 
 

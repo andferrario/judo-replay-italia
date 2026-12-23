@@ -1,51 +1,10 @@
 [
-  {"method": "AI_CHECK"},
-  {
-    "day": 1,
-    "mat": 1,
-    "video": "733f3stBarY",
-    "why": "The tatami 1 broadcast stopped at 10:20 UTC and restarted in a new video at 10:37"
-  },
-  {
-    "white": "Alessandro FORNACIARI",
-    "blue": "Aaron Isaac Serse FRAZZINI",
-    "start": "3:04:31",
-    "why": "hajime found on the video: the link opens 10 s before it"
-  },
-  {
-    "white": "Aaron Isaac Serse FRAZZINI",
-    "blue": "Aron WATSCHINGER",
-    "start": "3:52:57",
-    "why": "hajime found on the video: the link opens 10 s before it"
-  },
-  {
-    "white": "Christian BELMONTE",
-    "blue": "Aaron Isaac Serse FRAZZINI",
-    "start": "4:28:44",
-    "why": "hajime found on the video: the link opens 10 s before it"
-  },
-  {
-    "white": "Natan GIVANNI",
-    "blue": "Guglielmo LIPPI",
-    "start": "6:19:15",
-    "why": "hajime found on the video: the link opens 10 s before it"
-  },
-  {
-    "white": "Natan GIVANNI",
-    "blue": "Luca CHIARELLA",
-    "start": "8:21:08",
-    "why": "hajime found on the video: the link opens 10 s before it"
-  },
-  {
-    "white": "Sofia CARLUCCIO",
-    "blue": "Matilde ROCCA",
-    "start": "4:01:19",
-    "why": "hajime found on the video: the link opens 10 s before it"
-  },
-  {
-    "white": "Kristina KARDASH",
-    "blue": "Caroline PASQUINO",
-    "start": "2:58:50",
-    "why": "hajime found on the video: the link opens 10 s before it"
-  }
+  {"day": 1, "mat": 1, "video": "733f3stBarY", "why": "The tatami 1 broadcast stopped at 10:20 UTC and restarted in a new video at 10:37"},
+  {"white": "Alessandro FORNACIARI", "blue": "Aaron Isaac Serse FRAZZINI", "start": "3:04:31", "why": "hajime found on the video: the link opens 10 s before it"},
+  {"white": "Aaron Isaac Serse FRAZZINI", "blue": "Aron WATSCHINGER", "start": "3:52:57", "why": "hajime found on the video: the link opens 10 s before it"},
+  {"white": "Christian BELMONTE", "blue": "Aaron Isaac Serse FRAZZINI", "start": "4:28:44", "why": "hajime found on the video: the link opens 10 s before it"},
+  {"white": "Natan GIVANNI", "blue": "Guglielmo LIPPI", "start": "6:19:15", "why": "hajime found on the video: the link opens 10 s before it"},
+  {"white": "Natan GIVANNI", "blue": "Luca CHIARELLA", "start": "8:21:08", "why": "hajime found on the video: the link opens 10 s before it"},
+  {"white": "Sofia CARLUCCIO", "blue": "Matilde ROCCA", "start": "4:01:19", "why": "hajime found on the video: the link opens 10 s before it"},
+  {"white": "Kristina KARDASH", "blue": "Caroline PASQUINO", "start": "2:58:50", "why": "hajime found on the video: the link opens 10 s before it"}
 ]

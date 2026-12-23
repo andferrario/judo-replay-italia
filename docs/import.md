@@ -22,7 +22,8 @@ Everything about a tournament is in its folder, `tournaments/<slug>/`:
 |---|---|---|
 | `tournament.json` | athletes, contests, results, videos, JudoManager's times | `fetch` |
 | `starts.json` | where each contest starts, as read on the video | `match` |
-| `corrections.json` | what was decided by hand; it wins over the other two | the review page, or by hand |
+| `corrections.json` | what is corrected by hand; it wins over the other two | the review page, or by hand |
+| `review.json` | the state of the review: links found right, cases dealt with, checked, hidden from the site | `fetch`, the review page |
 
 ## 1. Import
 
@@ -40,8 +41,10 @@ tab). Add the missing ones to `corrections.json` before reading:
 * **a video of the whole day**, such as the finals uploaded apart: `{"day": 1, "video": "<id>"}`.
 
 Running `fetch` again updates the contests and keeps what is known of the videos; `--refresh-videos` asks
-YouTube again. JudoManager is the only source today, and all that depends on it is in `judomanager.py`: its
-data address is not documented and may change without notice.
+YouTube again. JudoManager is the only source today, and all that depends on it is in
+[`judomanager/`](../src/judo_replay_italia/judomanager/): its data address is not documented and may change
+without notice. Another site would be another package that gives the same tournament, as
+[`source.py`](../src/judo_replay_italia/source.py) asks.
 
 ## 2. Choose the method
 
@@ -152,8 +155,8 @@ Or ask Claude: connect the phone (steps 1 and 2) and say to read the tournament 
 4. Press "Gara controllata".
 5. Turn the switch from "hidden" to "sul sito".
 
-Every click is saved at once in the tournament's `corrections.json`. A title to tidy is corrected there by
-hand: `{"title": "..."}`.
+Every click is saved at once in the tournament's folder: what changes a link in `corrections.json`, the rest in
+`review.json`. A title to tidy is corrected by hand in `corrections.json`: `{"title": "..."}`.
 
 ## 5. Publish
 
@@ -191,4 +194,4 @@ For each video, after reading what `check` says about it:
 On a mat with unreliable times no shift can help: leave it without links
 (`{"day": D, "mat": M, "times": "wrong"}`) unless the user asks for its contests by hand.
 
-Links Claude found by looking at the video are recorded once: `{"method": "AI_CHECK"}`.
+Links Claude found by looking at the video are recorded once, in `review.json`: `"methods": ["AI_CHECK"]`.

@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 
-from .tournament import Contest, Tournament, Video, parse_utc
+from .tournament import Contest, Tournament, Video
 
 # YouTube's end time of a broadcast is off by up to ~17 s, so fewer missing seconds are noise.
 GAP_NOISE = 20
@@ -81,7 +81,7 @@ def _unreliable(contests: list[Contest]) -> list[Finding]:
         by_mat.setdefault((c.day, c.mat), []).append(c)
     out = []
     for (day, mat), timed in by_mat.items():
-        close = sum((parse_utc(c.time_utc) - parse_utc(p.time_utc)).total_seconds() < MIN_GAP
+        close = sum((c.time - p.time).total_seconds() < MIN_GAP
                     for p, c in zip(timed, timed[1:]))
         if close >= max(2, UNRELIABLE_SHARE * (len(timed) - 1)):
             out.append(Finding(Kind.UNRELIABLE, day, mat, seconds=close))

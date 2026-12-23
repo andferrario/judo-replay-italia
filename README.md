@@ -78,7 +78,7 @@ The tests run with `uv run pytest`, and in `frontend/` with `npm run build && np
 |---|---|
 | `src/` | the Python program: import, reading of the videos, review page |
 | `frontend/` | the website |
-| `tournaments/` | one folder per tournament: its results, the starts found on the videos, and what was corrected by hand |
+| `tournaments/` | one folder per tournament: its results, the starts found on the videos, what was corrected by hand, and the state of its review |
 | `docs/` | the details |
 
 ## Documentation

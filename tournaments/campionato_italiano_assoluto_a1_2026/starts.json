@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "mats": [
   {
    "day": 1,
@@ -11,11 +11,12 @@
    "no_scoreboard": [],
    "contests": [
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 2,
      "white": "Vittorio LE GRAZIE",
      "blue": "Thomas SASSI",
      "round": "1/32",
-     "time": "2026-12-12T07:30:59+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 321,
@@ -49,11 +50,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 3,
      "white": "Ettore BALESTRI",
      "blue": "Bruno ADINOLFI",
      "round": "1/32",
-     "time": "2026-12-12T07:37:04+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 686,
@@ -83,11 +85,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 4,
      "white": "Lucio TAVOLETTA",
      "blue": "Gabriele LAINO",
      "round": "1/32",
-     "time": "2026-12-12T07:38:22+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 765,
@@ -121,11 +124,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 5,
      "white": "Gabriele PICCOLO",
      "blue": "Emiliano CECI",
      "round": "1/32",
-     "time": "2026-12-12T07:41:47+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 970,
@@ -159,11 +163,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 6,
      "white": "Lorenzo ROAGNA",
      "blue": "Jacopo SCARPA",
      "round": "1/32",
-     "time": "2026-12-12T07:47:33+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 1315,
@@ -197,11 +202,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 7,
      "white": "Lorenzo IOVINE",
      "blue": "Alessandro ROTA",
      "round": "1/32",
-     "time": "2026-12-12T07:50:31+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 1493,
@@ -235,11 +241,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 8,
      "white": "Nicola CAROSI",
      "blue": "Ariel David FEKETE",
      "round": "1/32",
-     "time": "2026-12-12T07:55:37+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 1799,
@@ -273,11 +280,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 9,
      "white": "Federico BOSIS",
      "blue": "Alessandro CRISTALLINI",
      "round": "1/32",
-     "time": "2026-12-12T08:01:33+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 2155,
@@ -311,11 +319,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 10,
      "white": "Marco POSILLIPO",
      "blue": "Luca CAGGIANO",
      "round": "1/32",
-     "time": "2026-12-12T08:05:33+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 2396,
@@ -349,11 +358,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 11,
      "white": "Matthew Paul MARASTONI",
      "blue": "Matteo GORIA",
      "round": "1/32",
-     "time": "2026-12-12T08:16:31+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 3053,
@@ -387,11 +397,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 12,
      "white": "Alessandro DI STEFANO",
      "blue": "Alessio MICHELI",
      "round": "1/32",
-     "time": "2026-12-12T08:22:40+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 3423,
@@ -425,11 +436,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 13,
      "white": "Riccardo ROMA",
      "blue": "Matteo DI LORENZO",
      "round": "1/32",
-     "time": "2026-12-12T08:31:05+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 3927,
@@ -463,11 +475,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 14,
      "white": "Gabriele BASSO",
      "blue": "Luigi BRUDETTI",
      "round": "1/32",
-     "time": "2026-12-12T08:37:36+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 4319,
@@ -501,11 +514,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 15,
      "white": "Giulio MANENTI",
      "blue": "Nicolo' ALESSANDRINI",
      "round": "1/32",
-     "time": "2026-12-12T08:42:43+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 4625,
@@ -539,11 +553,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 16,
      "white": "Cristian ATTANASI",
      "blue": "Samuele CATALANO",
      "round": "1/32",
-     "time": "2026-12-12T08:53:30+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 5272,
@@ -577,11 +592,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 17,
      "white": "Fabrizio ESPOSITO",
      "blue": "Thomas SASSI",
      "round": "1/16",
-     "time": "2026-12-12T08:55:35+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 5397,
@@ -615,11 +631,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 18,
      "white": "Ettore BALESTRI",
      "blue": "Lucio TAVOLETTA",
      "round": "1/16",
-     "time": "2026-12-12T09:01:55+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 5777,
@@ -649,11 +666,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 19,
      "white": "Gabriele PICCOLO",
      "blue": "Lorenzo ROAGNA",
      "round": "1/16",
-     "time": "2026-12-12T09:05:16+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 5979,
@@ -687,11 +705,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 20,
      "white": "Lorenzo IOVINE",
      "blue": "Nicola CAROSI",
      "round": "1/16",
-     "time": "2026-12-12T09:13:13+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 6455,
@@ -725,11 +744,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 21,
      "white": "Federico BOSIS",
      "blue": "Luca CAGGIANO",
      "round": "1/16",
-     "time": "2026-12-12T09:19:04+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 6806,
@@ -759,11 +779,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 22,
      "white": "Matthew Paul MARASTONI",
      "blue": "Alessandro DI STEFANO",
      "round": "1/16",
-     "time": "2026-12-12T09:24:45+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 7148,
@@ -797,11 +818,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 23,
      "white": "Riccardo ROMA",
      "blue": "Luigi BRUDETTI",
      "round": "1/16",
-     "time": "2026-12-12T09:31:54+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 7577,
@@ -835,11 +857,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 24,
      "white": "Nicolo' ALESSANDRINI",
      "blue": "Samuele CATALANO",
      "round": "1/16",
-     "time": "2026-12-12T09:41:05+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 8127,
@@ -873,11 +896,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 25,
      "white": "Fabrizio ESPOSITO",
      "blue": "Lucio TAVOLETTA",
      "round": "quarter-final",
-     "time": "2026-12-12T09:45:32+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 8394,
@@ -907,11 +931,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 26,
      "white": "Gabriele PICCOLO",
      "blue": "Lorenzo IOVINE",
      "round": "quarter-final",
-     "time": "2026-12-12T10:02:42+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 9425,
@@ -945,11 +970,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 27,
      "white": "Federico BOSIS",
      "blue": "Matthew Paul MARASTONI",
      "round": "quarter-final",
-     "time": "2026-12-12T10:10:43+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 9905,
@@ -983,11 +1009,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 28,
      "white": "Luigi BRUDETTI",
      "blue": "Samuele CATALANO",
      "round": "quarter-final",
-     "time": "2026-12-12T10:11:53+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 9976,
@@ -1021,11 +1048,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 29,
      "white": "Gabriele LAINO",
      "blue": "Ettore BALESTRI",
      "round": "rep-round 1",
-     "time": "2026-12-12T10:17:10+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 10292,
@@ -1059,11 +1087,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 30,
      "white": "Alessandro ROTA",
      "blue": "Nicola CAROSI",
      "round": "rep-round 1",
-     "time": "2026-12-12T10:26:18+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 10840,
@@ -1097,11 +1126,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 31,
      "white": "Alessandro CRISTALLINI",
      "blue": "Luca CAGGIANO",
      "round": "rep-round 1",
-     "time": "2026-12-12T10:29:38+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 11040,
@@ -1135,11 +1165,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 32,
      "white": "Gabriele BASSO",
      "blue": "Riccardo ROMA",
      "round": "rep-round 1",
-     "time": "2026-12-12T10:35:22+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 11384,
@@ -1173,11 +1204,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 34,
      "white": "Alessandro ROTA",
      "blue": "Gabriele PICCOLO",
      "round": "rep-round 2",
-     "time": "2026-12-12T10:41:04+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 11726,
@@ -1211,11 +1243,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 35,
      "white": "Luca CAGGIANO",
      "blue": "Matthew Paul MARASTONI",
      "round": "rep-round 2",
-     "time": "2026-12-12T10:46:24+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 12047,
@@ -1249,11 +1282,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 36,
      "white": "Riccardo ROMA",
      "blue": "Samuele CATALANO",
      "round": "rep-round 2",
-     "time": "2026-12-12T10:50:30+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 12292,
@@ -1287,11 +1321,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 37,
      "white": "Lucio TAVOLETTA",
      "blue": "Lorenzo IOVINE",
      "round": "semi-final",
-     "time": "2026-12-12T10:57:47+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 12730,
@@ -1325,11 +1360,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 38,
      "white": "Federico BOSIS",
      "blue": "Luigi BRUDETTI",
      "round": "semi-final",
-     "time": "2026-12-12T10:59:21+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 12823,
@@ -1363,11 +1399,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 39,
      "white": "Ettore BALESTRI",
      "blue": "Gabriele PICCOLO",
      "round": "rep-final",
-     "time": "2026-12-12T11:04:53+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 13156,
@@ -1401,11 +1438,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 40,
      "white": "Luca CAGGIANO",
      "blue": "Riccardo ROMA",
      "round": "rep-final",
-     "time": "2026-12-12T11:12:27+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 13618,
@@ -1439,11 +1477,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 41,
      "white": "Gabriele PICCOLO",
      "blue": "Luigi BRUDETTI",
      "round": "bronze",
-     "time": "2026-12-12T11:31:15+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 14738,
@@ -1477,11 +1516,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 42,
      "white": "Riccardo ROMA",
      "blue": "Lorenzo IOVINE",
      "round": "bronze",
-     "time": "2026-12-12T11:35:47+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "PGLudbkAnjU",
      "start": 15009,
@@ -1515,11 +1555,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 2,
      "white": "Pietro SANTORO",
      "blue": "Alex Faustin NTIPADEM NOUNI",
      "round": "1/32",
-     "time": "2026-12-12T14:01:14+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "started",
      "video": "RsC_W-E8who",
      "start": 239,
@@ -1545,11 +1586,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 4,
      "white": "Daniel MANGIAPIA",
      "blue": "Daniel CLOCCHIATTI",
      "round": "1/32",
-     "time": "2026-12-12T14:05:56+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 477,
@@ -1579,11 +1621,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 6,
      "white": "Davide Domenico NUZZO",
      "blue": "Andrea MOCERINO",
      "round": "1/32",
-     "time": "2026-12-12T14:12:08+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 849,
@@ -1617,11 +1660,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 8,
      "white": "Edoardo MELLA",
      "blue": "Salvatore D'ARCO",
      "round": "1/32",
-     "time": "2026-12-12T14:23:40+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 1542,
@@ -1651,11 +1695,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 10,
      "white": "Gianluca PICCHI",
      "blue": "Filippo MOSCA",
      "round": "1/32",
-     "time": "2026-12-12T14:30:24+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 1946,
@@ -1689,11 +1734,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 12,
      "white": "Cristian PARISI",
      "blue": "Christian BELMONTE",
      "round": "1/32",
-     "time": "2026-12-12T14:42:30+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 2671,
@@ -1727,11 +1773,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 14,
      "white": "Alessandro MAGNANI",
      "blue": "Tommaso LO PRESTI",
      "round": "1/32",
-     "time": "2026-12-12T14:49:22+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 3084,
@@ -1765,11 +1812,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 16,
      "white": "Alessandro FORNACIARI",
      "blue": "Giuseppe BRACCIOFORTE",
      "round": "1/32",
-     "time": "2026-12-12T14:54:09+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 3371,
@@ -1803,11 +1851,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 18,
      "white": "Alessandro Bruno D'URBANO",
      "blue": "Daniel MANGIAPIA",
      "round": "1/16",
-     "time": "2026-12-12T14:58:23+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 3624,
@@ -1841,11 +1890,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 19,
      "white": "Pietro SALVETTI",
      "blue": "Andrea MOCERINO",
      "round": "1/16",
-     "time": "2026-12-12T15:05:48+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 4073,
@@ -1879,11 +1929,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 20,
      "white": "Alessandro BELLINI",
      "blue": "Salvatore D'ARCO",
      "round": "1/16",
-     "time": "2026-12-12T15:11:35+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 4417,
@@ -1917,11 +1968,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 21,
      "white": "Simone COVI",
      "blue": "Gianluca PICCHI",
      "round": "1/16",
-     "time": "2026-12-12T15:15:38+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 4659,
@@ -1955,11 +2007,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 22,
      "white": "Andrea SPICUGLIA",
      "blue": "Cristian PARISI",
      "round": "1/16",
-     "time": "2026-12-12T15:17:22+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 4763,
@@ -1993,11 +2046,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 23,
      "white": "Davide ESPOSITO",
      "blue": "Alessandro MAGNANI",
      "round": "1/16",
-     "time": "2026-12-12T15:22:56+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 5098,
@@ -2023,11 +2077,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 24,
      "white": "Rocco CAPASSO",
      "blue": "Giuseppe BRACCIOFORTE",
      "round": "1/16",
-     "time": "2026-12-12T15:29:27+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 5488,
@@ -2061,11 +2116,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 25,
      "white": "Alex Faustin NTIPADEM NOUNI",
      "blue": "Daniel MANGIAPIA",
      "round": "quarter-final",
-     "time": "2026-12-12T15:36:01+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 5883,
@@ -2099,11 +2155,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 26,
      "white": "Pietro SALVETTI",
      "blue": "Salvatore D'ARCO",
      "round": "quarter-final",
-     "time": "2026-12-12T15:40:49+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 6171,
@@ -2137,11 +2194,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 27,
      "white": "Simone COVI",
      "blue": "Andrea SPICUGLIA",
      "round": "quarter-final",
-     "time": "2026-12-12T15:47:08+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 6549,
@@ -2175,11 +2233,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 28,
      "white": "Davide ESPOSITO",
      "blue": "Rocco CAPASSO",
      "round": "quarter-final",
-     "time": "2026-12-12T15:50:12+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 6734,
@@ -2213,11 +2272,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 29,
      "white": "Daniel CLOCCHIATTI",
      "blue": "Alessandro Bruno D'URBANO",
      "round": "rep-round 1",
-     "time": "2026-12-12T15:55:22+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 7043,
@@ -2251,11 +2311,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 33,
      "white": "Alessandro Bruno D'URBANO",
      "blue": "Alex Faustin NTIPADEM NOUNI",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:12:46+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 8088,
@@ -2281,11 +2342,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 34,
      "white": "Andrea MOCERINO",
      "blue": "Salvatore D'ARCO",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:17:24+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 8366,
@@ -2319,11 +2381,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 35,
      "white": "Gianluca PICCHI",
      "blue": "Andrea SPICUGLIA",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:26:47+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 8928,
@@ -2357,11 +2420,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 36,
      "white": "Alessandro MAGNANI",
      "blue": "Rocco CAPASSO",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:35:26+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 9447,
@@ -2395,11 +2459,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 37,
      "white": "Daniel MANGIAPIA",
      "blue": "Pietro SALVETTI",
      "round": "semi-final",
-     "time": "2026-12-12T16:42:32+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 9874,
@@ -2429,11 +2494,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 38,
      "white": "Simone COVI",
      "blue": "Davide ESPOSITO",
      "round": "semi-final",
-     "time": "2026-12-12T16:49:40+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 10307,
@@ -2467,11 +2533,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 39,
      "white": "Alex Faustin NTIPADEM NOUNI",
      "blue": "Salvatore D'ARCO",
      "round": "rep-final",
-     "time": "2026-12-12T16:52:02+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 10444,
@@ -2505,11 +2572,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 40,
      "white": "Andrea SPICUGLIA",
      "blue": "Alessandro MAGNANI",
      "round": "rep-final",
-     "time": "2026-12-12T17:05:40+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 11261,
@@ -2543,11 +2611,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 41,
      "white": "Salvatore D'ARCO",
      "blue": "Davide ESPOSITO",
      "round": "bronze",
-     "time": "2026-12-12T17:22:02+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 12244,
@@ -2581,11 +2650,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 42,
      "white": "Andrea SPICUGLIA",
      "blue": "Daniel MANGIAPIA",
      "round": "bronze",
-     "time": "2026-12-12T17:28:15+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "RsC_W-E8who",
      "start": 12619,
@@ -2631,11 +2701,12 @@
    "no_scoreboard": [],
    "contests": [
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 2,
      "white": "Gabriele ZAMPARELLI",
      "blue": "Simon VESTALI",
      "round": "1/32",
-     "time": "2026-12-12T07:30:53+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 280,
@@ -2661,11 +2732,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 3,
      "white": "Klajdi BITRI",
      "blue": "Simone CASARETO",
      "round": "1/32",
-     "time": "2026-12-12T07:38:40+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 747,
@@ -2699,11 +2771,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 4,
      "white": "Thomas PALILLO",
      "blue": "Nicolo' MORELLI",
      "round": "1/32",
-     "time": "2026-12-12T07:44:19+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 1086,
@@ -2737,11 +2810,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 6,
      "white": "Akim CHTIR",
      "blue": "Thomas GHIDONI",
      "round": "1/32",
-     "time": "2026-12-12T07:59:25+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 1992,
@@ -2775,11 +2849,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 8,
      "white": "Manuel MISOAGA",
      "blue": "Gesu' Francis AMAN",
      "round": "1/32",
-     "time": "2026-12-12T08:05:38+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 2365,
@@ -2813,11 +2888,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 10,
      "white": "Cristian MICELI",
      "blue": "Antonio ESPOSITO",
      "round": "1/32",
-     "time": "2026-12-12T08:18:26+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 3133,
@@ -2851,11 +2927,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 12,
      "white": "Kail BASSET",
      "blue": "Giacomo LODI",
      "round": "1/32",
-     "time": "2026-12-12T08:28:54+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 3761,
@@ -2889,11 +2966,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 16,
      "white": "Dario BACCI",
      "blue": "Gabriele MANCIOPPI",
      "round": "1/32",
-     "time": "2026-12-12T08:30:59+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 3886,
@@ -2927,11 +3005,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 2,
      "white": "Maha HASSANI",
      "blue": "Rossana TOCCI",
      "round": "1/16",
-     "time": "2026-12-12T08:38:40+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 4347,
@@ -2965,11 +3044,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 4,
      "white": "Aurora MENGIA",
      "blue": "Simona POSILLIPO",
      "round": "1/16",
-     "time": "2026-12-12T08:41:48+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 4535,
@@ -3003,11 +3083,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 17,
      "white": "Mattia MICELI",
      "blue": "Gabriele ZAMPARELLI",
      "round": "1/16",
-     "time": "2026-12-12T08:43:55+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 4662,
@@ -3041,11 +3122,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 18,
      "white": "Simone CASARETO",
      "blue": "Thomas PALILLO",
      "round": "1/16",
-     "time": "2026-12-12T08:47:01+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 4849,
@@ -3079,11 +3161,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 19,
      "white": "Alessandro BICORGNI",
      "blue": "Thomas GHIDONI",
      "round": "1/16",
-     "time": "2026-12-12T08:51:35+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 5122,
@@ -3117,11 +3200,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 20,
      "white": "Francesco CARGNELUTTI",
      "blue": "Gesu' Francis AMAN",
      "round": "1/16",
-     "time": "2026-12-12T08:55:36+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 5364,
@@ -3155,11 +3239,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 21,
      "white": "Giuseppe DE TULLIO",
      "blue": "Antonio ESPOSITO",
      "round": "1/16",
-     "time": "2026-12-12T09:00:00+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 5628,
@@ -3193,11 +3278,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 22,
      "white": "Francesco SAMPINO",
      "blue": "Kail BASSET",
      "round": "1/16",
-     "time": "2026-12-12T09:08:29+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 6136,
@@ -3231,11 +3317,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 23,
      "white": "Angelo PANTANO",
      "blue": "Alberto MICELI",
      "round": "1/16",
-     "time": "2026-12-12T09:12:54+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 6402,
@@ -3269,11 +3356,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 24,
      "white": "Alexander JELIC",
      "blue": "Gabriele MANCIOPPI",
      "round": "1/16",
-     "time": "2026-12-12T09:15:14+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 6541,
@@ -3307,11 +3395,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 9,
      "white": "Claudia SPEROTTI",
      "blue": "Rossana TOCCI",
      "round": "quarter-final",
-     "time": "2026-12-12T09:24:51+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 7119,
@@ -3345,11 +3434,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 10,
      "white": "Lucia MAGLI",
      "blue": "Aurora MENGIA",
      "round": "quarter-final",
-     "time": "2026-12-12T09:30:55+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 7483,
@@ -3379,11 +3469,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 25,
      "white": "Mattia MICELI",
      "blue": "Thomas PALILLO",
      "round": "quarter-final",
-     "time": "2026-12-12T09:39:42+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 8009,
@@ -3413,11 +3504,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 26,
      "white": "Alessandro BICORGNI",
      "blue": "Francesco CARGNELUTTI",
      "round": "quarter-final",
-     "time": "2026-12-12T09:46:30+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 8418,
@@ -3451,11 +3543,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 27,
      "white": "Giuseppe DE TULLIO",
      "blue": "Francesco SAMPINO",
      "round": "quarter-final",
-     "time": "2026-12-12T09:56:18+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 9005,
@@ -3489,11 +3582,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 28,
      "white": "Angelo PANTANO",
      "blue": "Alexander JELIC",
      "round": "quarter-final",
-     "time": "2026-12-12T10:05:45+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 9572,
@@ -3527,11 +3621,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 29,
      "white": "Nicolo' MORELLI",
      "blue": "Simone CASARETO",
      "round": "rep-round 1",
-     "time": "2026-12-12T10:12:17+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 9964,
@@ -3565,11 +3660,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 33,
      "white": "Simone CASARETO",
      "blue": "Mattia MICELI",
      "round": "rep-round 2",
-     "time": "2026-12-12T10:29:20+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 10987,
@@ -3603,11 +3699,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 35,
      "white": "Antonio ESPOSITO",
      "blue": "Francesco SAMPINO",
      "round": "rep-round 2",
-     "time": "2026-12-12T10:30:48+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 11075,
@@ -3641,11 +3738,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 36,
      "white": "Alberto MICELI",
      "blue": "Alexander JELIC",
      "round": "rep-round 2",
-     "time": "2026-12-12T10:35:22+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 11349,
@@ -3679,11 +3777,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 37,
      "white": "Thomas PALILLO",
      "blue": "Francesco CARGNELUTTI",
      "round": "semi-final",
-     "time": "2026-12-12T10:38:54+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 11561,
@@ -3717,11 +3816,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 38,
      "white": "Giuseppe DE TULLIO",
      "blue": "Angelo PANTANO",
      "round": "semi-final",
-     "time": "2026-12-12T10:45:20+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 11947,
@@ -3755,11 +3855,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 39,
      "white": "Mattia MICELI",
      "blue": "Alessandro BICORGNI",
      "round": "rep-final",
-     "time": "2026-12-12T10:52:02+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 12349,
@@ -3793,11 +3894,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 40,
      "white": "Francesco SAMPINO",
      "blue": "Alexander JELIC",
      "round": "rep-final",
-     "time": "2026-12-12T11:02:15+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 12962,
@@ -3831,11 +3933,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 41,
      "white": "Mattia MICELI",
      "blue": "Giuseppe DE TULLIO",
      "round": "bronze",
-     "time": "2026-12-12T11:23:49+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 14256,
@@ -3869,11 +3972,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 42,
      "white": "Francesco SAMPINO",
      "blue": "Thomas PALILLO",
      "round": "bronze",
-     "time": "2026-12-12T11:28:48+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "bJlAqZXJKFU",
      "start": 14556,
@@ -3907,11 +4011,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 43,
      "white": "Flavia FAVORINI",
      "blue": "Aurelia VENDITTO",
      "round": "final",
-     "time": "2026-12-12T13:01:44+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "zjeeEX0Il74",
      "start": 84,
@@ -3945,11 +4050,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 43,
      "white": "Mario TINELLI",
      "blue": "Francesco CROCIANI",
      "round": "final",
-     "time": "2026-12-12T13:05:22+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "zjeeEX0Il74",
      "start": 302,
@@ -3983,11 +4089,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 43,
      "white": "Nadia SIMEOLI",
      "blue": "Nicolle D'ISANTO",
      "round": "final",
-     "time": "2026-12-12T13:13:55+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "zjeeEX0Il74",
      "start": 815,
@@ -4021,11 +4128,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-66 kg",
+     "fight": 43,
      "white": "Francesco CARGNELUTTI",
      "blue": "Angelo PANTANO",
      "round": "final",
-     "time": "2026-12-12T13:18:21+00:00",
-     "category": "-66 kg Seniors - Male",
      "how": "hajime",
      "video": "zjeeEX0Il74",
      "start": 1081,
@@ -4059,11 +4167,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 23,
      "white": "Claudia SPEROTTI",
      "blue": "Cinzia CAPONETTO",
      "round": "final",
-     "time": "2026-12-12T13:26:20+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "zjeeEX0Il74",
      "start": 1559,
@@ -4097,11 +4206,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-73 kg",
+     "fight": 43,
      "white": "Lucio TAVOLETTA",
      "blue": "Federico BOSIS",
      "round": "final",
-     "time": "2026-12-12T13:34:32+00:00",
-     "category": "-73 kg Seniors - Male",
      "how": "hajime",
      "video": "zjeeEX0Il74",
      "start": 2051,
@@ -4135,11 +4245,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 23,
      "white": "Sofia KUBLER",
      "blue": "Alessia GIORDANO",
      "round": "final",
-     "time": "2026-12-12T13:43:59+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "zjeeEX0Il74",
      "start": 2619,
@@ -4173,11 +4284,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 2,
      "white": "Edoardo NOVELLI",
      "blue": "Jacopo BERNI",
      "round": "1/16",
-     "time": "2026-12-12T14:01:13+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "started",
      "video": "4rXOQoySyyg",
      "start": 226,
@@ -4203,11 +4315,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 4,
      "white": "Christian DI MAIO",
      "blue": "Michele CORSICA",
      "round": "1/16",
-     "time": "2026-12-12T14:04:24+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 380,
@@ -4241,11 +4354,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 6,
      "white": "Lorenzo TURINI",
      "blue": "Tommaso FAVA",
      "round": "1/16",
-     "time": "2026-12-12T14:08:46+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 638,
@@ -4279,11 +4393,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 8,
      "white": "Andrea PALUMBO",
      "blue": "Gabriele DI GIUSEPPE",
      "round": "1/16",
-     "time": "2026-12-12T14:14:39+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 991,
@@ -4313,11 +4428,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 2,
      "white": "Sara SALVADORI",
      "blue": "Imma NACCHIO",
      "round": "1/16",
-     "time": "2026-12-12T14:18:51+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 1243,
@@ -4347,11 +4463,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 4,
      "white": "Angelica CASAFINA",
      "blue": "Lucrezia CARLETTI",
      "round": "1/16",
-     "time": "2026-12-12T14:35:21+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 2233,
@@ -4385,11 +4502,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 6,
      "white": "Chiara CESANA",
      "blue": "Jennifer MACIS",
      "round": "1/16",
-     "time": "2026-12-12T14:41:31+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 2603,
@@ -4419,11 +4537,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 8,
      "white": "Aurora FERRO",
      "blue": "Sofia LONGO",
      "round": "1/16",
-     "time": "2026-12-12T14:46:37+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 2914,
@@ -4453,11 +4572,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 9,
      "white": "Sansei Kwadjo ANANI",
      "blue": "Jacopo BERNI",
      "round": "quarter-final",
-     "time": "2026-12-12T14:54:07+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 3359,
@@ -4491,11 +4611,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 10,
      "white": "Sylvain Lorenzo AGRO",
      "blue": "Michele CORSICA",
      "round": "quarter-final",
-     "time": "2026-12-12T14:56:20+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 3492,
@@ -4529,11 +4650,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 11,
      "white": "Andres Felipe MORENO",
      "blue": "Tommaso FAVA",
      "round": "quarter-final",
-     "time": "2026-12-12T15:02:22+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 3854,
@@ -4567,11 +4689,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 12,
      "white": "Francesco BASSO",
      "blue": "Gabriele DI GIUSEPPE",
      "round": "quarter-final",
-     "time": "2026-12-12T15:06:47+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 4119,
@@ -4605,11 +4728,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 9,
      "white": "Elena GUARDUCCI",
      "blue": "Imma NACCHIO",
      "round": "quarter-final",
-     "time": "2026-12-12T15:08:25+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 4217,
@@ -4643,11 +4767,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 10,
      "white": "Rebecca VALERIANI",
      "blue": "Angelica CASAFINA",
      "round": "quarter-final",
-     "time": "2026-12-12T15:12:50+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 4482,
@@ -4681,11 +4806,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 11,
      "white": "Anna IOVINO",
      "blue": "Chiara CESANA",
      "round": "quarter-final",
-     "time": "2026-12-12T15:18:28+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 4819,
@@ -4715,11 +4841,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 12,
      "white": "Aurora PLATANIA",
      "blue": "Aurora FERRO",
      "round": "quarter-final",
-     "time": "2026-12-12T15:22:25+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 5057,
@@ -4753,11 +4880,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 15,
      "white": "Lorenzo TURINI",
      "blue": "Andres Felipe MORENO",
      "round": "rep-round 1",
-     "time": "2026-12-12T15:28:41+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 5433,
@@ -4791,11 +4919,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 16,
      "white": "Andrea PALUMBO",
      "blue": "Francesco BASSO",
      "round": "rep-round 1",
-     "time": "2026-12-12T15:34:58+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 5810,
@@ -4829,11 +4958,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 16,
      "white": "Sofia LONGO",
      "blue": "Aurora PLATANIA",
      "round": "rep-round 1",
-     "time": "2026-12-12T15:37:33+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 5966,
@@ -4867,11 +4997,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 17,
      "white": "Sansei Kwadjo ANANI",
      "blue": "Sylvain Lorenzo AGRO",
      "round": "semi-final",
-     "time": "2026-12-12T15:43:28+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 6320,
@@ -4905,11 +5036,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 18,
      "white": "Tommaso FAVA",
      "blue": "Gabriele DI GIUSEPPE",
      "round": "semi-final",
-     "time": "2026-12-12T15:48:33+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 6625,
@@ -4943,11 +5075,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 17,
      "white": "Elena GUARDUCCI",
      "blue": "Rebecca VALERIANI",
      "round": "semi-final",
-     "time": "2026-12-12T15:53:53+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 6945,
@@ -4981,11 +5114,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 18,
      "white": "Anna IOVINO",
      "blue": "Aurora FERRO",
      "round": "semi-final",
-     "time": "2026-12-12T15:59:29+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 7281,
@@ -5019,11 +5153,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 20,
      "white": "Andres Felipe MORENO",
      "blue": "Francesco BASSO",
      "round": "rep-final",
-     "time": "2026-12-12T16:08:59+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 7851,
@@ -5057,11 +5192,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 19,
      "white": "Imma NACCHIO",
      "blue": "Angelica CASAFINA",
      "round": "rep-final",
-     "time": "2026-12-12T16:15:05+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 8217,
@@ -5095,11 +5231,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 20,
      "white": "Chiara CESANA",
      "blue": "Sofia LONGO",
      "round": "rep-final",
-     "time": "2026-12-12T16:18:38+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 8430,
@@ -5133,11 +5270,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 21,
      "white": "Jacopo BERNI",
      "blue": "Gabriele DI GIUSEPPE",
      "round": "bronze",
-     "time": "2026-12-12T16:35:16+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 9429,
@@ -5171,11 +5309,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 22,
      "white": "Francesco BASSO",
      "blue": "Sylvain Lorenzo AGRO",
      "round": "bronze",
-     "time": "2026-12-12T16:41:03+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 9775,
@@ -5209,11 +5348,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 21,
      "white": "Angelica CASAFINA",
      "blue": "Aurora FERRO",
      "round": "bronze",
-     "time": "2026-12-12T16:47:23+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 10155,
@@ -5247,11 +5387,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 22,
      "white": "Chiara CESANA",
      "blue": "Elena GUARDUCCI",
      "round": "bronze",
-     "time": "2026-12-12T16:51:11+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 10383,
@@ -5285,11 +5426,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-81 kg",
+     "fight": 43,
      "white": "Pietro SALVETTI",
      "blue": "Simone COVI",
      "round": "final",
-     "time": "2026-12-12T17:49:55+00:00",
-     "category": "-81 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 13883,
@@ -5323,11 +5465,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-48 kg",
+     "fight": 23,
      "white": "Rebecca VALERIANI",
      "blue": "Anna IOVINO",
      "round": "final",
-     "time": "2026-12-12T17:55:28+00:00",
-     "category": "-48 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 14217,
@@ -5361,11 +5504,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 43,
      "white": "Danilo ARTICOLO",
      "blue": "Giacomo GAMBA",
      "round": "final",
-     "time": "2026-12-12T18:04:55+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 14783,
@@ -5399,11 +5543,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 43,
      "white": "Ylenia MONACO'",
      "blue": "Alice BERSELLINI",
      "round": "final",
-     "time": "2026-12-12T18:09:44+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 15072,
@@ -5437,11 +5582,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 23,
      "white": "Henry Owusu Asare OWUSU",
      "blue": "Kevyn PERNA",
      "round": "final",
-     "time": "2026-12-12T18:19:18+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 15646,
@@ -5475,11 +5621,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 43,
      "white": "Emma STOPPARI",
      "blue": "Silvia PELLITTERI",
      "round": "final",
-     "time": "2026-12-12T18:26:03+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 16051,
@@ -5513,11 +5660,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "+100 kg",
+     "fight": 23,
      "white": "Sansei Kwadjo ANANI",
      "blue": "Tommaso FAVA",
      "round": "final",
-     "time": "2026-12-12T18:35:32+00:00",
-     "category": "+100 kg Seniors - Male",
      "how": "hajime",
      "video": "4rXOQoySyyg",
      "start": 16620,
@@ -5563,11 +5711,12 @@
    "no_scoreboard": [],
    "contests": [
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 2,
      "white": "Alessia BEOLCHI",
      "blue": "Soraya LURI MERET",
      "round": "1/32",
-     "time": "2026-12-12T07:31:06+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 280,
@@ -5601,11 +5750,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 4,
      "white": "Alessia ESPOSITO",
      "blue": "Elisa SCANZI",
      "round": "1/32",
-     "time": "2026-12-12T07:32:16+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 350,
@@ -5639,11 +5789,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 6,
      "white": "Alessia SMANIOTTO",
      "blue": "Aurora SCAFFIDI",
      "round": "1/32",
-     "time": "2026-12-12T07:38:54+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 748,
@@ -5677,11 +5828,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 8,
      "white": "Sara CORBO",
      "blue": "Sara VIRGILIO",
      "round": "1/32",
-     "time": "2026-12-12T07:43:46+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 1040,
@@ -5715,11 +5867,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 10,
      "white": "Giorgia GRASSI",
      "blue": "Alice CAPPADONNA",
      "round": "1/32",
-     "time": "2026-12-12T07:51:50+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 1524,
@@ -5753,11 +5906,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 14,
      "white": "Nicolle D'ISANTO",
      "blue": "Maria Julia COUTO HOTTIS",
      "round": "1/32",
-     "time": "2026-12-12T07:57:46+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 1880,
@@ -5791,11 +5945,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 16,
      "white": "Ginevra Margherita Pia CAFARO",
      "blue": "Cecilia BETEMPS",
      "round": "1/32",
-     "time": "2026-12-12T08:05:25+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 2339,
@@ -5825,11 +5980,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 6,
      "white": "Cinzia CAPONETTO",
      "blue": "Carlotta SCHIAVON",
      "round": "1/16",
-     "time": "2026-12-12T08:11:14+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 2688,
@@ -5863,11 +6019,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 8,
      "white": "Claudia CERUTTI",
      "blue": "Azzurra MASCI",
      "round": "1/16",
-     "time": "2026-12-12T08:17:31+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 3065,
@@ -5901,11 +6058,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 17,
      "white": "Nadia SIMEOLI",
      "blue": "Soraya LURI MERET",
      "round": "1/16",
-     "time": "2026-12-12T08:19:32+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 3185,
@@ -5939,11 +6097,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 18,
      "white": "Ilona AUTIERO",
      "blue": "Alessia ESPOSITO",
      "round": "1/16",
-     "time": "2026-12-12T08:21:03+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 3277,
@@ -5977,11 +6136,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 19,
      "white": "Ludovica FRANZOSI",
      "blue": "Aurora SCAFFIDI",
      "round": "1/16",
-     "time": "2026-12-12T08:27:03+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 3636,
@@ -6015,11 +6175,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 20,
      "white": "Antonietta PALUMBO",
      "blue": "Sara CORBO",
      "round": "1/16",
-     "time": "2026-12-12T08:31:32+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 3906,
@@ -6053,11 +6214,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 21,
      "white": "Serena ONDEI",
      "blue": "Giorgia GRASSI",
      "round": "1/16",
-     "time": "2026-12-12T08:37:23+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 4257,
@@ -6091,11 +6253,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 22,
      "white": "Claudia BARBEITOS",
      "blue": "Irene CAPUANO",
      "round": "1/16",
-     "time": "2026-12-12T08:50:51+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 5065,
@@ -6129,11 +6292,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 23,
      "white": "Matilde TAGLIABUE",
      "blue": "Nicolle D'ISANTO",
      "round": "1/16",
-     "time": "2026-12-12T08:57:40+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 5474,
@@ -6167,11 +6331,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 24,
      "white": "Asia GIANESE",
      "blue": "Ginevra Margherita Pia CAFARO",
      "round": "1/16",
-     "time": "2026-12-12T09:07:46+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 6080,
@@ -6205,11 +6370,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 11,
      "white": "Irene CALEO",
      "blue": "Cinzia CAPONETTO",
      "round": "quarter-final",
-     "time": "2026-12-12T09:10:23+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 6236,
@@ -6243,11 +6409,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 12,
      "white": "Arianna MANZONI",
      "blue": "Claudia CERUTTI",
      "round": "quarter-final",
-     "time": "2026-12-12T09:12:13+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 6347,
@@ -6281,11 +6448,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 25,
      "white": "Nadia SIMEOLI",
      "blue": "Ilona AUTIERO",
      "round": "quarter-final",
-     "time": "2026-12-12T09:21:29+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 6903,
@@ -6315,11 +6483,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 26,
      "white": "Ludovica FRANZOSI",
      "blue": "Sara CORBO",
      "round": "quarter-final",
-     "time": "2026-12-12T09:23:51+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 7045,
@@ -6353,11 +6522,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 27,
      "white": "Serena ONDEI",
      "blue": "Claudia BARBEITOS",
      "round": "quarter-final",
-     "time": "2026-12-12T09:30:11+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 7425,
@@ -6391,11 +6561,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 28,
      "white": "Nicolle D'ISANTO",
      "blue": "Ginevra Margherita Pia CAFARO",
      "round": "quarter-final",
-     "time": "2026-12-12T09:31:34+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 7508,
@@ -6429,11 +6600,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 15,
      "white": "Carlotta SCHIAVON",
      "blue": "Irene CALEO",
      "round": "rep-round 1",
-     "time": "2026-12-12T09:38:56+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 7949,
@@ -6467,11 +6639,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 32,
      "white": "Maria Julia COUTO HOTTIS",
      "blue": "Matilde TAGLIABUE",
      "round": "rep-round 1",
-     "time": "2026-12-12T09:42:33+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 8167,
@@ -6505,11 +6678,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 18,
      "white": "Cinzia CAPONETTO",
      "blue": "Arianna MANZONI",
      "round": "semi-final",
-     "time": "2026-12-12T09:50:34+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 8647,
@@ -6539,11 +6713,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 33,
      "white": "Soraya LURI MERET",
      "blue": "Ilona AUTIERO",
      "round": "rep-round 2",
-     "time": "2026-12-12T09:55:13+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 8927,
@@ -6573,11 +6748,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 34,
      "white": "Aurora SCAFFIDI",
      "blue": "Sara CORBO",
      "round": "rep-round 2",
-     "time": "2026-12-12T10:01:21+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 9294,
@@ -6611,11 +6787,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 35,
      "white": "Giorgia GRASSI",
      "blue": "Claudia BARBEITOS",
      "round": "rep-round 2",
-     "time": "2026-12-12T10:05:38+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 9552,
@@ -6649,11 +6826,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 36,
      "white": "Maria Julia COUTO HOTTIS",
      "blue": "Ginevra Margherita Pia CAFARO",
      "round": "rep-round 2",
-     "time": "2026-12-12T10:10:02+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 9816,
@@ -6687,11 +6865,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 20,
      "white": "Irene CALEO",
      "blue": "Claudia CERUTTI",
      "round": "rep-final",
-     "time": "2026-12-12T10:11:25+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 9898,
@@ -6725,11 +6904,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 37,
      "white": "Nadia SIMEOLI",
      "blue": "Ludovica FRANZOSI",
      "round": "semi-final",
-     "time": "2026-12-12T10:13:29+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 10023,
@@ -6763,11 +6943,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 38,
      "white": "Serena ONDEI",
      "blue": "Nicolle D'ISANTO",
      "round": "semi-final",
-     "time": "2026-12-12T10:16:13+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 10187,
@@ -6801,11 +6982,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 39,
      "white": "Soraya LURI MERET",
      "blue": "Sara CORBO",
      "round": "rep-final",
-     "time": "2026-12-12T10:23:13+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 10606,
@@ -6839,11 +7021,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 40,
      "white": "Claudia BARBEITOS",
      "blue": "Maria Julia COUTO HOTTIS",
      "round": "rep-final",
-     "time": "2026-12-12T10:25:25+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 10738,
@@ -6877,11 +7060,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 41,
      "white": "Sara CORBO",
      "blue": "Serena ONDEI",
      "round": "bronze",
-     "time": "2026-12-12T10:41:32+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 11706,
@@ -6915,11 +7099,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-70 kg",
+     "fight": 42,
      "white": "Maria Julia COUTO HOTTIS",
      "blue": "Ludovica FRANZOSI",
      "round": "bronze",
-     "time": "2026-12-12T10:48:07+00:00",
-     "category": "-70 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 12101,
@@ -6953,11 +7138,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 22,
      "white": "Claudia CERUTTI",
      "blue": "Lucia MAGLI",
      "round": "bronze",
-     "time": "2026-12-12T10:54:10+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "ocvTOTS9A50",
      "start": 12464,
@@ -6991,11 +7177,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 2,
      "white": "Angelica TAIT",
      "blue": "Nissrin AZIZ",
      "round": "1/32",
-     "time": "2026-12-12T14:01:12+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "started",
      "video": "KQNr3VlIBdk",
      "start": 210,
@@ -7021,11 +7208,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 4,
      "white": "Giulia MATERAZZO",
      "blue": "Asia AVANZATO",
      "round": "1/32",
-     "time": "2026-12-12T14:07:49+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 557,
@@ -7055,11 +7243,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 8,
      "white": "Valentina ROSU",
      "blue": "Matilda MARIELLO",
      "round": "1/32",
-     "time": "2026-12-12T14:11:15+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 763,
@@ -7089,11 +7278,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 12,
      "white": "Giulia BONZANO",
      "blue": "Emma NASTASI",
      "round": "1/32",
-     "time": "2026-12-12T14:13:31+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 898,
@@ -7127,11 +7317,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 14,
      "white": "Isabella MASSOLI",
      "blue": "Arianna Carlotta PERRA",
      "round": "1/32",
-     "time": "2026-12-12T14:19:23+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 1251,
@@ -7165,11 +7356,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 16,
      "white": "Rebecca ANGIONI",
      "blue": "Sofia GUION",
      "round": "1/32",
-     "time": "2026-12-12T14:25:17+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 1604,
@@ -7203,11 +7395,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 17,
      "white": "Ilaria FINESTRONE",
      "blue": "Angelica TAIT",
      "round": "1/16",
-     "time": "2026-12-12T14:31:32+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 1980,
@@ -7241,11 +7434,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 18,
      "white": "Beatrice CIALINI",
      "blue": "Asia AVANZATO",
      "round": "1/16",
-     "time": "2026-12-12T14:35:14+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 2202,
@@ -7275,11 +7469,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 19,
      "white": "Ylenia MONACO'",
      "blue": "Ginevra ALOISE",
      "round": "1/16",
-     "time": "2026-12-12T14:43:49+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 2717,
@@ -7309,11 +7504,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 20,
      "white": "Martina CASTAGNOLA",
      "blue": "Matilda MARIELLO",
      "round": "1/16",
-     "time": "2026-12-12T14:46:08+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 2856,
@@ -7347,11 +7543,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 21,
      "white": "Gaia STELLA",
      "blue": "India SERAFINI",
      "round": "1/16",
-     "time": "2026-12-12T15:01:57+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 3804,
@@ -7385,11 +7582,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 22,
      "white": "Martina MARIANI",
      "blue": "Giulia BONZANO",
      "round": "1/16",
-     "time": "2026-12-12T15:08:47+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 4214,
@@ -7423,11 +7621,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 23,
      "white": "Alessandra ROCCO",
      "blue": "Arianna Carlotta PERRA",
      "round": "1/16",
-     "time": "2026-12-12T15:13:22+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 4490,
@@ -7461,11 +7660,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 24,
      "white": "Alice BERSELLINI",
      "blue": "Rebecca ANGIONI",
      "round": "1/16",
-     "time": "2026-12-12T15:17:17+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 4725,
@@ -7495,11 +7695,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 25,
      "white": "Ilaria FINESTRONE",
      "blue": "Asia AVANZATO",
      "round": "quarter-final",
-     "time": "2026-12-12T15:19:13+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 4841,
@@ -7529,11 +7730,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 26,
      "white": "Ylenia MONACO'",
      "blue": "Matilda MARIELLO",
      "round": "quarter-final",
-     "time": "2026-12-12T15:32:22+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 5630,
@@ -7567,11 +7769,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 27,
      "white": "Gaia STELLA",
      "blue": "Giulia BONZANO",
      "round": "quarter-final",
-     "time": "2026-12-12T15:36:50+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 5898,
@@ -7605,11 +7808,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 28,
      "white": "Alessandra ROCCO",
      "blue": "Alice BERSELLINI",
      "round": "quarter-final",
-     "time": "2026-12-12T15:43:38+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 6306,
@@ -7643,11 +7847,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 29,
      "white": "Giulia MATERAZZO",
      "blue": "Beatrice CIALINI",
      "round": "rep-round 1",
-     "time": "2026-12-12T15:54:01+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 6928,
@@ -7681,11 +7886,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 31,
      "white": "Emma NASTASI",
      "blue": "Martina MARIANI",
      "round": "rep-round 1",
-     "time": "2026-12-12T16:03:12+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 7480,
@@ -7719,11 +7925,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 33,
      "white": "Giulia MATERAZZO",
      "blue": "Ilaria FINESTRONE",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:14:43+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 8168,
@@ -7757,11 +7964,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 34,
      "white": "Ginevra ALOISE",
      "blue": "Matilda MARIELLO",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:17:21+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 8326,
@@ -7795,11 +8003,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 35,
      "white": "Emma NASTASI",
      "blue": "Gaia STELLA",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:21:49+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 8594,
@@ -7833,11 +8042,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 36,
      "white": "Rebecca ANGIONI",
      "blue": "Alessandra ROCCO",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:23:39+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 8704,
@@ -7867,11 +8077,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 37,
      "white": "Asia AVANZATO",
      "blue": "Ylenia MONACO'",
      "round": "semi-final",
-     "time": "2026-12-12T16:30:21+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 9106,
@@ -7901,11 +8112,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 38,
      "white": "Giulia BONZANO",
      "blue": "Alice BERSELLINI",
      "round": "semi-final",
-     "time": "2026-12-12T16:38:22+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 9586,
@@ -7935,11 +8147,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 39,
      "white": "Ilaria FINESTRONE",
      "blue": "Matilda MARIELLO",
      "round": "rep-final",
-     "time": "2026-12-12T16:45:57+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 10042,
@@ -7973,11 +8186,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 40,
      "white": "Gaia STELLA",
      "blue": "Alessandra ROCCO",
      "round": "rep-final",
-     "time": "2026-12-12T16:52:00+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 10405,
@@ -8011,11 +8225,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 41,
      "white": "Ilaria FINESTRONE",
      "blue": "Giulia BONZANO",
      "round": "bronze",
-     "time": "2026-12-12T17:09:30+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 11455,
@@ -8045,11 +8260,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-52 kg",
+     "fight": 42,
      "white": "Gaia STELLA",
      "blue": "Asia AVANZATO",
      "round": "bronze",
-     "time": "2026-12-12T17:14:48+00:00",
-     "category": "-52 kg Seniors - Female",
      "how": "hajime",
      "video": "KQNr3VlIBdk",
      "start": 11773,
@@ -8095,11 +8311,12 @@
    "no_scoreboard": [],
    "contests": [
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 2,
      "white": "Francesco LAPI",
      "blue": "Matteo GUALANDI",
      "round": "1/32",
-     "time": "2026-12-12T07:37:59+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 257,
@@ -8125,11 +8342,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 12,
      "white": "Francesco CROCIANI",
      "blue": "Antonio CORSALE",
      "round": "1/32",
-     "time": "2026-12-12T07:38:26+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 707,
@@ -8159,11 +8377,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 16,
      "white": "Matteo Giordano DE NARDI",
      "blue": "Leonardo Maria BETTI",
      "round": "1/32",
-     "time": "2026-12-12T07:42:16+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 937,
@@ -8197,11 +8416,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 2,
      "white": "Morgana DE PAOLI",
      "blue": "Silvia Rachele PROVAZZA",
      "round": "1/16",
-     "time": "2026-12-12T07:48:52+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 1332,
@@ -8235,11 +8455,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 3,
      "white": "Sofia KUBLER",
      "blue": "Giulia TELESCA",
      "round": "1/16",
-     "time": "2026-12-12T07:51:47+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 1508,
@@ -8273,11 +8494,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 4,
      "white": "Marica SPANU",
      "blue": "Erica TAFFAREL",
      "round": "1/16",
-     "time": "2026-12-12T07:53:09+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 1589,
@@ -8307,11 +8529,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 17,
      "white": "Pietro ANDREINI",
      "blue": "Matteo GUALANDI",
      "round": "1/16",
-     "time": "2026-12-12T07:58:41+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 1922,
@@ -8345,11 +8568,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 18,
      "white": "Diego REA",
      "blue": "Raffaele SODANO",
      "round": "1/16",
-     "time": "2026-12-12T08:01:20+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 2081,
@@ -8383,11 +8607,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 19,
      "white": "Mario TINELLI",
      "blue": "Andrea RUGGIERI",
      "round": "1/16",
-     "time": "2026-12-12T08:08:10+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 2491,
@@ -8421,11 +8646,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 20,
      "white": "Alessandro DEL RE",
      "blue": "Mirko MORETTI",
      "round": "1/16",
-     "time": "2026-12-12T08:15:33+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 2934,
@@ -8459,11 +8685,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 21,
      "white": "Davide ERRICHIELLO",
      "blue": "Anthony SOLA",
      "round": "1/16",
-     "time": "2026-12-12T08:17:31+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 3051,
@@ -8497,11 +8724,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 22,
      "white": "Yuri BERSANETTI",
      "blue": "Francesco CROCIANI",
      "round": "1/16",
-     "time": "2026-12-12T08:22:35+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 3356,
@@ -8535,11 +8763,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 23,
      "white": "Abdessamad SAIMOUNI",
      "blue": "Francesco Michele RAGAZZO",
      "round": "1/16",
-     "time": "2026-12-12T08:28:56+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 3737,
@@ -8573,11 +8802,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 24,
      "white": "Francesco Pio STEFANELLI",
      "blue": "Leonardo Maria BETTI",
      "round": "1/16",
-     "time": "2026-12-12T08:33:05+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 3964,
@@ -8607,11 +8837,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 9,
      "white": "Tiziana MARINI",
      "blue": "Morgana DE PAOLI",
      "round": "quarter-final",
-     "time": "2026-12-12T08:40:22+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 4401,
@@ -8645,11 +8876,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 10,
      "white": "Sofia KUBLER",
      "blue": "Erica TAFFAREL",
      "round": "quarter-final",
-     "time": "2026-12-12T08:44:53+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 4671,
@@ -8683,11 +8915,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 25,
      "white": "Pietro ANDREINI",
      "blue": "Raffaele SODANO",
      "round": "quarter-final",
-     "time": "2026-12-12T08:47:17+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 4815,
@@ -8721,11 +8954,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 26,
      "white": "Mario TINELLI",
      "blue": "Alessandro DEL RE",
      "round": "quarter-final",
-     "time": "2026-12-12T08:56:39+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 5377,
@@ -8759,11 +8993,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 27,
      "white": "Davide ERRICHIELLO",
      "blue": "Francesco CROCIANI",
      "round": "quarter-final",
-     "time": "2026-12-12T09:03:14+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 5773,
@@ -8797,11 +9032,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 28,
      "white": "Abdessamad SAIMOUNI",
      "blue": "Leonardo Maria BETTI",
      "round": "quarter-final",
-     "time": "2026-12-12T09:12:54+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 6353,
@@ -8831,11 +9067,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 14,
      "white": "Giulia TELESCA",
      "blue": "Erica TAFFAREL",
      "round": "rep-round 1",
-     "time": "2026-12-12T09:14:15+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 6434,
@@ -8869,11 +9106,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 31,
      "white": "Antonio CORSALE",
      "blue": "Yuri BERSANETTI",
      "round": "rep-round 1",
-     "time": "2026-12-12T09:18:58+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 6717,
@@ -8907,11 +9145,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 17,
      "white": "Tiziana MARINI",
      "blue": "Sofia KUBLER",
      "round": "semi-final",
-     "time": "2026-12-12T09:25:29+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 7110,
@@ -8945,11 +9184,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 33,
      "white": "Diego REA",
      "blue": "Pietro ANDREINI",
      "round": "rep-round 2",
-     "time": "2026-12-12T09:31:33+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 7471,
@@ -8979,11 +9219,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 34,
      "white": "Andrea RUGGIERI",
      "blue": "Alessandro DEL RE",
      "round": "rep-round 2",
-     "time": "2026-12-12T09:43:09+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 8168,
@@ -9017,11 +9258,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 35,
      "white": "Antonio CORSALE",
      "blue": "Davide ERRICHIELLO",
      "round": "rep-round 2",
-     "time": "2026-12-12T09:47:27+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 8425,
@@ -9055,11 +9297,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 36,
      "white": "Francesco Michele RAGAZZO",
      "blue": "Leonardo Maria BETTI",
      "round": "rep-round 2",
-     "time": "2026-12-12T09:48:36+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 8495,
@@ -9093,11 +9336,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 19,
      "white": "Morgana DE PAOLI",
      "blue": "Giulia TELESCA",
      "round": "rep-final",
-     "time": "2026-12-12T09:54:55+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 8873,
@@ -9131,11 +9375,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 17,
      "white": "Claudia SPEROTTI",
      "blue": "Lucia MAGLI",
      "round": "semi-final",
-     "time": "2026-12-12T10:02:13+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 9311,
@@ -9169,11 +9414,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 37,
      "white": "Raffaele SODANO",
      "blue": "Mario TINELLI",
      "round": "semi-final",
-     "time": "2026-12-12T10:07:00+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 9598,
@@ -9207,11 +9453,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 38,
      "white": "Francesco CROCIANI",
      "blue": "Abdessamad SAIMOUNI",
      "round": "semi-final",
-     "time": "2026-12-12T10:08:15+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 9674,
@@ -9245,11 +9492,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 19,
      "white": "Rossana TOCCI",
      "blue": "Aurora MENGIA",
      "round": "rep-final",
-     "time": "2026-12-12T10:14:07+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 10026,
@@ -9283,11 +9531,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 39,
      "white": "Diego REA",
      "blue": "Alessandro DEL RE",
      "round": "rep-final",
-     "time": "2026-12-12T10:23:09+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 10567,
@@ -9321,11 +9570,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 40,
      "white": "Davide ERRICHIELLO",
      "blue": "Leonardo Maria BETTI",
      "round": "rep-final",
-     "time": "2026-12-12T10:28:53+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 10911,
@@ -9355,11 +9605,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 21,
      "white": "Morgana DE PAOLI",
      "blue": "Eleonora GHETTI",
      "round": "bronze",
-     "time": "2026-12-12T10:42:17+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 11715,
@@ -9393,11 +9644,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 41,
      "white": "Diego REA",
      "blue": "Abdessamad SAIMOUNI",
      "round": "bronze",
-     "time": "2026-12-12T10:52:48+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 12347,
@@ -9431,11 +9683,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-60 kg",
+     "fight": 42,
      "white": "Davide ERRICHIELLO",
      "blue": "Raffaele SODANO",
      "round": "bronze",
-     "time": "2026-12-12T11:00:41+00:00",
-     "category": "-60 kg Seniors - Male",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 12819,
@@ -9469,11 +9722,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-78 kg",
+     "fight": 21,
      "white": "Aurora MENGIA",
      "blue": "Arianna MANZONI",
      "round": "bronze",
-     "time": "2026-12-12T11:06:16+00:00",
-     "category": "-78 kg Seniors - Female",
      "how": "hajime",
      "video": "ruyjGwZl1mc",
      "start": 13155,
@@ -9507,11 +9761,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 2,
      "white": "Matteo FRONTAUREA",
      "blue": "Filippo BORETTI",
      "round": "1/32",
-     "time": "2026-12-12T14:01:08+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "started",
      "video": "BcNKgS3pAtQ",
      "start": 173,
@@ -9537,11 +9792,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 6,
      "white": "Matteo SCHIAVON",
      "blue": "Enrico Ilie MIROGLIO",
      "round": "1/32",
-     "time": "2026-12-12T14:07:31+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 500,
@@ -9575,11 +9831,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 10,
      "white": "Andrea TOSCA",
      "blue": "Alessio MAIANO",
      "round": "1/32",
-     "time": "2026-12-12T14:09:43+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 632,
@@ -9613,11 +9870,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 14,
      "white": "Nicola CHIARI",
      "blue": "Emilio Tindaro BONGIORNO",
      "round": "1/32",
-     "time": "2026-12-12T14:15:59+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 1008,
@@ -9651,11 +9909,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 2,
      "white": "Francesco MAZZON",
      "blue": "Luca GALBIATI",
      "round": "1/16",
-     "time": "2026-12-12T14:19:39+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 1229,
@@ -9689,11 +9948,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 3,
      "white": "Alessandro VALLINO",
      "blue": "Simone SEPULVERES",
      "round": "1/16",
-     "time": "2026-12-12T14:20:32+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 1281,
@@ -9727,11 +9987,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 4,
      "white": "Elia SALVETTI",
      "blue": "Luca VILLANOVA",
      "round": "1/16",
-     "time": "2026-12-12T14:25:44+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 1593,
@@ -9765,11 +10026,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 17,
      "white": "Danilo ARTICOLO",
      "blue": "Matteo FRONTAUREA",
      "round": "1/16",
-     "time": "2026-12-12T14:32:05+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 1974,
@@ -9799,11 +10061,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 18,
      "white": "Luigi PIPPA",
      "blue": "Marco GOLDONI",
      "round": "1/16",
-     "time": "2026-12-12T14:35:05+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 2154,
@@ -9837,11 +10100,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 19,
      "white": "Alex CARTA",
      "blue": "Matteo SCHIAVON",
      "round": "1/16",
-     "time": "2026-12-12T14:38:53+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 2382,
@@ -9875,11 +10139,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 20,
      "white": "Matteo ROVEGNO",
      "blue": "Davide POZZI",
      "round": "1/16",
-     "time": "2026-12-12T14:44:44+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 2733,
@@ -9913,11 +10178,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 21,
      "white": "Mattia GALLINA",
      "blue": "Andrea TOSCA",
      "round": "1/16",
-     "time": "2026-12-12T14:53:26+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 3255,
@@ -9951,11 +10217,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 22,
      "white": "Giacomo GAMBA",
      "blue": "Nicolò SIGNORINI",
      "round": "1/16",
-     "time": "2026-12-12T15:00:13+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 3663,
@@ -9989,11 +10256,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 23,
      "white": "Mattia ATZORI",
      "blue": "Nicola CHIARI",
      "round": "1/16",
-     "time": "2026-12-12T15:06:13+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 4022,
@@ -10027,11 +10295,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 24,
      "white": "Leonardo COPAT",
      "blue": "Michele STRAPPA",
      "round": "1/16",
-     "time": "2026-12-12T15:10:58+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 4307,
@@ -10065,11 +10334,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 9,
      "white": "Henry Owusu Asare OWUSU",
      "blue": "Francesco MAZZON",
      "round": "quarter-final",
-     "time": "2026-12-12T15:13:47+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 4476,
@@ -10103,11 +10373,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 10,
      "white": "Simone SEPULVERES",
      "blue": "Elia SALVETTI",
      "round": "quarter-final",
-     "time": "2026-12-12T15:21:33+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 4942,
@@ -10137,11 +10408,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 25,
      "white": "Danilo ARTICOLO",
      "blue": "Luigi PIPPA",
      "round": "quarter-final",
-     "time": "2026-12-12T15:25:28+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 5177,
@@ -10175,11 +10447,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 26,
      "white": "Alex CARTA",
      "blue": "Matteo ROVEGNO",
      "round": "quarter-final",
-     "time": "2026-12-12T15:32:20+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 5589,
@@ -10213,11 +10486,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 27,
      "white": "Mattia GALLINA",
      "blue": "Giacomo GAMBA",
      "round": "quarter-final",
-     "time": "2026-12-12T15:39:13+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 6002,
@@ -10251,11 +10525,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 28,
      "white": "Nicola CHIARI",
      "blue": "Leonardo COPAT",
      "round": "quarter-final",
-     "time": "2026-12-12T15:44:24+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 6313,
@@ -10289,11 +10564,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 14,
      "white": "Luca VILLANOVA",
      "blue": "Simone SEPULVERES",
      "round": "rep-round 1",
-     "time": "2026-12-12T15:48:25+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 6554,
@@ -10327,11 +10603,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 17,
      "white": "Henry Owusu Asare OWUSU",
      "blue": "Elia SALVETTI",
      "round": "semi-final",
-     "time": "2026-12-12T15:54:22+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 6911,
@@ -10365,11 +10642,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 34,
      "white": "Davide POZZI",
      "blue": "Alex CARTA",
      "round": "rep-round 2",
-     "time": "2026-12-12T15:58:06+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 7135,
@@ -10403,11 +10681,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 35,
      "white": "Nicolò SIGNORINI",
      "blue": "Mattia GALLINA",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:04:48+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 7537,
@@ -10441,11 +10720,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 36,
      "white": "Michele STRAPPA",
      "blue": "Nicola CHIARI",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:14:57+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 8146,
@@ -10479,11 +10759,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 19,
      "white": "Francesco MAZZON",
      "blue": "Simone SEPULVERES",
      "round": "rep-final",
-     "time": "2026-12-12T16:20:57+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 8506,
@@ -10517,11 +10798,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 37,
      "white": "Danilo ARTICOLO",
      "blue": "Matteo ROVEGNO",
      "round": "semi-final",
-     "time": "2026-12-12T16:25:28+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 8777,
@@ -10555,11 +10837,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 38,
      "white": "Giacomo GAMBA",
      "blue": "Leonardo COPAT",
      "round": "semi-final",
-     "time": "2026-12-12T16:32:33+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 9202,
@@ -10593,11 +10876,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 39,
      "white": "Luigi PIPPA",
      "blue": "Alex CARTA",
      "round": "rep-final",
-     "time": "2026-12-12T16:38:46+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 9575,
@@ -10631,11 +10915,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 40,
      "white": "Mattia GALLINA",
      "blue": "Nicola CHIARI",
      "round": "rep-final",
-     "time": "2026-12-12T16:45:07+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 9956,
@@ -10669,11 +10954,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 21,
      "white": "Francesco MAZZON",
      "blue": "Giovanni TOSTI",
      "round": "bronze",
-     "time": "2026-12-12T16:57:43+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 10712,
@@ -10707,11 +10993,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 41,
      "white": "Luigi PIPPA",
      "blue": "Leonardo COPAT",
      "round": "bronze",
-     "time": "2026-12-12T17:00:15+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 10864,
@@ -10745,11 +11032,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-90 kg",
+     "fight": 42,
      "white": "Mattia GALLINA",
      "blue": "Matteo ROVEGNO",
      "round": "bronze",
-     "time": "2026-12-12T17:06:47+00:00",
-     "category": "-90 kg Seniors - Male",
      "how": "hajime",
      "video": "BcNKgS3pAtQ",
      "start": 11256,
@@ -10795,11 +11083,12 @@
    "no_scoreboard": [],
    "contests": [
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 2,
      "white": "Chiara SCARSO",
      "blue": "Valeria GIORDANO",
      "round": "1/32",
-     "time": "2026-12-12T07:30:53+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 243,
@@ -10829,11 +11118,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 3,
      "white": "Agnese ZUCCO",
      "blue": "Giorgia BERGAMIN",
      "round": "1/32",
-     "time": "2026-12-12T07:34:19+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 449,
@@ -10867,11 +11157,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 4,
      "white": "Martina NATALI",
      "blue": "Sofia POLIZIA",
      "round": "1/32",
-     "time": "2026-12-12T07:35:54+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 545,
@@ -10905,11 +11196,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 7,
      "white": "Rachele MORUZZI",
      "blue": "Eloisa DAPPIANO",
      "round": "1/32",
-     "time": "2026-12-12T07:38:55+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 724,
@@ -10943,11 +11235,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 8,
      "white": "Serena MADDALONI",
      "blue": "Reika ZAMBON",
      "round": "1/32",
-     "time": "2026-12-12T07:40:40+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 830,
@@ -10981,11 +11274,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 10,
      "white": "Chiara CASTIELLO",
      "blue": "Giulia BOSCAIA",
      "round": "1/32",
-     "time": "2026-12-12T07:42:45+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 968,
@@ -11019,11 +11313,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 11,
      "white": "Anita COMBA",
      "blue": "Simona BOCCOTTI",
      "round": "1/32",
-     "time": "2026-12-12T07:46:56+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 1206,
@@ -11057,11 +11352,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 12,
      "white": "Jolanda Maria PREJALMINI",
      "blue": "Alisia TOMBOLINI",
      "round": "1/32",
-     "time": "2026-12-12T07:53:08+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "started",
      "video": "19RA2bkVe3A",
      "start": 1464,
@@ -11087,11 +11383,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 14,
      "white": "Giulia FROSONI",
      "blue": "Giorgia PIAGGIO",
      "round": "1/32",
-     "time": "2026-12-12T07:54:16+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 1499,
@@ -11121,11 +11418,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 15,
      "white": "Maila PAGLIARO",
      "blue": "Federica MARA",
      "round": "1/32",
-     "time": "2026-12-12T08:02:23+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 1987,
@@ -11159,11 +11457,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 16,
      "white": "Alice ZUPPARDI",
      "blue": "Sara CARDELLA",
      "round": "1/32",
-     "time": "2026-12-12T08:05:06+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 2149,
@@ -11197,11 +11496,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 6,
      "white": "Chiara SARTINI",
      "blue": "Federica PINNELLI",
      "round": "1/16",
-     "time": "2026-12-12T08:07:28+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 2291,
@@ -11235,11 +11535,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 7,
      "white": "Alessia GIORDANO",
      "blue": "Elisa PALERMO",
      "round": "1/16",
-     "time": "2026-12-12T08:12:12+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 2576,
@@ -11273,11 +11574,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 8,
      "white": "Carolina MENGUCCI",
      "blue": "Katia PARISI",
      "round": "1/16",
-     "time": "2026-12-12T08:13:42+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 2666,
@@ -11311,11 +11613,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 17,
      "white": "Flavia FAVORINI",
      "blue": "Valeria GIORDANO",
      "round": "1/16",
-     "time": "2026-12-12T08:15:42+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 2786,
@@ -11349,11 +11652,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 18,
      "white": "Agnese ZUCCO",
      "blue": "Martina NATALI",
      "round": "1/16",
-     "time": "2026-12-12T08:20:26+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 3069,
@@ -11387,11 +11691,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 19,
      "white": "Marika CAVAGLIA'",
      "blue": "Vanessa FERRECCIO",
      "round": "1/16",
-     "time": "2026-12-12T08:23:33+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 3256,
@@ -11425,11 +11730,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 20,
      "white": "Rachele MORUZZI",
      "blue": "Reika ZAMBON",
      "round": "1/16",
-     "time": "2026-12-12T08:28:48+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 3571,
@@ -11463,11 +11769,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 21,
      "white": "Raffaella Lelia CIANO",
      "blue": "Giulia BOSCAIA",
      "round": "1/16",
-     "time": "2026-12-12T08:34:58+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 3942,
@@ -11501,11 +11808,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 22,
      "white": "Anita COMBA",
      "blue": "Alisia TOMBOLINI",
      "round": "1/16",
-     "time": "2026-12-12T08:35:58+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 4002,
@@ -11539,11 +11847,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 23,
      "white": "Aurelia VENDITTO",
      "blue": "Giulia FROSONI",
      "round": "1/16",
-     "time": "2026-12-12T08:37:22+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 4086,
@@ -11573,11 +11882,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 24,
      "white": "Maila PAGLIARO",
      "blue": "Sara CARDELLA",
      "round": "1/16",
-     "time": "2026-12-12T08:39:03+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 4186,
@@ -11611,11 +11921,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 11,
      "white": "Eleonora GHETTI",
      "blue": "Chiara SARTINI",
      "round": "quarter-final",
-     "time": "2026-12-12T08:49:07+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 4791,
@@ -11649,11 +11960,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 12,
      "white": "Alessia GIORDANO",
      "blue": "Carolina MENGUCCI",
      "round": "quarter-final",
-     "time": "2026-12-12T08:54:30+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 5113,
@@ -11687,11 +11999,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 25,
      "white": "Flavia FAVORINI",
      "blue": "Agnese ZUCCO",
      "round": "quarter-final",
-     "time": "2026-12-12T09:10:57+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 6100,
@@ -11725,11 +12038,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 26,
      "white": "Marika CAVAGLIA'",
      "blue": "Reika ZAMBON",
      "round": "quarter-final",
-     "time": "2026-12-12T09:19:50+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 6633,
@@ -11763,11 +12077,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 27,
      "white": "Raffaella Lelia CIANO",
      "blue": "Alisia TOMBOLINI",
      "round": "quarter-final",
-     "time": "2026-12-12T09:26:24+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 7028,
@@ -11801,11 +12116,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 28,
      "white": "Aurelia VENDITTO",
      "blue": "Sara CARDELLA",
      "round": "quarter-final",
-     "time": "2026-12-12T09:30:40+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 7287,
@@ -11839,11 +12155,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 16,
      "white": "Elisa PALERMO",
      "blue": "Carolina MENGUCCI",
      "round": "rep-round 1",
-     "time": "2026-12-12T09:33:07+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 7430,
@@ -11877,11 +12194,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 18,
      "white": "Eleonora GHETTI",
      "blue": "Alessia GIORDANO",
      "round": "semi-final",
-     "time": "2026-12-12T09:43:19+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 8043,
@@ -11915,11 +12233,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 33,
      "white": "Valeria GIORDANO",
      "blue": "Agnese ZUCCO",
      "round": "rep-round 2",
-     "time": "2026-12-12T09:53:29+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 8652,
@@ -11953,11 +12272,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 34,
      "white": "Vanessa FERRECCIO",
      "blue": "Reika ZAMBON",
      "round": "rep-round 2",
-     "time": "2026-12-12T09:57:02+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 8866,
@@ -11991,11 +12311,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 35,
      "white": "Giulia BOSCAIA",
      "blue": "Alisia TOMBOLINI",
      "round": "rep-round 2",
-     "time": "2026-12-12T10:02:27+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 9190,
@@ -12029,11 +12350,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 36,
      "white": "Giulia FROSONI",
      "blue": "Sara CARDELLA",
      "round": "rep-round 2",
-     "time": "2026-12-12T10:08:11+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 9534,
@@ -12063,11 +12385,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 20,
      "white": "Chiara SARTINI",
      "blue": "Carolina MENGUCCI",
      "round": "rep-final",
-     "time": "2026-12-12T10:10:02+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 9645,
@@ -12101,11 +12424,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 37,
      "white": "Flavia FAVORINI",
      "blue": "Marika CAVAGLIA'",
      "round": "semi-final",
-     "time": "2026-12-12T10:14:11+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 9895,
@@ -12139,11 +12463,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 38,
      "white": "Raffaella Lelia CIANO",
      "blue": "Aurelia VENDITTO",
      "round": "semi-final",
-     "time": "2026-12-12T10:21:45+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 10348,
@@ -12173,11 +12498,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 39,
      "white": "Agnese ZUCCO",
      "blue": "Reika ZAMBON",
      "round": "rep-final",
-     "time": "2026-12-12T10:23:28+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 10451,
@@ -12211,11 +12537,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 40,
      "white": "Alisia TOMBOLINI",
      "blue": "Giulia FROSONI",
      "round": "rep-final",
-     "time": "2026-12-12T10:28:05+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 10728,
@@ -12249,11 +12576,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "+78 kg",
+     "fight": 22,
      "white": "Chiara SARTINI",
      "blue": "Tiziana MARINI",
      "round": "bronze",
-     "time": "2026-12-12T10:43:06+00:00",
-     "category": "+78 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 11629,
@@ -12287,11 +12615,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 41,
      "white": "Agnese ZUCCO",
      "blue": "Raffaella Lelia CIANO",
      "round": "bronze",
-     "time": "2026-12-12T10:45:26+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 11769,
@@ -12325,11 +12654,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-63 kg",
+     "fight": 42,
      "white": "Giulia FROSONI",
      "blue": "Marika CAVAGLIA'",
      "round": "bronze",
-     "time": "2026-12-12T10:51:46+00:00",
-     "category": "-63 kg Seniors - Female",
      "how": "hajime",
      "video": "19RA2bkVe3A",
      "start": 12149,
@@ -12363,11 +12693,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 4,
      "white": "Antonia LE GRAZIE",
      "blue": "Diletta MARTINASSO",
      "round": "1/32",
-     "time": "2026-12-12T14:01:02+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "started",
      "video": "SoHXECIna2I",
      "start": 114,
@@ -12393,11 +12724,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 6,
      "white": "Martina CAPEZZUTO",
      "blue": "Ihssane JAMALI",
      "round": "1/32",
-     "time": "2026-12-12T14:06:37+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 389,
@@ -12427,11 +12759,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 8,
      "white": "Michelle VECCHIATO",
      "blue": "Matilde ROCCA",
      "round": "1/32",
-     "time": "2026-12-12T14:12:40+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 752,
@@ -12465,11 +12798,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 10,
      "white": "Angelica DEMATTÈ",
      "blue": "Sofia CITTARO",
      "round": "1/32",
-     "time": "2026-12-12T14:19:10+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 1142,
@@ -12503,11 +12837,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 16,
      "white": "Giulia SORELLI",
      "blue": "Sofia NIUTTA",
      "round": "1/32",
-     "time": "2026-12-12T14:23:15+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 1387,
@@ -12541,11 +12876,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 5,
      "white": "Kevyn PERNA",
      "blue": "Giorgio CAPPELLO",
      "round": "1/16",
-     "time": "2026-12-12T14:29:28+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 1760,
@@ -12579,11 +12915,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 6,
      "white": "Andrea RAFFAELI",
      "blue": "Alessandro RIGONI",
      "round": "1/16",
-     "time": "2026-12-12T14:34:06+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 2038,
@@ -12617,11 +12954,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 7,
      "white": "Giovanni TOSTI",
      "blue": "Yuri PENONE",
      "round": "1/16",
-     "time": "2026-12-12T14:38:01+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 2272,
@@ -12655,11 +12993,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 8,
      "white": "Lorenzo BULDORINI",
      "blue": "Alessandro REGONESI",
      "round": "1/16",
-     "time": "2026-12-12T14:40:50+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 2441,
@@ -12693,11 +13032,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 17,
      "white": "Emma STOPPARI",
      "blue": "Francesca CASCIARO",
      "round": "1/16",
-     "time": "2026-12-12T14:41:52+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 2504,
@@ -12727,11 +13067,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 18,
      "white": "Annalisa MASSOLI",
      "blue": "Diletta MARTINASSO",
      "round": "1/16",
-     "time": "2026-12-12T14:43:23+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 2594,
@@ -12765,11 +13106,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 19,
      "white": "Elena STORIONE",
      "blue": "Martina CAPEZZUTO",
      "round": "1/16",
-     "time": "2026-12-12T14:49:29+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 2961,
@@ -12803,11 +13145,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 20,
      "white": "Alice MARTELLACCI",
      "blue": "Matilde ROCCA",
      "round": "1/16",
-     "time": "2026-12-12T14:57:10+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 3422,
@@ -12841,11 +13184,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 21,
      "white": "Silvia PELLITTERI",
      "blue": "Sofia CITTARO",
      "round": "1/16",
-     "time": "2026-12-12T15:02:14+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 3726,
@@ -12879,11 +13223,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 22,
      "white": "Nina GAMBARDELLA",
      "blue": "Federica MARTINELLI",
      "round": "1/16",
-     "time": "2026-12-12T15:03:17+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 3788,
@@ -12917,11 +13262,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 23,
      "white": "Priscilla QUATTRINI",
      "blue": "Giulia Italia DE LUCA",
      "round": "1/16",
-     "time": "2026-12-12T15:06:01+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 3953,
@@ -12955,11 +13301,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 24,
      "white": "Ludovica MASTROPIETRO",
      "blue": "Giulia SORELLI",
      "round": "1/16",
-     "time": "2026-12-12T15:09:34+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 4166,
@@ -12993,11 +13340,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 11,
      "white": "Kevyn PERNA",
      "blue": "Andrea RAFFAELI",
      "round": "quarter-final",
-     "time": "2026-12-12T15:17:05+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 4616,
@@ -13031,11 +13379,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 12,
      "white": "Giovanni TOSTI",
      "blue": "Lorenzo BULDORINI",
      "round": "quarter-final",
-     "time": "2026-12-12T15:20:44+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 4836,
@@ -13069,11 +13418,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 25,
      "white": "Emma STOPPARI",
      "blue": "Annalisa MASSOLI",
      "round": "quarter-final",
-     "time": "2026-12-12T15:25:43+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 5135,
@@ -13107,11 +13457,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 26,
      "white": "Elena STORIONE",
      "blue": "Alice MARTELLACCI",
      "round": "quarter-final",
-     "time": "2026-12-12T15:28:45+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 5317,
@@ -13145,11 +13496,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 27,
      "white": "Silvia PELLITTERI",
      "blue": "Nina GAMBARDELLA",
      "round": "quarter-final",
-     "time": "2026-12-12T15:43:39+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 6211,
@@ -13183,11 +13535,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 28,
      "white": "Giulia Italia DE LUCA",
      "blue": "Giulia SORELLI",
      "round": "quarter-final",
-     "time": "2026-12-12T15:50:31+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 6622,
@@ -13221,11 +13574,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 15,
      "white": "Giorgio CAPPELLO",
      "blue": "Andrea RAFFAELI",
      "round": "rep-round 1",
-     "time": "2026-12-12T16:04:37+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 7468,
@@ -13259,11 +13613,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 16,
      "white": "Yuri PENONE",
      "blue": "Lorenzo BULDORINI",
      "round": "rep-round 1",
-     "time": "2026-12-12T16:10:40+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 7832,
@@ -13297,11 +13652,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 18,
      "white": "Kevyn PERNA",
      "blue": "Giovanni TOSTI",
      "round": "semi-final",
-     "time": "2026-12-12T16:11:27+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 7879,
@@ -13331,11 +13687,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 33,
      "white": "Francesca CASCIARO",
      "blue": "Annalisa MASSOLI",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:17:53+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 8265,
@@ -13369,11 +13726,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 34,
      "white": "Martina CAPEZZUTO",
      "blue": "Alice MARTELLACCI",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:21:10+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 8462,
@@ -13407,11 +13765,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 35,
      "white": "Sofia CITTARO",
      "blue": "Nina GAMBARDELLA",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:38:05+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 9477,
@@ -13445,11 +13804,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 36,
      "white": "Priscilla QUATTRINI",
      "blue": "Giulia SORELLI",
      "round": "rep-round 2",
-     "time": "2026-12-12T16:40:56+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 9647,
@@ -13483,11 +13843,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 20,
      "white": "Giorgio CAPPELLO",
      "blue": "Lorenzo BULDORINI",
      "round": "rep-final",
-     "time": "2026-12-12T16:47:48+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 10060,
@@ -13521,11 +13882,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 37,
      "white": "Emma STOPPARI",
      "blue": "Elena STORIONE",
      "round": "semi-final",
-     "time": "2026-12-12T16:52:36+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 10347,
@@ -13555,11 +13917,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 38,
      "white": "Silvia PELLITTERI",
      "blue": "Giulia Italia DE LUCA",
      "round": "semi-final",
-     "time": "2026-12-12T16:55:43+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 10535,
@@ -13593,11 +13956,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 39,
      "white": "Annalisa MASSOLI",
      "blue": "Alice MARTELLACCI",
      "round": "rep-final",
-     "time": "2026-12-12T16:57:16+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 10627,
@@ -13631,11 +13995,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 40,
      "white": "Nina GAMBARDELLA",
      "blue": "Giulia SORELLI",
      "round": "rep-final",
-     "time": "2026-12-12T17:01:42+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 10893,
@@ -13669,11 +14034,12 @@
      ]
     },
     {
+     "age": "Seniors - Male",
+     "category": "-100 kg",
+     "fight": 22,
      "white": "Giorgio CAPPELLO",
      "blue": "Elia SALVETTI",
      "round": "bronze",
-     "time": "2026-12-12T17:17:25+00:00",
-     "category": "-100 kg Seniors - Male",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 11836,
@@ -13707,11 +14073,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 41,
      "white": "Alice MARTELLACCI",
      "blue": "Giulia Italia DE LUCA",
      "round": "bronze",
-     "time": "2026-12-12T17:23:23+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 12194,
@@ -13745,11 +14112,12 @@
      ]
     },
     {
+     "age": "Seniors - Female",
+     "category": "-57 kg",
+     "fight": 42,
      "white": "Giulia SORELLI",
      "blue": "Elena STORIONE",
      "round": "bronze",
-     "time": "2026-12-12T17:29:38+00:00",
-     "category": "-57 kg Seniors - Female",
      "how": "hajime",
      "video": "SoHXECIna2I",
      "start": 12569,
