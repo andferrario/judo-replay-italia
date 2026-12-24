@@ -1,8 +1,24 @@
 {
- "hidden": true,
- "checked": null,
+ "hidden": false,
+ "checked": "2026-12-24T13:02",
  "methods": [],
  "info": [],
- "ok": [],
+ "ok": [
+  {"white": "Gabriele MELONI", "blue": "Ibrahim MESSAOUD", "round": "1/32"},
+  {"white": "Mia MAGNANI", "blue": "Nicole DI MICHELE", "round": "1/32"},
+  {"white": "Mia MAGNANI", "blue": "Matilde ROCCA", "round": "bronze"},
+  {"white": "Edoardo NOVELLI", "blue": "Federico LABATE", "round": "round 1"},
+  {"white": "Federico SORU", "blue": "Paolo TAHO", "round": "rep-round 2"},
+  {"white": "Niccolò LOMBARDI", "blue": "Giulian SONZOGNI", "round": "1/16"},
+  {"white": "Aurora FANTI", "blue": "Claudia GUSMINI", "round": "round 1"},
+  {"white": "Aurora FANTI", "blue": "Claudia GUSMINI", "round": "round 2"},
+  {"white": "Beatrice IVALDI", "blue": "Angelica CASAFINA", "round": "1/16"},
+  {"white": "Jennifer MACIS", "blue": "Beatrice IVALDI", "round": "quarter-final"},
+  {"white": "Younes HAITAM", "blue": "Riccardo SANNA", "round": "quarter-final"},
+  {"white": "Yuri Marcus MARTIN", "blue": "Michele VAIRA", "round": "1/16"},
+  {"white": "Alex MARTIN", "blue": "Michele VAIRA", "round": "quarter-final"},
+  {"white": "Dominika Katarzyna ADAMSKA", "blue": "Viola FRANZONI TAMBURRI", "round": "round 1"},
+  {"white": "Dominika Katarzyna ADAMSKA", "blue": "Viola FRANZONI TAMBURRI", "round": "round 2"}
+ ],
  "closed": []
 }
